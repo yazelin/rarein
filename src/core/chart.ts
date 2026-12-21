@@ -8,6 +8,8 @@ export type Note = {
   path?: number[]
   kind: 'lyric' | 'ha' | 'drum' | 'inst'
   syl?: string
+  /** 非墨文歌（中文、法文）歌詞音符的開頭子音：中文是拼音聲母、法文是音素，空字串是沒有子音。 */
+  onset?: string
   island?: boolean
   group?: string
   line?: number
@@ -31,11 +33,31 @@ export type Song = {
   duration: number
   /** 選歌畫面顯示的難度等級數字，由作者依譜面密度訂定。 */
   levels?: Partial<Record<'normal' | 'hard', number>>
-  lines: { t0: number; t1: number; text: string; say: string }[]
+  /** 歌詞語言：墨文（預設）、中文、法文。非墨文歌的音符不畫墨文字形。 */
+  language?: Language
+  /** 歌詞是否校對過；false 時遊戲裡不顯示歌詞文字（譜面照常）。 */
+  lyricsVerified?: boolean
+  /** 作者署名與連結（選歌頁、結算頁、收錄曲目頁顯示）。 */
+  credits?: Credits
+  lines: { t0: number; t1: number; text: string; say: string; notes?: boolean; translation?: string }[]
   sections: { from: number; to: number; kind: 'verse' | 'chorus' | 'bridge' | 'other' }[]
 }
 
-export type Chart = { song: string; level: 'normal' | 'hard'; notes: Note[] }
+export type Language = 'ink' | 'zh' | 'fr'
+export type Credits = { author: string; authorRole?: string; work?: string; workUrl?: string; videoUrl?: string; translator?: string }
+
+export type Chart = { song: string; level: 'normal' | 'hard'; notes: Note[]; language?: Language }
+
+/** 這首歌的歌詞音符有沒有墨文字形可畫（只有墨文歌有）。 */
+export function inkGlyphs(source: { language?: Language }) {
+  return (source.language ?? 'ink') === 'ink'
+}
+
+/** 遊戲中歌詞的顯示方式：墨文歌寫墨文字形；中文法文歌校對過才顯示歌詞文字，否則都不顯示。 */
+export function lyricDisplay(song: Pick<Song, 'language' | 'lyricsVerified'>): 'glyph' | 'text' | 'none' {
+  if (inkGlyphs(song)) return 'glyph'
+  return song.lyricsVerified === false ? 'none' : 'text'
+}
 
 function validLane(lane: number) {
   return Number.isInteger(lane) && lane >= 0 && lane <= 8
@@ -50,21 +72,32 @@ function simultaneous(a: number, b: number) {
   return Math.max(a, b) < Math.min(a, b) + 0.01
 }
 
-export function validateChart({ level, notes }: Chart, song: Song): string[] {
+export function validateChart({ level, notes, language: chartLanguage }: Chart, song: Song): string[] {
   const errors: string[] = []
   const groups = new Map<string, number[]>()
+  const language = chartLanguage ?? song.language ?? 'ink'
+  // 非墨文歌：同一個開頭子音永遠落在同一個角（作者 12-21 定「聲母對墨文子音」）。
+  const onsetLane = new Map<string, number>()
   function report(index: number, message: string) {
     errors.push(`音符 ${index}：${message}。`)
   }
 
-  notes.forEach(({ t, lane, type, len = 0, path, kind, syl, group }, i) => {
+  notes.forEach(({ t, lane, type, len = 0, path, kind, syl, group, onset }, i) => {
     const prev = notes[i - 1]
     if (!Number.isFinite(t) || t < 0) report(i, '起始時間須為非負有限數')
     if (prev && t < prev.t) report(i, '時間早於前一個音符')
     if (!Number.isFinite(len) || len < 0) report(i, '時長須為非負有限數')
     if (t + len > song.duration) report(i, '結束時間超過曲長')
     if (!validLane(lane)) report(i, '方位須為 0 到 8 的整數')
-    if (kind === 'lyric') {
+    if (kind === 'lyric' && language !== 'ink') {
+      if (!syl) report(i, '歌詞音符須有音節文字')
+      if (typeof onset !== 'string') report(i, '非墨文歌詞須標開頭子音')
+      else if (lane === 8) report(i, '歌詞音符不可在中央')
+      else if (onsetLane.has(onset) && onsetLane.get(onset) !== lane) report(i, `開頭子音「${onset || '無'}」須落在同一個角`)
+      else onsetLane.set(onset, lane)
+    } else if (kind === 'ha' && language !== 'ink') {
+      report(i, '只有墨文歌有 ha')
+    } else if (kind === 'lyric') {
       try {
         if (syl === 'ha') report(i, '音節 ha 須使用「ha」類別')
         else if (laneOf(syl ?? '') !== lane) report(i, '歌詞方位與音節不符')

@@ -5,6 +5,7 @@ import { listSongs } from './songs'
 import { loadSettings, type Settings } from './settings'
 import { select, back } from './screens/select'
 import { mv } from './screens/mv'
+import { songList } from './screens/songs'
 import { tutorial } from './screens/tutorial'
 import { play } from './screens/play'
 import { applyPaper } from './render/ink/paper'
@@ -75,7 +76,8 @@ start.onclick = async () => {
       if (page === 'tutorial') await tutorial(root, canvas, ctx, settings, signal, device)
       else if (page === 'profile') profile(root, songs)
       else if (page === 'practice') await practice(root, canvas, ctx, settings, storage(), signal, device)
-      else if (page === 'mv' && song && (song.youtube || song.video)) mv(root, song, signal)
+      else if (page === 'songs') songList(root, songs)
+      else if (page === 'mv' && song && (song.youtube || song.video || song.videoPortrait)) mv(root, song, signal)
       else if (page === 'play' && song && (level === 'normal' || level === 'hard')) {
         root.innerHTML = '<p class="error">載入中</p>'
         try {

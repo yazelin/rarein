@@ -230,7 +230,11 @@ export class Stage {
     for (const t of this.set.all) t.destroy(true)
   }
 
+  /** 非墨文歌（中文、法文）的音節沒有墨文字形，歌詞音符只畫墨塊。 */
+  inkGlyphs = true
+
   private single(syl: string) {
+    if (!this.inkGlyphs) return undefined
     if (!syllableGlyphs.has(syl)) syllableGlyphs.set(syl, phraseGlyphs([syl])[0])
     return syllableGlyphs.get(syl)
   }
@@ -558,11 +562,12 @@ export class Stage {
       const glyph = note.kind === 'lyric' && syl ? this.single(syl) : undefined
       const rot = island ? bearing(lane) : seed
       if (each) this.put(pick(this.set.splatRed, seed), p, radius * 0.34 * (0.5 + 0.5 * progress), { rot, alpha: 0.5 * progress })
-      if (glyph) {
+      // 非墨文歌的歌詞音符：一樣是歌詞的大墨塊，只是沒有墨文筆勢。
+      if (glyph || (note.kind === 'lyric' && !this.inkGlyphs)) {
         const size = radius * 0.46 * (0.4 + 0.6 * progress)
         const blob = island ? pick(this.set.lyricIsland, seed) : pick(this.set.lyric, seed)
         this.put(blob, p, size, { rot, alpha: 0.3 + 0.7 * progress })
-        const texture = strokeTexture(glyph, lane, this.theme, 'red')
+        const texture = glyph && strokeTexture(glyph, lane, this.theme, 'red')
         if (texture) {
           const unit = radius / VERTEX_UNITS / STROKE_PX_PER_UNIT * strokeFit
           this.put(texture, p, 0, { scale: unit * (0.45 + 0.55 * progress), alpha: clamp((progress - 0.15) / 0.5) })

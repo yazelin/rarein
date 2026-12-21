@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs'
 import { test, expect } from 'playwright/test'
 import { start, at, click, normal, hard, noVideo } from './fixtures/short'
 
@@ -127,7 +128,10 @@ test('HUD 連段、達成率、判定數與結算評級來自 Judge 的真實結
 test('選歌清單可擴充：有選中的歌、空位與教學入口，教學關可進入並顯示按鍵', async ({ page }) => {
   await start(page)
   await expect(page.locator('.list button.row[aria-current=true]')).toHaveCount(1)
-  await expect(page.locator('.list .slot')).toHaveCount(2)
+  // 空位補到至少三列；曲庫已有五首時不再留空位。
+  const songs = (JSON.parse(readFileSync('songs/index.json', 'utf8')) as unknown[]).length
+  await expect(page.locator('.list .slot')).toHaveCount(Math.max(0, 3 - songs))
+  await expect(page.locator('.list button.row')).toHaveCount(songs)
   await expect(page.locator('button[data-level=hard] .lv-best')).toContainText('尚無紀錄')
   await click(page, '新手教學')
   await expect(page.locator('#tutorial h2')).toHaveText('八個角，八個鍵')

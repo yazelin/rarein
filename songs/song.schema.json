@@ -162,6 +162,13 @@
           "say": {
             "type": "string",
             "minLength": 1
+          },
+          "notes": {
+            "type": "boolean"
+          },
+          "translation": {
+            "type": "string",
+            "minLength": 1
           }
         }
       }
@@ -210,6 +217,49 @@
     "videoPortrait": {
       "type": "string",
       "pattern": "^[^/\\\\]+\\.mp4$"
+    },
+    "language": {
+      "enum": [
+        "ink",
+        "zh",
+        "fr"
+      ]
+    },
+    "lyricsVerified": {
+      "type": "boolean"
+    },
+    "credits": {
+      "type": "object",
+      "required": [
+        "author"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "author": {
+          "type": "string",
+          "minLength": 1
+        },
+        "authorRole": {
+          "type": "string",
+          "minLength": 1
+        },
+        "work": {
+          "type": "string",
+          "minLength": 1
+        },
+        "workUrl": {
+          "type": "string",
+          "pattern": "^https://[^\\s]+$"
+        },
+        "videoUrl": {
+          "type": "string",
+          "pattern": "^https://[^\\s]+$"
+        },
+        "translator": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
     }
   }
 }

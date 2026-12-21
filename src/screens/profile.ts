@@ -88,7 +88,7 @@ export function profile(root: HTMLElement, songs: ListedSong[], backupOpen = fal
       root.querySelector('output')!.textContent = error instanceof Error ? error.message : '紀錄碼有誤'
     }
   }, 'quiet'))
-  root.querySelector('.p-foot')!.append(back())
+  root.querySelector('.p-foot')!.append(back(), button('收錄曲目', () => { location.hash = '#/songs' }, 'quiet'))
   if (book.warning) {
     actions.prepend(button('重設紀錄', () => {
       if (!confirm('確定要清除本機與本次的紀錄嗎？')) return

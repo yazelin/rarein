@@ -701,3 +701,33 @@ dialog.stamped .r-stamp { animation: none }
 .embedded .hud-card { left: max(16px, var(--safe-top-left)) }
 .embedded .mv-bar { padding-left: max(12px, env(safe-area-inset-left), var(--safe-top-left)); padding-right: max(12px, env(safe-area-inset-right), var(--safe-top-right)) }
 .embedded .profile { padding-top: max(var(--safe-top-left), var(--safe-top-right)) }
+
+/* 作者署名（Task S）：選歌詳細區曲名下、結算畫面、收錄曲目頁。 */
+article.song .credit { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: -6px 0 16px; font: 600 15px var(--serif); letter-spacing: 0.12em; color: var(--ink) }
+article.song .credit button.link { font-size: 13px; padding: 2px 12px; min-height: 32px; margin: 0 }
+.r-credit { margin: 0 0 10px; color: var(--dim); font: 600 14px var(--serif); letter-spacing: 0.12em; text-align: left }
+.credits-list { list-style: none; margin: 18px 0 0; padding: 0; display: grid; gap: 10px }
+.credits-list li { display: grid; grid-template-columns: 128px 1fr auto; gap: 14px; align-items: center; padding: 10px 12px; border: 1px solid color-mix(in srgb, var(--ink) 22%, transparent); background: color-mix(in srgb, var(--paper) 70%, transparent) }
+.credits-list .thumb { position: relative; width: 128px; aspect-ratio: 16 / 9; overflow: hidden; outline: 1px solid color-mix(in srgb, var(--ink) 50%, transparent); color: var(--ink) }
+.credits-list .thumb img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover }
+.c-main { display: flex; flex-direction: column; gap: 4px; min-width: 0 }
+.c-main strong { font-size: 19px; letter-spacing: 0.14em }
+.c-credit { color: var(--ink); font-size: 14px; letter-spacing: 0.08em }
+.c-meta { display: flex; flex-wrap: wrap; gap: 6px 14px; color: var(--dim); font-size: 13px; letter-spacing: 0.1em }
+.c-meta em { font-style: normal }
+.c-links { display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end }
+.c-links button { font-size: 13px; padding: 4px 12px; min-height: 36px; margin: 0 }
+.songs-page .p-foot { display: flex; gap: 10px; margin-top: 26px }
+@media (max-width: 640px) {
+  .credits-list li { grid-template-columns: 96px 1fr; }
+  .credits-list .thumb { width: 96px }
+  .c-links { grid-column: 1 / -1; justify-content: flex-start }
+}
+/* 遊戲中的歌詞（中文、法文歌校對過才顯示）：底邊置中一行。 */
+/* 文字歌詞不壓在墨環的角上：直式放在墨環正下方，橫向寬螢幕放在舞台左側、左方角的上面。 */
+.hud-lyric { position: fixed; left: 50%; top: calc(50% + min(50vw, 50vh) + 4px); transform: translateX(-50%); width: min(92vw, 640px); margin: 0; text-align: center; font: 700 clamp(15px, 2.2vw, 22px)/1.4 var(--serif); letter-spacing: 0.1em; color: var(--ink); text-shadow: 0 0 6px var(--paper), 0 0 14px var(--paper); opacity: 0; transition: opacity .25s; pointer-events: none }
+@media (min-aspect-ratio: 5/4) {
+  .hud-lyric { left: clamp(16px, 4vw, 56px); top: 34%; transform: translateY(-50%); width: max(150px, calc(50vw - 48vh - 40px)); text-align: left }
+}
+.hud-lyric.on { opacity: 0.92 }
+.hud-lyric small { display: block; margin-top: 2px; font-size: 0.72em; font-weight: 600; letter-spacing: 0.1em; color: var(--dim) }

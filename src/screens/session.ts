@@ -1,6 +1,6 @@
 import { Application } from 'pixi.js'
 import { autoPauseOnHidden, SongClock } from '../audio/clock'
-import type { Chart } from '../core/chart'
+import { inkGlyphs, type Chart } from '../core/chart'
 import { Judge, type JudgeEvent } from '../core/judge'
 import { attachKeyboard } from '../input/keyboard'
 import { attachTouch, laneAt } from '../input/touch'
@@ -43,6 +43,7 @@ export function session(app: Application, canvas: HTMLCanvasElement, clock: Song
   paused: () => void, onFrame?: (stage: Stage, time: number) => void, practice?: Practice, backdrop?: Backdrop, sound?: HitSound) {
   let judge = new Judge(chart.notes)
   const stage = new Stage(app, settings.theme)
+  stage.inkGlyphs = inkGlyphs(chart)
   if (backdrop?.active) stage.setLive(true)
   function resize() {
     const w = practice ? canvas.clientWidth : innerWidth

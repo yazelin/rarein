@@ -2,7 +2,6 @@
 """在暫存目錄完成製譜與檢查，通過後才加入曲庫。"""
 import argparse
 import re
-import shutil
 import subprocess
 import tempfile
 from pathlib import Path
@@ -12,6 +11,9 @@ import align
 import chart_gen
 import drums
 import energy
+import lang
+import video
+import words
 from catalog import read, write, check, build
 
 
@@ -27,19 +29,23 @@ def run(args, tmp):
     song = yaml.safe_load(args.meta.read_text())
     cover = args.meta.parent/song['cover']
     data = read(args.lyrics)
-    if isinstance(data, dict):
+    timed = isinstance(data, dict) and 'words' in data
+    song.setdefault('language', data.get('language', 'ink') if timed else 'ink')
+    lang.get(song['language'])
+    if timed:
+        # 非墨文歌：歌詞行＋逐字時間（tools/asr_lyrics.py 產生），音節之後照人聲對時間。
+        song['lines'] = words.song_lines(data)
+        if 'sections' not in song:
+            song['sections'] = data['sections']
+        if 'lyricsVerified' not in song and 'verified' in data:
+            song['lyricsVerified'] = data['verified']
+    elif isinstance(data, dict):
         song.update(lines=data['lines'], sections=data['sections'])
         data = song['lines']
-    aligned = 'syl' in data[0]
-    if not aligned:
+    aligned = not timed and 'syl' in data[0]
+    if not aligned and not timed:
         song['lines'] = data
     song.update(id=args.id, audio='song.mp3', cover='cover.webp')
-    # 選填的 MV 影片（橫式、直式）原樣複製進歌曲資料夾，不重新編碼；路徑相對於 meta.yaml。
-    for key in ('video', 'videoPortrait'):
-        if key in song:
-            source = args.meta.parent/song[key]
-            shutil.copyfile(source, folder/source.name)
-            song[key] = source.name
     audio = folder/song['audio']
     subprocess.run(['ffmpeg','-v','error','-i',args.audio,'-ac','2','-b:a','128k',audio],check=True)
     song['duration'] = float(subprocess.check_output(['ffprobe','-v','error','-show_entries',
@@ -53,8 +59,25 @@ def run(args, tmp):
     backing = stems/'no_vocals.wav'
     # 補拍對齊需要先取得第一拍相位。
     song['offset'] = drums.detect(backing,song['bpm'])[0]
+    # 選填的 MV 影片（橫式、直式），路徑相對於 meta.yaml；不合規格的壓成 720p H.264。
+    for key in ('video', 'videoPortrait'):
+        if key in song:
+            name = 'mv.mp4' if key == 'video' else 'mvv.mp4'
+            video.prepare(args.meta.parent/song[key], folder/name, portrait=key == 'videoPortrait')
+            song[key] = name
+            if 'mvOffset' not in song:
+                lag = video.offset(folder/name, audio)
+                print(key, 'MV 與音檔時間差', lag, '秒')
+                if lag is not None and abs(lag) > .02:
+                    if lag < 0:
+                        raise ValueError(f'{key} 比音檔晚開始 {-lag} 秒，請先剪掉影片開頭')
+                    song['mvOffset'] = lag
     write(folder/'song.json',song)
-    write(folder/'syllables.json',data if aligned else align.align(song,stems/'vocals.wav'))
+    if timed:
+        rows = words.build(song, data, stems/'vocals.wav')
+    else:
+        rows = data if aligned else align.align(song,stems/'vocals.wav')
+    write(folder/'syllables.json',rows)
     chart_gen.generate(folder,backing)
     energy.main(folder,stems)
     for level in ('normal','hard'):
@@ -64,8 +87,10 @@ def run(args, tmp):
         info.setdefault('level',value)
         print(level,'建議等級',value)
     write(folder/'song.json',song)
+    # 封面裁成 16:9（置中）再縮放。
+    crop = "crop='min(iw,ih*16/9)':'min(ih,iw*9/16)'"
     for name,width in [('cover',1280),('thumb',256)]:
-        subprocess.run(['ffmpeg','-v','error','-i',cover,'-frames:v','1','-vf',f'scale={width}:-2',
+        subprocess.run(['ffmpeg','-v','error','-i',cover,'-frames:v','1','-vf',f'{crop},scale={width}:-2',
                         folder/(name+'.webp')],check=True)
     entries = build(args.root) + [check(folder)]
     write(tmp/'index.json',entries)

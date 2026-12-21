@@ -1,10 +1,22 @@
 # 墨律 RaRein
 
-點一下開始，選〈黑潮之刃〉的「普通」或「困難」。音符到達墨環的角時，按下對應的鍵。手機直接點該方向的扇形，太鼓點中央。「看 MV」可開啟影片，按「回選歌」就能回來。
+點一下開始，選一首歌的「普通」或「困難」。音符到達墨環的角時，按下對應的鍵。手機直接點該方向的扇形，太鼓點中央。「看 MV」可開啟影片，按「回選歌」就能回來。
 
 普通譜只需依序點按。困難譜遇到長按時，按住到尾端再放開。遇到滑動時，依序按過沿途的鍵，或用手指沿路線滑過扇形。同拍的太鼓和另一顆音符要一起按。
 
 早晚相差在 45 毫秒內算完美，90 毫秒內算良好，135 毫秒內算可，超過就算失誤。按「暫停」或 Esc 可休息。切到其他分頁也會暫停，回來後按「繼續」。
+
+## 收錄曲目
+
+| 歌曲 | 作者 | 作品 | 歌詞 |
+| --- | --- | --- | --- |
+| 黑潮之刃 | 林亞澤 | [《黑潮之刃》](https://larch.ink/play/market/47b3ce35-19dd-4c62-a71a-386ba4e2f877) | 墨文 |
+| 格莉奇 4KB | 林亞澤（演唱：格莉奇，AI 合成） | 《格莉奇》 | 中文 |
+| Mana 的搬家日（A 版） | Yapi | [《Mana 的搬家日》](https://larch.ink/play/market/e0376988-1214-4496-aa16-94610dbb5701) | 中文（未校對，遊戲中不顯示） |
+| Novita | 憂律（中文翻譯：憂律） | [《諾維塔人工島》](https://larch.ink/play/market/ffb293cb-8e33-4814-b2e2-1facdaacba4d) | 法文 |
+| 禁戲斷魂 | 拾舊 | [《整宅》](https://larch.ink/play/market/46635738-dbb0-4626-9d2a-de2630ade82a) 主題曲 | 中文 |
+
+歌曲版權屬於各自的作者，收錄已取得同意。選歌頁頂列與墨帖都能進「收錄曲目」頁，看每首歌的作者、作品與連結。
 
 ## 按鍵
 
@@ -80,10 +92,11 @@ uv pip install numpy demucs pyyaml jsonschema
 
 準備錄音、封面與歌詞。歌詞檔 `lyrics.json` 請照 `songs/heichao/song.json` 的 `lines`、`sections` 兩個欄位填寫，時間用秒，每行的 `say` 用空格分隔音節。也可以直接提供已對齊的 `syllables.json`，這時需把上述兩欄寫進歌曲資料。
 
-將以下範例存成 `meta.yaml`，換成實際資料。封面路徑相對於這份檔案。若有 MV，優先附上影片檔：選填欄位 `video`（橫式 16:9 mp4）與 `videoPortrait`（直式 9:16 mp4，手機直式時使用），路徑相對於 `meta.yaml`，工具會原樣複製進歌曲資料夾、不重新編碼；選歌頁會在封面位置靜音循環播放試聽區段，「看 MV」頁直接播放。沒有影片檔時才用 `youtube` 欄位（影片代號）：選歌頁嵌入 YouTube 預覽；在 Larch 這類沙盒 iframe 裡 YouTube 無法播放，只顯示封面，MV 頁改成「在 YouTube 觀看」按鈕。MV 與音檔的起點不同時，加選填欄位 `mvOffset`（秒，預設 0），預覽會從試聽起點加上這個值開始播。
+將以下範例存成 `meta.yaml`，換成實際資料。封面路徑相對於這份檔案。若有 MV，優先附上影片檔：選填欄位 `video`（橫式 16:9）與 `videoPortrait`（直式 9:16，手機直式時使用），路徑相對於 `meta.yaml`。已經是 720p 以內、faststart 的 H.264 mp4 會原樣複製，其他的壓成 720p（直式 720×1280）H.264 CRF 31、AAC 112k、faststart，存成 `mv.mp4`、`mvv.mp4`；影片有聲音時工具會和音檔互相關，時間差超過 0.02 秒就自動填 `mvOffset`。只有直式影片的歌也可以：看 MV 頁任何方向都播直式，選歌頁預覽把直式裁成橫的。選歌頁會在封面位置靜音循環播放試聽區段，「看 MV」頁直接播放。沒有影片檔時才用 `youtube` 欄位（影片代號）：選歌頁嵌入 YouTube 預覽；在 Larch 這類沙盒 iframe 裡 YouTube 無法播放，只顯示封面，MV 頁改成「在 YouTube 觀看」按鈕。MV 與音檔的起點不同時，加選填欄位 `mvOffset`（秒，預設 0），預覽會從試聽起點加上這個值開始播。
 
 ```yaml
 title: 新曲
+language: ink          # ink（墨文）｜zh｜fr
 work: 作品名稱
 artist: 演唱者
 lyricist: 作詞者
@@ -102,6 +115,40 @@ tools/add_song.py new-song --audio new-song.wav --lyrics lyrics.json --meta meta
 ```
 
 工具會分軌、估算第一拍、對齊音節、分析鼓點、製譜、計算能量、轉換封面並檢查曲庫。全部通過才會更新索引。已有分軌可加 `--stems` 指定含有 `vocals.wav` 和 `no_vocals.wav` 的資料夾。請聽過標為「待聽」的音節，確認被吞掉的音節也有保留。
+
+### 中文、法文歌
+
+墨文以外的歌，音符照「聲母對墨文子音」落角（作者 12-21 定）：每個唱出的音節照開頭的子音落在墨文對應的角，同一個音永遠同一個角。
+
+| 角 | 墨文 | 中文拼音聲母 | 法文開頭子音 |
+| --- | --- | --- | --- |
+| 0 時間（W） | k | g k h | k g r（小舌音） |
+| 1 空間（E） | t | d t | t d |
+| 2 主體（D） | s | z c s | s z |
+| 3 客體（C） | r | zh ch sh r | ch j（ʃ ʒ） |
+| 4 行為（X） | v | b p f w | p b f v，oi、ou、ui 開頭的 w |
+| 5 狀態（Z） | m | m n | m n |
+| 6 因果（A） | d | j q x | gn（ɲ） |
+| 7 意識（Q） | l | l、y、沒有聲母 | l、y（j）、沒有子音 |
+
+法文的 r 是小舌擦音，發音部位和中文 h（舌根擦音）最接近，所以歸「時間」。太鼓重拍一樣打中央；ha 只屬墨文歌。對照表寫在 `tools/lang/`（`zh.py`、`fr.py`，墨文是 `ink.py`）。中文、法文歌的音符不畫墨文字形；歌詞校對過的歌在畫面下方顯示歌詞，有逐行翻譯時譯文顯示在下一行。
+
+歌詞的時間用語音辨識取得：先用 whisper 對人聲分軌辨識出逐字時間，再用 `tools/asr_lyrics.py` 整理成 `words.json`，把它當成 `--lyrics` 交給收歌工具。
+
+```sh
+# 有正式歌詞：辨識稿只拿時間，字照正式歌詞，[Chorus] 這類段落標記拿來定段落；可附逐行翻譯
+tools/asr_lyrics.py asr.json --out words.json --language fr --text lyrics.txt --translation lyrics-zh.txt
+# 只有辨識稿：刪掉辨識幻覺，轉正體，另出一份待校對歌詞稿
+tools/asr_lyrics.py asr.json --out words.json --language zh --drop '李宗盛|Zither Harp' --proof docs/歌詞待校對/new-song.md
+# 已對時的 LRC 配逐字時間
+tools/asr_lyrics.py words.json --out words.json --language zh --lrc lyrics.lrc
+```
+
+辨識不出來的段落（戲曲唱腔、合唱）可用 `--lines` 給手標時間的正式歌詞行，那幾行的音節照人聲起音排。笑聲這類照樣顯示、不出音符的行用 `--no-notes`。只有辨識稿的歌在 `meta.yaml` 寫 `lyricsVerified: false`，遊戲裡不顯示歌詞，譜面照常；作者校對好歌詞後換掉 `song.json` 的 `lines[].text`，改成 true 就會顯示。
+
+### 作者署名
+
+`meta.yaml` 可加選填的 `credits`：`author`（作者）、`authorRole`（例如「詞曲」）、`work`（作品）、`workUrl`、`videoUrl`（https 網址）、`translator`（譯者）。選歌頁在曲名下寫「作者 ○○・作品《○○》」，有作品網址時加「作品頁」按鈕；結算畫面與收錄曲目頁也會列出。外部連結一律開新分頁，在 Larch 裡由 Larch 先問玩家。舊欄位 `artist`、`lyricist`、`composer` 照舊保留。
 
 工具會依音符密度、同時按、長按與滑動建議等級。可在 `song.json` 修改各難度的 `level`，再執行 `python3 tools/catalog.py --update` 更新索引。
 

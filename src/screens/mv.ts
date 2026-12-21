@@ -11,7 +11,8 @@ export function mv(root: HTMLElement, song: ListedSong, signal?: AbortSignal) {
   wrap.className = 'mv'
   // 優先用遊戲自帶的影片（直式螢幕用直式那支）；沒有影片檔才用 YouTube，
   // 在 Larch 的沙盒 iframe 裡 YouTube 不能播，改成外開按鈕。
-  const file = song.videoPortrait && matchMedia('(orientation: portrait)').matches ? song.videoPortrait : song.video
+  // 只有直式影片的歌（沒有 video）：任何方向都播直式，等比放進畫面（contain）。
+  const file = song.videoPortrait && (!song.video || matchMedia('(orientation: portrait)').matches) ? song.videoPortrait : song.video
   const larch = inLarch(window)
   let media: HTMLElement
   let video: HTMLVideoElement | undefined
@@ -20,7 +21,7 @@ export function mv(root: HTMLElement, song: ListedSong, signal?: AbortSignal) {
     video.controls = true
     video.playsInline = true
     video.autoplay = true
-    video.preload = 'auto'
+    video.preload = 'metadata'
     video.src = `./${song.dir}/${file}`
     video.setAttribute('aria-label', song.title + ' MV')
     media = video

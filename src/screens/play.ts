@@ -1,6 +1,6 @@
 import { clearKind } from '../ui/stats'
 import { SongClock } from '../audio/clock'
-import type { Chart } from '../core/chart'
+import { lyricDisplay, type Chart } from '../core/chart'
 import { phraseGlyphs } from '../core/lexicon'
 import type { Settings } from '../settings'
 import type { Backdrop } from '../render/backdrop'
@@ -25,6 +25,8 @@ export async function play(root: HTMLElement, canvas: HTMLCanvasElement, ctx: Au
   ])
   if (signal.aborted) return
   song = {...song,lines:metadata.lines}
+  // 墨文歌寫墨文字形；中文、法文歌校對過才顯示歌詞文字；沒校對過的不顯示歌詞。
+  const display = lyricDisplay({ language: chart.language ?? song.language, lyricsVerified: song.lyricsVerified })
   const out = ctx.createGain()
   out.connect(ctx.destination)
   out.gain.value = larchVolume()
@@ -35,6 +37,11 @@ export async function play(root: HTMLElement, canvas: HTMLCanvasElement, ctx: Au
   if (signal.aborted) return
   const before = getBest(song.id, level)
   const hud = createHud(song, level, backdrop?.energy)
+  const caption = document.createElement('p')
+  caption.className = 'hud-lyric'
+  caption.dataset.role = 'lyric'
+  if (display === 'text') hud.el.append(caption)
+  let captionLine = -1
   const pause = button('暫停', () => {
     if (clock.playing) {
       pausePlayback()
@@ -107,6 +114,20 @@ export async function play(root: HTMLElement, canvas: HTMLCanvasElement, ctx: Au
   const { judge, pausePlayback } = session(app, canvas, clock, chart, settings, signal, device, paused, (stage, time) => {
     const sc = judge.score()
     hud.update(time, sc.grades, sc.combo)
+    if (display === 'text') {
+      const current = song.lines.findIndex(l => time >= l.t0 - 0.2 && time < l.t1 + 0.4)
+      if (current !== captionLine) {
+        captionLine = current
+        if (current >= 0) {
+          const { text, translation } = song.lines[current]
+          caption.replaceChildren(text)
+          // 有逐行翻譯的歌：原文下方小一級顯示譯文。
+          if (translation) caption.append(Object.assign(document.createElement('small'), { textContent: translation }))
+        }
+        caption.classList.toggle('on', current >= 0)
+      }
+    }
+    if (display !== 'glyph') return
     // 背景：一行開唱前淡淡浮現整行墨文，唱完後散去。
     if (backdrop && bgLine < song.lines.length) {
       const l = song.lines[bgLine]

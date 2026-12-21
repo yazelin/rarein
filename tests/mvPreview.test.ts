@@ -18,3 +18,10 @@ describe('選歌頁 MV 預覽要不要放', () => {
     expect(hasMvPreview(song({}), true)).toBe(false)
   })
 })
+
+describe('只有直式影片的歌（沒有橫式 video）', () => {
+  it('選歌頁照樣放預覽（直式影片裁成橫的），Larch 內外都放', () => {
+    expect(hasMvPreview(song({ videoPortrait: 'mvv.mp4' }), true)).toBe(true)
+    expect(hasMvPreview(song({ videoPortrait: 'mvv.mp4' }), false)).toBe(true)
+  })
+})

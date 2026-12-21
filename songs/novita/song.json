@@ -1,0 +1,364 @@
+{
+  "title": "Novita",
+  "artist": "憂律",
+  "work": "諾維塔人工島",
+  "lyricist": "未標示",
+  "composer": "未標示",
+  "language": "fr",
+  "credits": {
+    "author": "憂律",
+    "work": "諾維塔人工島",
+    "translator": "憂律",
+    "workUrl": "https://larch.ink/play/market/ffb293cb-8e33-4814-b2e2-1facdaacba4d"
+  },
+  "bpm": 154.7,
+  "version": 1,
+  "cover": "cover.webp",
+  "videoPortrait": "mvv.mp4",
+  "preview": {
+    "from": 68.9,
+    "to": 86.1
+  },
+  "sections": [
+    {
+      "from": 3.4,
+      "to": 28.6,
+      "kind": "other"
+    },
+    {
+      "from": 49.96,
+      "to": 63.52,
+      "kind": "verse"
+    },
+    {
+      "from": 68.92,
+      "to": 92.94,
+      "kind": "chorus"
+    },
+    {
+      "from": 97.8,
+      "to": 111.62,
+      "kind": "verse"
+    },
+    {
+      "from": 113.74,
+      "to": 125.74,
+      "kind": "bridge"
+    },
+    {
+      "from": 127.94,
+      "to": 151.66,
+      "kind": "chorus"
+    },
+    {
+      "from": 157.28,
+      "to": 170.34,
+      "kind": "other"
+    }
+  ],
+  "charts": {
+    "normal": {
+      "author": "未標示",
+      "file": "normal.json",
+      "level": 4
+    },
+    "hard": {
+      "author": "未標示",
+      "file": "hard.json",
+      "level": 9
+    }
+  },
+  "lines": [
+    {
+      "t0": 3.4,
+      "t1": 7.7,
+      "text": "Au matin, la lumière,",
+      "say": "au ma tin la lu mièr",
+      "translation": "清晨時分，光芒灑落，"
+    },
+    {
+      "t0": 10.0,
+      "t1": 14.6,
+      "text": "Sept îles au-dessus des mers.",
+      "say": "sept îl au des sus des mers",
+      "translation": "七座島嶼高懸於海面之上。"
+    },
+    {
+      "t0": 14.8,
+      "t1": 19.8,
+      "text": "Que la vie dure toujours,",
+      "say": "que la vie dur tou jours",
+      "translation": "願生命永遠延續，"
+    },
+    {
+      "t0": 19.8,
+      "t1": 28.6,
+      "text": "Que l'espoir brille chaque jour !",
+      "say": "que les poir brill cha que jour",
+      "translation": "願希望每一天都閃耀！"
+    },
+    {
+      "t0": 49.96,
+      "t1": 53.62,
+      "text": "Sur nos îles, tout est beau,",
+      "say": "sur nos îl tout est beau",
+      "translation": "在我們的島嶼上，一切如此美好，"
+    },
+    {
+      "t0": 53.62,
+      "t1": 56.7,
+      "text": "Le vent chante, le ciel est bleu.",
+      "say": "le vent chant le ciel est bleu",
+      "translation": "微風輕唱，天空湛藍。"
+    },
+    {
+      "t0": 56.7,
+      "t1": 63.52,
+      "text": "Un petit cœur rêve de partir,　Vers un monde à découvrir !",
+      "say": "un pe tit cœur rêv de par tir vers un mond à dé cou vrir",
+      "translation": "一顆小小的心，夢想著啟程，　前往未知的世界，展開探索！"
+    },
+    {
+      "t0": 68.92,
+      "t1": 70.52,
+      "text": "Novita ! Novita !",
+      "say": "no vi ta no vi ta",
+      "translation": "諾維塔！諾維塔！"
+    },
+    {
+      "t0": 70.52,
+      "t1": 73.72,
+      "text": "Le soleil brille pour toi !",
+      "say": "le so leil brill pour toi",
+      "translation": "太陽正為你閃耀！"
+    },
+    {
+      "t0": 73.72,
+      "t1": 76.78,
+      "text": "Novita ! Novita !",
+      "say": "no vi ta no vi ta",
+      "translation": "諾維塔！諾維塔！"
+    },
+    {
+      "t0": 76.78,
+      "t1": 79.96,
+      "text": "Le monde ouvre grand les bras !",
+      "say": "le mond ouvr grand les bras",
+      "translation": "世界張開雙臂，迎接你的到來！"
+    },
+    {
+      "t0": 79.96,
+      "t1": 82.96,
+      "text": "La vie ! L'espoir !　C'est ton jour, c'est ton histoire !",
+      "say": "la vie les poir cest ton jour cest ton his toir",
+      "translation": "生命！希望！　今天屬於你，這是你的故事！"
+    },
+    {
+      "t0": 82.96,
+      "t1": 84.5,
+      "text": "Novita ! Novita !",
+      "say": "no vi ta no vi ta",
+      "translation": "諾維塔！諾維塔！"
+    },
+    {
+      "t0": 84.5,
+      "t1": 86.08,
+      "text": "Un nouveau rêve commence là !",
+      "say": "un nou veau rêv com menc là",
+      "translation": "嶄新的夢想，就從這裡開始！"
+    },
+    {
+      "t0": 86.08,
+      "t1": 89.12,
+      "text": "Que la vie dure toujours,",
+      "say": "que la vie dur tou jours",
+      "translation": "願生命永遠延續，"
+    },
+    {
+      "t0": 89.24,
+      "t1": 92.94,
+      "text": "Que l'espoir brille toujours !",
+      "say": "que les poir brill tou jours",
+      "translation": "願希望永遠閃耀！"
+    },
+    {
+      "t0": 97.8,
+      "t1": 101.64,
+      "text": "Le vent, la terre, le feu, l'eau,",
+      "say": "le vent la terr le feu leau",
+      "translation": "風、大地、火與水，"
+    },
+    {
+      "t0": 102.32,
+      "t1": 104.66,
+      "text": "Les bois, l'éclair et la lumière.",
+      "say": "les bois lé clair et la lu mièr",
+      "translation": "樹木、閃電與光芒。"
+    },
+    {
+      "t0": 104.66,
+      "t1": 108.62,
+      "text": "Sept cadeaux sur ton chemin,　Et demain",
+      "say": "sept ca deaux sur ton che min et de main",
+      "translation": "七份禮物，伴隨你的旅程，　而明天，將迎來嶄新的命運！"
+    },
+    {
+      "t0": 110.18,
+      "t1": 111.62,
+      "text": "un nouveau destin",
+      "say": "un nou veau des tin"
+    },
+    {
+      "t0": 113.74,
+      "t1": 114.5,
+      "text": "Écoutez !",
+      "say": "é cou tez",
+      "translation": "聽好了！"
+    },
+    {
+      "t0": 114.5,
+      "t1": 117.18,
+      "text": "Dans le ciel, sept îles !",
+      "say": "dans le ciel sept îl",
+      "translation": "天空之中，七座島嶼！"
+    },
+    {
+      "t0": 117.58,
+      "t1": 118.92,
+      "text": "Sept voix ! Sept dons !",
+      "say": "sept voix sept dons",
+      "translation": "七道聲音！七份恩賜！"
+    },
+    {
+      "t0": 118.92,
+      "t1": 120.52,
+      "text": "Un rêve ! Un départ !",
+      "say": "un rêv un dé part",
+      "translation": "一個夢想！一次啟程！"
+    },
+    {
+      "t0": 120.82,
+      "t1": 121.92,
+      "text": "Ouvre les yeux !",
+      "say": "ouvr les yeux",
+      "translation": "睜開雙眼！"
+    },
+    {
+      "t0": 122.2,
+      "t1": 123.32,
+      "text": "Le jour est là !",
+      "say": "le jour est là",
+      "translation": "白晝已經到來！"
+    },
+    {
+      "t0": 123.78,
+      "t1": 125.74,
+      "text": "C'est ton tour !",
+      "say": "cest ton tour",
+      "translation": "輪到你了！"
+    },
+    {
+      "t0": 127.94,
+      "t1": 129.46,
+      "text": "Novita ! Novita !",
+      "say": "no vi ta no vi ta",
+      "translation": "諾維塔！諾維塔！"
+    },
+    {
+      "t0": 129.9,
+      "t1": 132.6,
+      "text": "Le soleil brille pour toi !",
+      "say": "le so leil brill pour toi",
+      "translation": "太陽正為你閃耀！"
+    },
+    {
+      "t0": 132.6,
+      "t1": 135.58,
+      "text": "Novita ! Novita !",
+      "say": "no vi ta no vi ta",
+      "translation": "諾維塔！諾維塔！"
+    },
+    {
+      "t0": 135.94,
+      "t1": 137.94,
+      "text": "Le monde ouvre grand les bras !",
+      "say": "le mond ouvr grand les bras",
+      "translation": "世界張開雙臂，迎接你的到來！"
+    },
+    {
+      "t0": 137.94,
+      "t1": 140.24,
+      "text": "La vie ! L'espoir !",
+      "say": "la vie les poir",
+      "translation": "生命！希望！"
+    },
+    {
+      "t0": 140.38,
+      "t1": 141.74,
+      "text": "C'est ton jour, c'est ton histoire !",
+      "say": "cest ton jour cest ton his toir",
+      "translation": "今天屬於你，這是你的故事！"
+    },
+    {
+      "t0": 141.74,
+      "t1": 142.54,
+      "text": "Novita",
+      "say": "no vi ta",
+      "translation": "諾維塔！諾維塔！"
+    },
+    {
+      "t0": 142.68,
+      "t1": 144.88,
+      "text": "Un nouveau rêve commence là !",
+      "say": "un nou veau rêv com menc là",
+      "translation": "嶄新的夢想，就從這裡開始！"
+    },
+    {
+      "t0": 144.88,
+      "t1": 147.76,
+      "text": "Que la vie dure toujours !",
+      "say": "que la vie dur tou jours",
+      "translation": "願生命永遠延續！"
+    },
+    {
+      "t0": 147.76,
+      "t1": 151.66,
+      "text": "Que l'espoir brille toujours !",
+      "say": "que les poir brill tou jours",
+      "translation": "願希望永遠閃耀！"
+    },
+    {
+      "t0": 157.28,
+      "t1": 157.96,
+      "text": "Novita !",
+      "say": "no vi ta",
+      "translation": "諾維塔！"
+    },
+    {
+      "t0": 160.58,
+      "t1": 161.26,
+      "text": "Novita !",
+      "say": "no vi ta",
+      "translation": "諾維塔！"
+    },
+    {
+      "t0": 163.32,
+      "t1": 164.0,
+      "text": "Novita !",
+      "say": "no vi ta",
+      "translation": "諾維塔！"
+    },
+    {
+      "t0": 167.94,
+      "t1": 170.34,
+      "text": "C'est ton tour !",
+      "say": "cest ton tour",
+      "translation": "輪到你了！"
+    }
+  ],
+  "lyricsVerified": true,
+  "id": "novita",
+  "audio": "song.mp3",
+  "duration": 206.445714,
+  "offset": 0.20122
+}

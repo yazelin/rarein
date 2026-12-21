@@ -1,0 +1,2162 @@
+[
+  {
+    "line": 0,
+    "phrase": 0,
+    "syl": "au",
+    "onset": "",
+    "sustain": false,
+    "t": 3.59,
+    "heard": false
+  },
+  {
+    "line": 0,
+    "phrase": 0,
+    "syl": "ma",
+    "onset": "m",
+    "sustain": false,
+    "t": 4.6092,
+    "heard": true
+  },
+  {
+    "line": 0,
+    "phrase": 0,
+    "syl": "tin",
+    "onset": "t",
+    "sustain": true,
+    "t": 4.97,
+    "heard": false
+  },
+  {
+    "line": 0,
+    "phrase": 0,
+    "syl": "la",
+    "onset": "l",
+    "sustain": false,
+    "t": 5.5844,
+    "heard": true
+  },
+  {
+    "line": 0,
+    "phrase": 0,
+    "syl": "lu",
+    "onset": "l",
+    "sustain": false,
+    "t": 5.8863,
+    "heard": true
+  },
+  {
+    "line": 0,
+    "phrase": 0,
+    "syl": "mièr",
+    "onset": "m",
+    "sustain": false,
+    "t": 6.548,
+    "heard": true
+  },
+  {
+    "line": 1,
+    "phrase": 0,
+    "syl": "sept",
+    "onset": "s",
+    "sustain": false,
+    "t": 11.23,
+    "heard": false
+  },
+  {
+    "line": 1,
+    "phrase": 0,
+    "syl": "îl",
+    "onset": "",
+    "sustain": false,
+    "t": 11.8306,
+    "heard": true
+  },
+  {
+    "line": 1,
+    "phrase": 0,
+    "syl": "au",
+    "onset": "",
+    "sustain": false,
+    "t": 11.97,
+    "heard": false
+  },
+  {
+    "line": 1,
+    "phrase": 0,
+    "syl": "des",
+    "onset": "d",
+    "sustain": false,
+    "t": 12.1905,
+    "heard": true
+  },
+  {
+    "line": 1,
+    "phrase": 0,
+    "syl": "sus",
+    "onset": "s",
+    "sustain": false,
+    "t": 12.41,
+    "heard": false
+  },
+  {
+    "line": 1,
+    "phrase": 0,
+    "syl": "des",
+    "onset": "d",
+    "sustain": false,
+    "t": 12.6665,
+    "heard": true
+  },
+  {
+    "line": 1,
+    "phrase": 0,
+    "syl": "mers",
+    "onset": "m",
+    "sustain": false,
+    "t": 13.038,
+    "heard": true
+  },
+  {
+    "line": 2,
+    "phrase": 0,
+    "syl": "que",
+    "onset": "k",
+    "sustain": false,
+    "t": 14.91,
+    "heard": false
+  },
+  {
+    "line": 2,
+    "phrase": 0,
+    "syl": "la",
+    "onset": "l",
+    "sustain": false,
+    "t": 17.3105,
+    "heard": true
+  },
+  {
+    "line": 2,
+    "phrase": 0,
+    "syl": "vie",
+    "onset": "v",
+    "sustain": false,
+    "t": 17.8213,
+    "heard": true
+  },
+  {
+    "line": 2,
+    "phrase": 0,
+    "syl": "dur",
+    "onset": "d",
+    "sustain": false,
+    "t": 18.3205,
+    "heard": true
+  },
+  {
+    "line": 2,
+    "phrase": 0,
+    "syl": "tou",
+    "onset": "t",
+    "sustain": false,
+    "t": 19.1449,
+    "heard": true
+  },
+  {
+    "line": 2,
+    "phrase": 0,
+    "syl": "jours",
+    "onset": "ʒ",
+    "sustain": false,
+    "t": 19.4699,
+    "heard": true
+  },
+  {
+    "line": 3,
+    "phrase": 0,
+    "syl": "que",
+    "onset": "k",
+    "sustain": false,
+    "t": 23.3012,
+    "heard": true
+  },
+  {
+    "line": 3,
+    "phrase": 0,
+    "syl": "les",
+    "onset": "l",
+    "sustain": false,
+    "t": 24.6364,
+    "heard": true
+  },
+  {
+    "line": 3,
+    "phrase": 0,
+    "syl": "poir",
+    "onset": "p",
+    "sustain": false,
+    "t": 24.7364,
+    "heard": true
+  },
+  {
+    "line": 3,
+    "phrase": 0,
+    "syl": "brill",
+    "onset": "b",
+    "sustain": false,
+    "t": 24.8364,
+    "heard": true
+  },
+  {
+    "line": 3,
+    "phrase": 0,
+    "syl": "cha",
+    "onset": "ʃ",
+    "sustain": false,
+    "t": 25.6232,
+    "heard": true
+  },
+  {
+    "line": 3,
+    "phrase": 0,
+    "syl": "jour",
+    "onset": "ʒ",
+    "sustain": false,
+    "t": 25.7232,
+    "heard": true
+  },
+  {
+    "line": 3,
+    "phrase": 0,
+    "syl": "que",
+    "onset": "k",
+    "sustain": false,
+    "t": 25.8232,
+    "heard": false
+  },
+  {
+    "line": 4,
+    "phrase": 0,
+    "syl": "sur",
+    "onset": "s",
+    "sustain": false,
+    "t": 50.8517,
+    "heard": false
+  },
+  {
+    "line": 4,
+    "phrase": 0,
+    "syl": "nos",
+    "onset": "n",
+    "sustain": false,
+    "t": 51.0142,
+    "heard": true
+  },
+  {
+    "line": 4,
+    "phrase": 0,
+    "syl": "îl",
+    "onset": "",
+    "sustain": false,
+    "t": 51.8037,
+    "heard": true
+  },
+  {
+    "line": 4,
+    "phrase": 0,
+    "syl": "tout",
+    "onset": "t",
+    "sustain": false,
+    "t": 52.1985,
+    "heard": true
+  },
+  {
+    "line": 4,
+    "phrase": 0,
+    "syl": "est",
+    "onset": "",
+    "sustain": false,
+    "t": 52.779,
+    "heard": true
+  },
+  {
+    "line": 4,
+    "phrase": 0,
+    "syl": "beau",
+    "onset": "b",
+    "sustain": false,
+    "t": 53.21,
+    "heard": false
+  },
+  {
+    "line": 5,
+    "phrase": 0,
+    "syl": "le",
+    "onset": "l",
+    "sustain": false,
+    "t": 53.6845,
+    "heard": true
+  },
+  {
+    "line": 5,
+    "phrase": 0,
+    "syl": "vent",
+    "onset": "v",
+    "sustain": true,
+    "t": 54.3347,
+    "heard": true
+  },
+  {
+    "line": 5,
+    "phrase": 0,
+    "syl": "chant",
+    "onset": "ʃ",
+    "sustain": true,
+    "t": 54.7178,
+    "heard": true
+  },
+  {
+    "line": 5,
+    "phrase": 0,
+    "syl": "le",
+    "onset": "l",
+    "sustain": false,
+    "t": 55.3099,
+    "heard": true
+  },
+  {
+    "line": 5,
+    "phrase": 0,
+    "syl": "ciel",
+    "onset": "s",
+    "sustain": false,
+    "t": 55.51,
+    "heard": false
+  },
+  {
+    "line": 5,
+    "phrase": 0,
+    "syl": "est",
+    "onset": "",
+    "sustain": false,
+    "t": 55.8788,
+    "heard": true
+  },
+  {
+    "line": 5,
+    "phrase": 0,
+    "syl": "bleu",
+    "onset": "b",
+    "sustain": false,
+    "t": 56.2736,
+    "heard": true
+  },
+  {
+    "line": 6,
+    "phrase": 0,
+    "syl": "un",
+    "onset": "",
+    "sustain": true,
+    "t": 56.75,
+    "heard": false
+  },
+  {
+    "line": 6,
+    "phrase": 0,
+    "syl": "pe",
+    "onset": "p",
+    "sustain": false,
+    "t": 57.2256,
+    "heard": true
+  },
+  {
+    "line": 6,
+    "phrase": 0,
+    "syl": "tit",
+    "onset": "t",
+    "sustain": false,
+    "t": 57.481,
+    "heard": true
+  },
+  {
+    "line": 6,
+    "phrase": 0,
+    "syl": "cœur",
+    "onset": "k",
+    "sustain": false,
+    "t": 57.8873,
+    "heard": true
+  },
+  {
+    "line": 6,
+    "phrase": 0,
+    "syl": "rêv",
+    "onset": "ʁ",
+    "sustain": false,
+    "t": 58.27,
+    "heard": false
+  },
+  {
+    "line": 6,
+    "phrase": 0,
+    "syl": "de",
+    "onset": "d",
+    "sustain": false,
+    "t": 58.7233,
+    "heard": true
+  },
+  {
+    "line": 6,
+    "phrase": 0,
+    "syl": "par",
+    "onset": "p",
+    "sustain": false,
+    "t": 58.9555,
+    "heard": true
+  },
+  {
+    "line": 6,
+    "phrase": 0,
+    "syl": "tir",
+    "onset": "t",
+    "sustain": false,
+    "t": 59.3386,
+    "heard": true
+  },
+  {
+    "line": 6,
+    "phrase": 0,
+    "syl": "vers",
+    "onset": "v",
+    "sustain": false,
+    "t": 59.7449,
+    "heard": true
+  },
+  {
+    "line": 6,
+    "phrase": 0,
+    "syl": "un",
+    "onset": "",
+    "sustain": true,
+    "t": 60.1281,
+    "heard": true
+  },
+  {
+    "line": 6,
+    "phrase": 0,
+    "syl": "mond",
+    "onset": "m",
+    "sustain": true,
+    "t": 60.3371,
+    "heard": true
+  },
+  {
+    "line": 6,
+    "phrase": 0,
+    "syl": "à",
+    "onset": "",
+    "sustain": false,
+    "t": 61.2426,
+    "heard": true
+  },
+  {
+    "line": 6,
+    "phrase": 0,
+    "syl": "dé",
+    "onset": "d",
+    "sustain": false,
+    "t": 61.7535,
+    "heard": true
+  },
+  {
+    "line": 6,
+    "phrase": 0,
+    "syl": "cou",
+    "onset": "k",
+    "sustain": false,
+    "t": 62.4385,
+    "heard": true
+  },
+  {
+    "line": 6,
+    "phrase": 0,
+    "syl": "vrir",
+    "onset": "v",
+    "sustain": false,
+    "t": 63.019,
+    "heard": true
+  },
+  {
+    "line": 7,
+    "phrase": 0,
+    "syl": "no",
+    "onset": "n",
+    "sustain": false,
+    "t": 68.97,
+    "heard": false
+  },
+  {
+    "line": 7,
+    "phrase": 0,
+    "syl": "vi",
+    "onset": "v",
+    "sustain": false,
+    "t": 69.2367,
+    "heard": false
+  },
+  {
+    "line": 7,
+    "phrase": 0,
+    "syl": "ta",
+    "onset": "t",
+    "sustain": false,
+    "t": 69.4857,
+    "heard": true
+  },
+  {
+    "line": 7,
+    "phrase": 0,
+    "syl": "no",
+    "onset": "n",
+    "sustain": false,
+    "t": 69.8108,
+    "heard": true
+  },
+  {
+    "line": 7,
+    "phrase": 0,
+    "syl": "vi",
+    "onset": "v",
+    "sustain": false,
+    "t": 70.0546,
+    "heard": true
+  },
+  {
+    "line": 7,
+    "phrase": 0,
+    "syl": "ta",
+    "onset": "t",
+    "sustain": false,
+    "t": 70.3033,
+    "heard": false
+  },
+  {
+    "line": 8,
+    "phrase": 0,
+    "syl": "le",
+    "onset": "l",
+    "sustain": false,
+    "t": 70.5538,
+    "heard": true
+  },
+  {
+    "line": 8,
+    "phrase": 0,
+    "syl": "so",
+    "onset": "s",
+    "sustain": false,
+    "t": 71.3549,
+    "heard": true
+  },
+  {
+    "line": 8,
+    "phrase": 0,
+    "syl": "leil",
+    "onset": "l",
+    "sustain": false,
+    "t": 71.7961,
+    "heard": true
+  },
+  {
+    "line": 8,
+    "phrase": 0,
+    "syl": "brill",
+    "onset": "b",
+    "sustain": false,
+    "t": 72.2605,
+    "heard": true
+  },
+  {
+    "line": 8,
+    "phrase": 0,
+    "syl": "pour",
+    "onset": "p",
+    "sustain": false,
+    "t": 72.8526,
+    "heard": true
+  },
+  {
+    "line": 8,
+    "phrase": 0,
+    "syl": "toi",
+    "onset": "t",
+    "sustain": false,
+    "t": 73.3054,
+    "heard": true
+  },
+  {
+    "line": 9,
+    "phrase": 0,
+    "syl": "no",
+    "onset": "n",
+    "sustain": false,
+    "t": 73.793,
+    "heard": true
+  },
+  {
+    "line": 9,
+    "phrase": 0,
+    "syl": "vi",
+    "onset": "v",
+    "sustain": false,
+    "t": 74.3155,
+    "heard": true
+  },
+  {
+    "line": 9,
+    "phrase": 0,
+    "syl": "ta",
+    "onset": "t",
+    "sustain": false,
+    "t": 74.8379,
+    "heard": true
+  },
+  {
+    "line": 9,
+    "phrase": 0,
+    "syl": "no",
+    "onset": "n",
+    "sustain": false,
+    "t": 75.8596,
+    "heard": true
+  },
+  {
+    "line": 9,
+    "phrase": 0,
+    "syl": "vi",
+    "onset": "v",
+    "sustain": false,
+    "t": 76.1367,
+    "heard": false
+  },
+  {
+    "line": 9,
+    "phrase": 0,
+    "syl": "ta",
+    "onset": "t",
+    "sustain": false,
+    "t": 76.4833,
+    "heard": false
+  },
+  {
+    "line": 10,
+    "phrase": 0,
+    "syl": "le",
+    "onset": "l",
+    "sustain": false,
+    "t": 76.8464,
+    "heard": true
+  },
+  {
+    "line": 10,
+    "phrase": 0,
+    "syl": "mond",
+    "onset": "m",
+    "sustain": true,
+    "t": 77.4037,
+    "heard": true
+  },
+  {
+    "line": 10,
+    "phrase": 0,
+    "syl": "ouvr",
+    "onset": "",
+    "sustain": false,
+    "t": 77.7288,
+    "heard": true
+  },
+  {
+    "line": 10,
+    "phrase": 0,
+    "syl": "grand",
+    "onset": "g",
+    "sustain": true,
+    "t": 78.1351,
+    "heard": true
+  },
+  {
+    "line": 10,
+    "phrase": 0,
+    "syl": "les",
+    "onset": "l",
+    "sustain": false,
+    "t": 78.5183,
+    "heard": true
+  },
+  {
+    "line": 10,
+    "phrase": 0,
+    "syl": "bras",
+    "onset": "b",
+    "sustain": false,
+    "t": 79.6909,
+    "heard": true
+  },
+  {
+    "line": 11,
+    "phrase": 0,
+    "syl": "la",
+    "onset": "l",
+    "sustain": false,
+    "t": 80.0044,
+    "heard": true
+  },
+  {
+    "line": 11,
+    "phrase": 0,
+    "syl": "vie",
+    "onset": "v",
+    "sustain": false,
+    "t": 80.5152,
+    "heard": true
+  },
+  {
+    "line": 11,
+    "phrase": 0,
+    "syl": "les",
+    "onset": "l",
+    "sustain": false,
+    "t": 81.21,
+    "heard": false
+  },
+  {
+    "line": 11,
+    "phrase": 0,
+    "syl": "poir",
+    "onset": "p",
+    "sustain": false,
+    "t": 81.3511,
+    "heard": true
+  },
+  {
+    "line": 11,
+    "phrase": 0,
+    "syl": "cest",
+    "onset": "s",
+    "sustain": false,
+    "t": 81.8503,
+    "heard": true
+  },
+  {
+    "line": 11,
+    "phrase": 0,
+    "syl": "ton",
+    "onset": "t",
+    "sustain": true,
+    "t": 81.9503,
+    "heard": true
+  },
+  {
+    "line": 11,
+    "phrase": 0,
+    "syl": "jour",
+    "onset": "ʒ",
+    "sustain": false,
+    "t": 82.0593,
+    "heard": true
+  },
+  {
+    "line": 11,
+    "phrase": 0,
+    "syl": "cest",
+    "onset": "s",
+    "sustain": false,
+    "t": 82.37,
+    "heard": false
+  },
+  {
+    "line": 11,
+    "phrase": 0,
+    "syl": "ton",
+    "onset": "t",
+    "sustain": true,
+    "t": 82.47,
+    "heard": true
+  },
+  {
+    "line": 11,
+    "phrase": 0,
+    "syl": "his",
+    "onset": "",
+    "sustain": false,
+    "t": 82.6398,
+    "heard": true
+  },
+  {
+    "line": 11,
+    "phrase": 0,
+    "syl": "toir",
+    "onset": "t",
+    "sustain": false,
+    "t": 82.8256,
+    "heard": true
+  },
+  {
+    "line": 12,
+    "phrase": 0,
+    "syl": "no",
+    "onset": "n",
+    "sustain": false,
+    "t": 82.9881,
+    "heard": true
+  },
+  {
+    "line": 12,
+    "phrase": 0,
+    "syl": "vi",
+    "onset": "v",
+    "sustain": false,
+    "t": 83.2435,
+    "heard": true
+  },
+  {
+    "line": 12,
+    "phrase": 0,
+    "syl": "ta",
+    "onset": "t",
+    "sustain": false,
+    "t": 83.5433,
+    "heard": false
+  },
+  {
+    "line": 12,
+    "phrase": 0,
+    "syl": "no",
+    "onset": "n",
+    "sustain": false,
+    "t": 84.033,
+    "heard": true
+  },
+  {
+    "line": 12,
+    "phrase": 0,
+    "syl": "vi",
+    "onset": "v",
+    "sustain": false,
+    "t": 84.1956,
+    "heard": true
+  },
+  {
+    "line": 12,
+    "phrase": 0,
+    "syl": "ta",
+    "onset": "t",
+    "sustain": false,
+    "t": 84.3813,
+    "heard": true
+  },
+  {
+    "line": 13,
+    "phrase": 0,
+    "syl": "un",
+    "onset": "",
+    "sustain": true,
+    "t": 84.5322,
+    "heard": true
+  },
+  {
+    "line": 13,
+    "phrase": 0,
+    "syl": "nou",
+    "onset": "n",
+    "sustain": false,
+    "t": 84.7877,
+    "heard": true
+  },
+  {
+    "line": 13,
+    "phrase": 0,
+    "syl": "veau",
+    "onset": "v",
+    "sustain": false,
+    "t": 84.9618,
+    "heard": true
+  },
+  {
+    "line": 13,
+    "phrase": 0,
+    "syl": "rêv",
+    "onset": "ʁ",
+    "sustain": false,
+    "t": 85.0779,
+    "heard": true
+  },
+  {
+    "line": 13,
+    "phrase": 0,
+    "syl": "com",
+    "onset": "k",
+    "sustain": false,
+    "t": 85.3566,
+    "heard": true
+  },
+  {
+    "line": 13,
+    "phrase": 0,
+    "syl": "menc",
+    "onset": "m",
+    "sustain": true,
+    "t": 85.5423,
+    "heard": true
+  },
+  {
+    "line": 13,
+    "phrase": 0,
+    "syl": "là",
+    "onset": "l",
+    "sustain": false,
+    "t": 85.7513,
+    "heard": true
+  },
+  {
+    "line": 14,
+    "phrase": 0,
+    "syl": "que",
+    "onset": "k",
+    "sustain": false,
+    "t": 86.0648,
+    "heard": true
+  },
+  {
+    "line": 14,
+    "phrase": 0,
+    "syl": "la",
+    "onset": "l",
+    "sustain": false,
+    "t": 86.9355,
+    "heard": true
+  },
+  {
+    "line": 14,
+    "phrase": 0,
+    "syl": "vie",
+    "onset": "v",
+    "sustain": false,
+    "t": 87.39,
+    "heard": false
+  },
+  {
+    "line": 14,
+    "phrase": 0,
+    "syl": "dur",
+    "onset": "d",
+    "sustain": false,
+    "t": 87.8991,
+    "heard": true
+  },
+  {
+    "line": 14,
+    "phrase": 0,
+    "syl": "tou",
+    "onset": "t",
+    "sustain": false,
+    "t": 88.37,
+    "heard": false
+  },
+  {
+    "line": 14,
+    "phrase": 0,
+    "syl": "jours",
+    "onset": "ʒ",
+    "sustain": false,
+    "t": 88.7931,
+    "heard": true
+  },
+  {
+    "line": 15,
+    "phrase": 0,
+    "syl": "que",
+    "onset": "k",
+    "sustain": false,
+    "t": 89.2923,
+    "heard": true
+  },
+  {
+    "line": 15,
+    "phrase": 0,
+    "syl": "les",
+    "onset": "l",
+    "sustain": false,
+    "t": 89.63,
+    "heard": false
+  },
+  {
+    "line": 15,
+    "phrase": 0,
+    "syl": "poir",
+    "onset": "p",
+    "sustain": false,
+    "t": 89.9541,
+    "heard": true
+  },
+  {
+    "line": 15,
+    "phrase": 0,
+    "syl": "brill",
+    "onset": "b",
+    "sustain": false,
+    "t": 90.3256,
+    "heard": true
+  },
+  {
+    "line": 15,
+    "phrase": 0,
+    "syl": "tou",
+    "onset": "t",
+    "sustain": false,
+    "t": 91.1267,
+    "heard": true
+  },
+  {
+    "line": 15,
+    "phrase": 0,
+    "syl": "jours",
+    "onset": "ʒ",
+    "sustain": false,
+    "t": 92.06,
+    "heard": false
+  },
+  {
+    "line": 16,
+    "phrase": 0,
+    "syl": "le",
+    "onset": "l",
+    "sustain": false,
+    "t": 99.2305,
+    "heard": false
+  },
+  {
+    "line": 16,
+    "phrase": 0,
+    "syl": "vent",
+    "onset": "v",
+    "sustain": true,
+    "t": 99.3305,
+    "heard": false
+  },
+  {
+    "line": 16,
+    "phrase": 0,
+    "syl": "la",
+    "onset": "l",
+    "sustain": false,
+    "t": 99.602,
+    "heard": true
+  },
+  {
+    "line": 16,
+    "phrase": 0,
+    "syl": "terr",
+    "onset": "t",
+    "sustain": false,
+    "t": 99.869,
+    "heard": true
+  },
+  {
+    "line": 16,
+    "phrase": 0,
+    "syl": "le",
+    "onset": "l",
+    "sustain": false,
+    "t": 100.8559,
+    "heard": true
+  },
+  {
+    "line": 16,
+    "phrase": 0,
+    "syl": "feu",
+    "onset": "f",
+    "sustain": false,
+    "t": 101.2274,
+    "heard": true
+  },
+  {
+    "line": 16,
+    "phrase": 0,
+    "syl": "leau",
+    "onset": "l",
+    "sustain": false,
+    "t": 101.6105,
+    "heard": true
+  },
+  {
+    "line": 17,
+    "phrase": 0,
+    "syl": "les",
+    "onset": "l",
+    "sustain": false,
+    "t": 102.3303,
+    "heard": true
+  },
+  {
+    "line": 17,
+    "phrase": 0,
+    "syl": "bois",
+    "onset": "b",
+    "sustain": false,
+    "t": 102.5509,
+    "heard": true
+  },
+  {
+    "line": 17,
+    "phrase": 0,
+    "syl": "lé",
+    "onset": "l",
+    "sustain": false,
+    "t": 102.8992,
+    "heard": true
+  },
+  {
+    "line": 17,
+    "phrase": 0,
+    "syl": "clair",
+    "onset": "k",
+    "sustain": false,
+    "t": 103.0966,
+    "heard": true
+  },
+  {
+    "line": 17,
+    "phrase": 0,
+    "syl": "et",
+    "onset": "",
+    "sustain": false,
+    "t": 103.1966,
+    "heard": true
+  },
+  {
+    "line": 17,
+    "phrase": 0,
+    "syl": "la",
+    "onset": "l",
+    "sustain": false,
+    "t": 103.5958,
+    "heard": true
+  },
+  {
+    "line": 17,
+    "phrase": 0,
+    "syl": "lu",
+    "onset": "l",
+    "sustain": false,
+    "t": 104.0254,
+    "heard": true
+  },
+  {
+    "line": 17,
+    "phrase": 0,
+    "syl": "mièr",
+    "onset": "m",
+    "sustain": false,
+    "t": 104.3273,
+    "heard": true
+  },
+  {
+    "line": 18,
+    "phrase": 0,
+    "syl": "sept",
+    "onset": "s",
+    "sustain": false,
+    "t": 104.7452,
+    "heard": true
+  },
+  {
+    "line": 18,
+    "phrase": 0,
+    "syl": "ca",
+    "onset": "k",
+    "sustain": false,
+    "t": 105.71,
+    "heard": false
+  },
+  {
+    "line": 18,
+    "phrase": 0,
+    "syl": "deaux",
+    "onset": "d",
+    "sustain": false,
+    "t": 105.9991,
+    "heard": true
+  },
+  {
+    "line": 18,
+    "phrase": 0,
+    "syl": "sur",
+    "onset": "s",
+    "sustain": false,
+    "t": 106.3242,
+    "heard": true
+  },
+  {
+    "line": 18,
+    "phrase": 0,
+    "syl": "ton",
+    "onset": "t",
+    "sustain": true,
+    "t": 106.75,
+    "heard": false
+  },
+  {
+    "line": 18,
+    "phrase": 0,
+    "syl": "che",
+    "onset": "ʃ",
+    "sustain": false,
+    "t": 107.0904,
+    "heard": true
+  },
+  {
+    "line": 18,
+    "phrase": 0,
+    "syl": "min",
+    "onset": "m",
+    "sustain": true,
+    "t": 107.3923,
+    "heard": true
+  },
+  {
+    "line": 18,
+    "phrase": 0,
+    "syl": "et",
+    "onset": "",
+    "sustain": false,
+    "t": 107.8102,
+    "heard": true
+  },
+  {
+    "line": 18,
+    "phrase": 0,
+    "syl": "de",
+    "onset": "d",
+    "sustain": false,
+    "t": 108.1934,
+    "heard": true
+  },
+  {
+    "line": 18,
+    "phrase": 0,
+    "syl": "main",
+    "onset": "m",
+    "sustain": true,
+    "t": 108.4024,
+    "heard": true
+  },
+  {
+    "line": 19,
+    "phrase": 0,
+    "syl": "un",
+    "onset": "",
+    "sustain": true,
+    "t": 110.23,
+    "heard": false
+  },
+  {
+    "line": 19,
+    "phrase": 0,
+    "syl": "nou",
+    "onset": "n",
+    "sustain": false,
+    "t": 110.33,
+    "heard": false
+  },
+  {
+    "line": 19,
+    "phrase": 0,
+    "syl": "veau",
+    "onset": "v",
+    "sustain": false,
+    "t": 110.585,
+    "heard": true
+  },
+  {
+    "line": 19,
+    "phrase": 0,
+    "syl": "des",
+    "onset": "d",
+    "sustain": false,
+    "t": 110.9217,
+    "heard": true
+  },
+  {
+    "line": 19,
+    "phrase": 0,
+    "syl": "tin",
+    "onset": "t",
+    "sustain": true,
+    "t": 111.31,
+    "heard": false
+  },
+  {
+    "line": 20,
+    "phrase": 0,
+    "syl": "é",
+    "onset": "",
+    "sustain": false,
+    "t": 113.7313,
+    "heard": true
+  },
+  {
+    "line": 20,
+    "phrase": 0,
+    "syl": "cou",
+    "onset": "k",
+    "sustain": false,
+    "t": 114.0448,
+    "heard": true
+  },
+  {
+    "line": 20,
+    "phrase": 0,
+    "syl": "tez",
+    "onset": "t",
+    "sustain": false,
+    "t": 114.2654,
+    "heard": true
+  },
+  {
+    "line": 21,
+    "phrase": 0,
+    "syl": "dans",
+    "onset": "d",
+    "sustain": true,
+    "t": 114.6021,
+    "heard": true
+  },
+  {
+    "line": 21,
+    "phrase": 0,
+    "syl": "le",
+    "onset": "l",
+    "sustain": false,
+    "t": 115.2755,
+    "heard": true
+  },
+  {
+    "line": 21,
+    "phrase": 0,
+    "syl": "ciel",
+    "onset": "s",
+    "sustain": false,
+    "t": 115.45,
+    "heard": false
+  },
+  {
+    "line": 21,
+    "phrase": 0,
+    "syl": "sept",
+    "onset": "s",
+    "sustain": false,
+    "t": 116.19,
+    "heard": false
+  },
+  {
+    "line": 21,
+    "phrase": 0,
+    "syl": "îl",
+    "onset": "",
+    "sustain": false,
+    "t": 116.7848,
+    "heard": true
+  },
+  {
+    "line": 22,
+    "phrase": 0,
+    "syl": "sept",
+    "onset": "s",
+    "sustain": false,
+    "t": 117.5975,
+    "heard": true
+  },
+  {
+    "line": 22,
+    "phrase": 0,
+    "syl": "voix",
+    "onset": "v",
+    "sustain": false,
+    "t": 117.8297,
+    "heard": true
+  },
+  {
+    "line": 22,
+    "phrase": 0,
+    "syl": "sept",
+    "onset": "s",
+    "sustain": false,
+    "t": 118.63,
+    "heard": false
+  },
+  {
+    "line": 22,
+    "phrase": 0,
+    "syl": "dons",
+    "onset": "d",
+    "sustain": true,
+    "t": 118.7352,
+    "heard": true
+  },
+  {
+    "line": 23,
+    "phrase": 0,
+    "syl": "un",
+    "onset": "",
+    "sustain": true,
+    "t": 119.0255,
+    "heard": true
+  },
+  {
+    "line": 23,
+    "phrase": 0,
+    "syl": "rêv",
+    "onset": "ʁ",
+    "sustain": false,
+    "t": 119.1764,
+    "heard": true
+  },
+  {
+    "line": 23,
+    "phrase": 0,
+    "syl": "un",
+    "onset": "",
+    "sustain": true,
+    "t": 119.9311,
+    "heard": true
+  },
+  {
+    "line": 23,
+    "phrase": 0,
+    "syl": "dé",
+    "onset": "d",
+    "sustain": false,
+    "t": 120.1633,
+    "heard": true
+  },
+  {
+    "line": 23,
+    "phrase": 0,
+    "syl": "part",
+    "onset": "p",
+    "sustain": false,
+    "t": 120.3722,
+    "heard": true
+  },
+  {
+    "line": 24,
+    "phrase": 0,
+    "syl": "ouvr",
+    "onset": "",
+    "sustain": false,
+    "t": 120.87,
+    "heard": false
+  },
+  {
+    "line": 24,
+    "phrase": 0,
+    "syl": "les",
+    "onset": "l",
+    "sustain": false,
+    "t": 121.2778,
+    "heard": true
+  },
+  {
+    "line": 24,
+    "phrase": 0,
+    "syl": "yeux",
+    "onset": "j",
+    "sustain": false,
+    "t": 121.53,
+    "heard": false
+  },
+  {
+    "line": 25,
+    "phrase": 0,
+    "syl": "le",
+    "onset": "l",
+    "sustain": false,
+    "t": 122.2298,
+    "heard": true
+  },
+  {
+    "line": 25,
+    "phrase": 0,
+    "syl": "jour",
+    "onset": "ʒ",
+    "sustain": false,
+    "t": 122.5085,
+    "heard": true
+  },
+  {
+    "line": 25,
+    "phrase": 0,
+    "syl": "est",
+    "onset": "",
+    "sustain": false,
+    "t": 122.8684,
+    "heard": true
+  },
+  {
+    "line": 25,
+    "phrase": 0,
+    "syl": "là",
+    "onset": "l",
+    "sustain": false,
+    "t": 123.1006,
+    "heard": true
+  },
+  {
+    "line": 26,
+    "phrase": 0,
+    "syl": "cest",
+    "onset": "s",
+    "sustain": false,
+    "t": 124.0526,
+    "heard": true
+  },
+  {
+    "line": 26,
+    "phrase": 0,
+    "syl": "ton",
+    "onset": "t",
+    "sustain": true,
+    "t": 124.35,
+    "heard": false
+  },
+  {
+    "line": 26,
+    "phrase": 0,
+    "syl": "tour",
+    "onset": "t",
+    "sustain": false,
+    "t": 125.0627,
+    "heard": true
+  },
+  {
+    "line": 27,
+    "phrase": 0,
+    "syl": "no",
+    "onset": "n",
+    "sustain": false,
+    "t": 127.9768,
+    "heard": true
+  },
+  {
+    "line": 27,
+    "phrase": 0,
+    "syl": "vi",
+    "onset": "v",
+    "sustain": false,
+    "t": 128.209,
+    "heard": true
+  },
+  {
+    "line": 27,
+    "phrase": 0,
+    "syl": "ta",
+    "onset": "t",
+    "sustain": false,
+    "t": 128.5573,
+    "heard": true
+  },
+  {
+    "line": 27,
+    "phrase": 0,
+    "syl": "no",
+    "onset": "n",
+    "sustain": false,
+    "t": 128.75,
+    "heard": false
+  },
+  {
+    "line": 27,
+    "phrase": 0,
+    "syl": "vi",
+    "onset": "v",
+    "sustain": false,
+    "t": 129.0033,
+    "heard": false
+  },
+  {
+    "line": 27,
+    "phrase": 0,
+    "syl": "ta",
+    "onset": "t",
+    "sustain": false,
+    "t": 129.3003,
+    "heard": true
+  },
+  {
+    "line": 28,
+    "phrase": 0,
+    "syl": "le",
+    "onset": "l",
+    "sustain": false,
+    "t": 129.9156,
+    "heard": true
+  },
+  {
+    "line": 28,
+    "phrase": 0,
+    "syl": "so",
+    "onset": "s",
+    "sustain": false,
+    "t": 130.29,
+    "heard": false
+  },
+  {
+    "line": 28,
+    "phrase": 0,
+    "syl": "leil",
+    "onset": "l",
+    "sustain": false,
+    "t": 130.6819,
+    "heard": true
+  },
+  {
+    "line": 28,
+    "phrase": 0,
+    "syl": "brill",
+    "onset": "b",
+    "sustain": false,
+    "t": 131.13,
+    "heard": false
+  },
+  {
+    "line": 28,
+    "phrase": 0,
+    "syl": "pour",
+    "onset": "p",
+    "sustain": false,
+    "t": 131.6223,
+    "heard": true
+  },
+  {
+    "line": 28,
+    "phrase": 0,
+    "syl": "toi",
+    "onset": "t",
+    "sustain": false,
+    "t": 132.1215,
+    "heard": true
+  },
+  {
+    "line": 29,
+    "phrase": 0,
+    "syl": "no",
+    "onset": "n",
+    "sustain": false,
+    "t": 132.644,
+    "heard": true
+  },
+  {
+    "line": 29,
+    "phrase": 0,
+    "syl": "vi",
+    "onset": "v",
+    "sustain": false,
+    "t": 133.0968,
+    "heard": true
+  },
+  {
+    "line": 29,
+    "phrase": 0,
+    "syl": "ta",
+    "onset": "t",
+    "sustain": false,
+    "t": 133.6657,
+    "heard": true
+  },
+  {
+    "line": 29,
+    "phrase": 0,
+    "syl": "no",
+    "onset": "n",
+    "sustain": false,
+    "t": 134.6873,
+    "heard": true
+  },
+  {
+    "line": 29,
+    "phrase": 0,
+    "syl": "vi",
+    "onset": "v",
+    "sustain": false,
+    "t": 135.0821,
+    "heard": true
+  },
+  {
+    "line": 29,
+    "phrase": 0,
+    "syl": "ta",
+    "onset": "t",
+    "sustain": false,
+    "t": 135.3233,
+    "heard": false
+  },
+  {
+    "line": 30,
+    "phrase": 0,
+    "syl": "le",
+    "onset": "l",
+    "sustain": false,
+    "t": 135.9877,
+    "heard": true
+  },
+  {
+    "line": 30,
+    "phrase": 0,
+    "syl": "mond",
+    "onset": "m",
+    "sustain": true,
+    "t": 136.1966,
+    "heard": true
+  },
+  {
+    "line": 30,
+    "phrase": 0,
+    "syl": "ouvr",
+    "onset": "",
+    "sustain": false,
+    "t": 136.5449,
+    "heard": true
+  },
+  {
+    "line": 30,
+    "phrase": 0,
+    "syl": "grand",
+    "onset": "g",
+    "sustain": true,
+    "t": 136.8932,
+    "heard": true
+  },
+  {
+    "line": 30,
+    "phrase": 0,
+    "syl": "les",
+    "onset": "l",
+    "sustain": false,
+    "t": 137.2183,
+    "heard": true
+  },
+  {
+    "line": 30,
+    "phrase": 0,
+    "syl": "bras",
+    "onset": "b",
+    "sustain": false,
+    "t": 137.5666,
+    "heard": true
+  },
+  {
+    "line": 31,
+    "phrase": 0,
+    "syl": "la",
+    "onset": "l",
+    "sustain": false,
+    "t": 137.99,
+    "heard": false
+  },
+  {
+    "line": 31,
+    "phrase": 0,
+    "syl": "vie",
+    "onset": "v",
+    "sustain": false,
+    "t": 139.192,
+    "heard": true
+  },
+  {
+    "line": 31,
+    "phrase": 0,
+    "syl": "les",
+    "onset": "l",
+    "sustain": false,
+    "t": 139.95,
+    "heard": false
+  },
+  {
+    "line": 31,
+    "phrase": 0,
+    "syl": "poir",
+    "onset": "p",
+    "sustain": false,
+    "t": 140.1324,
+    "heard": true
+  },
+  {
+    "line": 32,
+    "phrase": 0,
+    "syl": "cest",
+    "onset": "s",
+    "sustain": false,
+    "t": 140.5968,
+    "heard": true
+  },
+  {
+    "line": 32,
+    "phrase": 0,
+    "syl": "ton",
+    "onset": "t",
+    "sustain": true,
+    "t": 140.6968,
+    "heard": true
+  },
+  {
+    "line": 32,
+    "phrase": 0,
+    "syl": "jour",
+    "onset": "ʒ",
+    "sustain": false,
+    "t": 140.8174,
+    "heard": true
+  },
+  {
+    "line": 32,
+    "phrase": 0,
+    "syl": "cest",
+    "onset": "s",
+    "sustain": false,
+    "t": 141.2005,
+    "heard": true
+  },
+  {
+    "line": 32,
+    "phrase": 0,
+    "syl": "ton",
+    "onset": "t",
+    "sustain": true,
+    "t": 141.3005,
+    "heard": true
+  },
+  {
+    "line": 32,
+    "phrase": 0,
+    "syl": "his",
+    "onset": "",
+    "sustain": false,
+    "t": 141.4005,
+    "heard": true
+  },
+  {
+    "line": 32,
+    "phrase": 0,
+    "syl": "toir",
+    "onset": "t",
+    "sustain": false,
+    "t": 141.5721,
+    "heard": true
+  },
+  {
+    "line": 33,
+    "phrase": 0,
+    "syl": "no",
+    "onset": "n",
+    "sustain": false,
+    "t": 141.781,
+    "heard": true
+  },
+  {
+    "line": 33,
+    "phrase": 0,
+    "syl": "vi",
+    "onset": "v",
+    "sustain": false,
+    "t": 142.0945,
+    "heard": true
+  },
+  {
+    "line": 33,
+    "phrase": 0,
+    "syl": "ta",
+    "onset": "t",
+    "sustain": false,
+    "t": 142.3499,
+    "heard": true
+  },
+  {
+    "line": 34,
+    "phrase": 0,
+    "syl": "un",
+    "onset": "",
+    "sustain": true,
+    "t": 142.7679,
+    "heard": true
+  },
+  {
+    "line": 34,
+    "phrase": 0,
+    "syl": "nou",
+    "onset": "n",
+    "sustain": false,
+    "t": 143.4993,
+    "heard": true
+  },
+  {
+    "line": 34,
+    "phrase": 0,
+    "syl": "veau",
+    "onset": "v",
+    "sustain": false,
+    "t": 143.6735,
+    "heard": true
+  },
+  {
+    "line": 34,
+    "phrase": 0,
+    "syl": "rêv",
+    "onset": "ʁ",
+    "sustain": false,
+    "t": 143.8128,
+    "heard": true
+  },
+  {
+    "line": 34,
+    "phrase": 0,
+    "syl": "com",
+    "onset": "k",
+    "sustain": false,
+    "t": 144.0566,
+    "heard": true
+  },
+  {
+    "line": 34,
+    "phrase": 0,
+    "syl": "menc",
+    "onset": "m",
+    "sustain": true,
+    "t": 144.254,
+    "heard": true
+  },
+  {
+    "line": 34,
+    "phrase": 0,
+    "syl": "là",
+    "onset": "l",
+    "sustain": false,
+    "t": 144.4513,
+    "heard": true
+  },
+  {
+    "line": 35,
+    "phrase": 0,
+    "syl": "que",
+    "onset": "k",
+    "sustain": false,
+    "t": 144.93,
+    "heard": false
+  },
+  {
+    "line": 35,
+    "phrase": 0,
+    "syl": "la",
+    "onset": "l",
+    "sustain": false,
+    "t": 145.6356,
+    "heard": true
+  },
+  {
+    "line": 35,
+    "phrase": 0,
+    "syl": "vie",
+    "onset": "v",
+    "sustain": false,
+    "t": 146.03,
+    "heard": false
+  },
+  {
+    "line": 35,
+    "phrase": 0,
+    "syl": "dur",
+    "onset": "d",
+    "sustain": false,
+    "t": 146.45,
+    "heard": false
+  },
+  {
+    "line": 35,
+    "phrase": 0,
+    "syl": "tou",
+    "onset": "t",
+    "sustain": false,
+    "t": 147.05,
+    "heard": false
+  },
+  {
+    "line": 35,
+    "phrase": 0,
+    "syl": "jours",
+    "onset": "ʒ",
+    "sustain": false,
+    "t": 147.4932,
+    "heard": true
+  },
+  {
+    "line": 36,
+    "phrase": 0,
+    "syl": "que",
+    "onset": "k",
+    "sustain": false,
+    "t": 147.7718,
+    "heard": true
+  },
+  {
+    "line": 36,
+    "phrase": 0,
+    "syl": "les",
+    "onset": "l",
+    "sustain": false,
+    "t": 148.213,
+    "heard": true
+  },
+  {
+    "line": 36,
+    "phrase": 0,
+    "syl": "poir",
+    "onset": "p",
+    "sustain": false,
+    "t": 148.6193,
+    "heard": true
+  },
+  {
+    "line": 36,
+    "phrase": 0,
+    "syl": "brill",
+    "onset": "b",
+    "sustain": false,
+    "t": 149.0489,
+    "heard": true
+  },
+  {
+    "line": 36,
+    "phrase": 0,
+    "syl": "tou",
+    "onset": "t",
+    "sustain": false,
+    "t": 150.71,
+    "heard": false
+  },
+  {
+    "line": 36,
+    "phrase": 0,
+    "syl": "jours",
+    "onset": "ʒ",
+    "sustain": false,
+    "t": 151.21,
+    "heard": false
+  },
+  {
+    "line": 37,
+    "phrase": 0,
+    "syl": "no",
+    "onset": "n",
+    "sustain": false,
+    "t": 157.3616,
+    "heard": true
+  },
+  {
+    "line": 37,
+    "phrase": 0,
+    "syl": "vi",
+    "onset": "v",
+    "sustain": false,
+    "t": 157.6171,
+    "heard": true
+  },
+  {
+    "line": 37,
+    "phrase": 0,
+    "syl": "ta",
+    "onset": "t",
+    "sustain": false,
+    "t": 157.7912,
+    "heard": true
+  },
+  {
+    "line": 38,
+    "phrase": 0,
+    "syl": "no",
+    "onset": "n",
+    "sustain": false,
+    "t": 160.6705,
+    "heard": true
+  },
+  {
+    "line": 38,
+    "phrase": 0,
+    "syl": "vi",
+    "onset": "v",
+    "sustain": false,
+    "t": 160.9027,
+    "heard": true
+  },
+  {
+    "line": 38,
+    "phrase": 0,
+    "syl": "ta",
+    "onset": "t",
+    "sustain": false,
+    "t": 161.0833,
+    "heard": false
+  },
+  {
+    "line": 39,
+    "phrase": 0,
+    "syl": "no",
+    "onset": "n",
+    "sustain": false,
+    "t": 163.3872,
+    "heard": true
+  },
+  {
+    "line": 39,
+    "phrase": 0,
+    "syl": "vi",
+    "onset": "v",
+    "sustain": false,
+    "t": 163.5967,
+    "heard": false
+  },
+  {
+    "line": 39,
+    "phrase": 0,
+    "syl": "ta",
+    "onset": "t",
+    "sustain": false,
+    "t": 163.8168,
+    "heard": true
+  },
+  {
+    "line": 40,
+    "phrase": 0,
+    "syl": "cest",
+    "onset": "s",
+    "sustain": false,
+    "t": 168.5885,
+    "heard": true
+  },
+  {
+    "line": 40,
+    "phrase": 0,
+    "syl": "ton",
+    "onset": "t",
+    "sustain": true,
+    "t": 169.0993,
+    "heard": true
+  },
+  {
+    "line": 40,
+    "phrase": 0,
+    "syl": "tour",
+    "onset": "t",
+    "sustain": false,
+    "t": 169.71,
+    "heard": false
+  }
+]

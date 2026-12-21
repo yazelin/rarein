@@ -1,6 +1,7 @@
 import type { Chart, Song } from '../core/chart'
 import type { Best } from '../records'
 import { sealHtml } from './seal'
+import { creditHtml } from './credits'
 import { ART } from './assets'
 import { clearKind, percent, rankOf, type Grades } from './stats'
 
@@ -21,6 +22,7 @@ export function resultView(song: Song, level: Chart['level'], score: { grades: G
     `<div class="${cls}" style="--i:${i}"><b>${n}</b><span>${label}</span></div>`
   box.innerHTML = `
     <p class="r-song"><strong>${song.title}</strong><span>${levelName[level]}${lv ? ` Lv ${lv}` : ''}</span></p>
+    <p class="r-credit">${creditHtml(song)}</p>
     <div class="r-main">
       <div class="r-seal${seal ? ' art-seal' : ''}" data-rank="${rank.id}">${seal ? sealHtml(rank.id) : `<b>${rank.name}</b>`}</div>
       <div class="r-acc"><small>達成率</small><b data-acc="${percent(accuracy)}">0.00</b><i>％</i></div>

@@ -5,6 +5,7 @@ import { read, type ListedSong } from '../songs'
 import { createPreview } from '../ui/preview'
 import { hasMvPreview, mountMvPreview } from '../ui/mvPreview'
 import { coverInk } from '../ui/cover'
+import { creditHtml, openExternal } from '../ui/credits'
 import { sealHtml, stampHtml } from '../ui/seal'
 import { clock, percent, RANKS } from '../ui/stats'
 import { markTutorialAsked, tutorialAsked, tutorialDone } from '../ui/tutorialState'
@@ -64,16 +65,24 @@ function detail(song: ListedSong, signal: AbortSignal) {
       <div class="structure" aria-label="歌曲結構"></div>
       <div class="honor" aria-label="這首歌的紀錄"></div></div>
     <div class="info">
-      <p class="kicker">${esc(song.artist)}　作品</p>
+      <p class="kicker">${esc(song.artist)}</p>
       <h2>${esc(song.title)}</h2>
+      <p class="credit"><span>${creditHtml(song)}</span></p>
       <dl class="meta">
-        <div><dt>節奏</dt><dd>${song.bpm}<small>BPM</small></dd></div>
+        <div><dt>節奏</dt><dd>${Math.round(song.bpm)}<small>BPM</small></dd></div>
         <div><dt>曲長</dt><dd>${clock(song.duration)}</dd></div>
       </dl>
       <div class="levels"></div>
       <div class="actions tools"></div>
     </div>`
   el.querySelector('img')!.onerror = () => el.classList.add('no-jacket')
+  const workUrl = song.credits?.workUrl
+  if (workUrl) {
+    const work = button('作品頁', () => openExternal(workUrl), 'quiet')
+    work.classList.add('link')
+    work.dataset.link = 'work'
+    el.querySelector('.credit')!.append(work)
+  }
   if (hasMvPreview(song)) mountMvPreview(el.querySelector('.jacket')!, song, signal)
   void structure(song, el.querySelector('.structure')!, signal)
   const box = el.querySelector('.levels')!
@@ -109,7 +118,7 @@ function detail(song: ListedSong, signal: AbortSignal) {
       <div class="honor-text"><small>最高評級（${top.l.name}）</small><b>${percent(top.best!.accuracy)}％</b>
       <span>${clears.length ? clears.join('、') : '尚未全連'}　累計 ${plays} 次</span></div>`
   }
-  if (song.video || song.youtube) el.querySelector('.tools')!.append(button('看 MV', () => location.hash = '#/mv/' + song.id, 'quiet'))
+  if (song.video || song.videoPortrait || song.youtube) el.querySelector('.tools')!.append(button('看 MV', () => location.hash = '#/mv/' + song.id, 'quiet'))
   return el
 }
 
@@ -189,7 +198,8 @@ export function select(root: HTMLElement, songs: ListedSong[], signal: AbortSign
     const tools = root.querySelector(".head-tools")!
     root.querySelector(".browser")!.before(tools)
   }
-  root.querySelector('.head-tools')!.append(button('墨帖',()=>location.hash='#/profile','quiet'))
+  root.querySelector('.head-tools')!.append(button('墨帖',()=>location.hash='#/profile','quiet'),
+    button('收錄曲目',()=>location.hash='#/songs','quiet'))
   songs.forEach((song, i) => {
     const row = document.createElement('li')
     const b = document.createElement('button')
@@ -200,7 +210,7 @@ export function select(root: HTMLElement, songs: ListedSong[], signal: AbortSign
       return `<i data-level="${l.id}" title="${l.name}"><b>${song.levels?.[l.id] ?? ''}</b>${best ? `<s title="${markOf(best.rank)}">${sealHtml(best.rank, 'row-seal')}</s>` : ''}</i>`
     }).join('')
     b.innerHTML = `<span class="thumb">${coverInk(song.title)}<img src="./${song.dir}/thumb.webp" alt="" width="128" height="72" loading="lazy" decoding="async"></span>
-      <span class="r-title">${esc(song.title)}</span><span class="r-artist">${esc(song.artist)}　${song.bpm} BPM</span><span class="r-lv">${marks}</span>`
+      <span class="r-title">${esc(song.title)}</span><span class="r-artist">${esc(song.credits?.author ?? song.artist)}　${Math.round(song.bpm)} BPM</span><span class="r-lv">${marks}</span>`
     b.querySelector("img")!.onerror = () => b.querySelector("img")!.remove()
     b.onclick = () => choose(rows.indexOf(row))
     row.append(b)

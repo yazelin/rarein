@@ -1,0 +1,3089 @@
+[
+  {
+    "line": 0,
+    "phrase": 0,
+    "syl": "讓",
+    "onset": "r",
+    "sustain": true,
+    "t": 29.85,
+    "heard": false
+  },
+  {
+    "line": 0,
+    "phrase": 0,
+    "syl": "它",
+    "onset": "t",
+    "sustain": false,
+    "t": 30.1627,
+    "heard": true
+  },
+  {
+    "line": 0,
+    "phrase": 0,
+    "syl": "先",
+    "onset": "x",
+    "sustain": true,
+    "t": 30.4762,
+    "heard": true
+  },
+  {
+    "line": 0,
+    "phrase": 0,
+    "syl": "飛",
+    "onset": "f",
+    "sustain": false,
+    "t": 30.9058,
+    "heard": true
+  },
+  {
+    "line": 0,
+    "phrase": 0,
+    "syl": "回",
+    "onset": "h",
+    "sustain": false,
+    "t": 31.31,
+    "heard": false
+  },
+  {
+    "line": 0,
+    "phrase": 0,
+    "syl": "家",
+    "onset": "j",
+    "sustain": false,
+    "t": 32.148,
+    "heard": true
+  },
+  {
+    "line": 1,
+    "phrase": 0,
+    "syl": "大",
+    "onset": "d",
+    "sustain": false,
+    "t": 32.65,
+    "heard": false
+  },
+  {
+    "line": 1,
+    "phrase": 0,
+    "syl": "傷",
+    "onset": "sh",
+    "sustain": true,
+    "t": 33.2858,
+    "heard": true
+  },
+  {
+    "line": 1,
+    "phrase": 0,
+    "syl": "慢",
+    "onset": "m",
+    "sustain": true,
+    "t": 33.6573,
+    "heard": true
+  },
+  {
+    "line": 1,
+    "phrase": 0,
+    "syl": "慢",
+    "onset": "m",
+    "sustain": true,
+    "t": 34.0056,
+    "heard": true
+  },
+  {
+    "line": 1,
+    "phrase": 0,
+    "syl": "的",
+    "onset": "d",
+    "sustain": false,
+    "t": 34.3655,
+    "heard": true
+  },
+  {
+    "line": 1,
+    "phrase": 0,
+    "syl": "火",
+    "onset": "h",
+    "sustain": false,
+    "t": 34.7022,
+    "heard": true
+  },
+  {
+    "line": 1,
+    "phrase": 0,
+    "syl": "車",
+    "onset": "ch",
+    "sustain": false,
+    "t": 34.9344,
+    "heard": true
+  },
+  {
+    "line": 2,
+    "phrase": 0,
+    "syl": "窗",
+    "onset": "ch",
+    "sustain": true,
+    "t": 35.3176,
+    "heard": true
+  },
+  {
+    "line": 2,
+    "phrase": 0,
+    "syl": "外",
+    "onset": "w",
+    "sustain": false,
+    "t": 36.0954,
+    "heard": true
+  },
+  {
+    "line": 2,
+    "phrase": 0,
+    "syl": "換",
+    "onset": "h",
+    "sustain": true,
+    "t": 36.4553,
+    "heard": true
+  },
+  {
+    "line": 2,
+    "phrase": 0,
+    "syl": "成",
+    "onset": "ch",
+    "sustain": true,
+    "t": 36.8036,
+    "heard": true
+  },
+  {
+    "line": 2,
+    "phrase": 0,
+    "syl": "了",
+    "onset": "l",
+    "sustain": false,
+    "t": 37.1519,
+    "heard": true
+  },
+  {
+    "line": 2,
+    "phrase": 0,
+    "syl": "天",
+    "onset": "t",
+    "sustain": true,
+    "t": 37.5002,
+    "heard": true
+  },
+  {
+    "line": 2,
+    "phrase": 0,
+    "syl": "液",
+    "onset": "y",
+    "sustain": false,
+    "t": 37.744,
+    "heard": true
+  },
+  {
+    "line": 3,
+    "phrase": 0,
+    "syl": "風",
+    "onset": "f",
+    "sustain": true,
+    "t": 38.0807,
+    "heard": true
+  },
+  {
+    "line": 3,
+    "phrase": 0,
+    "syl": "把",
+    "onset": "b",
+    "sustain": false,
+    "t": 38.8934,
+    "heard": true
+  },
+  {
+    "line": 3,
+    "phrase": 0,
+    "syl": "天",
+    "onset": "t",
+    "sustain": true,
+    "t": 39.2417,
+    "heard": true
+  },
+  {
+    "line": 3,
+    "phrase": 0,
+    "syl": "上",
+    "onset": "sh",
+    "sustain": true,
+    "t": 39.6016,
+    "heard": true
+  },
+  {
+    "line": 3,
+    "phrase": 0,
+    "syl": "的",
+    "onset": "d",
+    "sustain": false,
+    "t": 39.9383,
+    "heard": true
+  },
+  {
+    "line": 3,
+    "phrase": 0,
+    "syl": "雲",
+    "onset": "y",
+    "sustain": true,
+    "t": 40.275,
+    "heard": true
+  },
+  {
+    "line": 4,
+    "phrase": 0,
+    "syl": "吹",
+    "onset": "ch",
+    "sustain": false,
+    "t": 40.6117,
+    "heard": true
+  },
+  {
+    "line": 4,
+    "phrase": 0,
+    "syl": "成",
+    "onset": "ch",
+    "sustain": true,
+    "t": 40.99,
+    "heard": false
+  },
+  {
+    "line": 4,
+    "phrase": 0,
+    "syl": "一",
+    "onset": "y",
+    "sustain": false,
+    "t": 41.37,
+    "heard": false
+  },
+  {
+    "line": 4,
+    "phrase": 0,
+    "syl": "團",
+    "onset": "t",
+    "sustain": true,
+    "t": 41.8191,
+    "heard": true
+  },
+  {
+    "line": 4,
+    "phrase": 0,
+    "syl": "團",
+    "onset": "t",
+    "sustain": true,
+    "t": 42.0513,
+    "heard": true
+  },
+  {
+    "line": 4,
+    "phrase": 0,
+    "syl": "棉",
+    "onset": "m",
+    "sustain": true,
+    "t": 42.4112,
+    "heard": true
+  },
+  {
+    "line": 4,
+    "phrase": 0,
+    "syl": "花",
+    "onset": "h",
+    "sustain": false,
+    "t": 43.282,
+    "heard": true
+  },
+  {
+    "line": 5,
+    "phrase": 0,
+    "syl": "搬",
+    "onset": "b",
+    "sustain": true,
+    "t": 44.8145,
+    "heard": false
+  },
+  {
+    "line": 5,
+    "phrase": 0,
+    "syl": "家",
+    "onset": "j",
+    "sustain": false,
+    "t": 45.1512,
+    "heard": true
+  },
+  {
+    "line": 5,
+    "phrase": 0,
+    "syl": "搬",
+    "onset": "b",
+    "sustain": true,
+    "t": 45.4879,
+    "heard": true
+  },
+  {
+    "line": 5,
+    "phrase": 0,
+    "syl": "家",
+    "onset": "j",
+    "sustain": false,
+    "t": 45.8594,
+    "heard": true
+  },
+  {
+    "line": 5,
+    "phrase": 0,
+    "syl": "搬",
+    "onset": "b",
+    "sustain": true,
+    "t": 46.1845,
+    "heard": true
+  },
+  {
+    "line": 5,
+    "phrase": 0,
+    "syl": "到",
+    "onset": "d",
+    "sustain": false,
+    "t": 46.556,
+    "heard": true
+  },
+  {
+    "line": 5,
+    "phrase": 0,
+    "syl": "有",
+    "onset": "y",
+    "sustain": false,
+    "t": 47.03,
+    "heard": false
+  },
+  {
+    "line": 5,
+    "phrase": 0,
+    "syl": "風",
+    "onset": "f",
+    "sustain": true,
+    "t": 47.2526,
+    "heard": true
+  },
+  {
+    "line": 5,
+    "phrase": 0,
+    "syl": "的",
+    "onset": "d",
+    "sustain": false,
+    "t": 47.6241,
+    "heard": true
+  },
+  {
+    "line": 5,
+    "phrase": 0,
+    "syl": "地",
+    "onset": "d",
+    "sustain": false,
+    "t": 48.193,
+    "heard": true
+  },
+  {
+    "line": 5,
+    "phrase": 0,
+    "syl": "方",
+    "onset": "f",
+    "sustain": true,
+    "t": 48.7,
+    "heard": false
+  },
+  {
+    "line": 6,
+    "phrase": 0,
+    "syl": "只",
+    "onset": "zh",
+    "sustain": false,
+    "t": 49.2263,
+    "heard": true
+  },
+  {
+    "line": 6,
+    "phrase": 0,
+    "syl": "想",
+    "onset": "x",
+    "sustain": true,
+    "t": 49.8765,
+    "heard": true
+  },
+  {
+    "line": 6,
+    "phrase": 0,
+    "syl": "裡",
+    "onset": "l",
+    "sustain": false,
+    "t": 50.0506,
+    "heard": true
+  },
+  {
+    "line": 6,
+    "phrase": 0,
+    "syl": "裝",
+    "onset": "zh",
+    "sustain": true,
+    "t": 50.3873,
+    "heard": true
+  },
+  {
+    "line": 6,
+    "phrase": 0,
+    "syl": "著",
+    "onset": "zh",
+    "sustain": false,
+    "t": 50.7472,
+    "heard": true
+  },
+  {
+    "line": 6,
+    "phrase": 0,
+    "syl": "陽",
+    "onset": "y",
+    "sustain": true,
+    "t": 51.1071,
+    "heard": true
+  },
+  {
+    "line": 6,
+    "phrase": 0,
+    "syl": "光",
+    "onset": "g",
+    "sustain": true,
+    "t": 51.4554,
+    "heard": true
+  },
+  {
+    "line": 7,
+    "phrase": 0,
+    "syl": "還",
+    "onset": "h",
+    "sustain": false,
+    "t": 51.6528,
+    "heard": true
+  },
+  {
+    "line": 7,
+    "phrase": 0,
+    "syl": "有",
+    "onset": "y",
+    "sustain": false,
+    "t": 52.0243,
+    "heard": true
+  },
+  {
+    "line": 7,
+    "phrase": 0,
+    "syl": "一",
+    "onset": "y",
+    "sustain": false,
+    "t": 52.4887,
+    "heard": true
+  },
+  {
+    "line": 7,
+    "phrase": 0,
+    "syl": "壺",
+    "onset": "h",
+    "sustain": false,
+    "t": 52.837,
+    "heard": true
+  },
+  {
+    "line": 7,
+    "phrase": 0,
+    "syl": "熱",
+    "onset": "r",
+    "sustain": false,
+    "t": 53.23,
+    "heard": false
+  },
+  {
+    "line": 7,
+    "phrase": 0,
+    "syl": "茶",
+    "onset": "ch",
+    "sustain": false,
+    "t": 53.65,
+    "heard": false
+  },
+  {
+    "line": 8,
+    "phrase": 0,
+    "syl": "不",
+    "onset": "b",
+    "sustain": false,
+    "t": 54.1141,
+    "heard": true
+  },
+  {
+    "line": 8,
+    "phrase": 0,
+    "syl": "用",
+    "onset": "y",
+    "sustain": true,
+    "t": 54.8804,
+    "heard": true
+  },
+  {
+    "line": 8,
+    "phrase": 0,
+    "syl": "再",
+    "onset": "z",
+    "sustain": false,
+    "t": 55.5421,
+    "heard": true
+  },
+  {
+    "line": 8,
+    "phrase": 0,
+    "syl": "趕",
+    "onset": "g",
+    "sustain": true,
+    "t": 55.9833,
+    "heard": true
+  },
+  {
+    "line": 8,
+    "phrase": 0,
+    "syl": "著",
+    "onset": "zh",
+    "sustain": false,
+    "t": 56.3084,
+    "heard": true
+  },
+  {
+    "line": 8,
+    "phrase": 0,
+    "syl": "靠",
+    "onset": "k",
+    "sustain": false,
+    "t": 56.6915,
+    "heard": true
+  },
+  {
+    "line": 8,
+    "phrase": 0,
+    "syl": "時",
+    "onset": "sh",
+    "sustain": false,
+    "t": 57.0282,
+    "heard": true
+  },
+  {
+    "line": 9,
+    "phrase": 0,
+    "syl": "不",
+    "onset": "b",
+    "sustain": false,
+    "t": 57.3765,
+    "heard": true
+  },
+  {
+    "line": 9,
+    "phrase": 0,
+    "syl": "用",
+    "onset": "y",
+    "sustain": true,
+    "t": 57.63,
+    "heard": false
+  },
+  {
+    "line": 9,
+    "phrase": 0,
+    "syl": "飛",
+    "onset": "f",
+    "sustain": false,
+    "t": 57.91,
+    "heard": false
+  },
+  {
+    "line": 9,
+    "phrase": 0,
+    "syl": "的",
+    "onset": "d",
+    "sustain": false,
+    "t": 58.4214,
+    "heard": true
+  },
+  {
+    "line": 9,
+    "phrase": 0,
+    "syl": "那",
+    "onset": "n",
+    "sustain": false,
+    "t": 58.7813,
+    "heard": true
+  },
+  {
+    "line": 9,
+    "phrase": 0,
+    "syl": "麼",
+    "onset": "m",
+    "sustain": false,
+    "t": 59.1877,
+    "heard": true
+  },
+  {
+    "line": 9,
+    "phrase": 0,
+    "syl": "快",
+    "onset": "k",
+    "sustain": false,
+    "t": 59.65,
+    "heard": false
+  },
+  {
+    "line": 10,
+    "phrase": 0,
+    "syl": "慢",
+    "onset": "m",
+    "sustain": true,
+    "t": 60.49,
+    "heard": false
+  },
+  {
+    "line": 10,
+    "phrase": 0,
+    "syl": "慢",
+    "onset": "m",
+    "sustain": true,
+    "t": 60.8247,
+    "heard": true
+  },
+  {
+    "line": 10,
+    "phrase": 0,
+    "syl": "的",
+    "onset": "d",
+    "sustain": false,
+    "t": 61.0453,
+    "heard": true
+  },
+  {
+    "line": 10,
+    "phrase": 0,
+    "syl": "過",
+    "onset": "g",
+    "sustain": false,
+    "t": 61.5445,
+    "heard": true
+  },
+  {
+    "line": 11,
+    "phrase": 0,
+    "syl": "我",
+    "onset": "w",
+    "sustain": false,
+    "t": 61.858,
+    "heard": true
+  },
+  {
+    "line": 11,
+    "phrase": 0,
+    "syl": "想",
+    "onset": "x",
+    "sustain": true,
+    "t": 62.2875,
+    "heard": true
+  },
+  {
+    "line": 11,
+    "phrase": 0,
+    "syl": "要",
+    "onset": "y",
+    "sustain": false,
+    "t": 62.53,
+    "heard": false
+  },
+  {
+    "line": 11,
+    "phrase": 0,
+    "syl": "的",
+    "onset": "d",
+    "sustain": false,
+    "t": 62.9261,
+    "heard": true
+  },
+  {
+    "line": 11,
+    "phrase": 0,
+    "syl": "又",
+    "onset": "y",
+    "sustain": false,
+    "t": 63.1699,
+    "heard": true
+  },
+  {
+    "line": 11,
+    "phrase": 0,
+    "syl": "在",
+    "onset": "z",
+    "sustain": false,
+    "t": 63.3092,
+    "heard": true
+  },
+  {
+    "line": 11,
+    "phrase": 0,
+    "syl": "生",
+    "onset": "sh",
+    "sustain": true,
+    "t": 63.6575,
+    "heard": true
+  },
+  {
+    "line": 11,
+    "phrase": 0,
+    "syl": "活",
+    "onset": "h",
+    "sustain": false,
+    "t": 63.8665,
+    "heard": true
+  },
+  {
+    "line": 11,
+    "phrase": 0,
+    "syl": "吧",
+    "onset": "b",
+    "sustain": false,
+    "t": 64.1683,
+    "heard": true
+  },
+  {
+    "line": 12,
+    "phrase": 0,
+    "syl": "新",
+    "onset": "x",
+    "sustain": true,
+    "t": 67.721,
+    "heard": false
+  },
+  {
+    "line": 12,
+    "phrase": 0,
+    "syl": "家",
+    "onset": "j",
+    "sustain": false,
+    "t": 67.8487,
+    "heard": true
+  },
+  {
+    "line": 12,
+    "phrase": 0,
+    "syl": "有",
+    "onset": "y",
+    "sustain": false,
+    "t": 68.197,
+    "heard": true
+  },
+  {
+    "line": 12,
+    "phrase": 0,
+    "syl": "一",
+    "onset": "y",
+    "sustain": false,
+    "t": 68.5453,
+    "heard": true
+  },
+  {
+    "line": 12,
+    "phrase": 0,
+    "syl": "扇",
+    "onset": "sh",
+    "sustain": true,
+    "t": 68.882,
+    "heard": true
+  },
+  {
+    "line": 12,
+    "phrase": 0,
+    "syl": "窗",
+    "onset": "ch",
+    "sustain": true,
+    "t": 69.1374,
+    "heard": true
+  },
+  {
+    "line": 13,
+    "phrase": 0,
+    "syl": "望",
+    "onset": "w",
+    "sustain": true,
+    "t": 69.4044,
+    "heard": true
+  },
+  {
+    "line": 13,
+    "phrase": 0,
+    "syl": "出",
+    "onset": "ch",
+    "sustain": false,
+    "t": 69.8224,
+    "heard": true
+  },
+  {
+    "line": 13,
+    "phrase": 0,
+    "syl": "去",
+    "onset": "q",
+    "sustain": false,
+    "t": 69.96,
+    "heard": false
+  },
+  {
+    "line": 13,
+    "phrase": 0,
+    "syl": "是",
+    "onset": "sh",
+    "sustain": false,
+    "t": 70.0778,
+    "heard": true
+  },
+  {
+    "line": 13,
+    "phrase": 0,
+    "syl": "有",
+    "onset": "y",
+    "sustain": false,
+    "t": 70.6351,
+    "heard": true
+  },
+  {
+    "line": 13,
+    "phrase": 0,
+    "syl": "才",
+    "onset": "c",
+    "sustain": false,
+    "t": 70.9486,
+    "heard": true
+  },
+  {
+    "line": 13,
+    "phrase": 0,
+    "syl": "華",
+    "onset": "h",
+    "sustain": false,
+    "t": 71.1924,
+    "heard": true
+  },
+  {
+    "line": 14,
+    "phrase": 0,
+    "syl": "小",
+    "onset": "x",
+    "sustain": false,
+    "t": 71.5407,
+    "heard": true
+  },
+  {
+    "line": 14,
+    "phrase": 0,
+    "syl": "毛",
+    "onset": "m",
+    "sustain": false,
+    "t": 72.365,
+    "heard": true
+  },
+  {
+    "line": 14,
+    "phrase": 0,
+    "syl": "線",
+    "onset": "x",
+    "sustain": true,
+    "t": 72.7249,
+    "heard": true
+  },
+  {
+    "line": 14,
+    "phrase": 0,
+    "syl": "跳",
+    "onset": "t",
+    "sustain": false,
+    "t": 73.0732,
+    "heard": true
+  },
+  {
+    "line": 14,
+    "phrase": 0,
+    "syl": "進",
+    "onset": "j",
+    "sustain": true,
+    "t": 73.4563,
+    "heard": true
+  },
+  {
+    "line": 14,
+    "phrase": 0,
+    "syl": "這",
+    "onset": "zh",
+    "sustain": false,
+    "t": 73.735,
+    "heard": true
+  },
+  {
+    "line": 14,
+    "phrase": 0,
+    "syl": "箱",
+    "onset": "x",
+    "sustain": true,
+    "t": 73.9672,
+    "heard": true
+  },
+  {
+    "line": 15,
+    "phrase": 0,
+    "syl": "說",
+    "onset": "sh",
+    "sustain": false,
+    "t": 74.3387,
+    "heard": true
+  },
+  {
+    "line": 15,
+    "phrase": 0,
+    "syl": "這",
+    "onset": "zh",
+    "sustain": false,
+    "t": 74.8147,
+    "heard": true
+  },
+  {
+    "line": 15,
+    "phrase": 0,
+    "syl": "裡",
+    "onset": "l",
+    "sustain": false,
+    "t": 75.163,
+    "heard": true
+  },
+  {
+    "line": 15,
+    "phrase": 0,
+    "syl": "也",
+    "onset": "y",
+    "sustain": false,
+    "t": 75.581,
+    "heard": true
+  },
+  {
+    "line": 15,
+    "phrase": 0,
+    "syl": "是",
+    "onset": "sh",
+    "sustain": false,
+    "t": 75.8596,
+    "heard": true
+  },
+  {
+    "line": 15,
+    "phrase": 0,
+    "syl": "他",
+    "onset": "t",
+    "sustain": false,
+    "t": 76.11,
+    "heard": false
+  },
+  {
+    "line": 15,
+    "phrase": 0,
+    "syl": "的",
+    "onset": "d",
+    "sustain": false,
+    "t": 76.41,
+    "heard": false
+  },
+  {
+    "line": 15,
+    "phrase": 0,
+    "syl": "家",
+    "onset": "j",
+    "sustain": false,
+    "t": 76.71,
+    "heard": false
+  },
+  {
+    "line": 16,
+    "phrase": 0,
+    "syl": "口",
+    "onset": "k",
+    "sustain": false,
+    "t": 77.1367,
+    "heard": true
+  },
+  {
+    "line": 16,
+    "phrase": 0,
+    "syl": "袋",
+    "onset": "d",
+    "sustain": false,
+    "t": 77.9726,
+    "heard": true
+  },
+  {
+    "line": 16,
+    "phrase": 0,
+    "syl": "只",
+    "onset": "zh",
+    "sustain": false,
+    "t": 78.3093,
+    "heard": true
+  },
+  {
+    "line": 16,
+    "phrase": 0,
+    "syl": "剩",
+    "onset": "sh",
+    "sustain": true,
+    "t": 78.6228,
+    "heard": true
+  },
+  {
+    "line": 16,
+    "phrase": 0,
+    "syl": "幾",
+    "onset": "j",
+    "sustain": false,
+    "t": 78.7737,
+    "heard": true
+  },
+  {
+    "line": 16,
+    "phrase": 0,
+    "syl": "個",
+    "onset": "g",
+    "sustain": false,
+    "t": 78.9711,
+    "heard": true
+  },
+  {
+    "line": 16,
+    "phrase": 0,
+    "syl": "通",
+    "onset": "t",
+    "sustain": true,
+    "t": 79.1684,
+    "heard": true
+  },
+  {
+    "line": 16,
+    "phrase": 0,
+    "syl": "白",
+    "onset": "b",
+    "sustain": false,
+    "t": 79.3426,
+    "heard": true
+  },
+  {
+    "line": 16,
+    "phrase": 0,
+    "syl": "木",
+    "onset": "m",
+    "sustain": false,
+    "t": 79.49,
+    "heard": false
+  },
+  {
+    "line": 16,
+    "phrase": 0,
+    "syl": "發",
+    "onset": "f",
+    "sustain": false,
+    "t": 79.7025,
+    "heard": true
+  },
+  {
+    "line": 17,
+    "phrase": 0,
+    "syl": "也",
+    "onset": "y",
+    "sustain": false,
+    "t": 79.8418,
+    "heard": true
+  },
+  {
+    "line": 17,
+    "phrase": 0,
+    "syl": "付",
+    "onset": "f",
+    "sustain": false,
+    "t": 80.0856,
+    "heard": true
+  },
+  {
+    "line": 17,
+    "phrase": 0,
+    "syl": "不",
+    "onset": "b",
+    "sustain": false,
+    "t": 80.4107,
+    "heard": true
+  },
+  {
+    "line": 17,
+    "phrase": 0,
+    "syl": "了",
+    "onset": "l",
+    "sustain": false,
+    "t": 80.7358,
+    "heard": true
+  },
+  {
+    "line": 17,
+    "phrase": 0,
+    "syl": "房",
+    "onset": "f",
+    "sustain": true,
+    "t": 81.0957,
+    "heard": true
+  },
+  {
+    "line": 17,
+    "phrase": 0,
+    "syl": "租",
+    "onset": "z",
+    "sustain": false,
+    "t": 81.65,
+    "heard": false
+  },
+  {
+    "line": 17,
+    "phrase": 0,
+    "syl": "鴨",
+    "onset": "y",
+    "sustain": false,
+    "t": 82.3728,
+    "heard": true
+  },
+  {
+    "line": 18,
+    "phrase": 0,
+    "syl": "看",
+    "onset": "k",
+    "sustain": true,
+    "t": 82.7095,
+    "heard": true
+  },
+  {
+    "line": 18,
+    "phrase": 0,
+    "syl": "見",
+    "onset": "j",
+    "sustain": true,
+    "t": 83.557,
+    "heard": true
+  },
+  {
+    "line": 18,
+    "phrase": 0,
+    "syl": "L",
+    "onset": "",
+    "sustain": false,
+    "t": 83.8937,
+    "heard": false
+  },
+  {
+    "line": 18,
+    "phrase": 0,
+    "syl": "在",
+    "onset": "z",
+    "sustain": false,
+    "t": 84.3,
+    "heard": true
+  },
+  {
+    "line": 18,
+    "phrase": 0,
+    "syl": "找",
+    "onset": "zh",
+    "sustain": false,
+    "t": 84.5903,
+    "heard": true
+  },
+  {
+    "line": 18,
+    "phrase": 0,
+    "syl": "客",
+    "onset": "k",
+    "sustain": false,
+    "t": 84.9038,
+    "heard": true
+  },
+  {
+    "line": 18,
+    "phrase": 0,
+    "syl": "服",
+    "onset": "f",
+    "sustain": false,
+    "t": 85.136,
+    "heard": true
+  },
+  {
+    "line": 19,
+    "phrase": 0,
+    "syl": "我",
+    "onset": "w",
+    "sustain": false,
+    "t": 85.5075,
+    "heard": true
+  },
+  {
+    "line": 19,
+    "phrase": 0,
+    "syl": "舉",
+    "onset": "j",
+    "sustain": false,
+    "t": 85.9719,
+    "heard": true
+  },
+  {
+    "line": 19,
+    "phrase": 0,
+    "syl": "手",
+    "onset": "sh",
+    "sustain": false,
+    "t": 86.2389,
+    "heard": true
+  },
+  {
+    "line": 19,
+    "phrase": 0,
+    "syl": "說",
+    "onset": "sh",
+    "sustain": false,
+    "t": 86.6801,
+    "heard": true
+  },
+  {
+    "line": 20,
+    "phrase": 0,
+    "syl": "我",
+    "onset": "w",
+    "sustain": false,
+    "t": 87.0052,
+    "heard": true
+  },
+  {
+    "line": 20,
+    "phrase": 0,
+    "syl": "來",
+    "onset": "l",
+    "sustain": false,
+    "t": 87.6669,
+    "heard": true
+  },
+  {
+    "line": 20,
+    "phrase": 0,
+    "syl": "吧",
+    "onset": "b",
+    "sustain": false,
+    "t": 87.9456,
+    "heard": true
+  },
+  {
+    "line": 21,
+    "phrase": 0,
+    "syl": "帶",
+    "onset": "d",
+    "sustain": false,
+    "t": 88.37,
+    "heard": false
+  },
+  {
+    "line": 21,
+    "phrase": 0,
+    "syl": "上",
+    "onset": "sh",
+    "sustain": true,
+    "t": 89.1066,
+    "heard": true
+  },
+  {
+    "line": 21,
+    "phrase": 0,
+    "syl": "我",
+    "onset": "w",
+    "sustain": false,
+    "t": 89.4897,
+    "heard": true
+  },
+  {
+    "line": 21,
+    "phrase": 0,
+    "syl": "的",
+    "onset": "d",
+    "sustain": false,
+    "t": 89.8264,
+    "heard": true
+  },
+  {
+    "line": 21,
+    "phrase": 0,
+    "syl": "魔",
+    "onset": "m",
+    "sustain": false,
+    "t": 90.1863,
+    "heard": true
+  },
+  {
+    "line": 21,
+    "phrase": 0,
+    "syl": "女",
+    "onset": "n",
+    "sustain": false,
+    "t": 90.5346,
+    "heard": true
+  },
+  {
+    "line": 21,
+    "phrase": 0,
+    "syl": "帽",
+    "onset": "m",
+    "sustain": false,
+    "t": 90.7668,
+    "heard": true
+  },
+  {
+    "line": 22,
+    "phrase": 0,
+    "syl": "推",
+    "onset": "t",
+    "sustain": false,
+    "t": 91.23,
+    "heard": false
+  },
+  {
+    "line": 22,
+    "phrase": 0,
+    "syl": "開",
+    "onset": "k",
+    "sustain": false,
+    "t": 91.9278,
+    "heard": true
+  },
+  {
+    "line": 22,
+    "phrase": 0,
+    "syl": "茶",
+    "onset": "ch",
+    "sustain": false,
+    "t": 92.2877,
+    "heard": true
+  },
+  {
+    "line": 22,
+    "phrase": 0,
+    "syl": "館",
+    "onset": "g",
+    "sustain": true,
+    "t": 92.6244,
+    "heard": true
+  },
+  {
+    "line": 22,
+    "phrase": 0,
+    "syl": "的",
+    "onset": "d",
+    "sustain": false,
+    "t": 92.9611,
+    "heard": true
+  },
+  {
+    "line": 22,
+    "phrase": 0,
+    "syl": "小",
+    "onset": "x",
+    "sustain": false,
+    "t": 93.3094,
+    "heard": true
+  },
+  {
+    "line": 22,
+    "phrase": 0,
+    "syl": "窗",
+    "onset": "ch",
+    "sustain": true,
+    "t": 93.53,
+    "heard": true
+  },
+  {
+    "line": 23,
+    "phrase": 0,
+    "syl": "誰",
+    "onset": "sh",
+    "sustain": false,
+    "t": 93.8434,
+    "heard": true
+  },
+  {
+    "line": 23,
+    "phrase": 0,
+    "syl": "在",
+    "onset": "z",
+    "sustain": false,
+    "t": 94.7142,
+    "heard": true
+  },
+  {
+    "line": 23,
+    "phrase": 0,
+    "syl": "路",
+    "onset": "l",
+    "sustain": false,
+    "t": 95.0509,
+    "heard": true
+  },
+  {
+    "line": 23,
+    "phrase": 0,
+    "syl": "上",
+    "onset": "sh",
+    "sustain": true,
+    "t": 95.39,
+    "heard": false
+  },
+  {
+    "line": 23,
+    "phrase": 0,
+    "syl": "迷",
+    "onset": "m",
+    "sustain": false,
+    "t": 95.7591,
+    "heard": true
+  },
+  {
+    "line": 23,
+    "phrase": 0,
+    "syl": "路",
+    "onset": "l",
+    "sustain": false,
+    "t": 96.1074,
+    "heard": true
+  },
+  {
+    "line": 23,
+    "phrase": 0,
+    "syl": "了",
+    "onset": "l",
+    "sustain": false,
+    "t": 96.328,
+    "heard": true
+  },
+  {
+    "line": 23,
+    "phrase": 0,
+    "syl": "我",
+    "onset": "w",
+    "sustain": false,
+    "t": 96.537,
+    "heard": true
+  },
+  {
+    "line": 23,
+    "phrase": 0,
+    "syl": "就",
+    "onset": "j",
+    "sustain": false,
+    "t": 96.8504,
+    "heard": true
+  },
+  {
+    "line": 23,
+    "phrase": 0,
+    "syl": "輕",
+    "onset": "q",
+    "sustain": true,
+    "t": 97.0942,
+    "heard": true
+  },
+  {
+    "line": 23,
+    "phrase": 0,
+    "syl": "輕",
+    "onset": "q",
+    "sustain": true,
+    "t": 97.53,
+    "heard": false
+  },
+  {
+    "line": 23,
+    "phrase": 0,
+    "syl": "回",
+    "onset": "h",
+    "sustain": false,
+    "t": 97.8605,
+    "heard": true
+  },
+  {
+    "line": 23,
+    "phrase": 0,
+    "syl": "一",
+    "onset": "y",
+    "sustain": false,
+    "t": 98.2088,
+    "heard": true
+  },
+  {
+    "line": 23,
+    "phrase": 0,
+    "syl": "句",
+    "onset": "j",
+    "sustain": false,
+    "t": 98.8822,
+    "heard": true
+  },
+  {
+    "line": 23,
+    "phrase": 0,
+    "syl": "話",
+    "onset": "h",
+    "sustain": false,
+    "t": 99.0912,
+    "heard": true
+  },
+  {
+    "line": 24,
+    "phrase": 0,
+    "syl": "搬",
+    "onset": "b",
+    "sustain": true,
+    "t": 100.6353,
+    "heard": false
+  },
+  {
+    "line": 24,
+    "phrase": 0,
+    "syl": "家",
+    "onset": "j",
+    "sustain": false,
+    "t": 100.972,
+    "heard": true
+  },
+  {
+    "line": 24,
+    "phrase": 0,
+    "syl": "搬",
+    "onset": "b",
+    "sustain": true,
+    "t": 101.3319,
+    "heard": true
+  },
+  {
+    "line": 24,
+    "phrase": 0,
+    "syl": "家",
+    "onset": "j",
+    "sustain": false,
+    "t": 101.6686,
+    "heard": true
+  },
+  {
+    "line": 24,
+    "phrase": 0,
+    "syl": "搬",
+    "onset": "b",
+    "sustain": true,
+    "t": 102.0285,
+    "heard": true
+  },
+  {
+    "line": 24,
+    "phrase": 0,
+    "syl": "進",
+    "onset": "j",
+    "sustain": true,
+    "t": 102.3652,
+    "heard": true
+  },
+  {
+    "line": 24,
+    "phrase": 0,
+    "syl": "熱",
+    "onset": "r",
+    "sustain": false,
+    "t": 102.7367,
+    "heard": true
+  },
+  {
+    "line": 24,
+    "phrase": 0,
+    "syl": "鬧",
+    "onset": "n",
+    "sustain": false,
+    "t": 103.085,
+    "heard": true
+  },
+  {
+    "line": 24,
+    "phrase": 0,
+    "syl": "的",
+    "onset": "d",
+    "sustain": false,
+    "t": 103.4217,
+    "heard": true
+  },
+  {
+    "line": 24,
+    "phrase": 0,
+    "syl": "茶",
+    "onset": "ch",
+    "sustain": false,
+    "t": 103.57,
+    "heard": false
+  },
+  {
+    "line": 25,
+    "phrase": 0,
+    "syl": "轉",
+    "onset": "zh",
+    "sustain": true,
+    "t": 103.93,
+    "heard": false
+  },
+  {
+    "line": 25,
+    "phrase": 0,
+    "syl": "啊",
+    "onset": "",
+    "sustain": false,
+    "t": 104.4782,
+    "heard": true
+  },
+  {
+    "line": 26,
+    "phrase": 0,
+    "syl": "誰",
+    "onset": "sh",
+    "sustain": false,
+    "t": 105.1748,
+    "heard": true
+  },
+  {
+    "line": 26,
+    "phrase": 0,
+    "syl": "卡",
+    "onset": "k",
+    "sustain": false,
+    "t": 105.6276,
+    "heard": true
+  },
+  {
+    "line": 26,
+    "phrase": 0,
+    "syl": "住",
+    "onset": "zh",
+    "sustain": false,
+    "t": 105.8249,
+    "heard": true
+  },
+  {
+    "line": 26,
+    "phrase": 0,
+    "syl": "了",
+    "onset": "l",
+    "sustain": false,
+    "t": 106.2197,
+    "heard": true
+  },
+  {
+    "line": 26,
+    "phrase": 0,
+    "syl": "就",
+    "onset": "j",
+    "sustain": false,
+    "t": 106.568,
+    "heard": true
+  },
+  {
+    "line": 26,
+    "phrase": 0,
+    "syl": "喊",
+    "onset": "h",
+    "sustain": true,
+    "t": 106.8582,
+    "heard": true
+  },
+  {
+    "line": 26,
+    "phrase": 0,
+    "syl": "一",
+    "onset": "y",
+    "sustain": false,
+    "t": 107.2762,
+    "heard": true
+  },
+  {
+    "line": 26,
+    "phrase": 0,
+    "syl": "聲",
+    "onset": "sh",
+    "sustain": true,
+    "t": 107.6129,
+    "heard": true
+  },
+  {
+    "line": 27,
+    "phrase": 0,
+    "syl": "我",
+    "onset": "w",
+    "sustain": false,
+    "t": 107.8219,
+    "heard": true
+  },
+  {
+    "line": 27,
+    "phrase": 0,
+    "syl": "捧",
+    "onset": "p",
+    "sustain": true,
+    "t": 108.3443,
+    "heard": true
+  },
+  {
+    "line": 27,
+    "phrase": 0,
+    "syl": "著",
+    "onset": "zh",
+    "sustain": false,
+    "t": 108.67,
+    "heard": false
+  },
+  {
+    "line": 27,
+    "phrase": 0,
+    "syl": "茶",
+    "onset": "ch",
+    "sustain": false,
+    "t": 108.9829,
+    "heard": true
+  },
+  {
+    "line": 27,
+    "phrase": 0,
+    "syl": "杯",
+    "onset": "b",
+    "sustain": false,
+    "t": 109.366,
+    "heard": true
+  },
+  {
+    "line": 27,
+    "phrase": 0,
+    "syl": "過",
+    "onset": "g",
+    "sustain": false,
+    "t": 109.6911,
+    "heard": true
+  },
+  {
+    "line": 27,
+    "phrase": 0,
+    "syl": "來",
+    "onset": "l",
+    "sustain": false,
+    "t": 110.0045,
+    "heard": true
+  },
+  {
+    "line": 27,
+    "phrase": 0,
+    "syl": "啦",
+    "onset": "l",
+    "sustain": false,
+    "t": 110.2948,
+    "heard": true
+  },
+  {
+    "line": 28,
+    "phrase": 0,
+    "syl": "不",
+    "onset": "b",
+    "sustain": false,
+    "t": 110.6083,
+    "heard": true
+  },
+  {
+    "line": 28,
+    "phrase": 0,
+    "syl": "用",
+    "onset": "y",
+    "sustain": true,
+    "t": 111.1888,
+    "heard": true
+  },
+  {
+    "line": 28,
+    "phrase": 0,
+    "syl": "多",
+    "onset": "d",
+    "sustain": false,
+    "t": 111.7809,
+    "heard": true
+  },
+  {
+    "line": 28,
+    "phrase": 0,
+    "syl": "厲",
+    "onset": "l",
+    "sustain": false,
+    "t": 112.2453,
+    "heard": true
+  },
+  {
+    "line": 28,
+    "phrase": 0,
+    "syl": "害",
+    "onset": "h",
+    "sustain": false,
+    "t": 112.5123,
+    "heard": true
+  },
+  {
+    "line": 28,
+    "phrase": 0,
+    "syl": "的",
+    "onset": "d",
+    "sustain": false,
+    "t": 112.8374,
+    "heard": true
+  },
+  {
+    "line": 28,
+    "phrase": 0,
+    "syl": "魔",
+    "onset": "m",
+    "sustain": false,
+    "t": 113.1973,
+    "heard": true
+  },
+  {
+    "line": 28,
+    "phrase": 0,
+    "syl": "法",
+    "onset": "f",
+    "sustain": false,
+    "t": 113.4643,
+    "heard": true
+  },
+  {
+    "line": 28,
+    "phrase": 0,
+    "syl": "一",
+    "onset": "y",
+    "sustain": false,
+    "t": 113.8823,
+    "heard": true
+  },
+  {
+    "line": 28,
+    "phrase": 0,
+    "syl": "句",
+    "onset": "j",
+    "sustain": false,
+    "t": 114.2306,
+    "heard": true
+  },
+  {
+    "line": 28,
+    "phrase": 0,
+    "syl": "交",
+    "onset": "j",
+    "sustain": false,
+    "t": 114.6021,
+    "heard": true
+  },
+  {
+    "line": 28,
+    "phrase": 0,
+    "syl": "給",
+    "onset": "g",
+    "sustain": false,
+    "t": 114.9388,
+    "heard": true
+  },
+  {
+    "line": 28,
+    "phrase": 0,
+    "syl": "我",
+    "onset": "w",
+    "sustain": false,
+    "t": 115.37,
+    "heard": false
+  },
+  {
+    "line": 28,
+    "phrase": 0,
+    "syl": "吧",
+    "onset": "b",
+    "sustain": false,
+    "t": 115.7747,
+    "heard": true
+  },
+  {
+    "line": 29,
+    "phrase": 0,
+    "syl": "慢",
+    "onset": "m",
+    "sustain": true,
+    "t": 116.29,
+    "heard": false
+  },
+  {
+    "line": 29,
+    "phrase": 0,
+    "syl": "慢",
+    "onset": "m",
+    "sustain": true,
+    "t": 116.6106,
+    "heard": true
+  },
+  {
+    "line": 29,
+    "phrase": 0,
+    "syl": "的",
+    "onset": "d",
+    "sustain": false,
+    "t": 116.8544,
+    "heard": true
+  },
+  {
+    "line": 29,
+    "phrase": 0,
+    "syl": "陪",
+    "onset": "p",
+    "sustain": false,
+    "t": 117.3769,
+    "heard": true
+  },
+  {
+    "line": 29,
+    "phrase": 0,
+    "syl": "你",
+    "onset": "n",
+    "sustain": false,
+    "t": 117.75,
+    "heard": false
+  },
+  {
+    "line": 29,
+    "phrase": 0,
+    "syl": "把",
+    "onset": "b",
+    "sustain": false,
+    "t": 118.0735,
+    "heard": true
+  },
+  {
+    "line": 29,
+    "phrase": 0,
+    "syl": "故",
+    "onset": "g",
+    "sustain": false,
+    "t": 118.4218,
+    "heard": true
+  },
+  {
+    "line": 29,
+    "phrase": 0,
+    "syl": "事",
+    "onset": "sh",
+    "sustain": false,
+    "t": 118.6307,
+    "heard": true
+  },
+  {
+    "line": 29,
+    "phrase": 0,
+    "syl": "畫",
+    "onset": "h",
+    "sustain": false,
+    "t": 118.8397,
+    "heard": true
+  },
+  {
+    "line": 29,
+    "phrase": 0,
+    "syl": "成",
+    "onset": "ch",
+    "sustain": true,
+    "t": 119.13,
+    "heard": true
+  },
+  {
+    "line": 29,
+    "phrase": 0,
+    "syl": "一",
+    "onset": "y",
+    "sustain": false,
+    "t": 119.49,
+    "heard": false
+  },
+  {
+    "line": 29,
+    "phrase": 0,
+    "syl": "幅",
+    "onset": "f",
+    "sustain": false,
+    "t": 119.815,
+    "heard": true
+  },
+  {
+    "line": 29,
+    "phrase": 0,
+    "syl": "畫",
+    "onset": "h",
+    "sustain": false,
+    "t": 120.0239,
+    "heard": true
+  },
+  {
+    "line": 30,
+    "phrase": 0,
+    "syl": "有",
+    "onset": "y",
+    "sustain": false,
+    "t": 121.9164,
+    "heard": false
+  },
+  {
+    "line": 30,
+    "phrase": 0,
+    "syl": "時",
+    "onset": "sh",
+    "sustain": false,
+    "t": 122.2415,
+    "heard": true
+  },
+  {
+    "line": 30,
+    "phrase": 0,
+    "syl": "候",
+    "onset": "h",
+    "sustain": false,
+    "t": 122.54,
+    "heard": false
+  },
+  {
+    "line": 30,
+    "phrase": 0,
+    "syl": "想",
+    "onset": "x",
+    "sustain": true,
+    "t": 122.822,
+    "heard": true
+  },
+  {
+    "line": 30,
+    "phrase": 0,
+    "syl": "念",
+    "onset": "n",
+    "sustain": true,
+    "t": 123.3096,
+    "heard": true
+  },
+  {
+    "line": 30,
+    "phrase": 0,
+    "syl": "雪",
+    "onset": "x",
+    "sustain": false,
+    "t": 124.17,
+    "heard": false
+  },
+  {
+    "line": 30,
+    "phrase": 0,
+    "syl": "巖",
+    "onset": "y",
+    "sustain": true,
+    "t": 124.7028,
+    "heard": true
+  },
+  {
+    "line": 30,
+    "phrase": 0,
+    "syl": "的",
+    "onset": "d",
+    "sustain": false,
+    "t": 125.0511,
+    "heard": true
+  },
+  {
+    "line": 30,
+    "phrase": 0,
+    "syl": "星",
+    "onset": "x",
+    "sustain": true,
+    "t": 125.2717,
+    "heard": true
+  },
+  {
+    "line": 30,
+    "phrase": 0,
+    "syl": "空",
+    "onset": "k",
+    "sustain": true,
+    "t": 125.6432,
+    "heard": true
+  },
+  {
+    "line": 31,
+    "phrase": 0,
+    "syl": "有",
+    "onset": "y",
+    "sustain": false,
+    "t": 127.4543,
+    "heard": false
+  },
+  {
+    "line": 31,
+    "phrase": 0,
+    "syl": "時",
+    "onset": "sh",
+    "sustain": false,
+    "t": 127.8259,
+    "heard": true
+  },
+  {
+    "line": 31,
+    "phrase": 0,
+    "syl": "候",
+    "onset": "h",
+    "sustain": false,
+    "t": 128.13,
+    "heard": false
+  },
+  {
+    "line": 31,
+    "phrase": 0,
+    "syl": "也",
+    "onset": "y",
+    "sustain": false,
+    "t": 128.4876,
+    "heard": true
+  },
+  {
+    "line": 31,
+    "phrase": 0,
+    "syl": "會",
+    "onset": "h",
+    "sustain": false,
+    "t": 128.99,
+    "heard": false
+  },
+  {
+    "line": 31,
+    "phrase": 0,
+    "syl": "打",
+    "onset": "d",
+    "sustain": false,
+    "t": 129.6951,
+    "heard": true
+  },
+  {
+    "line": 31,
+    "phrase": 0,
+    "syl": "錯",
+    "onset": "c",
+    "sustain": false,
+    "t": 130.2523,
+    "heard": true
+  },
+  {
+    "line": 31,
+    "phrase": 0,
+    "syl": "一",
+    "onset": "y",
+    "sustain": false,
+    "t": 130.589,
+    "heard": true
+  },
+  {
+    "line": 31,
+    "phrase": 0,
+    "syl": "個",
+    "onset": "g",
+    "sustain": false,
+    "t": 130.84,
+    "heard": false
+  },
+  {
+    "line": 31,
+    "phrase": 0,
+    "syl": "字",
+    "onset": "z",
+    "sustain": false,
+    "t": 131.1347,
+    "heard": true
+  },
+  {
+    "line": 32,
+    "phrase": 0,
+    "syl": "可",
+    "onset": "k",
+    "sustain": false,
+    "t": 133.0736,
+    "heard": false
+  },
+  {
+    "line": 32,
+    "phrase": 0,
+    "syl": "是",
+    "onset": "sh",
+    "sustain": false,
+    "t": 133.3754,
+    "heard": true
+  },
+  {
+    "line": 32,
+    "phrase": 0,
+    "syl": "狀",
+    "onset": "zh",
+    "sustain": true,
+    "t": 133.7353,
+    "heard": true
+  },
+  {
+    "line": 32,
+    "phrase": 0,
+    "syl": "態",
+    "onset": "t",
+    "sustain": false,
+    "t": 134.1185,
+    "heard": true
+  },
+  {
+    "line": 32,
+    "phrase": 0,
+    "syl": "上",
+    "onset": "sh",
+    "sustain": true,
+    "t": 134.4319,
+    "heard": true
+  },
+  {
+    "line": 32,
+    "phrase": 0,
+    "syl": "的",
+    "onset": "d",
+    "sustain": false,
+    "t": 134.8267,
+    "heard": true
+  },
+  {
+    "line": 32,
+    "phrase": 0,
+    "syl": "小",
+    "onset": "x",
+    "sustain": false,
+    "t": 134.97,
+    "heard": false
+  },
+  {
+    "line": 32,
+    "phrase": 0,
+    "syl": "盆",
+    "onset": "p",
+    "sustain": true,
+    "t": 135.175,
+    "heard": true
+  },
+  {
+    "line": 32,
+    "phrase": 0,
+    "syl": "栽",
+    "onset": "z",
+    "sustain": false,
+    "t": 135.3956,
+    "heard": true
+  },
+  {
+    "line": 33,
+    "phrase": 0,
+    "syl": "每",
+    "onset": "m",
+    "sustain": false,
+    "t": 135.7206,
+    "heard": true
+  },
+  {
+    "line": 33,
+    "phrase": 0,
+    "syl": "天",
+    "onset": "t",
+    "sustain": true,
+    "t": 136.5682,
+    "heard": true
+  },
+  {
+    "line": 33,
+    "phrase": 0,
+    "syl": "都",
+    "onset": "d",
+    "sustain": false,
+    "t": 136.9281,
+    "heard": true
+  },
+  {
+    "line": 33,
+    "phrase": 0,
+    "syl": "在",
+    "onset": "z",
+    "sustain": false,
+    "t": 137.2415,
+    "heard": true
+  },
+  {
+    "line": 33,
+    "phrase": 0,
+    "syl": "長",
+    "onset": "zh",
+    "sustain": true,
+    "t": 137.9614,
+    "heard": true
+  },
+  {
+    "line": 33,
+    "phrase": 0,
+    "syl": "大",
+    "onset": "d",
+    "sustain": false,
+    "t": 138.1703,
+    "heard": true
+  },
+  {
+    "line": 34,
+    "phrase": 0,
+    "syl": "原",
+    "onset": "y",
+    "sustain": true,
+    "t": 138.59,
+    "heard": false
+  },
+  {
+    "line": 34,
+    "phrase": 0,
+    "syl": "來",
+    "onset": "l",
+    "sustain": false,
+    "t": 139.3662,
+    "heard": true
+  },
+  {
+    "line": 34,
+    "phrase": 0,
+    "syl": "新",
+    "onset": "x",
+    "sustain": true,
+    "t": 139.7029,
+    "heard": true
+  },
+  {
+    "line": 34,
+    "phrase": 0,
+    "syl": "的",
+    "onset": "d",
+    "sustain": false,
+    "t": 140.0628,
+    "heard": true
+  },
+  {
+    "line": 34,
+    "phrase": 0,
+    "syl": "生",
+    "onset": "sh",
+    "sustain": true,
+    "t": 140.3995,
+    "heard": true
+  },
+  {
+    "line": 34,
+    "phrase": 0,
+    "syl": "活",
+    "onset": "h",
+    "sustain": false,
+    "t": 140.6549,
+    "heard": true
+  },
+  {
+    "line": 34,
+    "phrase": 0,
+    "syl": "就",
+    "onset": "j",
+    "sustain": false,
+    "t": 140.95,
+    "heard": false
+  },
+  {
+    "line": 34,
+    "phrase": 0,
+    "syl": "是",
+    "onset": "sh",
+    "sustain": false,
+    "t": 141.3399,
+    "heard": true
+  },
+  {
+    "line": 34,
+    "phrase": 0,
+    "syl": "這",
+    "onset": "zh",
+    "sustain": false,
+    "t": 141.6882,
+    "heard": true
+  },
+  {
+    "line": 34,
+    "phrase": 0,
+    "syl": "樣",
+    "onset": "y",
+    "sustain": true,
+    "t": 142.0597,
+    "heard": true
+  },
+  {
+    "line": 34,
+    "phrase": 0,
+    "syl": "悄",
+    "onset": "q",
+    "sustain": false,
+    "t": 142.5009,
+    "heard": true
+  },
+  {
+    "line": 34,
+    "phrase": 0,
+    "syl": "悄",
+    "onset": "q",
+    "sustain": false,
+    "t": 143.11,
+    "heard": false
+  },
+  {
+    "line": 34,
+    "phrase": 0,
+    "syl": "發",
+    "onset": "f",
+    "sustain": false,
+    "t": 143.4645,
+    "heard": true
+  },
+  {
+    "line": 34,
+    "phrase": 0,
+    "syl": "芽",
+    "onset": "y",
+    "sustain": false,
+    "t": 143.9057,
+    "heard": true
+  },
+  {
+    "line": 35,
+    "phrase": 0,
+    "syl": "搬",
+    "onset": "b",
+    "sustain": true,
+    "t": 144.2424,
+    "heard": true
+  },
+  {
+    "line": 35,
+    "phrase": 0,
+    "syl": "家",
+    "onset": "j",
+    "sustain": false,
+    "t": 145.6239,
+    "heard": true
+  },
+  {
+    "line": 35,
+    "phrase": 0,
+    "syl": "搬",
+    "onset": "b",
+    "sustain": true,
+    "t": 145.9142,
+    "heard": true
+  },
+  {
+    "line": 35,
+    "phrase": 0,
+    "syl": "家",
+    "onset": "j",
+    "sustain": false,
+    "t": 146.3205,
+    "heard": true
+  },
+  {
+    "line": 35,
+    "phrase": 0,
+    "syl": "搬",
+    "onset": "b",
+    "sustain": true,
+    "t": 146.6456,
+    "heard": true
+  },
+  {
+    "line": 35,
+    "phrase": 0,
+    "syl": "到",
+    "onset": "d",
+    "sustain": false,
+    "t": 147.0171,
+    "heard": true
+  },
+  {
+    "line": 35,
+    "phrase": 0,
+    "syl": "有",
+    "onset": "y",
+    "sustain": false,
+    "t": 147.49,
+    "heard": false
+  },
+  {
+    "line": 35,
+    "phrase": 0,
+    "syl": "風",
+    "onset": "f",
+    "sustain": true,
+    "t": 147.7137,
+    "heard": true
+  },
+  {
+    "line": 35,
+    "phrase": 0,
+    "syl": "的",
+    "onset": "d",
+    "sustain": false,
+    "t": 148.0737,
+    "heard": true
+  },
+  {
+    "line": 35,
+    "phrase": 0,
+    "syl": "地",
+    "onset": "d",
+    "sustain": false,
+    "t": 148.57,
+    "heard": false
+  },
+  {
+    "line": 35,
+    "phrase": 0,
+    "syl": "方",
+    "onset": "f",
+    "sustain": true,
+    "t": 149.12,
+    "heard": false
+  },
+  {
+    "line": 36,
+    "phrase": 0,
+    "syl": "這",
+    "onset": "zh",
+    "sustain": false,
+    "t": 149.6758,
+    "heard": true
+  },
+  {
+    "line": 36,
+    "phrase": 0,
+    "syl": "箱",
+    "onset": "x",
+    "sustain": true,
+    "t": 150.326,
+    "heard": true
+  },
+  {
+    "line": 36,
+    "phrase": 0,
+    "syl": "裡",
+    "onset": "l",
+    "sustain": false,
+    "t": 150.5117,
+    "heard": true
+  },
+  {
+    "line": 36,
+    "phrase": 0,
+    "syl": "裝",
+    "onset": "zh",
+    "sustain": true,
+    "t": 150.8717,
+    "heard": true
+  },
+  {
+    "line": 36,
+    "phrase": 0,
+    "syl": "著",
+    "onset": "zh",
+    "sustain": false,
+    "t": 151.2083,
+    "heard": true
+  },
+  {
+    "line": 36,
+    "phrase": 0,
+    "syl": "陽",
+    "onset": "y",
+    "sustain": true,
+    "t": 151.5566,
+    "heard": true
+  },
+  {
+    "line": 36,
+    "phrase": 0,
+    "syl": "光",
+    "onset": "g",
+    "sustain": true,
+    "t": 151.8933,
+    "heard": true
+  },
+  {
+    "line": 36,
+    "phrase": 0,
+    "syl": "還",
+    "onset": "h",
+    "sustain": false,
+    "t": 152.1023,
+    "heard": true
+  },
+  {
+    "line": 36,
+    "phrase": 0,
+    "syl": "有",
+    "onset": "y",
+    "sustain": false,
+    "t": 152.5783,
+    "heard": true
+  },
+  {
+    "line": 36,
+    "phrase": 0,
+    "syl": "一",
+    "onset": "y",
+    "sustain": false,
+    "t": 152.9615,
+    "heard": true
+  },
+  {
+    "line": 36,
+    "phrase": 0,
+    "syl": "壺",
+    "onset": "h",
+    "sustain": false,
+    "t": 153.2865,
+    "heard": true
+  },
+  {
+    "line": 36,
+    "phrase": 0,
+    "syl": "熱",
+    "onset": "r",
+    "sustain": false,
+    "t": 153.658,
+    "heard": true
+  },
+  {
+    "line": 36,
+    "phrase": 0,
+    "syl": "茶",
+    "onset": "ch",
+    "sustain": false,
+    "t": 154.0063,
+    "heard": true
+  },
+  {
+    "line": 37,
+    "phrase": 0,
+    "syl": "如",
+    "onset": "r",
+    "sustain": false,
+    "t": 154.552,
+    "heard": true
+  },
+  {
+    "line": 37,
+    "phrase": 0,
+    "syl": "果",
+    "onset": "g",
+    "sustain": false,
+    "t": 155.05,
+    "heard": false
+  },
+  {
+    "line": 37,
+    "phrase": 0,
+    "syl": "你",
+    "onset": "n",
+    "sustain": false,
+    "t": 155.55,
+    "heard": false
+  },
+  {
+    "line": 37,
+    "phrase": 0,
+    "syl": "也",
+    "onset": "y",
+    "sustain": false,
+    "t": 156.0729,
+    "heard": true
+  },
+  {
+    "line": 37,
+    "phrase": 0,
+    "syl": "要",
+    "onset": "y",
+    "sustain": false,
+    "t": 156.8044,
+    "heard": true
+  },
+  {
+    "line": 37,
+    "phrase": 0,
+    "syl": "出",
+    "onset": "ch",
+    "sustain": false,
+    "t": 157.141,
+    "heard": true
+  },
+  {
+    "line": 37,
+    "phrase": 0,
+    "syl": "發",
+    "onset": "f",
+    "sustain": false,
+    "t": 157.501,
+    "heard": true
+  },
+  {
+    "line": 37,
+    "phrase": 0,
+    "syl": "帶",
+    "onset": "d",
+    "sustain": false,
+    "t": 157.8493,
+    "heard": true
+  },
+  {
+    "line": 37,
+    "phrase": 0,
+    "syl": "上",
+    "onset": "sh",
+    "sustain": true,
+    "t": 158.1743,
+    "heard": true
+  },
+  {
+    "line": 37,
+    "phrase": 0,
+    "syl": "你",
+    "onset": "n",
+    "sustain": false,
+    "t": 158.5459,
+    "heard": true
+  },
+  {
+    "line": 37,
+    "phrase": 0,
+    "syl": "的",
+    "onset": "d",
+    "sustain": false,
+    "t": 158.8941,
+    "heard": true
+  },
+  {
+    "line": 37,
+    "phrase": 0,
+    "syl": "小",
+    "onset": "x",
+    "sustain": false,
+    "t": 159.2192,
+    "heard": true
+  },
+  {
+    "line": 37,
+    "phrase": 0,
+    "syl": "行",
+    "onset": "x",
+    "sustain": true,
+    "t": 159.77,
+    "heard": false
+  },
+  {
+    "line": 37,
+    "phrase": 0,
+    "syl": "李",
+    "onset": "l",
+    "sustain": false,
+    "t": 160.2873,
+    "heard": true
+  },
+  {
+    "line": 38,
+    "phrase": 0,
+    "syl": "我",
+    "onset": "w",
+    "sustain": false,
+    "t": 160.93,
+    "heard": false
+  },
+  {
+    "line": 38,
+    "phrase": 0,
+    "syl": "在",
+    "onset": "z",
+    "sustain": false,
+    "t": 161.44,
+    "heard": false
+  },
+  {
+    "line": 38,
+    "phrase": 0,
+    "syl": "來",
+    "onset": "l",
+    "sustain": false,
+    "t": 161.9244,
+    "heard": true
+  },
+  {
+    "line": 39,
+    "phrase": 0,
+    "syl": "等",
+    "onset": "d",
+    "sustain": true,
+    "t": 162.4584,
+    "heard": true
+  },
+  {
+    "line": 39,
+    "phrase": 0,
+    "syl": "你",
+    "onset": "n",
+    "sustain": false,
+    "t": 163.0621,
+    "heard": false
+  },
+  {
+    "line": 39,
+    "phrase": 0,
+    "syl": "一",
+    "onset": "y",
+    "sustain": false,
+    "t": 163.422,
+    "heard": true
+  },
+  {
+    "line": 39,
+    "phrase": 0,
+    "syl": "起",
+    "onset": "q",
+    "sustain": false,
+    "t": 163.7703,
+    "heard": true
+  },
+  {
+    "line": 39,
+    "phrase": 0,
+    "syl": "回",
+    "onset": "h",
+    "sustain": false,
+    "t": 164.1302,
+    "heard": true
+  },
+  {
+    "line": 39,
+    "phrase": 0,
+    "syl": "家",
+    "onset": "j",
+    "sustain": false,
+    "t": 164.3857,
+    "heard": true
+  },
+  {
+    "line": 39,
+    "phrase": 0,
+    "syl": "吧",
+    "onset": "b",
+    "sustain": false,
+    "t": 164.6643,
+    "heard": true
+  },
+  {
+    "line": 40,
+    "phrase": 0,
+    "syl": "啦",
+    "onset": "l",
+    "sustain": false,
+    "t": 167.5784,
+    "heard": false
+  },
+  {
+    "line": 40,
+    "phrase": 0,
+    "syl": "啦",
+    "onset": "l",
+    "sustain": false,
+    "t": 168.066,
+    "heard": true
+  },
+  {
+    "line": 40,
+    "phrase": 0,
+    "syl": "啦",
+    "onset": "l",
+    "sustain": false,
+    "t": 168.6698,
+    "heard": true
+  },
+  {
+    "line": 40,
+    "phrase": 0,
+    "syl": "一",
+    "onset": "y",
+    "sustain": false,
+    "t": 169.018,
+    "heard": true
+  },
+  {
+    "line": 40,
+    "phrase": 0,
+    "syl": "起",
+    "onset": "q",
+    "sustain": false,
+    "t": 169.34,
+    "heard": false
+  },
+  {
+    "line": 40,
+    "phrase": 0,
+    "syl": "回",
+    "onset": "h",
+    "sustain": false,
+    "t": 169.6218,
+    "heard": true
+  },
+  {
+    "line": 40,
+    "phrase": 0,
+    "syl": "家",
+    "onset": "j",
+    "sustain": false,
+    "t": 170.0746,
+    "heard": true
+  },
+  {
+    "line": 40,
+    "phrase": 0,
+    "syl": "吧",
+    "onset": "b",
+    "sustain": false,
+    "t": 170.3532,
+    "heard": true
+  },
+  {
+    "line": 41,
+    "phrase": 0,
+    "syl": "啦",
+    "onset": "l",
+    "sustain": false,
+    "t": 173.8942,
+    "heard": false
+  },
+  {
+    "line": 41,
+    "phrase": 0,
+    "syl": "啦",
+    "onset": "l",
+    "sustain": false,
+    "t": 174.2309,
+    "heard": true
+  },
+  {
+    "line": 41,
+    "phrase": 0,
+    "syl": "啦",
+    "onset": "l",
+    "sustain": false,
+    "t": 174.4747,
+    "heard": false
+  },
+  {
+    "line": 41,
+    "phrase": 0,
+    "syl": "啦",
+    "onset": "l",
+    "sustain": false,
+    "t": 174.6605,
+    "heard": true
+  },
+  {
+    "line": 41,
+    "phrase": 0,
+    "syl": "啦",
+    "onset": "l",
+    "sustain": false,
+    "t": 175.07,
+    "heard": false
+  },
+  {
+    "line": 41,
+    "phrase": 0,
+    "syl": "啦",
+    "onset": "l",
+    "sustain": false,
+    "t": 175.65,
+    "heard": false
+  },
+  {
+    "line": 41,
+    "phrase": 0,
+    "syl": "啦",
+    "onset": "l",
+    "sustain": false,
+    "t": 176.21,
+    "heard": false
+  },
+  {
+    "line": 41,
+    "phrase": 0,
+    "syl": "啦",
+    "onset": "l",
+    "sustain": false,
+    "t": 176.87,
+    "heard": false
+  },
+  {
+    "line": 41,
+    "phrase": 0,
+    "syl": "啦",
+    "onset": "l",
+    "sustain": false,
+    "t": 177.53,
+    "heard": false
+  },
+  {
+    "line": 41,
+    "phrase": 0,
+    "syl": "啦",
+    "onset": "l",
+    "sustain": false,
+    "t": 177.87,
+    "heard": false
+  },
+  {
+    "line": 41,
+    "phrase": 0,
+    "syl": "啦",
+    "onset": "l",
+    "sustain": false,
+    "t": 177.97,
+    "heard": true
+  }
+]

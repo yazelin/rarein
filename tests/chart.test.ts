@@ -1,5 +1,5 @@
-import { expect, test } from 'vitest'
-import { moveLane, validateChart, type Chart, type Note, type Song } from '../src/core/chart'
+import { describe, expect, test } from 'vitest'
+import { inkGlyphs, lyricDisplay, moveLane, validateChart, type Chart, type Note, type Song } from '../src/core/chart'
 
 const song: Song = {
   id: 'a', title: '', artist: '', audio: '', bpm: 156, offset: 0, duration: 10,
@@ -85,4 +85,33 @@ test('換軌時旋轉滑動路線並保留中央', () => {
   expect(note.lane).toBe(1)
   expect(note.path).toEqual([1, 0, 8, 4])
   expect(check([note])).toEqual([])
+})
+
+describe('中文、法文歌的歌詞音符（作者 12-21 定「聲母對墨文子音」）', () => {
+  const zh = (notes: Note[]) => validateChart({ song: song.id, notes, level: 'normal', language: 'zh' }, song)
+  const say = (t: number, syl: string, onset: string, lane: number): Note => ({ t, lane, type: 'tap', kind: 'lyric', syl, onset })
+
+  test('同一個聲母落在同一個角就通過，音節文字不必是墨文', () => {
+    expect(zh([say(1, '格', 'g', 0), say(2, '莉', 'l', 7), say(3, '哥', 'g', 0)])).toEqual([])
+  })
+  test('同一個聲母落到不同角、缺聲母欄、落在中央、用 ha 都要擋', () => {
+    expect(zh([say(1, '格', 'g', 0), say(2, '哥', 'g', 1)]).join()).toMatch(/音符 1.*同一個角/)
+    expect(zh([{ ...say(1, '格', 'g', 0), onset: undefined }]).join()).toMatch(/開頭子音/)
+    expect(zh([say(1, '格', 'g', 8)]).join()).toMatch(/中央/)
+    expect(zh([{ t: 1, lane: 8, type: 'tap', kind: 'ha', syl: 'ha' }]).join()).toMatch(/只有墨文歌有 ha/)
+  })
+  test('譜面沒標語言時看歌曲的語言；都沒標就是墨文，照舊檢查墨文音節', () => {
+    const zhSong = { ...song, language: 'zh' as const }
+    expect(validateChart({ song: 'a', level: 'normal', notes: [say(1, '格', 'g', 0)] }, zhSong)).toEqual([])
+    expect(check([say(1, '格', 'g', 0)], 'normal').join()).toMatch(/無法辨識/)
+  })
+  test('顯示方式：墨文寫字形、中文法文校對過顯示歌詞文字、沒校對過不顯示', () => {
+    expect(lyricDisplay({})).toBe('glyph')
+    expect(lyricDisplay({ language: 'ink', lyricsVerified: false })).toBe('glyph')
+    expect(lyricDisplay({ language: 'zh' })).toBe('text')
+    expect(lyricDisplay({ language: 'fr', lyricsVerified: true })).toBe('text')
+    expect(lyricDisplay({ language: 'zh', lyricsVerified: false })).toBe('none')
+    expect(inkGlyphs({ language: 'fr' })).toBe(false)
+    expect(inkGlyphs({})).toBe(true)
+  })
 })

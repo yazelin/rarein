@@ -1,5 +1,5 @@
 import { readFileSync } from 'node:fs'
-import { expect, test } from 'vitest'
+import { describe, expect, test } from 'vitest'
 import { validateChart, type Chart, type Song } from '../src/core/chart'
 import { laneOf } from '../src/core/lexicon'
 
@@ -107,3 +107,98 @@ except ValueError as e:
   const index = JSON.parse(readFileSync('songs/index.json', 'utf8'))
   expect(index[0]).toMatchObject({ video: 'mv.mp4', videoPortrait: 'mvv.mp4' })
 }, 30000)
+
+test('只有直式影片（沒有橫式 video）也是合法的歌', () => {
+  const out = execFileSync('python3', ['-c', `
+import json, shutil, tempfile, pathlib, sys
+sys.path.insert(0, 'tools')
+import catalog
+d = pathlib.Path(tempfile.mkdtemp())/'heichao'
+shutil.copytree('songs/heichao', d, ignore=shutil.ignore_patterns('*.mp4'))
+(d/'mvv.mp4').write_bytes(b'x')
+s = json.loads((d/'song.json').read_text()); del s['video']
+(d/'song.json').write_text(json.dumps(s))
+entry = catalog.check(d, batch=True)
+print('video' in entry, entry['videoPortrait'])
+`]).toString().trim()
+  expect(out).toBe('False mvv.mp4')
+}, 30000)
+
+test('作者署名 credits：選填，作者必填、連結限 https、不收多餘欄位；逐行翻譯 translation 選填', () => {
+  execFileSync('python3', ['-c', `
+import json, jsonschema
+schema = json.load(open('songs/song.schema.json'))
+base = json.load(open('songs/heichao/song.json'))
+jsonschema.validate(base, schema)
+ok = dict(base, credits={'author': 'Yapi', 'authorRole': '詞曲', 'work': 'Mana 的搬家日', 'workUrl': 'https://larch.ink/play/market/x', 'videoUrl': 'https://youtu.be/x', 'translator': '憂律'})
+jsonschema.validate(ok, schema)
+lines = [dict(l, translation='譯文') for l in base['lines']]
+jsonschema.validate(dict(base, lines=lines, language='fr', lyricsVerified=True), schema)
+for bad in [{'work': 'x'}, {'author': ''}, {'author': 'a', 'workUrl': 'http://x'}, {'author': 'a', 'workUrl': 'javascript:alert(1)'}, {'author': 'a', 'other': 1}]:
+    try:
+        jsonschema.validate(dict(base, credits=bad), schema)
+    except jsonschema.ValidationError:
+        continue
+    raise ValueError(bad)
+for bad in [dict(base, language='en'), dict(base, lyricsVerified='yes')]:
+    try:
+        jsonschema.validate(bad, schema)
+    except jsonschema.ValidationError:
+        continue
+    raise ValueError('不該通過')
+`])
+})
+
+describe('四首新歌（Task S）', () => {
+  const index = JSON.parse(readFileSync('songs/index.json', 'utf8')) as Array<Song & { charts: Record<string, { level: number }> }>
+  const ids = ['glitch4kb', 'mana', 'novita', 'jinxi']
+  test('收進曲庫、標了語言與作者，只有 mana 的歌詞未校對', () => {
+    expect(index.map(s => s.id)).toEqual(['heichao', ...ids])
+    for (const id of ids) {
+      const song = index.find(s => s.id === id)!
+      expect(song.credits?.author).toBeTruthy()
+      expect(['zh', 'fr']).toContain(song.language)
+      expect(song.lyricsVerified).toBe(id !== 'mana')
+    }
+    expect(readFileSync('docs/歌詞待校對/mana.md', 'utf8')).toMatch(/待校對/)
+  })
+  test('每個歌詞音符的角照語言模組的子音表，譜面全部驗證通過', () => {
+    const out = execFileSync('python3', ['-c', `
+import json, sys
+sys.path.insert(0, 'tools')
+import lang
+bad = 0
+for sid in ${JSON.stringify(ids)}:
+    song = json.load(open(f'songs/{sid}/song.json'))
+    m = lang.get(song['language'])
+    for level in ('normal', 'hard'):
+        chart = json.load(open(f'songs/{sid}/{level}.json'))
+        assert chart['language'] == song['language']
+        for n in chart['notes']:
+            if n['kind'] == 'lyric':
+                bad += n['lane'] != m.lane(n['onset'])
+            assert n['kind'] != 'ha'
+print(bad)
+`]).toString().trim()
+    expect(out).toBe('0')
+    for (const id of ids) {
+      const song = JSON.parse(readFileSync(`songs/${id}/song.json`, 'utf8')) as Song
+      for (const level of ['normal', 'hard'] as const) {
+        const chart = JSON.parse(readFileSync(`songs/${id}/${level}.json`, 'utf8')) as Chart
+        expect(validateChart(chart, song)).toEqual([])
+      }
+    }
+  })
+  test('笑聲這類不出音符的行照樣在歌詞裡，但沒有音符', () => {
+    const song = JSON.parse(readFileSync('songs/jinxi/song.json', 'utf8')) as Song
+    const quiet = song.lines.map((l, i) => [l, i] as const).filter(([l]) => l.notes === false)
+    expect(quiet.length).toBeGreaterThan(0)
+    const notes = (JSON.parse(readFileSync('songs/jinxi/normal.json', 'utf8')) as Chart).notes
+    for (const [, i] of quiet) expect(notes.some(n => n.line === i)).toBe(false)
+  })
+  test('Novita 每行法文都帶中文翻譯', () => {
+    const song = JSON.parse(readFileSync('songs/novita/song.json', 'utf8')) as Song
+    const missing = song.lines.filter(l => !l.translation).map(l => l.text)
+    expect(missing).toEqual(['un nouveau destin'])
+  })
+})

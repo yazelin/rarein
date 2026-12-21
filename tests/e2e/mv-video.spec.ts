@@ -56,7 +56,8 @@ test.describe('MV 用遊戲自帶的影片檔', () => {
     const video = page.locator('.jacket video')
     await expect(video).toHaveCount(1)
     await expect(page.locator('iframe')).toHaveCount(0)
-    expect(await video.evaluate((v: HTMLVideoElement) => [v.muted, v.playsInline, v.autoplay, v.loop, v.preload])).toEqual([true, true, true, true, 'metadata'])
+    // 不用 loop（Task S）：回到起點由程式負責，片尾也回到 preview.from，不會從 0 開始。
+    expect(await video.evaluate((v: HTMLVideoElement) => [v.muted, v.playsInline, v.autoplay, v.loop, v.preload])).toEqual([true, true, true, false, 'metadata'])
     await expect(page.locator('.jacket')).toHaveClass(/mv-live/)
     // 試聽區段 2 到 4 秒：播放位置一律落在區間內（容許終點後一個畫面的誤差），並且會繞回來。
     const seen: number[] = []
@@ -83,6 +84,75 @@ test.describe('MV 用遊戲自帶的影片檔', () => {
     await expect(page.locator('.jacket video')).toHaveCount(1)
     await click(page, '練習與設定')
     await expect(page.locator('video')).toHaveCount(0)
+  })
+
+  test('預覽播到片尾回到試聽起點，不是從 0 開始', async ({ page }) => {
+    // 小檔 6 秒；試聽終點設在片尾之後，播到片尾時必須回到 2 秒。
+    await start(page, { video: true, edit: s => { s.preview = { from: 2, to: 30 } } })
+    const video = page.locator('.jacket video')
+    await expect(page.locator('.jacket')).toHaveClass(/mv-live/)
+    const seen: number[] = []
+    for (let i = 0; i < 60; i++) {
+      seen.push(await video.evaluate((v: HTMLVideoElement) => v.currentTime))
+      await page.waitForTimeout(100)
+    }
+    expect(Math.min(...seen)).toBeGreaterThanOrEqual(1.9)
+    expect(seen.some((t, i) => i && t < seen[i - 1] - 1)).toBe(true)
+    expect(await video.evaluate((v: HTMLVideoElement) => v.paused)).toBe(false)
+  })
+
+  test('分頁隱藏時預覽暫停，回來從試聽起點重播；autoplay 被拒時不空轉監看', async ({ page }) => {
+    await start(page, { video: true })
+    const video = page.locator('.jacket video')
+    await expect(page.locator('.jacket')).toHaveClass(/mv-live/)
+    const setHidden = (hidden: boolean) => page.evaluate(h => {
+      Object.defineProperty(document, 'hidden', { configurable: true, get: () => h })
+      document.dispatchEvent(new Event('visibilitychange'))
+    }, hidden)
+    await setHidden(true)
+    await expect.poll(() => video.evaluate((v: HTMLVideoElement) => v.paused)).toBe(true)
+    await expect(page.locator('.jacket')).not.toHaveClass(/mv-live/)
+    await page.waitForTimeout(1500)
+    expect(await video.evaluate((v: HTMLVideoElement) => v.currentTime)).toBeLessThan(4.3)
+    await setHidden(false)
+    await expect.poll(() => video.evaluate((v: HTMLVideoElement) => !v.paused)).toBe(true)
+    const t = await video.evaluate((v: HTMLVideoElement) => v.currentTime)
+    expect(t).toBeGreaterThanOrEqual(1.9)
+    expect(t).toBeLessThan(3)
+    // autoplay 被拒：play() 失敗時沒有 playing 事件，也就不啟動 rAF 監看。
+    const frames = await page.evaluate(async () => {
+      // 模擬瀏覽器擋自動播放：autoplay 屬性無效、play() 被拒。
+      Object.defineProperty(HTMLMediaElement.prototype, 'autoplay', { configurable: true, get: () => false, set: () => {} })
+      HTMLMediaElement.prototype.play = () => Promise.reject(new DOMException('blocked', 'NotAllowedError'))
+      let n = 0
+      const raf = window.requestAnimationFrame
+      // 背景墨環也用 rAF；只數預覽監看（函式名 watch）的那幾格。
+      window.requestAnimationFrame = cb => { if (cb.name === 'watch') n++; return raf(cb) }
+      location.hash = '#/practice'
+      await new Promise(r => setTimeout(r, 300))
+      location.hash = '#/'
+      await new Promise(r => setTimeout(r, 300))
+      const before = n
+      await new Promise(r => setTimeout(r, 600))
+      window.requestAnimationFrame = raf
+      return { video: !!document.querySelector('.jacket video'), paused: (document.querySelector('.jacket video') as HTMLVideoElement)?.paused, extra: n - before }
+    })
+    expect(frames.video).toBe(true)
+    expect(frames.paused).toBe(true)
+    expect(frames.extra).toBeLessThan(5)
+  })
+
+  test('只有直式影片的歌：預覽把直式裁成橫的，看 MV 在橫式螢幕也播直式（contain）', async ({ page }) => {
+    await start(page, { video: true, edit: s => { delete s.video } })
+    const preview = page.locator('.jacket video')
+    expect(await preview.getAttribute('src')).toMatch(/songs\/heichao\/mvv\.mp4/)
+    await expect(page.locator('.jacket-mv')).toHaveClass(/portrait-crop/)
+    await expect(preview).toHaveCSS('object-fit', 'cover')
+    await click(page, '看 MV')
+    const video = page.locator('.mv video')
+    expect(await video.getAttribute('src')).toMatch(/songs\/heichao\/mvv\.mp4$/)
+    await expect(video).toHaveCSS('object-fit', 'contain')
+    expect(await video.evaluate((v: HTMLVideoElement) => v.preload)).toBe('metadata')
   })
 
   test('預覽請求只打本機', async ({ page }) => {

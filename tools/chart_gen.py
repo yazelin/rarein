@@ -5,17 +5,23 @@ import subprocess
 from pathlib import Path
 
 from drums import detect, snap as quantize
+import lang
 
 
 
-def lyrics(rows):
+def lyrics(rows, language='ink'):
+    """歌詞音符：角照語言模組的子音表；墨文的 ha 按中央，下一個字畫成孤島。"""
+    module = lang.get(language)
     notes = []
     for row in rows:
         syl = row['syl']
-        ha = syl == 'ha'
-        note = dict(t=row['t'], lane=8 if ha else 'ktsrvmdl'.index(syl[0]),
-                    type='tap', kind='ha' if ha else 'lyric', syl=syl,
-                    line=row['line'], phrase=row['phrase'])
+        onset = row.get('onset', module.split(syl)[0][1] if language == 'ink' else '')
+        ha = language == 'ink' and syl == 'ha'
+        note = dict(t=row['t'], lane=module.lane(onset), type='tap', kind='ha' if ha else 'lyric',
+                    syl=syl, line=row['line'], phrase=row['phrase'])
+        if language != 'ink':
+            note['onset'] = onset
+        note['_sustain'] = row.get('sustain', not ha and syl.endswith('n'))
         if notes and notes[-1]['kind'] == 'ha':
             note['island'] = True
         notes.append(note)
@@ -43,7 +49,7 @@ def hard_chart(song, normal, drums, inst):
             slide(t, list(range(8)), 4)
 
     for i, note in enumerate(notes):
-        if not note['syl'].endswith('n'):
+        if not note.get('_sustain'):
             continue
         t = note['t']
         line_end = song['lines'][note['line']]['t1']
@@ -70,7 +76,7 @@ def hard_chart(song, normal, drums, inst):
     for t in inst:
         gap = next((a for a, b in gaps if b['t']-a['t'] >= 2*BEAT
                     and a['t']+QUARTER < t < b['t']-QUARTER), None)
-        if not gap or any(s['t'] <= t <= s['t']+s['len'] for s in slides):
+        if not gap or any(s['t'] - .05 <= t <= s['t']+s['len'] + .05 for s in slides):
             continue
         lane = 1 if right else 7
         if gap['type'] == 'hold' and lane == gap['lane']:
@@ -97,10 +103,14 @@ def generate(folder, backing):
     offset, drums, inst = detect(backing, song["bpm"])
     if song['offset'] != offset:
         raise ValueError(f'請確認歌曲拍速及第一拍時間（{offset} 秒），再重新對齊')
-    normal = lyrics(json.loads((folder/'syllables.json').read_text()))
+    language = song.get('language', 'ink')
+    normal = lyrics(json.loads((folder/'syllables.json').read_text()), language)
     hard = hard_chart(song, normal, drums, inst)
     for level, notes in [('normal', normal), ('hard', hard)]:
+        notes = [{k: v for k, v in n.items() if not k.startswith('_')} for n in notes]
         data = dict(song=song['id'], level=level, notes=notes)
+        if language != 'ink':
+            data['language'] = language
         (folder/f'{level}.json').write_text(json.dumps(data, indent=2)+'\n')
     root = Path(__file__).resolve().parents[1]
     subprocess.run([root/'node_modules/.bin/tsx', root/'tools/validate.ts', folder], check=True)

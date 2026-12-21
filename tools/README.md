@@ -21,3 +21,14 @@ tools/add_song.py new-song --audio new-song.wav --lyrics lyrics.json --meta meta
 python3 tools/catalog.py --update
 npm test -- tests/songs.test.ts
 ```
+
+## 中文、法文歌
+
+非墨文歌先用 whisper 辨識人聲分軌的逐字時間，再整理成 `words.json` 當作 `--lyrics`：
+
+```sh
+tools/asr_lyrics.py asr.json --out words.json --language zh --text 正式歌詞.txt
+tools/add_song.py new-song --audio new-song.wav --lyrics words.json --meta meta.yaml
+```
+
+`meta.yaml` 加 `language: zh`（或 `fr`）。音節照 `tools/lang/` 的語言模組切開，開頭子音照對照表落角（表見[專案說明](../README.md#中文法文歌)）。時間的來源依序是：辨識的逐字時間（整體位移到最貼近人聲起音）、靠到 ±70 毫秒內的人聲起音、在人聲靜音裡的音節挪到後面的起音。對不上起音的音節標為「待聽」。沒有正式歌詞時加 `--proof` 產生待校對歌詞稿，並在 `meta.yaml` 寫 `lyricsVerified: false`。

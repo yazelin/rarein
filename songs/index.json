@@ -68,6 +68,319 @@
         "author": "未標示"
       }
     },
+    "credits": {
+      "author": "林亞澤",
+      "work": "黑潮之刃",
+      "workUrl": "https://larch.ink/play/market/47b3ce35-19dd-4c62-a71a-386ba4e2f877",
+      "videoUrl": "https://youtu.be/K3iyoi9aNKs"
+    },
     "dir": "songs/heichao"
+  },
+  {
+    "title": "格莉奇 4KB",
+    "artist": "格莉奇（AI 合成）",
+    "work": "格莉奇",
+    "lyricist": "未標示",
+    "composer": "未標示",
+    "language": "zh",
+    "lyricsVerified": true,
+    "credits": {
+      "author": "林亞澤",
+      "work": "格莉奇",
+      "videoUrl": "https://youtu.be/bQKrFd35btA"
+    },
+    "bpm": 130,
+    "version": 1,
+    "cover": "cover.webp",
+    "video": "mv.mp4",
+    "youtube": "bQKrFd35btA",
+    "preview": {
+      "from": 44.1,
+      "to": 59.8
+    },
+    "sections": [
+      {
+        "from": 1.75,
+        "to": 27.5,
+        "kind": "verse"
+      },
+      {
+        "from": 28.37,
+        "to": 59.8,
+        "kind": "chorus"
+      },
+      {
+        "from": 73.59,
+        "to": 99.0,
+        "kind": "verse"
+      },
+      {
+        "from": 103.91,
+        "to": 134.6,
+        "kind": "chorus"
+      },
+      {
+        "from": 134.77,
+        "to": 155.5,
+        "kind": "bridge"
+      },
+      {
+        "from": 157.55,
+        "to": 189.5,
+        "kind": "chorus"
+      }
+    ],
+    "charts": {
+      "normal": {
+        "author": "未標示",
+        "file": "normal.json",
+        "level": 8
+      },
+      "hard": {
+        "author": "未標示",
+        "file": "hard.json",
+        "level": 12
+      }
+    },
+    "id": "glitch4kb",
+    "audio": "song.mp3",
+    "duration": 195.0,
+    "offset": 0.021962,
+    "dir": "songs/glitch4kb"
+  },
+  {
+    "title": "Mana 的搬家日（A 版）",
+    "artist": "Yapi",
+    "work": "Mana 的搬家日",
+    "lyricist": "未標示",
+    "composer": "未標示",
+    "language": "zh",
+    "lyricsVerified": false,
+    "credits": {
+      "author": "Yapi",
+      "work": "Mana 的搬家日",
+      "workUrl": "https://larch.ink/play/market/e0376988-1214-4496-aa16-94610dbb5701"
+    },
+    "bpm": 86,
+    "version": 1,
+    "cover": "cover.webp",
+    "preview": {
+      "from": 44.7,
+      "to": 54.3
+    },
+    "sections": [
+      {
+        "from": 30.0,
+        "to": 44.0,
+        "kind": "verse"
+      },
+      {
+        "from": 44.7,
+        "to": 54.3,
+        "kind": "chorus"
+      },
+      {
+        "from": 54.3,
+        "to": 65.0,
+        "kind": "verse"
+      },
+      {
+        "from": 67.2,
+        "to": 99.9,
+        "kind": "verse"
+      },
+      {
+        "from": 100.5,
+        "to": 110.8,
+        "kind": "chorus"
+      },
+      {
+        "from": 110.8,
+        "to": 120.6,
+        "kind": "verse"
+      },
+      {
+        "from": 121.6,
+        "to": 144.4,
+        "kind": "bridge"
+      },
+      {
+        "from": 144.4,
+        "to": 165.4,
+        "kind": "chorus"
+      }
+    ],
+    "charts": {
+      "normal": {
+        "author": "未標示",
+        "file": "normal.json",
+        "level": 6
+      },
+      "hard": {
+        "author": "未標示",
+        "file": "hard.json",
+        "level": 8
+      }
+    },
+    "id": "mana",
+    "audio": "song.mp3",
+    "duration": 184.992,
+    "offset": 0.514437,
+    "dir": "songs/mana"
+  },
+  {
+    "title": "Novita",
+    "artist": "憂律",
+    "work": "諾維塔人工島",
+    "lyricist": "未標示",
+    "composer": "未標示",
+    "language": "fr",
+    "credits": {
+      "author": "憂律",
+      "work": "諾維塔人工島",
+      "translator": "憂律",
+      "workUrl": "https://larch.ink/play/market/ffb293cb-8e33-4814-b2e2-1facdaacba4d"
+    },
+    "bpm": 154.7,
+    "version": 1,
+    "cover": "cover.webp",
+    "videoPortrait": "mvv.mp4",
+    "preview": {
+      "from": 68.9,
+      "to": 86.1
+    },
+    "sections": [
+      {
+        "from": 3.4,
+        "to": 28.6,
+        "kind": "other"
+      },
+      {
+        "from": 49.96,
+        "to": 63.52,
+        "kind": "verse"
+      },
+      {
+        "from": 68.92,
+        "to": 92.94,
+        "kind": "chorus"
+      },
+      {
+        "from": 97.8,
+        "to": 111.62,
+        "kind": "verse"
+      },
+      {
+        "from": 113.74,
+        "to": 125.74,
+        "kind": "bridge"
+      },
+      {
+        "from": 127.94,
+        "to": 151.66,
+        "kind": "chorus"
+      },
+      {
+        "from": 157.28,
+        "to": 170.34,
+        "kind": "other"
+      }
+    ],
+    "charts": {
+      "normal": {
+        "author": "未標示",
+        "file": "normal.json",
+        "level": 4
+      },
+      "hard": {
+        "author": "未標示",
+        "file": "hard.json",
+        "level": 9
+      }
+    },
+    "lyricsVerified": true,
+    "id": "novita",
+    "audio": "song.mp3",
+    "duration": 206.445714,
+    "offset": 0.20122,
+    "dir": "songs/novita"
+  },
+  {
+    "title": "禁戲斷魂",
+    "artist": "拾舊",
+    "work": "整宅",
+    "lyricist": "未標示",
+    "composer": "未標示",
+    "language": "zh",
+    "credits": {
+      "author": "拾舊",
+      "work": "整宅",
+      "workUrl": "https://larch.ink/play/market/46635738-dbb0-4626-9d2a-de2630ade82a",
+      "videoUrl": "https://www.youtube.com/watch?v=_KzRKM40Gss"
+    },
+    "bpm": 130.05,
+    "version": 1,
+    "cover": "cover.webp",
+    "video": "mv.mp4",
+    "youtube": "_KzRKM40Gss",
+    "preview": {
+      "from": 66.6,
+      "to": 80.7
+    },
+    "sections": [
+      {
+        "from": 9.1,
+        "to": 27.6,
+        "kind": "verse"
+      },
+      {
+        "from": 35.4,
+        "to": 64.5,
+        "kind": "verse"
+      },
+      {
+        "from": 66.6,
+        "to": 80.7,
+        "kind": "chorus"
+      },
+      {
+        "from": 101.7,
+        "to": 116.0,
+        "kind": "verse"
+      },
+      {
+        "from": 116.0,
+        "to": 130.5,
+        "kind": "chorus"
+      },
+      {
+        "from": 145.6,
+        "to": 175.3,
+        "kind": "chorus"
+      },
+      {
+        "from": 178.0,
+        "to": 183.3,
+        "kind": "other"
+      }
+    ],
+    "charts": {
+      "normal": {
+        "author": "未標示",
+        "file": "normal.json",
+        "level": 4
+      },
+      "hard": {
+        "author": "未標示",
+        "file": "hard.json",
+        "level": 8
+      }
+    },
+    "lyricsVerified": true,
+    "id": "jinxi",
+    "audio": "song.mp3",
+    "duration": 191.608163,
+    "offset": 0.0084,
+    "dir": "songs/jinxi"
   }
 ]
