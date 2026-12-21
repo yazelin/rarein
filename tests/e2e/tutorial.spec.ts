@@ -1,5 +1,11 @@
 import { devices, test, expect, type CDPSession, type Page } from 'playwright/test'
-import { start, at, click } from './fixtures/short'
+import { start, at, click, noVideo } from './fixtures/short'
+
+// e2e 一律不連外：沒經過 start() 的測試也要攔下 YouTube，並把影片檔欄位拿掉走 YouTube 後備路徑。
+test.beforeEach(async ({ page }) => {
+  await page.route(/youtube(-nocookie)?\.com/, route => route.fulfill({ contentType: 'text/html', body: '<!doctype html>' }))
+  await noVideo(page)
+})
 
 const KEYS = ['KeyW', 'KeyE', 'KeyD', 'KeyC', 'KeyX', 'KeyZ', 'KeyA', 'KeyQ', 'KeyS']
 type Event = { t: number; lane: number; on: boolean }

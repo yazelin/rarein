@@ -27,7 +27,7 @@ export async function practice(root: HTMLElement, canvas: HTMLCanvasElement, ctx
     <style>
       canvas.playing { width: calc(100% - 360px) !important; height: 100% !important }
       #practice { position: fixed; right: 0; width: 360px; height: 100%; overflow: auto;
-        box-sizing: border-box; padding: 8px 16px 84px; font: 16px/1.6 system-ui }
+        box-sizing: border-box; padding: calc(8px + var(--safe-top-right, 0px)) 16px 84px; font: 16px/1.6 system-ui }
       #practice button { padding: 6px 9px; margin: 2px; font: inherit }
       #practice h2 { margin: 8px 0; font-size: 20px }
       #practice label { display: block; margin: 8px 0 }
@@ -38,7 +38,7 @@ export async function practice(root: HTMLElement, canvas: HTMLCanvasElement, ctx
       #keys button { overflow-wrap: anywhere; padding: 5px 0 }
       @media (max-width: 740px) and (orientation: portrait) {
         canvas.playing { width: 100% !important; height: 46% !important }
-        #practice { width: 100%; bottom: 0; height: 54% }
+        #practice { width: 100%; bottom: 0; height: 54%; padding-top: 8px }
       }
       @media (max-width: 740px) and (orientation: landscape) {
         canvas.playing { width: 50% !important }

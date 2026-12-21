@@ -80,7 +80,7 @@ uv pip install numpy demucs pyyaml jsonschema
 
 準備錄音、封面與歌詞。歌詞檔 `lyrics.json` 請照 `songs/heichao/song.json` 的 `lines`、`sections` 兩個欄位填寫，時間用秒，每行的 `say` 用空格分隔音節。也可以直接提供已對齊的 `syllables.json`，這時需把上述兩欄寫進歌曲資料。
 
-將以下範例存成 `meta.yaml`，換成實際資料。封面路徑相對於這份檔案。若有 MV，可加上 `youtube` 欄位填寫影片代號：選歌頁會在封面位置靜音自動播放這支影片（沒有 `youtube` 才顯示封面圖）。MV 與音檔的起點不同時，加選填欄位 `mvOffset`（秒，預設 0），預覽會從試聽起點加上這個值開始播。
+將以下範例存成 `meta.yaml`，換成實際資料。封面路徑相對於這份檔案。若有 MV，優先附上影片檔：選填欄位 `video`（橫式 16:9 mp4）與 `videoPortrait`（直式 9:16 mp4，手機直式時使用），路徑相對於 `meta.yaml`，工具會原樣複製進歌曲資料夾、不重新編碼；選歌頁會在封面位置靜音循環播放試聽區段，「看 MV」頁直接播放。沒有影片檔時才用 `youtube` 欄位（影片代號）：選歌頁嵌入 YouTube 預覽；在 Larch 這類沙盒 iframe 裡 YouTube 無法播放，只顯示封面，MV 頁改成「在 YouTube 觀看」按鈕。MV 與音檔的起點不同時，加選填欄位 `mvOffset`（秒，預設 0），預覽會從試聽起點加上這個值開始播。
 
 ```yaml
 title: 新曲

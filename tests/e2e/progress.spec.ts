@@ -1,6 +1,12 @@
 import { test,expect } from 'playwright/test'
 import songs from '../../songs/index.json' with { type: 'json' }
-import { start,click,at } from './fixtures/short'
+import { start,click,at, noVideo } from './fixtures/short'
+
+// e2e 一律不連外：沒經過 start() 的測試也要攔下 YouTube，並把影片檔欄位拿掉走 YouTube 後備路徑。
+test.beforeEach(async ({ page }) => {
+  await page.route(/youtube(-nocookie)?\.com/, route => route.fulfill({ contentType: 'text/html', body: '<!doctype html>' }))
+  await noVideo(page)
+})
 
 for (const song of songs) test('開啟歌曲 '+song.id,async({page})=>{
   await page.goto('/')
@@ -51,7 +57,7 @@ for(const theme of ['dark','light'] as const){
   test('三十首 '+theme,async({page})=>{
     await page.emulateMedia({colorScheme:theme})
     const seen=new Set<string>()
-    await page.route('**/songs/index.json',r=>r.fulfill({json:Array.from({length:30},(_,i)=>({...songs[0],id:'x'+i,title:'試聽曲 '+i,dir:'songs/x'+i}))}))
+    await page.route('**/songs/index.json',r=>r.fulfill({json:Array.from({length:30},(_,i)=>({...songs[0],video:undefined,videoPortrait:undefined,id:'x'+i,title:'試聽曲 '+i,dir:'songs/x'+i}))}))
     await page.route('**/songs/x*/**',r=>{
       const url=r.request().url()
       if(url.endsWith('song.mp3')) seen.add(url)

@@ -75,7 +75,7 @@ start.onclick = async () => {
       if (page === 'tutorial') await tutorial(root, canvas, ctx, settings, signal, device)
       else if (page === 'profile') profile(root, songs)
       else if (page === 'practice') await practice(root, canvas, ctx, settings, storage(), signal, device)
-      else if (page === 'mv' && song?.youtube) mv(root, song, signal)
+      else if (page === 'mv' && song && (song.youtube || song.video)) mv(root, song, signal)
       else if (page === 'play' && song && (level === 'normal' || level === 'hard')) {
         root.innerHTML = '<p class="error">載入中</p>'
         try {

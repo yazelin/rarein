@@ -67,3 +67,43 @@ print(catalog.check(d, batch=True)['mvOffset'])
 `]).toString().trim()
   expect(out).toBe('3.5')
 }, 30000)
+
+test('歌曲資料接受橫式與直式 MV 影片檔，路徑不得跳出資料夾', () => {
+  execFileSync('python3', ['-c', `
+import json, jsonschema
+schema = json.load(open('songs/song.schema.json'))
+base = json.load(open('songs/heichao/song.json'))
+assert base['video'] == 'mv.mp4' and base['videoPortrait'] == 'mvv.mp4'
+jsonschema.validate(base, schema)
+for field, bad in [('video', '../mv.mp4'), ('video', 'mv.webm'), ('videoPortrait', 'a/b.mp4'), ('video', 7)]:
+    song = dict(base, **{field: bad})
+    try:
+        jsonschema.validate(song, schema)
+    except jsonschema.ValidationError:
+        pass
+    else:
+        raise ValueError(f'{field}={bad} 不該通過')
+`])
+})
+
+test('歌單索引帶出影片欄位，影片檔不存在時拒絕收錄', () => {
+  const out = execFileSync('python3', ['-c', `
+import json, shutil, tempfile, pathlib, sys
+sys.path.insert(0, 'tools')
+import catalog
+d = pathlib.Path(tempfile.mkdtemp())/'heichao'
+shutil.copytree('songs/heichao', d, ignore=shutil.ignore_patterns('*.mp4'))
+(d/'mv.mp4').write_bytes(b'x')
+(d/'mvv.mp4').write_bytes(b'x')
+entry = catalog.check(d, batch=True)
+print(entry['video'], entry['videoPortrait'])
+(d/'mvv.mp4').unlink()
+try:
+    catalog.check(d, batch=True)
+except ValueError as e:
+    print('拒絕', 'videoPortrait' in str(e))
+`]).toString().trim().split('\n')
+  expect(out).toEqual(['mv.mp4 mvv.mp4', '拒絕 True'])
+  const index = JSON.parse(readFileSync('songs/index.json', 'utf8'))
+  expect(index[0]).toMatchObject({ video: 'mv.mp4', videoPortrait: 'mvv.mp4' })
+}, 30000)

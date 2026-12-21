@@ -29,6 +29,9 @@ def check(folder, *, batch=False):
     for name in (song['audio'], song['cover'], 'thumb.webp', 'energy.json', 'syllables.json'):
         if not (folder/name).stat().st_size:
             raise ValueError(name)
+    for key in ('video', 'videoPortrait'):
+        if key in song and not (folder/song[key]).is_file():
+            raise ValueError(f'{folder} 找不到 {key} 指定的影片 {song[key]}')
     for level, info in song['charts'].items():
         chart = read(folder/info['file'])
         if chart['level'] != level or chart['song'] != song['id'] or not chart['notes']:

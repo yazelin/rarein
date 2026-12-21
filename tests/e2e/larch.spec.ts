@@ -24,13 +24,7 @@ test.describe('選歌頁 MV 預覽', () => {
     await expect(page.locator('.jacket .jacket-mv')).toHaveCSS('opacity', '0')
   })
   test('沒有 youtube 時只有圖', async ({ page }) => {
-    await page.route('**/songs/index.json', async route => {
-      const res = await route.fetch()
-      const list = await res.json()
-      for (const s of list) delete s.youtube
-      await route.fulfill({ json: list })
-    })
-    await start(page)
+    await start(page, { edit: s => { delete s.youtube } })
     await expect(page.locator('.jacket img')).toHaveCount(1)
     await expect(page.locator('iframe')).toHaveCount(0)
     await expect(page.getByRole('button', { name: '看 MV', exact: true })).toHaveCount(0)

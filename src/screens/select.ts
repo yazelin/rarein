@@ -3,7 +3,7 @@ import type { Backdrop } from '../render/backdrop'
 import { getBest, warn } from '../records'
 import { read, type ListedSong } from '../songs'
 import { createPreview } from '../ui/preview'
-import { mountMvPreview } from '../ui/mvPreview'
+import { hasMvPreview, mountMvPreview } from '../ui/mvPreview'
 import { coverInk } from '../ui/cover'
 import { sealHtml, stampHtml } from '../ui/seal'
 import { clock, percent, RANKS } from '../ui/stats'
@@ -74,7 +74,7 @@ function detail(song: ListedSong, signal: AbortSignal) {
       <div class="actions tools"></div>
     </div>`
   el.querySelector('img')!.onerror = () => el.classList.add('no-jacket')
-  if (song.youtube) mountMvPreview(el.querySelector('.jacket')!, song, signal)
+  if (hasMvPreview(song)) mountMvPreview(el.querySelector('.jacket')!, song, signal)
   void structure(song, el.querySelector('.structure')!, signal)
   const box = el.querySelector('.levels')!
   for (const { id, name, hint } of levels) {
@@ -109,7 +109,7 @@ function detail(song: ListedSong, signal: AbortSignal) {
       <div class="honor-text"><small>最高評級（${top.l.name}）</small><b>${percent(top.best!.accuracy)}％</b>
       <span>${clears.length ? clears.join('、') : '尚未全連'}　累計 ${plays} 次</span></div>`
   }
-  if (song.youtube) el.querySelector('.tools')!.append(button('看 MV', () => location.hash = '#/mv/' + song.id, 'quiet'))
+  if (song.video || song.youtube) el.querySelector('.tools')!.append(button('看 MV', () => location.hash = '#/mv/' + song.id, 'quiet'))
   return el
 }
 
@@ -233,6 +233,7 @@ export function select(root: HTMLElement, songs: ListedSong[], signal: AbortSign
     ask.querySelector('.actions')!.append(
       button('開始教學', () => { location.hash = '#/tutorial' }, 'seal'),
       button('先不要', () => ask.remove(), 'quiet'))
-    root.querySelector('header')!.after(ask)
+    // 在 Larch 裡標題列是隱藏的，工具列被搬到清單上方，提示要跟在工具列後面，才不會頂到畫面最上方的角落。
+    root.querySelector(document.body.classList.contains('embedded') ? '.head-tools' : 'header')!.after(ask)
   }
 }

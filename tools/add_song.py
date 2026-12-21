@@ -2,6 +2,7 @@
 """在暫存目錄完成製譜與檢查，通過後才加入曲庫。"""
 import argparse
 import re
+import shutil
 import subprocess
 import tempfile
 from pathlib import Path
@@ -33,6 +34,12 @@ def run(args, tmp):
     if not aligned:
         song['lines'] = data
     song.update(id=args.id, audio='song.mp3', cover='cover.webp')
+    # 選填的 MV 影片（橫式、直式）原樣複製進歌曲資料夾，不重新編碼；路徑相對於 meta.yaml。
+    for key in ('video', 'videoPortrait'):
+        if key in song:
+            source = args.meta.parent/song[key]
+            shutil.copyfile(source, folder/source.name)
+            song[key] = source.name
     audio = folder/song['audio']
     subprocess.run(['ffmpeg','-v','error','-i',args.audio,'-ac','2','-b:a','128k',audio],check=True)
     song['duration'] = float(subprocess.check_output(['ffprobe','-v','error','-show_entries',

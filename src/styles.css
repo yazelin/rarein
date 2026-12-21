@@ -93,6 +93,7 @@ article.song::before {
 .jacket.mv-live .jacket-mv { opacity: 1 }
 /* 放大裁切：把 YouTube 的標題列與右下浮水印推到框外。 */
 .jacket-mv iframe { position: absolute; left: -9%; top: -9%; width: 118%; height: 118%; border: 0; pointer-events: none; background: transparent }
+.jacket-mv video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none; background: transparent }
 .jacket-seal {
   z-index: 1; position: absolute; right: -10px; bottom: -12px; width: 34px; height: 34px; background: var(--red); color: var(--on-red);
   font: 900 21px/34px var(--serif); text-align: center; border-radius: 2px 4px 2px 5px; transform: rotate(-5deg); filter: url(#ink-rough);
@@ -408,6 +409,8 @@ body:has(.mv) { overflow: hidden }
   display: block; border: 0; background: #000;
   width: min(100vw, 100dvh * 16 / 9); height: min(100dvh, 100vw * 9 / 16);
 }
+.mv video { display: block; width: 100%; height: 100%; object-fit: contain; background: #000 }
+.mv-external { display: grid; place-items: center; width: 100%; height: 100% }
 .mv-hot { position: absolute; left: 0; right: 0; top: 0; height: 72px }
 .mv-bar {
   position: absolute; left: 0; right: 0; top: 0; display: flex; align-items: center; gap: 12px; color: #eeece8;
@@ -688,3 +691,13 @@ dialog.stamped .r-stamp { animation: none }
   #hit { margin: 2px 0; font-size: 14px }
   #summary { font-size: 13px; min-height: 2.8em; margin: 4px 0 }
 }
+
+/* Larch 播放器在畫面左上放「離開全螢幕」鈕、右上放「關閉」鈕（各約 40×40，距邊 14）。
+   在 Larch 裡（body.embedded）固定在頂端左右角的介面往內縮，讓開各 64×64 的區域；不在 Larch 時兩個變數都是 0。 */
+:root { --safe-top-left: 0px; --safe-top-right: 0px }
+.embedded { --safe-top-left: 64px; --safe-top-right: 64px }
+.embedded .head-tools { box-sizing: border-box; flex-wrap: wrap; justify-content: flex-start; margin: 0; padding: 8px var(--safe-top-right) 0 var(--safe-top-left) }
+.embedded #pause { top: calc(10px + env(safe-area-inset-top)); right: calc(var(--safe-top-right) + env(safe-area-inset-right)) }
+.embedded .hud-card { left: max(16px, var(--safe-top-left)) }
+.embedded .mv-bar { padding-left: max(12px, env(safe-area-inset-left), var(--safe-top-left)); padding-right: max(12px, env(safe-area-inset-right), var(--safe-top-right)) }
+.embedded .profile { padding-top: max(var(--safe-top-left), var(--safe-top-right)) }

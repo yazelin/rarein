@@ -1,5 +1,11 @@
 import { test, expect } from 'playwright/test'
-import { start, at, click, normal, hard } from './fixtures/short'
+import { start, at, click, normal, hard, noVideo } from './fixtures/short'
+
+// e2e 一律不連外：沒經過 start() 的測試也要攔下 YouTube，並把影片檔欄位拿掉走 YouTube 後備路徑。
+test.beforeEach(async ({ page }) => {
+  await page.route(/youtube(-nocookie)?\.com/, route => route.fulfill({ contentType: 'text/html', body: '<!doctype html>' }))
+  await noVideo(page)
+})
 
 for (const level of ['普通', '困難']) for (const delay of [0, 0.2]) {
   test(level + ' 延遲 ' + delay, async ({ page }) => {

@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs'
 import { expect, type Page } from 'playwright/test'
 import type { Note } from '../../../src/core/chart'
 
@@ -15,7 +16,7 @@ export const at = (page: Page, t: number) => page.evaluate(time => {
   Object.defineProperty(AudioContext.prototype, 'currentTime', { configurable: true, value: time })
 }, t)
 
-export async function start(page: Page, { cinema = false, ask = false, youtube = '<!doctype html>' } = {}) {
+export async function start(page: Page, { cinema = false, ask = false, youtube = '<!doctype html>', larch = false, video = false, edit }: { cinema?: boolean; ask?: boolean; youtube?: string; larch?: boolean; video?: boolean | 'real'; edit?: (song: Record<string, unknown>) => void } = {}) {
   await page.addInitScript(([cinema, ask]) => {
     // 「先玩教學？」提示只在專門測它的測試出現，免得擋住其他測試的按鈕。
     try { if (!ask && !localStorage.getItem('rarein.tutorial')) localStorage.setItem('rarein.tutorial', 'asked') } catch { /* 儲存空間被擋 */ }
@@ -34,15 +35,41 @@ export async function start(page: Page, { cinema = false, ask = false, youtube =
   }, [cinema, ask] as const)
   // 選歌頁封面位置是 YouTube 嵌入；e2e 一律不連外。
   await page.route(/youtube(-nocookie)?\.com/, route => route.fulfill({ contentType: 'text/html', body: youtube }))
+  await noVideo(page, video, edit)
   await page.route('**/heichao/song.mp3', route => route.fulfill({ body: '' }))
   for (const [level, notes] of Object.entries({ normal, hard })) {
     await page.route('**/heichao/' + level + '.json', route => route.fulfill({
       json: { song: 'heichao', level, notes },
     }))
   }
-  await page.goto('/?test-chart=short')
+  await page.goto('/?test-chart=short' + (larch ? '&larch=1' : ''))
   await at(page, 0)
   if (await page.evaluate(() => navigator.maxTouchPoints)) await page.locator('#start').tap()
   else await page.locator('#start').click()
   await expect(page.locator('article')).toBeVisible()
 }
+
+/**
+ * 〈黑潮之刃〉現在自帶影片檔；多數測試要的是 YouTube 後備路徑，所以把索引裡的影片欄位拿掉。
+ * video 為真時保留欄位，並把影片檔換成本機的小檔（不連外、不依賴瀏覽器的 H.264 解碼）。
+ * 小檔 6 秒，所以也把試聽區段改成 2 到 4 秒。video 為 'real' 時保留欄位與原檔（只用在截圖，原檔是 H.264，不是每種瀏覽器都能解）。
+ */
+export async function noVideo(page: Page, keep: boolean | 'real' = false, edit?: (song: Record<string, unknown>) => void) {
+  await page.route('**/songs/index.json', async route => {
+    const list = await (await route.fetch()).json()
+    for (const s of list) {
+      if (!keep) { delete s.video; delete s.videoPortrait } else if (keep === true) s.preview = { from: 2, to: 4 }
+      edit?.(s)
+    }
+    await route.fulfill({ json: list })
+  })
+  // 瀏覽器要跳到中途播放就得有範圍請求（Range），所以假影片要回 206。
+  if (keep === true) await page.route(/\/heichao\/mvv?\.mp4$/, route => {
+    const range = /bytes=(\d+)-(\d*)/.exec(route.request().headers().range ?? '')
+    const headers = { 'accept-ranges': 'bytes', 'content-type': 'video/webm' }
+    if (!range) return route.fulfill({ headers: { ...headers, 'content-length': String(tiny.length) }, body: tiny })
+    const from = +range[1], to = range[2] ? Math.min(+range[2], tiny.length - 1) : tiny.length - 1
+    return route.fulfill({ status: 206, headers: { ...headers, 'content-range': `bytes ${from}-${to}/${tiny.length}` }, body: tiny.subarray(from, to + 1) })
+  })
+}
+const tiny = readFileSync(new URL('./tiny.webm', import.meta.url))

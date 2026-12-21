@@ -1,18 +1,45 @@
-import type { Song } from '../core/chart'
+import { inLarch } from '../embed'
+import type { ListedSong } from '../songs'
 import { button } from './select'
 
 type FsElement = HTMLElement & { webkitRequestFullscreen?: () => Promise<void> | void }
 type FsDocument = Document & { webkitFullscreenElement?: Element | null; webkitExitFullscreen?: () => Promise<void> | void }
 
 /** MV：影片等比放到視窗允許的最大（不裁切），剩餘的邊用墨色補；操作鈕浮在角落，幾秒不動就淡出。 */
-export function mv(root: HTMLElement, song: Song, signal?: AbortSignal) {
+export function mv(root: HTMLElement, song: ListedSong, signal?: AbortSignal) {
   const wrap = document.createElement('div')
   wrap.className = 'mv'
-  const frame = document.createElement('iframe')
-  frame.title = song.title
-  frame.src = 'https://www.youtube-nocookie.com/embed/' + song.youtube
-  frame.allowFullscreen = true
-  frame.allow = 'fullscreen; autoplay; encrypted-media; picture-in-picture'
+  // 優先用遊戲自帶的影片（直式螢幕用直式那支）；沒有影片檔才用 YouTube，
+  // 在 Larch 的沙盒 iframe 裡 YouTube 不能播，改成外開按鈕。
+  const file = song.videoPortrait && matchMedia('(orientation: portrait)').matches ? song.videoPortrait : song.video
+  const larch = inLarch(window)
+  let media: HTMLElement
+  let video: HTMLVideoElement | undefined
+  if (file) {
+    video = document.createElement('video')
+    video.controls = true
+    video.playsInline = true
+    video.autoplay = true
+    video.preload = 'auto'
+    video.src = `./${song.dir}/${file}`
+    video.setAttribute('aria-label', song.title + ' MV')
+    media = video
+    wrap.classList.add('mv-file')
+  } else if (larch) {
+    const open = button('在 YouTube 觀看', () => { window.open('https://www.youtube.com/watch?v=' + song.youtube, '_blank', 'noopener') }, 'seal')
+    open.className += ' mv-open'
+    media = document.createElement('div')
+    media.className = 'mv-external'
+    media.append(open)
+    wrap.classList.add('mv-file')
+  } else {
+    const frame = document.createElement('iframe')
+    frame.title = song.title
+    frame.src = 'https://www.youtube-nocookie.com/embed/' + song.youtube
+    frame.allowFullscreen = true
+    frame.allow = 'fullscreen; autoplay; encrypted-media; picture-in-picture'
+    media = frame
+  }
   const hot = document.createElement('div')
   hot.className = 'mv-hot'
   const bar = document.createElement('div')
@@ -39,12 +66,14 @@ export function mv(root: HTMLElement, song: Song, signal?: AbortSignal) {
   }
   const sync = () => { fs.textContent = fsOn() ? '離開全螢幕' : '全螢幕'; wrap.classList.toggle('fullscreen', fsOn()) }
   bar.append(back, title)
-  if (canFs) bar.append(fs)
-  wrap.append(frame, hot, bar)
+  if (canFs && !file && !larch) bar.append(fs)
+  wrap.append(media, hot, bar)
   root.append(wrap)
+  void video?.play().catch(() => { /* 瀏覽器不讓自動播放時，玩家按播放鍵 */ })
 
   let timer = 0
   const show = () => {
+    if (file || larch) return // 影片與外開頁的返回鈕一直留著，玩家永遠找得到出口。
     wrap.classList.remove('idle')
     clearTimeout(timer)
     timer = window.setTimeout(() => wrap.classList.add('idle'), 3200)
@@ -60,5 +89,9 @@ export function mv(root: HTMLElement, song: Song, signal?: AbortSignal) {
   }, { signal })
   document.addEventListener('fullscreenchange', sync, { signal })
   document.addEventListener('webkitfullscreenchange', sync, { signal })
-  signal?.addEventListener('abort', () => { clearTimeout(timer); void leave() }, { once: true })
+  signal?.addEventListener('abort', () => {
+    clearTimeout(timer)
+    void leave()
+    if (video) { video.pause(); video.removeAttribute('src'); video.load(); video.remove() }
+  }, { once: true })
 }
