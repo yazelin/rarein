@@ -112,3 +112,22 @@ test('練習頁的打擊音效音量與演出開關存進設定', async ({ page 
   expect(saved.hitVolume).toBe(0.35)
   expect(saved.cinematic).toBe(true)
 })
+
+test('開場淡出時觸控可穿過演出層', async ({ page }) => {
+  await start(page, { cinema: true })
+  await click(page, '普通')
+  const intro = await page.waitForSelector('.intro')
+  await page.waitForSelector('#pause')
+  expect(await intro.evaluate(el => (el as HTMLElement).style.pointerEvents)).toBe('none')
+})
+
+test('開場按 Escape 進入暫停選單', async ({ page }) => {
+  await start(page, { cinema: true })
+  await click(page, '普通')
+  await page.waitForSelector('.intro')
+  await page.waitForTimeout(350)
+  await page.keyboard.press('Escape')
+  await expect(page.getByText('已暫停')).toBeVisible()
+  await click(page, '繼續')
+  await expect(page.locator('#pause')).toBeVisible()
+})

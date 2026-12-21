@@ -70,14 +70,13 @@ function entries(value: unknown, limit: number): HistoryEntry[] {
   return value.map((item, i) => {
     const error = Error(`第 ${i + 1} 筆紀錄的欄位或數值有誤`)
     if (!object(item)) throw error
-    const { songId, level, accuracy, rank, maxCombo, clear, plays, at } = item
+    const { songId, level, accuracy, maxCombo, clear, plays, at } = item
     if (
       typeof songId !== 'string' ||
       !/^[a-z0-9-]{1,64}$/.test(songId) ||
       (level !== 'normal' && level !== 'hard') ||
       typeof accuracy !== 'number' ||
       !(accuracy >= 0 && accuracy <= 1.01) ||
-      rank !== rankOf(accuracy).id ||
       (clear !== null && clear !== 'fullCombo' && clear !== 'allPerfect') ||
       !count(maxCombo) ||
       !count(plays) ||
@@ -136,7 +135,12 @@ export function createBook(storage?: Pick<Storage, 'getItem' | 'setItem'>) {
         data = parse(raw)
       } catch {
         warning = '紀錄格式讀不出，備份失敗，本次紀錄不會覆蓋'
-        storage.setItem(key + '.backup.' + Date.now(), raw)
+        const backup = key + '.backup.first'
+        if (storage.getItem(backup) !== null) {
+          warning = '紀錄格式讀不出，已保留先前備份，本次紀錄不會覆蓋'
+          return
+        }
+        storage.setItem(backup, raw)
         warning = '紀錄格式讀不出，已另存備份，本次紀錄不會覆蓋'
       }
     } catch {

@@ -136,7 +136,7 @@ it.each(['', '{', '{"version":3}'])('備份並保護本機原文 %s，重設才�
 })
 
 it('備份與重設寫入失敗時繼續保護原文', () => {
-  const b = createBook({ getItem: () => '{', setItem() { throw Error() } })
+  const b = createBook({ getItem: k => k === 'rarein.records' ? '{' : null, setItem() { throw Error() } })
   expect(b.warning).toContain('備份失敗')
   expect(() => b.reset()).toThrow(/無法重設/)
   expect(() => b.restore(JSON.stringify(valid))).toThrow(/重設/)
@@ -150,4 +150,30 @@ it('另一分頁更新後才結算也保留兩筆', () => {
   a.save('x', 'normal', 0, 0, null, 1)
   b.save('x', 'normal', 0, 0, null, 1)
   expect(createBook(storage).best('x', 'normal')?.plays).toBe(2)
+})
+
+import { RANKS } from '../src/ui/stats'
+
+it('門檻變動後重算最佳與歷史品第', () => {
+  const rank = RANKS.find(r => r.id === 'jia')!
+  const min = rank.min
+  try {
+    rank.min = 95
+    const b = createBook({ getItem: () => JSON.stringify(valid), setItem() {} })
+    expect(b.best('x', 'hard')).toEqual({ ...sample, rank: 'pass' })
+    expect(b.history()).toEqual([{ ...sample, rank: 'pass' }])
+  } finally {
+    rank.min = min
+  }
+})
+
+it('連開五次只寫一份備份', () => {
+  const map = new Map([['rarein.records', '{']])
+  let writes = 0
+  for (let i = 0; i < 5; i++) createBook({
+    getItem: k => map.get(k) ?? null,
+    setItem(k, v) { writes++; map.set(k, v) },
+  })
+  expect(writes).toBe(1)
+  expect(map.size).toBe(2)
 })

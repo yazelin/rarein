@@ -102,3 +102,20 @@ it('載入完成的環貼圖會被釘選，換新貼圖後釋放舊的', async (
   stage.destroy()
   expect(state.pins.size).toBe(0)
 })
+
+import { SplashQuality } from '../src/render/stage'
+
+it('穩定每秒三十格維持完整墨濺', () => {
+  const quality = new SplashQuality()
+  for (let i = 0; i < 150; i++) expect(quality.update(1000 / 30)).toBe(1)
+})
+
+it('卡頓先減粒子再暫停，順暢兩秒後恢復墨濺', () => {
+  const quality = new SplashQuality()
+  const frames = (count: number, dt: number) => Array.from({ length: count }, () => quality.update(dt)).pop()
+  expect(frames(60, 16)).toBe(1)
+  expect(frames(6, 50)).toBe(0.5)
+  expect(frames(6, 50)).toBe(0)
+  expect(frames(124, 16)).toBe(0)
+  expect(frames(1, 16)).toBe(1)
+})

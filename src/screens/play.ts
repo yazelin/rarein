@@ -60,8 +60,12 @@ export async function play(root: HTMLElement, canvas: HTMLCanvasElement, ctx: Au
     root.replaceChildren(dialog)
   }
   function paused() { menu('已暫停', true) }
+  let opening = settings.cinematic && !document.hidden
+  let pauseAfterIntro = false
   window.addEventListener('keydown', e => {
-    if (e.code === 'Escape' && !e.repeat) pause.click()
+    if (e.code !== 'Escape' || e.repeat) return
+    if (opening) pauseAfterIntro = true
+    else pause.click()
   }, { signal })
   let finished = false
   clock.onEnded = () => {
@@ -107,11 +111,12 @@ export async function play(root: HTMLElement, canvas: HTMLCanvasElement, ctx: Au
       line++
     }
   }, undefined, backdrop, sound)
-  if (settings.cinematic && !document.hidden) {
+  if (opening) {
     root.replaceChildren()
     await playIntro({ title: song.title, artist: song.artist, level, lv: song.levels?.[level], best: before }, signal)
     if (signal.aborted) return
   }
-  if (document.hidden) paused()
+  opening = false
+  if (document.hidden || pauseAfterIntro) paused()
   else resume()
 }

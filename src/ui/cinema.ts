@@ -39,10 +39,15 @@ function sleeper(skipped: () => boolean) {
 }
 
 /** 任意鍵或點擊略過；剛開始的 300 毫秒不算，免得歌尾還在連按的手把蓋章演出略掉。 */
-function skipper(signal: AbortSignal) {
+function skipper(signal: AbortSignal, intro = false) {
   let skipped = false
   const born = performance.now()
-  const stop = (e?: Event) => { if (e && e.type !== 'visibilitychange' && performance.now() - born < 300) return; skipped = true }
+  const stop = (e?: Event) => {
+    const pause = intro && e instanceof KeyboardEvent && e.code === 'Escape'
+    if (pause && e.repeat) return
+    if (e && !pause && performance.now() - born < 300) return
+    skipped = true
+  }
   window.addEventListener('keydown', stop, { capture: true, signal })
   window.addEventListener('pointerdown', stop, { capture: true, signal })
   // 切到別的分頁就不演了，回來時照一般流程暫停。
@@ -60,7 +65,7 @@ export async function playIntro(info: IntroInfo, signal: AbortSignal): Promise<v
   const local = new AbortController()
   const done = () => local.abort()
   signal.addEventListener('abort', done, { once: true })
-  const skipped = skipper(local.signal)
+  const skipped = skipper(local.signal, true)
   const wait = sleeper(() => skipped() || signal.aborted)
   const el = document.createElement('div')
   el.className = 'intro'
@@ -124,6 +129,7 @@ export async function playIntro(info: IntroInfo, signal: AbortSignal): Promise<v
     await wait(300)
   } finally {
     // 開始演奏的同時，演出層用 0.35 秒淡去，不擋住第一個音符。
+    el.style.pointerEvents = 'none'
     const out = el.animate?.([{ opacity: 1 }, { opacity: 0 }], { duration: skipped() ? 120 : 350, fill: 'forwards' })
     local.abort()
     signal.removeEventListener('abort', done)

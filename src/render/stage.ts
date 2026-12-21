@@ -24,8 +24,34 @@ const font = '"Noto Serif TC","Source Han Serif TC","Songti TC","STSong","PMingL
 const strokeFit = 0.7
 /** 單音節字形不可變，跨 Stage 共用，筆勢貼圖才會以物件身分命中快取。 */
 const syllableGlyphs = new Map<string, Glyph | undefined>()
-const slowMs = 24
-const slowFrames = 6
+/** 用 Pixi 動畫迴圈前二十格的中位數估算裝置格距。 */
+export class SplashQuality {
+  private samples: number[] = []
+  private baseline = 0
+  private slow = 0
+  private smoothMs = 0
+  scale = 1
+
+  update(dt: number) {
+    if (dt <= 0 || dt > 200) {
+      this.smoothMs = this.slow = 0
+    } else if (!this.baseline) {
+      this.samples.push(dt)
+      if (this.samples.length === 20) this.baseline = this.samples.sort((a, b) => a - b)[10]
+    } else if (dt > this.baseline * 1.5) {
+      this.smoothMs = 0
+      if (++this.slow >= 6) {
+        this.scale = Math.max(0, this.scale - 0.5)
+        this.slow = 0
+      }
+    } else {
+      this.slow = 0
+      this.smoothMs += dt
+      if (this.smoothMs >= 2000) this.scale = 1
+    }
+    return this.scale
+  }
+}
 
 /** 毛筆判定字（白色遮罩）：整頁共用，載入前或載入失敗時用 Text 當退路。 */
 const judgeTextures: Partial<Record<Grade, Texture>> = {}
@@ -52,10 +78,9 @@ export class Stage {
   private texts = new Map<number, { text: Text; key: string; sprite?: Sprite }>()
   private set!: InkSet
   private used = 0
-  private slow = 0
+  private splash = new SplashQuality()
   private lastFrame = 0
   private time = 0
-  private lowQuality = false
   private ringToken = 0
   private ringKey = ''
   private ringPinned?: Texture
@@ -324,13 +349,13 @@ export class Stage {
       const dir = lane === 8 ? -Math.PI / 2 : bearing(lane)
       const power = grade === 'perfect' ? 1 : grade === 'great' ? 0.72 : grade === 'good' ? 0.5 : 0
       const out = 1 - (1 - t) * (1 - t) * (1 - t)
-      if (grade !== 'miss' && !this.lowQuality) {
+      if (grade !== 'miss' && this.splash.scale > 0) {
         const red = grade === 'perfect'
         // 底層：一團暈開的墨
         this.put(pick(red ? this.set.splatRed : this.set.splatInk, seedOf({ t: start, lane } as Note)), p,
           radius * (0.16 + 0.26 * power) * (0.6 + 0.8 * out), { alpha: 0.55 * power * (1 - t) * (1 - t), rot: start * 5 })
         // 中層：粒子，完美最多、飛得最遠
-        const n = Math.round(3 + 7 * power)
+        const n = Math.round((3 + 7 * power) * this.splash.scale)
         for (let i = 0; i < n; i++) {
           const a = dir + (hash(lane * 7 + i + start * 13) - 0.5) * (lane === 8 ? 6.28 : 3.0)
           const reach = (0.05 + 0.13 * hash(i * 3.1 + lane)) * (0.6 + 0.6 * power)
@@ -432,12 +457,7 @@ export class Stage {
   render(notes: Note[], songTime: number, approach: number) {
     if (this.destroyed) return
     const now = performance.now()
-    const dt = now - this.lastFrame
-    // 掉幀時降級：關掉濺粒；降級後不再恢復。
-    if (this.lastFrame !== 0 && dt <= 200 && !this.lowQuality) {
-      this.slow = dt > slowMs ? this.slow + 1 : Math.max(0, this.slow - 1)
-      if (this.slow >= slowFrames) this.lowQuality = true
-    }
+    if (this.lastFrame) this.splash.update(now - this.lastFrame)
     this.lastFrame = now
     this.time = songTime
     this.used = 0
