@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <meta charset="utf-8" />
+  <title>墨律｜做譜調整台</title>
+  <style>
+    body {
+      background: #15191e;
+      color: #eee9df;
+      font: 16px system-ui;
+      margin: 24px;
+    }
+    header,
+    main {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    h1 {
+      font-size: 22px;
+    }
+    button {
+      font: inherit;
+      background: #364149;
+      color: white;
+      padding: 8px 18px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    #save {
+      background: #a33c31;
+    }
+    main {
+      align-items: start;
+    }
+    canvas {
+      width: calc(100% - 290px);
+      height: clamp(440px, 72vh, 900px);
+      touch-action: none;
+    }
+    aside {
+      width: 270px;
+      line-height: 1.8;
+    }
+    #errors {
+      max-height: 30vh;
+      overflow: auto;
+    }
+    #errors button {
+      color: #ffb7ad;
+      margin-bottom: 4px;
+    }
+    b {
+      margin-right: 10px;
+    }
+    output {
+      font-variant-numeric: tabular-nums;
+      color: #ffd88e;
+    }
+  </style>
+  <header>
+    <h1>墨律｜做譜調整台</h1>
+    <strong></strong><button id="play">播放</button><output></output> 縮放<input
+      type="range"
+      min="45"
+      max="680"
+      value="130"
+    /><button id="save">存檔</button><span id="status">載入中…</span>
+  </header>
+  <main>
+    <canvas></canvas>
+    <aside>
+      <b style="color: #8cd2c5">歌詞</b><b style="color: #d8b6ff">ha</b><b style="color: #ff9979">太鼓</b
+      ><b style="color: #f2ce81">伴奏</b>
+      <p id="selection"></p>
+      點空白處定位，拖曳捲動。<br />拖動音符對齊半拍，按住 Shift 對齊四分之一拍。<br />
+      上下鍵換軌，Delete 刪除。<br />N 在游標處新增伴奏音符。<br />空白鍵播放或暫停。<br />Ctrl＋S 存檔。
+      <h3>譜面檢查</h3>
+      <div id="errors"></div>
+    </aside>
+  </main>
+  <script type="module" src="./editor.ts"></script>
+</html>
