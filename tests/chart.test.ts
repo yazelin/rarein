@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest'
-import { validateChart, type Chart, type Note, type Song } from '../src/core/chart'
+import { moveLane, validateChart, type Chart, type Note, type Song } from '../src/core/chart'
 
 const song: Song = {
   id: 'a', title: '', artist: '', audio: '', bpm: 156, offset: 0, duration: 10,
@@ -73,4 +73,16 @@ test('滑動不可在長按期間經過同一方位', () => {
   const center = { ...hold, lane: 8 }
   expect(check([{ ...slide, t: 0.75 }, center]).join()).toMatch(/長按/)
   expect(check([{ ...slide, t: 0.5 }, center])).toEqual([])
+})
+
+test('滑動起點須與軌道一致', () => {
+  expect(check([{ ...slide, lane: 1 }]).join()).toMatch(/起點/)
+})
+
+test('換軌時旋轉滑動路線並保留中央', () => {
+  const note = { ...slide, path: [0, 7, 8, 3] }
+  moveLane(note, 1)
+  expect(note.lane).toBe(1)
+  expect(note.path).toEqual([1, 0, 8, 4])
+  expect(check([note])).toEqual([])
 })

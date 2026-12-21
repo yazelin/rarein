@@ -23,10 +23,10 @@ export function attachTouch(el: HTMLElement, geometry: () => Geometry, on: Handl
       const next = ended ? undefined : laneAt(touch.clientX, touch.clientY, cx, cy, centerRadius)
       if (old === next) continue
       fingers.delete(id)
-      if (old !== undefined && !Array.from(fingers.values()).includes(old)) on.up(old)
+      if (old !== undefined && !Array.from(fingers.values()).includes(old)) on.up(old, event.timeStamp)
       if (next !== undefined) {
         fingers.set(id, next)
-        on.down(next)
+        on.down(next, event.timeStamp)
       }
     }
   }

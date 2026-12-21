@@ -142,9 +142,14 @@ export async function practice(root: HTMLElement, canvas: HTMLCanvasElement, ctx
   }
   refresh()
 
-  if (navigator.maxTouchPoints || matchMedia('(pointer: coarse)').matches) return
   const bindings = get('bindings')
-  bindings.hidden = false
+  if (matchMedia('(pointer: coarse)').matches && !matchMedia('(any-pointer: fine)').matches) {
+    const toggle = button('顯示換鍵', () => {
+      bindings.hidden = false
+      toggle.remove()
+    })
+    bindings.before(toggle)
+  } else bindings.hidden = false
   let pending: number | undefined
   function showKeys() {
     get('prompt').textContent = pending === undefined ? '點選位置後按新鍵' :

@@ -154,3 +154,5 @@ body #spread i { background: var(--red) }
 
 canvas.playing + #app { pointer-events: none }
 canvas.playing + #app > * { pointer-events: auto }
+
+body:has(canvas.playing) :is(.yz-cluster, .yz-bubble) { display: none !important }

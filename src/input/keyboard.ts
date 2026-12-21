@@ -1,6 +1,6 @@
 import type { KeyMap } from './keymap'
 
-export type Handlers = { down(lane: number): void; up(lane: number): void }
+export type Handlers = { down(lane: number, timeStamp?: number): void; up(lane: number, timeStamp?: number): void }
 
 export function attachKeyboard(target: EventTarget, getMap: () => KeyMap, on: Handlers) {
   const pressed = new Map<string, number>()
@@ -17,12 +17,12 @@ export function attachKeyboard(target: EventTarget, getMap: () => KeyMap, on: Ha
     if (event.type === 'keydown') {
       if (lane < 0 || repeat || pressed.has(code)) return
       pressed.set(code, lane)
-      on.down(lane)
+      on.down(lane, event.timeStamp)
     } else {
       const original = pressed.get(code)
       if (original === undefined) return
       pressed.delete(code)
-      on.up(original)
+      on.up(original, event.timeStamp)
     }
   }
   const view = typeof window === 'undefined' ? target : window

@@ -2,6 +2,8 @@ export class SongClock {
   onEnded?: () => void
   private source?: AudioBufferSourceNode
   private offset = 0
+  private latency = 0
+  private completedLoops = 0
   private startedAt = 0
   private timer?: ReturnType<typeof setTimeout>
 
@@ -16,6 +18,8 @@ export class SongClock {
     source.buffer = this.buffer
     source.connect(this.ctx.destination)
     source.onended = () => this.checkTail(source)
+    if (from !== undefined) this.completedLoops = 0
+    this.latency = this.ctx.outputLatency ?? 0
     this.startedAt = this.ctx.currentTime
     this.source = source
     source.start(0, this.offset)
@@ -23,9 +27,10 @@ export class SongClock {
 
   pause(): void {
     if (!this.source) return
-    const position = this.time
+    const position = this.updatePosition()
     if (!this.source) return
-    this.offset = position
+    if (this.loop) this.completedLoops += Math.floor(position / this.buffer.duration)
+    this.offset = this.loop ? position % this.buffer.duration : position
     this.stopSource()
   }
 
@@ -35,15 +40,24 @@ export class SongClock {
   }
 
   get time(): number {
-    return this.updatePosition()
+    return this.sample().time
+  }
+
+  // 圈數和圈內時間取自同一次讀值，避免跨圈時把上一圈末尾當作新圈的時間。
+  sample() {
+    const position = this.updatePosition()
+    const duration = this.buffer.duration
+    return {
+      time: this.loop ? position % duration : position,
+      loopIndex: this.loop ? this.completedLoops + Math.floor(position / duration) : 0,
+    }
   }
 
   private updatePosition(): number {
     if (!this.source) return this.offset
-    const elapsed = this.ctx.currentTime - this.startedAt - (this.ctx.outputLatency ?? 0)
+    const elapsed = this.ctx.currentTime - this.startedAt - this.latency
     const position = this.offset + Math.max(0, elapsed)
-    if (this.loop) return position % this.buffer.duration
-    if (position < this.buffer.duration) return position
+    if (this.loop || position < this.buffer.duration) return position
     this.offset = this.buffer.duration
     this.clearSource()
     this.onEnded?.()

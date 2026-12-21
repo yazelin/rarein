@@ -1,4 +1,4 @@
-import { validateChart, type Chart, type Note, type Song } from '../src/core/chart'
+import { moveLane, validateChart, type Chart, type Note, type Song } from '../src/core/chart'
 
 const get = (selector: string) => document.querySelector<HTMLElement>(selector)!
 const status = get('#status')
@@ -207,7 +207,8 @@ async function start() {
         const grid = Math.round((originalTime + dx / scale - song.offset) / step)
         cursor = note.t = Math.max(0, Number((song.offset + grid * step).toFixed(6)))
       }
-      lane = note.lane = track(move.offsetY)
+      moveLane(note, track(move.offsetY))
+      lane = note.lane
       change()
     }
   }
@@ -259,7 +260,8 @@ async function start() {
       e.preventDefault()
       lane = Math.max(0, Math.min(8, lane + (e.code === 'ArrowUp' ? -1 : 1)))
       if (!selected) return draw()
-      selected.lane = lane
+      moveLane(selected, lane)
+      lane = selected.lane
     } else return
     change()
   }

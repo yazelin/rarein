@@ -1,7 +1,7 @@
 import { expect, it, vi } from 'vitest'
 import { autoPauseOnHidden, SongClock } from '../src/audio/clock'
 
-function setup(outputLatency?: number) {
+function setup(outputLatency?: number, loop = false) {
   const sources: ReturnType<typeof source>[] = []
   function source() {
     return { connect: vi.fn(), start: vi.fn(), stop: vi.fn(), onended: null as (() => void) | null }
@@ -16,7 +16,7 @@ function setup(outputLatency?: number) {
       return node
     },
   }
-  const clock = new SongClock(ctx as unknown as AudioContext, { duration: 20 } as AudioBuffer)
+  const clock = new SongClock(ctx as unknown as AudioContext, { duration: 20 } as AudioBuffer, loop)
   clock.onEnded = vi.fn()
   return { clock, ctx, sources }
 }
@@ -104,4 +104,18 @@ it('seeks to an explicit zero while playing', () => {
   expect(sources[0].stop).toHaveBeenCalledOnce()
   expect(sources[1].start).toHaveBeenCalledWith(0, 0)
   expect(clock.time).toBe(0)
+})
+
+it('同次播放固定延遲，暫停續播保留圈數', () => {
+  const { clock, ctx } = setup(0, true)
+  clock.play()
+  ctx.currentTime += 21
+  expect(clock.time).toBe(1)
+  ctx.outputLatency = 0.1
+  expect(clock.time).toBe(1)
+  expect(clock.sample().loopIndex).toBe(1)
+  clock.pause()
+  clock.play()
+  ctx.currentTime += 20.1
+  expect(clock.sample().loopIndex).toBe(2)
 })

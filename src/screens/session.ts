@@ -47,14 +47,18 @@ export function session(app: Application, canvas: HTMLCanvasElement, clock: Song
     stage.flash(note.lane, grade)
     stage.writeStroke(note, grade === 'miss')
   }
-  let lastTime = 0
-  function songTime() {
-    const time = clock.time
-    if (practice && time < lastTime) judge = new Judge(chart.notes)
-    lastTime = time
-    return time
+  let loopIndex = 0
+  function songTime(timeStamp?: number) {
+    const { time, loopIndex: currentLoop } = clock.sample()
+    if (practice && currentLoop !== loopIndex) {
+      judge = new Judge(chart.notes)
+      loopIndex = currentLoop
+    }
+    // 舊版瀏覽器可能使用 Unix 時間，這時沿用目前的歌曲時間。
+    const delay = timeStamp === undefined ? 0 : Math.max(0, performance.now() - timeStamp)
+    return time - delay / 1000
   }
-  function judgeTime() { return songTime() - settings.offset[device].judge / 1000 }
+  function judgeTime(time = songTime()) { return time - settings.offset[device].judge / 1000 }
   const held = new Set<number>()
   function finishPause() {
     const time = judgeTime()
@@ -67,22 +71,24 @@ export function session(app: Application, canvas: HTMLCanvasElement, clock: Song
     finishPause()
   }
   function handlers(source: typeof device) {
-    function input(action: 'press' | 'release', lane: number) {
+    function input(action: 'press' | 'release', lane: number, stamp?: number) {
       const playing = clock.playing
       if (!playing && !practice) return
       device = source
+      const raw = playing ? songTime(stamp) : undefined
       if (practice && action === 'press') {
         stage.flash(lane, 'perfect')
-        practice.down(lane, source, playing ? clock.time : undefined)
+        practice.down(lane, source, raw)
       }
       if (playing) {
         if (action === 'press') held.add(lane)
         else held.delete(lane)
-        const time = judgeTime()
+        const time = judgeTime(raw)
         feedback(judge[action](lane, time))
       }
     }
-    return { down: (lane: number) => input('press', lane), up: (lane: number) => input('release', lane) }
+    return { down: (lane: number, stamp?: number) => input('press', lane, stamp),
+      up: (lane: number, stamp?: number) => input('release', lane, stamp) }
   }
   const detach = [
     attachKeyboard(window, () => settings.keys, handlers('keyboard')),
@@ -94,10 +100,11 @@ export function session(app: Application, canvas: HTMLCanvasElement, clock: Song
       if (practice) stage.render([], performance.now() / 1000, 0.9)
       return
     }
-    const now = judgeTime()
+    const raw = songTime()
+    const now = judgeTime(raw)
     judge.tick(now).forEach(feedback)
-    const time = clock.time - settings.offset[device].visual / 1000
-    stage.render(chart.notes, time, 0.9)
+    const time = raw - settings.offset[device].visual / 1000
+    stage.render(chart.notes.filter(note => !judge.hasHit(note)), time, 0.9)
     onFrame?.(stage, time)
   }
   if (practice) {
@@ -108,10 +115,10 @@ export function session(app: Application, canvas: HTMLCanvasElement, clock: Song
       const { cx, cy, centerRadius } = geometry()
       lane = laneAt(e.clientX, e.clientY, cx, cy, centerRadius)
       canvas.setPointerCapture(e.pointerId)
-      mouse.down(lane)
+      mouse.down(lane, e.timeStamp)
     }, { signal })
-    canvas.addEventListener('lostpointercapture', () => {
-      if (lane !== undefined) mouse.up(lane)
+    canvas.addEventListener('lostpointercapture', e => {
+      if (lane !== undefined) mouse.up(lane, e.timeStamp)
       lane = undefined
     }, { signal })
   }

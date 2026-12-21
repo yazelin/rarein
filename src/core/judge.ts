@@ -16,6 +16,8 @@ function grade(delta: number): Grade {
 }
 
 export class Judge {
+  private hits = new Set<Note>()
+  hasHit(note: Note) { return this.hits.has(note) }
   private pending: Set<Note>
   private active = new Set<Active>()
   private held = new Map<number, number>()
@@ -30,6 +32,7 @@ export class Judge {
   }
 
   private finish(event: JudgeEvent) {
+    if (event.grade !== 'miss') this.hits.add(event.note)
     this.grades[event.grade]++
     this.combo = event.grade === 'miss' ? 0 : this.combo + 1
     this.maxCombo = Math.max(this.maxCombo, this.combo)

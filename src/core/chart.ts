@@ -69,6 +69,8 @@ export function validateChart({ level, notes }: Chart, song: Song): string[] {
     if (type === 'slide') {
       if (!path || path.length < 2 || !path.every(validLane)) {
         report(i, '滑動路線須有至少兩個有效方位')
+      } else if (lane !== path[0]) {
+        report(i, '滑動起點須與軌道一致')
       } else if (path.some((b, j) => j > 0 && !adjacent(path[j - 1], b))) {
         report(i, '滑動須經過相鄰的角或中央')
       }
@@ -122,4 +124,14 @@ export function validateChart({ level, notes }: Chart, song: Song): string[] {
     }
   }
   return errors
+}
+
+// 中央不隨旋轉移動，滑動起點也不能靠旋轉進出中央。
+export function moveLane(note: Note, lane: number) {
+  if (note.type === 'slide') {
+    if (!note.path || lane === 8 || note.lane === 8) return
+    const shift = lane - note.lane
+    note.path = note.path.map(p => p === 8 ? p : (p + shift + 8) % 8)
+  }
+  note.lane = lane
 }

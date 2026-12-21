@@ -17,6 +17,12 @@ export const at = (page: Page, t: number) => page.evaluate(time => {
 
 export async function start(page: Page) {
   await page.addInitScript(() => {
+    // at() 會凍結歌曲時間，輸入也模擬零排隊時間，避免把實際排隊時間扣在靜止的時鐘上。
+    for (const type of ['keydown', 'keyup', 'touchstart', 'touchmove', 'touchend', 'touchcancel']) {
+      window.addEventListener(type, event => {
+        Object.defineProperty(event, 'timeStamp', { get: () => performance.now() })
+      }, true)
+    }
     Object.defineProperty(AudioContext.prototype, 'outputLatency', { value: 0 })
     AudioContext.prototype.decodeAudioData = async function () {
       return this.createBuffer(1, this.sampleRate * 5, this.sampleRate)
