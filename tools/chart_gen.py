@@ -1,0 +1,102 @@
+"""由已對齊的歌詞及伴奏分軌建立兩種難度。"""
+import argparse
+import json
+import subprocess
+from pathlib import Path
+
+from drums import BEAT, HALF, detect, snap
+
+QUARTER = BEAT / 4
+
+
+def lyrics(rows):
+    notes = []
+    for row in rows:
+        syl = row['syl']
+        ha = syl == 'ha'
+        note = dict(t=row['t'], lane=8 if ha else 'ktsrvmdl'.index(syl[0]),
+                    type='tap', kind='ha' if ha else 'lyric', syl=syl,
+                    line=row['line'], phrase=row['phrase'])
+        if notes and notes[-1]['kind'] == 'ha':
+            note['island'] = True
+        notes.append(note)
+    return notes
+
+
+def hard_chart(song, normal, drums, inst):
+    notes = [n.copy() for n in normal]
+    gaps = list(zip(notes, notes[1:]))
+    slides = []
+
+    def slide(t, path, beats):
+        slides.append(dict(t=t, lane=path[0], type='slide', kind='inst',
+                           path=path, len=round(beats*BEAT, 5)))
+
+    for section in song['sections']:
+        if section['kind'] == 'chorus':
+            t = snap(section['to'] - BEAT, song['offset'])
+            if any(abs(t-n['t']) < .01 for n in normal):
+                t = snap(t+HALF, song['offset'])
+            slide(t, list(range(8)), 4)
+
+    for a, b in gaps:
+        length = b['t'] - a['t']
+        if a['syl'].endswith('n') and length - QUARTER >= .25:
+            a.update(type='hold', len=round(length-QUARTER, 5))
+        if length >= 4*BEAT:
+            start = snap(a['t']+HALF, song['offset'])
+            for t in (start, *(snap(s['t']+s['len']+HALF, song['offset']) for s in slides)):
+                if a['t'] < t and t+2*BEAT < b['t'] and all(
+                    t+2*BEAT < s['t'] or t > s['t']+s['len'] for s in slides
+                ):
+                    first = (a['lane']+2) % 8
+                    slide(t, [(first+j) % 8 for j in range(3)], 2)
+                    break
+
+    notes.extend(slides)
+    right = True
+    for t in inst:
+        gap = next((a for a, b in gaps if b['t']-a['t'] >= 2*BEAT
+                    and a['t']+QUARTER < t < b['t']-QUARTER), None)
+        if not gap or any(s['t'] <= t <= s['t']+s['len'] for s in slides):
+            continue
+        lane = 1 if right else 7
+        if gap['type'] == 'hold' and lane == gap['lane']:
+            lane = 2 if right else 6
+        notes.append(dict(t=t, lane=lane, type='tap', kind='inst'))
+        right = not right
+
+    for i, t in enumerate(drums):
+        if not 0 <= t <= song['duration']:
+            continue
+        nearest = min(notes, key=lambda n: abs(n['t']-t))
+        drum = dict(t=t, lane=8, type='tap', kind='drum')
+        if abs(nearest['t']-t) <= QUARTER:
+            if nearest['lane'] == 8 or 'group' in nearest:
+                continue
+            drum['t'] = nearest['t']
+            drum['group'] = nearest['group'] = f'd{i}'
+        notes.append(drum)
+    return sorted(notes, key=lambda n: n['t'])
+
+
+def generate(folder, backing):
+    song = json.loads((folder/'song.json').read_text())
+    offset, drums, inst = detect(backing)
+    if song['offset'] != offset or song['bpm'] != 156:
+        raise ValueError(f'請確認歌曲拍速及第一拍時間（{offset} 秒），再重新對齊')
+    normal = lyrics(json.loads((folder/'syllables.json').read_text()))
+    hard = hard_chart(song, normal, drums, inst)
+    for level, notes in [('normal', normal), ('hard', hard)]:
+        data = dict(song=song['id'], level=level, notes=notes)
+        (folder/f'{level}.json').write_text(json.dumps(data, indent=2)+'\n')
+    subprocess.run(['npx', 'tsx', 'tools/validate.ts', folder], check=True)
+
+
+if __name__ == '__main__':
+    parser = argparse.ArgumentParser()
+    parser.add_argument('folder', type=Path)
+    parser.add_argument('--backing', type=Path,
+                        default=Path('.stems/htdemucs/finale_A_suno_rec1/no_vocals.wav'))
+    args = parser.parse_args()
+    generate(args.folder, args.backing)

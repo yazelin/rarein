@@ -1,0 +1,25 @@
+import { readFileSync } from 'node:fs'
+import { expect, test } from 'vitest'
+import { validateChart, type Chart, type Song } from '../src/core/chart'
+import { laneOf } from '../src/core/lexicon'
+
+function read<T>(name: string): T {
+  return JSON.parse(readFileSync(`songs/heichao/${name}.json`, 'utf8'))
+}
+
+test('黑潮之刃兩份譜都保留完整歌詞與方位', () => {
+  const song = read<Song>('song')
+  const normal = read<Chart>('normal')
+  const hard = read<Chart>('hard')
+  const words = song.lines.flatMap(l => l.say.split(/[, ]+/))
+  for (const chart of [normal, hard]) {
+    expect(validateChart(chart, song)).toEqual([])
+    const lyrics = chart.notes.filter(n => n.kind === 'lyric' || n.kind === 'ha')
+    expect(lyrics.map(n => n.syl)).toEqual(words)
+    expect(lyrics.map(n => n.lane)).toEqual(words.map(laneOf))
+    expect(lyrics.map(n => !!n.island)).toEqual(words.map((_, i) => words[i - 1] === 'ha'))
+  }
+  expect(normal.notes).toHaveLength(words.length)
+  expect(normal.notes.length).toBeGreaterThanOrEqual(155)
+  expect(hard.notes.length).toBeGreaterThan(normal.notes.length * 1.5)
+})

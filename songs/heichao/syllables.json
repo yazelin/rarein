@@ -1,0 +1,1087 @@
+[
+  {
+    "line": 0,
+    "phrase": 0,
+    "syl": "kin",
+    "t": 9.0442,
+    "heard": true
+  },
+  {
+    "line": 0,
+    "phrase": 1,
+    "syl": "kin",
+    "t": 9.7988,
+    "heard": true
+  },
+  {
+    "line": 0,
+    "phrase": 2,
+    "syl": "ki",
+    "t": 11.2569,
+    "heard": false
+  },
+  {
+    "line": 1,
+    "phrase": 0,
+    "syl": "ten",
+    "t": 24.9615,
+    "heard": true
+  },
+  {
+    "line": 1,
+    "phrase": 0,
+    "syl": "ti",
+    "t": 25.7625,
+    "heard": true
+  },
+  {
+    "line": 1,
+    "phrase": 0,
+    "syl": "to",
+    "t": 25.9947,
+    "heard": true
+  },
+  {
+    "line": 1,
+    "phrase": 1,
+    "syl": "kin",
+    "t": 26.4824,
+    "heard": true
+  },
+  {
+    "line": 1,
+    "phrase": 1,
+    "syl": "ri",
+    "t": 27.0629,
+    "heard": true
+  },
+  {
+    "line": 1,
+    "phrase": 1,
+    "syl": "ta",
+    "t": 27.2834,
+    "heard": true
+  },
+  {
+    "line": 2,
+    "phrase": 0,
+    "syl": "san",
+    "t": 28.0265,
+    "heard": true
+  },
+  {
+    "line": 2,
+    "phrase": 0,
+    "syl": "ma",
+    "t": 28.7927,
+    "heard": true
+  },
+  {
+    "line": 2,
+    "phrase": 0,
+    "syl": "tu",
+    "t": 29.2455,
+    "heard": true
+  },
+  {
+    "line": 2,
+    "phrase": 1,
+    "syl": "sa",
+    "t": 29.5474,
+    "heard": true
+  },
+  {
+    "line": 2,
+    "phrase": 1,
+    "syl": "ma",
+    "t": 30.3137,
+    "heard": true
+  },
+  {
+    "line": 2,
+    "phrase": 1,
+    "syl": "tain",
+    "t": 31.0451,
+    "heard": true
+  },
+  {
+    "line": 3,
+    "phrase": 0,
+    "syl": "ko",
+    "t": 31.8113,
+    "heard": true
+  },
+  {
+    "line": 3,
+    "phrase": 0,
+    "syl": "ten",
+    "t": 32.1945,
+    "heard": true
+  },
+  {
+    "line": 3,
+    "phrase": 1,
+    "syl": "ve",
+    "t": 32.5776,
+    "heard": true
+  },
+  {
+    "line": 3,
+    "phrase": 1,
+    "syl": "so",
+    "t": 33.7038,
+    "heard": true
+  },
+  {
+    "line": 4,
+    "phrase": 0,
+    "syl": "ka",
+    "t": 34.888,
+    "heard": true
+  },
+  {
+    "line": 4,
+    "phrase": 0,
+    "syl": "kan",
+    "t": 35.1666,
+    "heard": true
+  },
+  {
+    "line": 4,
+    "phrase": 1,
+    "syl": "ri",
+    "t": 35.6078,
+    "heard": true
+  },
+  {
+    "line": 4,
+    "phrase": 1,
+    "syl": "ton",
+    "t": 36.0646,
+    "heard": false
+  },
+  {
+    "line": 5,
+    "phrase": 0,
+    "syl": "ha",
+    "t": 36.6527,
+    "heard": true
+  },
+  {
+    "line": 5,
+    "phrase": 0,
+    "syl": "tin",
+    "t": 38.1852,
+    "heard": true
+  },
+  {
+    "line": 6,
+    "phrase": 0,
+    "syl": "ha",
+    "t": 38.6612,
+    "heard": true
+  },
+  {
+    "line": 6,
+    "phrase": 0,
+    "syl": "lei",
+    "t": 39.7874,
+    "heard": true
+  },
+  {
+    "line": 7,
+    "phrase": 0,
+    "syl": "ri",
+    "t": 40.1589,
+    "heard": true
+  },
+  {
+    "line": 7,
+    "phrase": 0,
+    "syl": "vo",
+    "t": 40.8722,
+    "heard": false
+  },
+  {
+    "line": 7,
+    "phrase": 0,
+    "syl": "so",
+    "t": 41.6914,
+    "heard": true
+  },
+  {
+    "line": 8,
+    "phrase": 0,
+    "syl": "tei",
+    "t": 42.806,
+    "heard": true
+  },
+  {
+    "line": 8,
+    "phrase": 0,
+    "syl": "le",
+    "t": 43.2007,
+    "heard": true
+  },
+  {
+    "line": 8,
+    "phrase": 0,
+    "syl": "la",
+    "t": 43.7569,
+    "heard": false
+  },
+  {
+    "line": 8,
+    "phrase": 1,
+    "syl": "tei",
+    "t": 44.3269,
+    "heard": true
+  },
+  {
+    "line": 8,
+    "phrase": 1,
+    "syl": "ha",
+    "t": 44.7332,
+    "heard": true
+  },
+  {
+    "line": 8,
+    "phrase": 1,
+    "syl": "le",
+    "t": 45.2905,
+    "heard": true
+  },
+  {
+    "line": 9,
+    "phrase": 0,
+    "syl": "so",
+    "t": 45.8478,
+    "heard": true
+  },
+  {
+    "line": 9,
+    "phrase": 0,
+    "syl": "la",
+    "t": 46.2309,
+    "heard": true
+  },
+  {
+    "line": 9,
+    "phrase": 1,
+    "syl": "ko",
+    "t": 47.3687,
+    "heard": true
+  },
+  {
+    "line": 9,
+    "phrase": 1,
+    "syl": "tei",
+    "t": 47.7402,
+    "heard": true
+  },
+  {
+    "line": 10,
+    "phrase": 0,
+    "syl": "ri",
+    "t": 48.8664,
+    "heard": true
+  },
+  {
+    "line": 10,
+    "phrase": 0,
+    "syl": "du",
+    "t": 49.2611,
+    "heard": true
+  },
+  {
+    "line": 10,
+    "phrase": 0,
+    "syl": "ten",
+    "t": 49.6443,
+    "heard": true
+  },
+  {
+    "line": 10,
+    "phrase": 1,
+    "syl": "ri",
+    "t": 50.0158,
+    "heard": true
+  },
+  {
+    "line": 10,
+    "phrase": 1,
+    "syl": "du",
+    "t": 50.7588,
+    "heard": true
+  },
+  {
+    "line": 10,
+    "phrase": 1,
+    "syl": "kun",
+    "t": 51.0723,
+    "heard": true
+  },
+  {
+    "line": 11,
+    "phrase": 0,
+    "syl": "ha",
+    "t": 51.5251,
+    "heard": true
+  },
+  {
+    "line": 11,
+    "phrase": 0,
+    "syl": "kei",
+    "t": 51.9082,
+    "heard": true
+  },
+  {
+    "line": 11,
+    "phrase": 1,
+    "syl": "sai",
+    "t": 52.2797,
+    "heard": true
+  },
+  {
+    "line": 11,
+    "phrase": 1,
+    "syl": "kei",
+    "t": 52.8602,
+    "heard": true
+  },
+  {
+    "line": 11,
+    "phrase": 1,
+    "syl": "rei",
+    "t": 54.7643,
+    "heard": true
+  },
+  {
+    "line": 12,
+    "phrase": 0,
+    "syl": "kun",
+    "t": 67.3843,
+    "heard": true
+  },
+  {
+    "line": 12,
+    "phrase": 0,
+    "syl": "so",
+    "t": 67.9996,
+    "heard": true
+  },
+  {
+    "line": 12,
+    "phrase": 1,
+    "syl": "ko",
+    "t": 68.5337,
+    "heard": true
+  },
+  {
+    "line": 12,
+    "phrase": 1,
+    "syl": "min",
+    "t": 68.9284,
+    "heard": true
+  },
+  {
+    "line": 13,
+    "phrase": 0,
+    "syl": "la",
+    "t": 70.2752,
+    "heard": true
+  },
+  {
+    "line": 13,
+    "phrase": 0,
+    "syl": "la",
+    "t": 70.8789,
+    "heard": true
+  },
+  {
+    "line": 13,
+    "phrase": 1,
+    "syl": "sai",
+    "t": 71.5639,
+    "heard": true
+  },
+  {
+    "line": 13,
+    "phrase": 1,
+    "syl": "vei",
+    "t": 71.9354,
+    "heard": true
+  },
+  {
+    "line": 14,
+    "phrase": 0,
+    "syl": "san",
+    "t": 73.4563,
+    "heard": true
+  },
+  {
+    "line": 14,
+    "phrase": 0,
+    "syl": "mi",
+    "t": 73.9904,
+    "heard": true
+  },
+  {
+    "line": 14,
+    "phrase": 1,
+    "syl": "sai",
+    "t": 74.211,
+    "heard": true
+  },
+  {
+    "line": 14,
+    "phrase": 1,
+    "syl": "ha",
+    "t": 74.954,
+    "heard": true
+  },
+  {
+    "line": 14,
+    "phrase": 1,
+    "syl": "tin",
+    "t": 75.7203,
+    "heard": true
+  },
+  {
+    "line": 15,
+    "phrase": 0,
+    "syl": "sa",
+    "t": 76.0802,
+    "heard": true
+  },
+  {
+    "line": 15,
+    "phrase": 0,
+    "syl": "kon",
+    "t": 76.4749,
+    "heard": true
+  },
+  {
+    "line": 15,
+    "phrase": 0,
+    "syl": "ken",
+    "t": 77.5779,
+    "heard": true
+  },
+  {
+    "line": 15,
+    "phrase": 1,
+    "syl": "kon",
+    "t": 78.7389,
+    "heard": true
+  },
+  {
+    "line": 15,
+    "phrase": 1,
+    "syl": "ron",
+    "t": 79.0291,
+    "heard": true
+  },
+  {
+    "line": 16,
+    "phrase": 0,
+    "syl": "ha",
+    "t": 79.5051,
+    "heard": true
+  },
+  {
+    "line": 16,
+    "phrase": 0,
+    "syl": "tin",
+    "t": 80.5384,
+    "heard": true
+  },
+  {
+    "line": 17,
+    "phrase": 0,
+    "syl": "ha",
+    "t": 82.0361,
+    "heard": true
+  },
+  {
+    "line": 17,
+    "phrase": 0,
+    "syl": "lei",
+    "t": 82.5121,
+    "heard": true
+  },
+  {
+    "line": 18,
+    "phrase": 0,
+    "syl": "ri",
+    "t": 82.9876,
+    "heard": false
+  },
+  {
+    "line": 18,
+    "phrase": 0,
+    "syl": "vo",
+    "t": 83.9982,
+    "heard": true
+  },
+  {
+    "line": 18,
+    "phrase": 0,
+    "syl": "so",
+    "t": 84.5261,
+    "heard": false
+  },
+  {
+    "line": 19,
+    "phrase": 0,
+    "syl": "tei",
+    "t": 85.1244,
+    "heard": true
+  },
+  {
+    "line": 19,
+    "phrase": 0,
+    "syl": "le",
+    "t": 86.2737,
+    "heard": true
+  },
+  {
+    "line": 19,
+    "phrase": 0,
+    "syl": "la",
+    "t": 86.6453,
+    "heard": true
+  },
+  {
+    "line": 19,
+    "phrase": 1,
+    "syl": "tei",
+    "t": 87.04,
+    "heard": true
+  },
+  {
+    "line": 19,
+    "phrase": 1,
+    "syl": "ha",
+    "t": 87.4115,
+    "heard": true
+  },
+  {
+    "line": 19,
+    "phrase": 1,
+    "syl": "le",
+    "t": 88.1546,
+    "heard": true
+  },
+  {
+    "line": 20,
+    "phrase": 0,
+    "syl": "san",
+    "t": 88.5377,
+    "heard": true
+  },
+  {
+    "line": 20,
+    "phrase": 0,
+    "syl": "main",
+    "t": 90.0354,
+    "heard": true
+  },
+  {
+    "line": 20,
+    "phrase": 1,
+    "syl": "tan",
+    "t": 91.0571,
+    "heard": true
+  },
+  {
+    "line": 21,
+    "phrase": 0,
+    "syl": "ri",
+    "t": 91.5447,
+    "heard": true
+  },
+  {
+    "line": 21,
+    "phrase": 0,
+    "syl": "du",
+    "t": 91.9394,
+    "heard": true
+  },
+  {
+    "line": 21,
+    "phrase": 0,
+    "syl": "ten",
+    "t": 92.2993,
+    "heard": true
+  },
+  {
+    "line": 21,
+    "phrase": 1,
+    "syl": "ri",
+    "t": 93.0656,
+    "heard": true
+  },
+  {
+    "line": 21,
+    "phrase": 1,
+    "syl": "du",
+    "t": 93.3442,
+    "heard": true
+  },
+  {
+    "line": 21,
+    "phrase": 1,
+    "syl": "kun",
+    "t": 93.797,
+    "heard": true
+  },
+  {
+    "line": 22,
+    "phrase": 0,
+    "syl": "ha",
+    "t": 94.1917,
+    "heard": true
+  },
+  {
+    "line": 22,
+    "phrase": 0,
+    "syl": "kei",
+    "t": 94.5517,
+    "heard": true
+  },
+  {
+    "line": 22,
+    "phrase": 1,
+    "syl": "sai",
+    "t": 95.1322,
+    "heard": true
+  },
+  {
+    "line": 22,
+    "phrase": 1,
+    "syl": "vei",
+    "t": 95.6799,
+    "heard": false
+  },
+  {
+    "line": 22,
+    "phrase": 1,
+    "syl": "san",
+    "t": 96.2569,
+    "heard": false
+  },
+  {
+    "line": 23,
+    "phrase": 0,
+    "syl": "ri",
+    "t": 121.5449,
+    "heard": true
+  },
+  {
+    "line": 23,
+    "phrase": 0,
+    "syl": "lei",
+    "t": 122.6594,
+    "heard": true
+  },
+  {
+    "line": 23,
+    "phrase": 1,
+    "syl": "ri",
+    "t": 123.0658,
+    "heard": true
+  },
+  {
+    "line": 23,
+    "phrase": 1,
+    "syl": "din",
+    "t": 124.2151,
+    "heard": true
+  },
+  {
+    "line": 24,
+    "phrase": 0,
+    "syl": "ra",
+    "t": 124.5634,
+    "heard": true
+  },
+  {
+    "line": 24,
+    "phrase": 0,
+    "syl": "kain",
+    "t": 125.3065,
+    "heard": true
+  },
+  {
+    "line": 24,
+    "phrase": 1,
+    "syl": "kain",
+    "t": 126.1308,
+    "heard": true
+  },
+  {
+    "line": 24,
+    "phrase": 1,
+    "syl": "rei",
+    "t": 127.257,
+    "heard": true
+  },
+  {
+    "line": 25,
+    "phrase": 0,
+    "syl": "sa",
+    "t": 128.7546,
+    "heard": true
+  },
+  {
+    "line": 25,
+    "phrase": 0,
+    "syl": "ha",
+    "t": 129.1726,
+    "heard": true
+  },
+  {
+    "line": 25,
+    "phrase": 0,
+    "syl": "kei",
+    "t": 129.9273,
+    "heard": true
+  },
+  {
+    "line": 25,
+    "phrase": 0,
+    "syl": "san",
+    "t": 130.3104,
+    "heard": true
+  },
+  {
+    "line": 26,
+    "phrase": 0,
+    "syl": "sa",
+    "t": 130.6587,
+    "heard": true
+  },
+  {
+    "line": 26,
+    "phrase": 0,
+    "syl": "kei",
+    "t": 132.9691,
+    "heard": true
+  },
+  {
+    "line": 26,
+    "phrase": 1,
+    "syl": "san",
+    "t": 133.3986,
+    "heard": true
+  },
+  {
+    "line": 26,
+    "phrase": 1,
+    "syl": "ri",
+    "t": 133.6424,
+    "heard": true
+  },
+  {
+    "line": 27,
+    "phrase": 0,
+    "syl": "tei",
+    "t": 139.3313,
+    "heard": true
+  },
+  {
+    "line": 27,
+    "phrase": 0,
+    "syl": "le",
+    "t": 139.7609,
+    "heard": true
+  },
+  {
+    "line": 27,
+    "phrase": 0,
+    "syl": "la",
+    "t": 140.1208,
+    "heard": true
+  },
+  {
+    "line": 27,
+    "phrase": 1,
+    "syl": "tei",
+    "t": 140.8639,
+    "heard": true
+  },
+  {
+    "line": 27,
+    "phrase": 1,
+    "syl": "ha",
+    "t": 141.2586,
+    "heard": true
+  },
+  {
+    "line": 27,
+    "phrase": 1,
+    "syl": "le",
+    "t": 141.6185,
+    "heard": true
+  },
+  {
+    "line": 27,
+    "phrase": 1,
+    "syl": "la",
+    "t": 142.0132,
+    "heard": true
+  },
+  {
+    "line": 28,
+    "phrase": 0,
+    "syl": "kun",
+    "t": 142.3615,
+    "heard": true
+  },
+  {
+    "line": 28,
+    "phrase": 1,
+    "syl": "de",
+    "t": 142.7447,
+    "heard": true
+  },
+  {
+    "line": 28,
+    "phrase": 1,
+    "syl": "le",
+    "t": 143.5109,
+    "heard": true
+  },
+  {
+    "line": 29,
+    "phrase": 0,
+    "syl": "kei",
+    "t": 145.3569,
+    "heard": true
+  },
+  {
+    "line": 29,
+    "phrase": 0,
+    "syl": "ri",
+    "t": 146.5411,
+    "heard": true
+  },
+  {
+    "line": 29,
+    "phrase": 1,
+    "syl": "ri",
+    "t": 146.7966,
+    "heard": true
+  },
+  {
+    "line": 29,
+    "phrase": 1,
+    "syl": "du",
+    "t": 147.261,
+    "heard": true
+  },
+  {
+    "line": 29,
+    "phrase": 1,
+    "syl": "kun",
+    "t": 147.6093,
+    "heard": true
+  },
+  {
+    "line": 30,
+    "phrase": 0,
+    "syl": "kei",
+    "t": 147.7953,
+    "heard": false
+  },
+  {
+    "line": 30,
+    "phrase": 0,
+    "syl": "ri",
+    "t": 148.3291,
+    "heard": true
+  },
+  {
+    "line": 30,
+    "phrase": 1,
+    "syl": "ha",
+    "t": 148.7354,
+    "heard": true
+  },
+  {
+    "line": 30,
+    "phrase": 1,
+    "syl": "kei",
+    "t": 149.3507,
+    "heard": true
+  },
+  {
+    "line": 30,
+    "phrase": 1,
+    "syl": "so",
+    "t": 150.2953,
+    "heard": false
+  },
+  {
+    "line": 31,
+    "phrase": 0,
+    "syl": "tei",
+    "t": 151.3709,
+    "heard": true
+  },
+  {
+    "line": 31,
+    "phrase": 0,
+    "syl": "le",
+    "t": 151.7656,
+    "heard": true
+  },
+  {
+    "line": 31,
+    "phrase": 0,
+    "syl": "la",
+    "t": 152.1488,
+    "heard": true
+  },
+  {
+    "line": 31,
+    "phrase": 1,
+    "syl": "tei",
+    "t": 152.5203,
+    "heard": true
+  },
+  {
+    "line": 31,
+    "phrase": 1,
+    "syl": "ha",
+    "t": 152.8802,
+    "heard": true
+  },
+  {
+    "line": 31,
+    "phrase": 1,
+    "syl": "le",
+    "t": 153.2749,
+    "heard": true
+  },
+  {
+    "line": 31,
+    "phrase": 1,
+    "syl": "la",
+    "t": 153.6348,
+    "heard": true
+  },
+  {
+    "line": 32,
+    "phrase": 0,
+    "syl": "kun",
+    "t": 154.3895,
+    "heard": true
+  },
+  {
+    "line": 32,
+    "phrase": 1,
+    "syl": "de",
+    "t": 155.5273,
+    "heard": true
+  },
+  {
+    "line": 32,
+    "phrase": 1,
+    "syl": "le",
+    "t": 156.2703,
+    "heard": true
+  },
+  {
+    "line": 33,
+    "phrase": 0,
+    "syl": "kei",
+    "t": 157.3849,
+    "heard": true
+  },
+  {
+    "line": 33,
+    "phrase": 0,
+    "syl": "ri",
+    "t": 157.7912,
+    "heard": true
+  },
+  {
+    "line": 33,
+    "phrase": 1,
+    "syl": "ri",
+    "t": 158.3722,
+    "heard": false
+  },
+  {
+    "line": 33,
+    "phrase": 1,
+    "syl": "du",
+    "t": 158.8245,
+    "heard": true
+  },
+  {
+    "line": 33,
+    "phrase": 1,
+    "syl": "kun",
+    "t": 159.2541,
+    "heard": true
+  },
+  {
+    "line": 34,
+    "phrase": 0,
+    "syl": "kei",
+    "t": 161.4832,
+    "heard": true
+  },
+  {
+    "line": 34,
+    "phrase": 0,
+    "syl": "ri",
+    "t": 162.2262,
+    "heard": true
+  },
+  {
+    "line": 34,
+    "phrase": 1,
+    "syl": "ha",
+    "t": 163.0273,
+    "heard": true
+  },
+  {
+    "line": 34,
+    "phrase": 1,
+    "syl": "kei",
+    "t": 163.6078,
+    "heard": true
+  },
+  {
+    "line": 34,
+    "phrase": 1,
+    "syl": "so",
+    "t": 164.1415,
+    "heard": false
+  },
+  {
+    "line": 35,
+    "phrase": 0,
+    "syl": "tin",
+    "t": 169.4476,
+    "heard": true
+  },
+  {
+    "line": 35,
+    "phrase": 1,
+    "syl": "tin",
+    "t": 172.861,
+    "heard": true
+  },
+  {
+    "line": 35,
+    "phrase": 1,
+    "syl": "tin",
+    "t": 175.6799,
+    "heard": false
+  }
+]
