@@ -3,7 +3,9 @@ import type { Glyph } from '../../vendor/octaink/core/types'
 import { renderGlyph } from '../../vendor/octaink/renderer/svg-renderer'
 import { THEMES, type Theme } from './theme'
 
-const cache = new Map<string, Promise<Texture>>()
+const capacity = 256
+type Entry = { pending: Promise<Texture>; texture?: Texture }
+const cache = new Map<string, Entry>()
 const hex = (color: number) => '#' + color.toString(16).padStart(6, '0')
 
 async function rasterize(glyph: Glyph, theme: Theme, size: number) {
@@ -26,15 +28,36 @@ async function rasterize(glyph: Glyph, theme: Theme, size: number) {
   }
 }
 
-export function glyphTexture(glyph: Glyph, theme: Theme, size: number): Promise<Texture> {
+function lookup(glyph: Glyph, theme: Theme, size: number): Entry {
   const key = JSON.stringify([glyph, theme, size])
-  let result = cache.get(key)
-  if (!result) {
-    result = rasterize(glyph, theme, size).catch(error => {
-      cache.delete(key)
-      throw error
-    })
-    cache.set(key, result)
+  const hit = cache.get(key)
+  if (hit) {
+    cache.delete(key)
+    cache.set(key, hit)
+    return hit
   }
-  return result
+
+  const entry: Entry = { pending: rasterize(glyph, theme, size) }
+  cache.set(key, entry)
+  entry.pending.then(texture => {
+    entry.texture = texture
+  }, error => {
+    if (cache.get(key) === entry) cache.delete(key)
+    console.error(error)
+  })
+  if (cache.size > capacity) {
+    const oldest = cache.keys().next().value!
+    const evicted = cache.get(oldest)!
+    cache.delete(oldest)
+    void evicted.pending.then(texture => texture.destroy(true), () => {})
+  }
+  return entry
+}
+
+export function glyphTexture(glyph: Glyph, theme: Theme, size: number): Promise<Texture> {
+  return lookup(glyph, theme, size).pending
+}
+
+export function drawableGlyph(glyph: Glyph, theme: Theme, size: number) {
+  return lookup(glyph, theme, size).texture
 }

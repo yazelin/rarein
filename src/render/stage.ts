@@ -1,9 +1,10 @@
-import { Application, BlurFilter, Container, Graphics, Sprite, Texture } from 'pixi.js'
+import { Application, BlurFilter, Container, Graphics, Sprite } from 'pixi.js'
 import type { Note } from '../core/chart'
 import type { Grade } from '../core/judge'
 import { phraseGlyphs } from '../core/lexicon'
 import type { Glyph } from '../../vendor/octaink/core/types'
-import { glyphTexture } from './glyphTextures'
+import { lanePoint, progressOf, stageGeometry } from './geometry'
+import { drawableGlyph } from './glyphTextures'
 import { THEMES, type Theme } from './theme'
 
 type Point = { x: number; y: number }
@@ -24,7 +25,6 @@ export class Stage {
   private time = 0
   private geometry = { cx: 0, cy: 0, radius: 0, centerRadius: 0 }
   private used = 0
-  private textures = new Map<Glyph, Texture | null>()
   private syllables = new Map<string, Glyph>()
   private flashes = new Map<number, { grade: Grade; start: number }>()
   private strokes = new Map<number, { glyph: Glyph; missed: boolean; start: number }>()
@@ -38,15 +38,12 @@ export class Stage {
   }
 
   private point(lane: number, progress = 1): Point {
-    const { cx, cy, radius } = this.geometry
-    const angle = (lane * 45 - 90) * Math.PI / 180
-    const d = lane === 8 ? 0 : radius * progress
-    return { x: cx + d * Math.cos(angle), y: cy + d * Math.sin(angle) }
+    return lanePoint(this.geometry, lane, progress)
   }
 
   layout(w: number, h: number) {
-    const radius = Math.min(w, h) * 0.42
-    this.geometry = { cx: w / 2, cy: h / 2, radius, centerRadius: radius * 0.16 }
+    this.geometry = stageGeometry(w, h)
+    const { radius } = this.geometry
     const { ink, paper, dim, accent } = THEMES[this.theme]
     this.app.renderer.background.color = paper
     const g = this.board.clear()
@@ -66,7 +63,6 @@ export class Stage {
 
   setTheme(t: Theme) {
     this.theme = t
-    this.textures = new Map()
     this.layout(this.geometry.cx * 2, this.geometry.cy * 2)
   }
 
@@ -76,13 +72,7 @@ export class Stage {
   }
 
   private drawGlyph(glyph: Glyph, point: Point, size: number, alpha = 1) {
-    const textures = this.textures
-    if (!textures.has(glyph)) {
-      textures.set(glyph, null)
-      glyphTexture(glyph, this.theme, 256).then(texture => textures.set(glyph, texture))
-        .catch(console.error)
-    }
-    const texture = textures.get(glyph)
+    const texture = drawableGlyph(glyph, this.theme, 256)
     if (!texture) return false
     const sprite = this.letters.children[this.used++] ?? this.letters.addChild(new Sprite())
     sprite.texture = texture
@@ -149,7 +139,11 @@ export class Stage {
 
   render(notes: Note[], songTime: number, approach: number) {
     const now = performance.now()
-    this.slow = now - this.lastFrame > bleed.slowMs ? this.slow + 1 : Math.max(0, this.slow - 1)
+    const dt = now - this.lastFrame
+    // Once disabled, keep the filter off for this stage.
+    if (this.lastFrame !== 0 && dt <= 200 && this.slow < bleed.slowFrames) {
+      this.slow = dt > bleed.slowMs ? this.slow + 1 : Math.max(0, this.slow - 1)
+    }
     this.lastFrame = now
     this.halo.visible = devicePixelRatio <= 2 && !(navigator.maxTouchPoints && this.slow >= bleed.slowFrames)
     this.time = songTime
@@ -165,7 +159,7 @@ export class Stage {
       const { t, len = 0, lane, type, group, syl } = note
       const age = songTime - t
       if (age < -approach || age > len + 0.135) continue
-      const progress = clamp(1 + age / approach)
+      const progress = progressOf(age, approach)
       const p = this.point(lane, progress)
       const { x, y } = p
       if (group) {
@@ -177,7 +171,7 @@ export class Stage {
         this.slide(note.path, age / len)
         if (age >= 0) continue
       }
-      const tail = clamp(1 + (age - len) / approach)
+      const tail = progressOf(age - len, approach)
       if (lane === 8) {
         const ring = radius - (radius - centerRadius) * progress
         if (type === 'hold') {
