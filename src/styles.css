@@ -593,3 +593,7 @@ body.outro #hud, body.outro #pause { animation: fade-away 0.45s forwards }
 .outro-stamp u.os-img { font: 900 clamp(60px, 14vmin, 120px) var(--serif); color: var(--red); border: 6px solid var(--red); padding: 0 0.4em; transform: rotate(-3deg); text-decoration: none }
 dialog.stamped .r-stamp { animation: none }
 @media (prefers-reduced-motion: reduce) { canvas.playing { transition: none } }
+
+/* 推廣件固定在右下角：選歌頁與墨帖底部留白，捲到底時不壓到內容 */
+#app > .browser, .profile { padding-bottom: max(88px, env(safe-area-inset-bottom)) }
+@media (max-width: 820px) { .browser { padding-bottom: 96px } }

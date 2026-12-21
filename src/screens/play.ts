@@ -67,6 +67,7 @@ export async function play(root: HTMLElement, canvas: HTMLCanvasElement, ctx: Au
   clock.onEnded = () => {
     if (finished || signal.aborted) return
     finished = true
+    sound.stopAll()
     judge.tick(Infinity)
     const score = judge.score()
     book.save(song.id, level, score.accuracy, score.maxCombo, clearKind(score.grades), buffer.duration)

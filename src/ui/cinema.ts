@@ -38,14 +38,15 @@ function sleeper(skipped: () => boolean) {
   })
 }
 
-/** 任意鍵或點擊略過。 */
+/** 任意鍵或點擊略過；剛開始的 300 毫秒不算，免得歌尾還在連按的手把蓋章演出略掉。 */
 function skipper(signal: AbortSignal) {
   let skipped = false
-  const stop = () => { skipped = true }
+  const born = performance.now()
+  const stop = (e?: Event) => { if (e && e.type !== 'visibilitychange' && performance.now() - born < 300) return; skipped = true }
   window.addEventListener('keydown', stop, { capture: true, signal })
   window.addEventListener('pointerdown', stop, { capture: true, signal })
   // 切到別的分頁就不演了，回來時照一般流程暫停。
-  document.addEventListener('visibilitychange', () => { if (document.hidden) stop() }, { signal })
+  document.addEventListener('visibilitychange', () => { if (document.hidden) skipped = true }, { signal })
   signal.addEventListener('abort', stop)
   return () => skipped
 }

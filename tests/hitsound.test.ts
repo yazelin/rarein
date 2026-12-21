@@ -75,3 +75,14 @@ it('音量隨設定即時生效', () => {
   at(2)
   expect(sound.hit(0, 'perfect')).toBe(true)
 })
+
+it('歌曲結束收掉長按持續音；多次工作階段共用同一個輸出節點', () => {
+  const { ctx, count } = fakeContext()
+  const first = new HitSound(ctx, () => 1)
+  first.holdStart(4)
+  first.stopAll()
+  first.holdEnd(4)
+  expect(count.osc).toBe(0)
+  for (let i = 0; i < 5; i++) new HitSound(ctx, () => 1).holdStart(i)
+  expect(count.gain).toBe(1 + 6)
+})

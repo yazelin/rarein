@@ -18,8 +18,10 @@ export const MERGE_WINDOW = 0.035
 /** 整體音量的上限，讓音效不蓋過歌曲。 */
 export const CEILING = 0.55
 
+/** 每個 AudioContext 只建一個輸出節點，重玩與換頁都共用，不會越積越多。 */
+const buses = new WeakMap<object, GainNode>()
+
 export class HitSound {
-  private out?: GainNode
   private noise?: AudioBuffer
   private last = -Infinity
   private holds = new Map<number, { source: AudioBufferSourceNode; gain: GainNode }>()
@@ -32,12 +34,14 @@ export class HitSound {
   }
 
   private bus(level: number) {
-    if (!this.out) {
-      this.out = this.ctx.createGain()
-      this.out.connect(this.ctx.destination)
+    let out = buses.get(this.ctx)
+    if (!out) {
+      out = this.ctx.createGain()
+      out.connect(this.ctx.destination)
+      buses.set(this.ctx, out)
     }
-    this.out.gain.value = level
-    return this.out
+    out.gain.value = level
+    return out
   }
 
   private noiseBuffer() {
