@@ -22,6 +22,9 @@ async function init(canvas: HTMLCanvasElement) {
 type Device = keyof Settings['offset']
 type Practice = { down(lane: number, device: Device, time?: number): void; /** 為 true 時不在按下瞬間自動閃「完美」，只顯示真正的判定。 */ silent?: boolean }
 
+/** 音符、HUD 與背景共用的畫面時間：歌曲時間扣掉視覺偏移。 */
+export const visualTime = (raw: number, settings: Settings, device: keyof Settings['offset']) => raw - settings.offset[device].visual / 1000
+
 export function session(app: Application, canvas: HTMLCanvasElement, clock: SongClock,
   chart: Chart, settings: Settings, signal: AbortSignal, device: Device,
   paused: () => void, onFrame?: (stage: Stage, time: number) => void, practice?: Practice, backdrop?: Backdrop) {
@@ -107,7 +110,8 @@ export function session(app: Application, canvas: HTMLCanvasElement, clock: Song
     const raw = songTime()
     const now = judgeTime(raw)
     judge.tick(now).forEach(feedback)
-    const time = raw - settings.offset[device].visual / 1000
+    const time = visualTime(raw, settings, device)
+    if (backdrop) stage.setLive(backdrop.active)
     if (backdrop) stage.setBeat(backdrop.pulseValue, backdrop.chorusValue)
     stage.render(chart.notes.filter(note => !judge.hasHit(note)), time, 0.9)
     onFrame?.(stage, time)

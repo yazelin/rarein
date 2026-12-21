@@ -202,7 +202,7 @@ export type LiveInk = {
 }
 
 /** 建立背景活墨層。環境不支援 WebGL2 或浮點材質時回傳 null，由呼叫端退回靜態畫面。 */
-export function createLiveInk(parent: HTMLElement, onLost: () => void): LiveInk | null {
+export function createLiveInk(parent: HTMLElement, onLost: () => void, onRestored: () => void = () => {}): LiveInk | null {
   const canvas = document.createElement('canvas')
   canvas.className = 'live-ink'
   canvas.setAttribute('aria-hidden', 'true')
@@ -263,7 +263,9 @@ export function createLiveInk(parent: HTMLElement, onLost: () => void): LiveInk 
     lost = true
     onLost()
   }
+  const onRestoredEvent = () => onRestored()
   canvas.addEventListener('webglcontextlost', onLostEvent)
+  canvas.addEventListener('webglcontextrestored', onRestoredEvent)
   parent.append(canvas)
 
   return {
@@ -346,6 +348,7 @@ export function createLiveInk(parent: HTMLElement, onLost: () => void): LiveInk 
     },
     dispose() {
       canvas.removeEventListener('webglcontextlost', onLostEvent)
+      canvas.removeEventListener('webglcontextrestored', onRestoredEvent)
       flow?.dispose()
       ink?.dispose()
       canvas.remove()

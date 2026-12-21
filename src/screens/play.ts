@@ -6,7 +6,7 @@ import type { Backdrop } from '../render/backdrop'
 import { getBest } from '../records'
 import { createHud } from '../ui/hud'
 import { resultView } from '../ui/result'
-import { rendererFor, session } from './session'
+import { rendererFor, session, visualTime } from './session'
 import { read, type ListedSong } from '../songs'
 import { back, button } from './select'
 
@@ -66,7 +66,7 @@ export async function play(root: HTMLElement, canvas: HTMLCanvasElement, ctx: Au
   let bgLine = 0
   let bgOn = false
   if (backdrop) {
-    backdrop.source = () => clock.playing ? clock.time : null
+    backdrop.source = () => clock.playing ? visualTime(clock.time, settings, device) : null
     backdrop.setStrength(1)
     signal.addEventListener('abort', () => { backdrop.source = null; backdrop.setLyric([]) }, { once: true })
   }

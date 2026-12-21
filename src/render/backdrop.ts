@@ -6,6 +6,8 @@ import { read } from '../songs'
 import { createLiveInk, type InkLook, type LiveInk } from './liveInk'
 import { THEMES, type Theme } from './theme'
 
+export type InkFactory = (host: HTMLElement, onLost: () => void, onRestored: () => void) => LiveInk | null
+
 export type Energy = {
   fps: number; bpm: number; offset: number; duration: number
   low: number[]; full: number[]; vocal: number[]
@@ -83,10 +85,37 @@ export class Backdrop {
   /** 歌曲時間來源。回傳 null 表示沒有歌在播（選歌、暫停、結算），背景改為閒置流動。 */
   source: (() => number | null) | null = null
 
-  constructor(host: HTMLElement, theme: Theme, reducedMotion: boolean) {
+  private host: HTMLElement
+  private create: InkFactory
+  private reduced: boolean
+  private lostInk: LiveInk | null = null
+
+  /** create 可由測試注入假的流體層；預設用真的 WebGL2 版本（jsdom 沒有 WebGL，不建）。 */
+  constructor(host: HTMLElement, theme: Theme, reducedMotion: boolean, create?: InkFactory) {
     this.theme = theme
-    // jsdom 沒有 WebGL，單元測試不建流體層。
-    if (!reducedMotion && !/jsdom/i.test(navigator.userAgent)) this.ink = createLiveInk(host, () => { this.ink = null })
+    this.host = host
+    this.reduced = reducedMotion
+    this.create = create ?? (/jsdom/i.test(navigator.userAgent) ? () => null : createLiveInk)
+    if (!reducedMotion) this.ink = this.make()
+  }
+
+  private make(): LiveInk | null {
+    return this.create(this.host, () => {
+      // context 丟失：先退回非活墨（Stage 看 active 改回自畫紙面與八角環），等瀏覽器還原再重建。
+      this.lostInk = this.ink
+      this.ink = null
+    }, () => this.restore())
+  }
+
+  /** WebGL context 還原後重建流體層並重排。 */
+  private restore() {
+    if (this.disposed || this.reduced) return
+    this.lostInk?.dispose()
+    this.lostInk = null
+    this.ink = this.make()
+    if (!this.ink) return
+    this.ink.canvas.style.display = this.visible ? '' : 'none'
+    this.layout(this.w, this.h, this.cx, this.cy, this.radius)
   }
 
   get active() { return this.ink !== null }
@@ -100,11 +129,16 @@ export class Backdrop {
   run() {
     const loop = (now: number) => {
       this.raf = requestAnimationFrame(loop)
-      const dt = this.last ? Math.min((now - this.last) / 1000, 0.1) : 1 / 60
-      this.last = now
-      if (this.visible && !document.hidden) this.frame(dt, this.source?.() ?? null)
+      this.tick(now)
     }
     this.raf = requestAnimationFrame(loop)
+  }
+
+  /** 動畫迴圈的一格：分頁隱藏或畫面隱藏時不畫。 */
+  tick(now: number) {
+    const dt = this.last ? Math.min((now - this.last) / 1000, 0.1) : 1 / 60
+    this.last = now
+    if (this.visible && !document.hidden) this.frame(dt, this.source?.() ?? null)
   }
 
   private random() {
@@ -147,7 +181,9 @@ export class Backdrop {
     if (!ink) return
     const token = ++this.maskToken
     const glyphs = this.lyric
-    const [ring, ...parts] = await Promise.all([ringImage(), ...glyphs.map(glyphImage)])
+    let images: HTMLImageElement[]
+    try { images = await Promise.all([ringImage(), ...glyphs.map(glyphImage)]) } catch { return } // 遮罩載入失敗就保留舊遮罩
+    const [ring, ...parts] = images
     if (token !== this.maskToken || this.disposed || !this.ink) return
     const canvas = document.createElement('canvas')
     canvas.width = canvas.height = MASK_PX
@@ -259,7 +295,7 @@ export class Backdrop {
       return
     }
     const kind = this.kindAt(time)
-    const quiet = kind === 'intro' || kind === 'outro' ? 0.45 : kind === 'bridge' ? 0.6 : 1
+    const quiet = kind === 'intro' || kind === 'outro' ? 0.45 : kind === 'bridge' ? 0.6 : kind === 'interlude' ? 0.7 : 1
     const slowFull = this.at(time, 'full')
     this.level = ease(this.level, slowFull, dt, 2)
     this.chorus = ease(this.chorus, kind === 'chorus' ? 1 : clamp((this.level - 0.7) * 1.5, 0, 0.45), dt, 1.6)
@@ -313,6 +349,8 @@ export class Backdrop {
     this.disposed = true
     cancelAnimationFrame(this.raf)
     this.ink?.dispose()
+    this.lostInk?.dispose()
     this.ink = null
+    this.lostInk = null
   }
 }

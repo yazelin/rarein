@@ -125,3 +125,72 @@ test('選歌清單可擴充：有選中的歌、空位與教學入口，教學�
   await click(page, '離開教學')
   await expect(page.locator('article')).toBeVisible()
 })
+
+test('重玩 5 次後流體畫布與 WebGL context 數量不增加', async ({ page }) => {
+  await page.addInitScript(() => {
+    const all: HTMLCanvasElement[] = []
+    ;(window as unknown as { __gl: HTMLCanvasElement[] }).__gl = all
+    const original = HTMLCanvasElement.prototype.getContext
+    HTMLCanvasElement.prototype.getContext = function (this: HTMLCanvasElement, type: string, ...rest: unknown[]) {
+      if (type === 'webgl2' || type === 'webgl') all.push(this)
+      return (original as (...a: unknown[]) => unknown).call(this, type, ...rest) as never
+    } as never
+  })
+  await start(page)
+  const live = () => page.evaluate(() => (window as unknown as { __gl: HTMLCanvasElement[] }).__gl.filter(c => c.isConnected).length)
+  await click(page, '普通')
+  await expect(page.locator('#pause')).toBeVisible()
+  const first = await live()
+  for (let i = 0; i < 5; i++) {
+    await at(page, 1)
+    await page.waitForTimeout(200)
+    await at(page, 5)
+    await expect(page.locator('dialog.result')).toBeVisible()
+    await click(page, '重來')
+    await at(page, 0)
+    await expect(page.locator('dialog.result')).toHaveCount(0)
+    await expect(page.locator('#pause')).toBeVisible()
+    await page.waitForTimeout(200)
+  }
+  expect(await page.locator('canvas.live-ink').count()).toBeLessThanOrEqual(1)
+  expect(await live()).toBeLessThanOrEqual(first)
+  await at(page, 5)
+  await click(page, '回選歌')
+  await click(page, '普通')
+  await expect(page.locator('#pause')).toBeVisible()
+  expect(await live()).toBeLessThanOrEqual(first)
+})
+
+test('MV 全螢幕被拒絕不丟錯，離開時閒置計時器清掉', async ({ page }) => {
+  const errors: string[] = []
+  page.on('pageerror', e => errors.push(e.message))
+  await page.route('https://www.youtube-nocookie.com/**', route => route.fulfill({ body: '' }))
+  await page.addInitScript(() => {
+    const w = window as unknown as { __timers: { made: number; fired: number; cleared: number } }
+    w.__timers = { made: 0, fired: 0, cleared: 0 }
+    const set = window.setTimeout.bind(window)
+    const clear = window.clearTimeout.bind(window)
+    window.setTimeout = ((fn: TimerHandler, ms?: number, ...args: unknown[]) => {
+      if (ms !== 3200) return set(fn, ms, ...args)
+      w.__timers.made++
+      return set(() => { w.__timers.fired++; (fn as () => void)() }, ms)
+    }) as typeof window.setTimeout
+    window.clearTimeout = ((id?: number) => { w.__timers.cleared++; clear(id) }) as typeof window.clearTimeout
+    Element.prototype.requestFullscreen = () => Promise.reject(new Error('denied'))
+  })
+  await page.goto('/')
+  await page.locator('#start').click()
+  await click(page, '看 MV')
+  await expect(page.locator('.mv')).toBeVisible()
+  await click(page, '全螢幕')
+  await expect(page.locator('.mv')).toBeVisible()
+  await click(page, '回選歌')
+  await expect(page.locator('.mv')).toHaveCount(0)
+  const t = await page.evaluate(() => (window as unknown as { __timers: { made: number; fired: number; cleared: number } }).__timers)
+  expect(t.made).toBeGreaterThan(0)
+  expect(t.cleared).toBeGreaterThan(0)
+  await page.waitForTimeout(3600)
+  const after = await page.evaluate(() => (window as unknown as { __timers: { fired: number } }).__timers.fired)
+  expect(after).toBe(t.fired)
+  expect(errors).toEqual([])
+})

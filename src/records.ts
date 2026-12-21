@@ -30,7 +30,8 @@ let source: RecordSource = empty
 export function setRecordSource(next: RecordSource | null) { source = next ?? empty }
 
 function injected(): RecordSource | undefined {
-  return (globalThis as { __rareinRecords?: RecordSource }).__rareinRecords
+  // 注入口只在開發伺服器開放（畫面稽核與截圖用），正式版不讀。
+  return import.meta.env.DEV ? (globalThis as { __rareinRecords?: RecordSource }).__rareinRecords : undefined
 }
 
 export function getBest(songId: string, level: Level): Best | null {
