@@ -85,3 +85,23 @@ it('pauses only once on hide, stays paused on return and supports cleanup', () =
   change()
   expect(clock.playing).toBe(true)
 })
+
+it('keeps playing uninterrupted when play is called again without an offset', () => {
+  const { clock, ctx, sources } = setup()
+  clock.play(10)
+  ctx.currentTime += 2
+  clock.play()
+  expect(clock.time).toBe(12)
+  expect(sources).toHaveLength(1)
+  expect(sources[0].stop).not.toHaveBeenCalled()
+})
+
+it('seeks to an explicit zero while playing', () => {
+  const { clock, ctx, sources } = setup()
+  clock.play(10)
+  ctx.currentTime += 2
+  clock.play(0)
+  expect(sources[0].stop).toHaveBeenCalledOnce()
+  expect(sources[1].start).toHaveBeenCalledWith(0, 0)
+  expect(clock.time).toBe(0)
+})

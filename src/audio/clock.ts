@@ -7,9 +7,10 @@ export class SongClock {
 
   constructor(private ctx: AudioContext, private buffer: AudioBuffer) {}
 
-  play(from = this.offset): void {
+  play(from?: number): void {
+    if (from === undefined && this.source) return
     if (this.source) this.stopSource()
-    this.offset = Math.max(0, Math.min(from, this.buffer.duration))
+    this.offset = Math.max(0, Math.min(from ?? this.offset, this.buffer.duration))
     const source = this.ctx.createBufferSource()
     source.buffer = this.buffer
     source.connect(this.ctx.destination)
