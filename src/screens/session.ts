@@ -5,6 +5,7 @@ import { Judge, type JudgeEvent } from '../core/judge'
 import { attachKeyboard } from '../input/keyboard'
 import { attachTouch, laneAt } from '../input/touch'
 import { stageGeometry } from '../render/geometry'
+import type { Backdrop } from '../render/backdrop'
 import { Stage } from '../render/stage'
 import type { Settings } from '../settings'
 
@@ -13,24 +14,26 @@ export function rendererFor(canvas: HTMLCanvasElement) { return renderer ??= ini
 
 async function init(canvas: HTMLCanvasElement) {
   const app = new Application()
-  await app.init({ canvas, antialias: true, autoDensity: true,
+  await app.init({ canvas, antialias: true, autoDensity: true, backgroundAlpha: 0,
     resolution: Math.min(devicePixelRatio, 2), autoStart: false })
   return app
 }
 
 type Device = keyof Settings['offset']
-type Practice = { down(lane: number, device: Device, time?: number): void }
+type Practice = { down(lane: number, device: Device, time?: number): void; /** 為 true 時不在按下瞬間自動閃「完美」，只顯示真正的判定。 */ silent?: boolean }
 
 export function session(app: Application, canvas: HTMLCanvasElement, clock: SongClock,
   chart: Chart, settings: Settings, signal: AbortSignal, device: Device,
-  paused: () => void, onFrame?: (stage: Stage, time: number) => void, practice?: Practice) {
+  paused: () => void, onFrame?: (stage: Stage, time: number) => void, practice?: Practice, backdrop?: Backdrop) {
   let judge = new Judge(chart.notes)
   const stage = new Stage(app, settings.theme)
+  if (backdrop?.active) stage.setLive(true)
   function resize() {
     const w = practice ? canvas.clientWidth : innerWidth
     const h = practice ? canvas.clientHeight : innerHeight
     app.renderer.resize(w, h)
-    stage.layout(w, h)
+    const g = stage.layout(w, h)
+    backdrop?.layout(w, h, g.cx, g.cy, g.radius)
   }
   canvas.classList.add('playing')
   resize()
@@ -45,6 +48,7 @@ export function session(app: Application, canvas: HTMLCanvasElement, clock: Song
     if (!result) return
     const { note, grade } = result
     stage.flash(note.lane, grade)
+    backdrop?.hit(note.lane, grade)
     stage.writeStroke(note, grade === 'miss')
   }
   let loopIndex = 0
@@ -77,7 +81,7 @@ export function session(app: Application, canvas: HTMLCanvasElement, clock: Song
       device = source
       const raw = playing ? songTime(stamp) : undefined
       if (practice && action === 'press') {
-        stage.flash(lane, 'perfect')
+        if (!practice.silent) stage.flash(lane, 'perfect')
         practice.down(lane, source, raw)
       }
       if (playing) {
@@ -104,6 +108,7 @@ export function session(app: Application, canvas: HTMLCanvasElement, clock: Song
     const now = judgeTime(raw)
     judge.tick(now).forEach(feedback)
     const time = raw - settings.offset[device].visual / 1000
+    if (backdrop) stage.setBeat(backdrop.pulseValue, backdrop.chorusValue)
     stage.render(chart.notes.filter(note => !judge.hasHit(note)), time, 0.9)
     onFrame?.(stage, time)
   }

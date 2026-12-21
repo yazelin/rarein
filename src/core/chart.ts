@@ -23,6 +23,8 @@ export type Song = {
   audio: string
   youtube?: string
   duration: number
+  /** 選歌畫面顯示的難度等級數字，由作者依譜面密度訂定。 */
+  levels?: Partial<Record<'normal' | 'hard', number>>
   lines: { t0: number; t1: number; text: string; say: string }[]
   sections: { from: number; to: number; kind: 'verse' | 'chorus' | 'bridge' | 'other' }[]
 }

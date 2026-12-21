@@ -1,4 +1,10 @@
-import type { Song } from '../core/chart'
+import type { Chart } from '../core/chart'
+import type { Backdrop } from '../render/backdrop'
+import { getBest } from '../records'
+import { read, type ListedSong } from '../songs'
+import { createPreview } from '../ui/preview'
+import { clock, percent, RANKS } from '../ui/stats'
+import { tutorialDone } from '../ui/tutorialState'
 
 export function button(label: string, action: () => void, kind?: 'seal' | 'quiet') {
   const el = document.createElement('button')
@@ -12,20 +18,151 @@ export function back() {
   return button('回選歌', () => location.hash = '#/', 'quiet')
 }
 
-export function select(root: HTMLElement, songs: Song[]) {
-  root.innerHTML = '<header><h1>墨律 RaRein</h1><p>以墨文為舞台的節奏遊戲</p></header>'
-  for (const song of songs) {
-    const card = document.createElement('article')
-    const title = document.createElement('h2')
-    title.textContent = song.title
-    const actions = document.createElement('div')
-    actions.className = 'actions'
-    actions.append(
-      button('看 MV', () => location.hash = '#/mv/' + song.id, 'quiet'),
-      button('普通', () => location.hash = '#/play/' + song.id + '/normal'),
-      button('困難', () => location.hash = '#/play/' + song.id + '/hard', 'seal'))
-    card.append(title, actions)
-    root.append(card)
+const levels: { id: Chart['level']; name: string; hint: string }[] = [
+  { id: 'normal', name: '普通', hint: '跟著歌詞，一字一點' },
+  { id: 'hard', name: '困難', hint: '鼓點、長按與滑動' },
+]
+const markOf = (id: string) => RANKS.find(r => r.id === id)?.mark ?? ''
+const clearName = { allPerfect: '全完美', fullCombo: '全連' }
+const esc = (s: string) => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]!))
+
+async function noteCount(song: ListedSong, level: Chart['level']) {
+  try {
+    const chart = await (await read(song.dir + '/' + level + '.json')).json() as Chart
+    return chart.notes.length
+  } catch { return null }
+}
+
+const sectionName: Record<string, string> = { verse: '主歌', chorus: '副歌', bridge: '橋段', other: '' }
+/** 歌曲結構條：段落色塊加能量曲線，讓人先看出高潮在哪。沒有 energy.json 時只畫段落。 */
+async function structure(song: ListedSong, box: Element, signal: AbortSignal) {
+  let curve = ''
+  try {
+    const e = await (await read(song.dir + '/energy.json')).json() as { full: number[]; fps: number }
+    const n = 120
+    const pts = Array.from({ length: n }, (_, i) => {
+      const from = Math.floor(i / n * e.full.length), to = Math.max(from + 1, Math.floor((i + 1) / n * e.full.length))
+      const v = e.full.slice(from, to).reduce((a, b) => a + b, 0) / (to - from)
+      return `${(i / (n - 1) * 100).toFixed(1)},${(30 - v * 26).toFixed(1)}`
+    })
+    curve = `<svg viewBox="0 0 100 32" preserveAspectRatio="none"><polyline points="${pts.join(' ')}" fill="none" vector-effect="non-scaling-stroke"/></svg>`
+  } catch { /* 沒有能量資料 */ }
+  if (signal.aborted) return
+  const blocks = song.sections.map(s => `<i class="${s.kind}" style="left:${s.from / song.duration * 100}%;width:${(s.to - s.from) / song.duration * 100}%"><b>${sectionName[s.kind] ?? ''}</b></i>`).join('')
+  box.innerHTML = `${curve}<div class="blocks">${blocks}</div>`
+}
+
+/** 一首歌的詳細區：封面、資料、各難度（等級數字、最佳成績、音符數）。 */
+function detail(song: ListedSong, signal: AbortSignal) {
+  const el = document.createElement('article')
+  el.className = 'song'
+  el.innerHTML = `
+    <div class="visual"><figure class="jacket"><img src="./${song.dir}/cover.webp" alt="${esc(song.title)} 封面" width="1280" height="720" decoding="async"><i class="jacket-seal">墨</i></figure>
+      <div class="structure" aria-label="歌曲結構"></div></div>
+    <div class="info">
+      <p class="kicker">${esc(song.artist)}　作品</p>
+      <h2>${esc(song.title)}</h2>
+      <dl class="meta">
+        <div><dt>節奏</dt><dd>${song.bpm}<small>BPM</small></dd></div>
+        <div><dt>曲長</dt><dd>${clock(song.duration)}</dd></div>
+      </dl>
+      <div class="levels"></div>
+      <div class="actions tools"></div>
+    </div>`
+  el.querySelector('img')!.onerror = () => el.classList.add('no-jacket')
+  void structure(song, el.querySelector('.structure')!, signal)
+  const box = el.querySelector('.levels')!
+  for (const { id, name, hint } of levels) {
+    const best = getBest(song.id, id)
+    const b = document.createElement('button')
+    b.className = 'level' + (id === 'hard' ? ' seal' : '')
+    b.dataset.level = id
+    b.setAttribute('aria-label', name)
+    b.innerHTML = `<span class="lv-num"><small>Lv</small><b>${song.levels?.[id] ?? '–'}</b></span>
+      <span class="lv-name">${name}</span><span class="lv-hint">${hint}</span>
+      <span class="lv-best ${best ? 'has' : ''}">${best
+        ? `<i class="mini-seal" data-rank="${best.rank}">${markOf(best.rank)}</i><b>${percent(best.accuracy)}％</b>${best.clear ? `<u>${clearName[best.clear]}</u>` : ''}<em>${best.plays} 次</em>`
+        : '<em>尚無紀錄</em>'}</span>
+      <span class="lv-notes"><i></i><em data-role="count"></em></span>`
+    b.onclick = () => location.hash = '#/play/' + song.id + '/' + id
+    box.append(b)
+    void noteCount(song, id).then(n => {
+      if (n === null || signal.aborted) return
+      b.querySelector('em[data-role=count]')!.textContent = n + ' 音符'
+      b.querySelector<HTMLElement>('.lv-notes i')!.style.setProperty('--w', String(Math.min(1, n / song.duration / 4)))
+    })
   }
-  root.append(button('練習與設定', () => location.hash = '#/practice'))
+  el.querySelector('.tools')!.append(button('看 MV', () => location.hash = '#/mv/' + song.id, 'quiet'))
+  return el
+}
+
+/** 選歌：左側（手機上方）是可捲動的歌曲清單，右側（手機下方）是選中歌曲的詳細區，選中即試聽副歌。 */
+export function select(root: HTMLElement, songs: ListedSong[], signal: AbortSignal, backdrop?: Backdrop) {
+  root.innerHTML = `<header><p class="brand">墨律<span>RaRein</span></p><p class="tag">以墨文為舞台的節奏遊戲</p></header>
+    <div class="browser"><ol class="list" aria-label="歌曲清單"></ol><div class="detail"></div></div>`
+  const list = root.querySelector<HTMLOListElement>('.list')!
+  const pane = root.querySelector<HTMLElement>('.detail')!
+  const rows: HTMLLIElement[] = []
+  let chosen = -1
+  let ctrl: AbortController | undefined
+  signal.addEventListener('abort', () => ctrl?.abort(), { once: true })
+
+  function choose(i: number) {
+    if (i === chosen || !songs[i]) return
+    chosen = i
+    rows.forEach((r, k) => r.classList.toggle('on', k === i))
+    rows[i].querySelector('button')!.setAttribute('aria-current', 'true')
+    rows.forEach((r, k) => k !== i && r.querySelector('button')!.removeAttribute('aria-current'))
+    ctrl?.abort()
+    ctrl = new AbortController()
+    const song = songs[i]
+    const view = detail(song, ctrl.signal)
+    pane.replaceChildren(view)
+    view.animate?.([{ opacity: 0, transform: 'translateY(10px)' }, { opacity: 1, transform: 'none' }], { duration: 360, easing: 'cubic-bezier(.2,.8,.2,1)' })
+    const preview = createPreview(song, ctrl.signal)
+    const listen = button(preview.on ? '試聽：開' : '試聽：關', () => {
+      listen.textContent = preview.toggle() ? '試聽：開' : '試聽：關'
+      listen.setAttribute('aria-pressed', String(preview.on))
+    }, 'quiet')
+    listen.setAttribute('aria-pressed', String(preview.on))
+    view.querySelector('.tools')!.append(listen)
+    if (backdrop) { backdrop.source = () => preview.time(); void backdrop.load(song.dir) }
+  }
+
+  songs.forEach((song, i) => {
+    const row = document.createElement('li')
+    const b = document.createElement('button')
+    b.className = 'row'
+    b.setAttribute('aria-label', song.title)
+    const marks = levels.map(l => {
+      const best = getBest(song.id, l.id)
+      return `<i data-level="${l.id}" title="${l.name}">${song.levels?.[l.id] ?? ''}${best ? `<s data-rank="${best.rank}">${markOf(best.rank)}</s>` : ''}</i>`
+    }).join('')
+    b.innerHTML = `<img src="./${song.dir}/cover.webp" alt="" width="128" height="72" loading="lazy" decoding="async">
+      <span class="r-title">${esc(song.title)}</span><span class="r-artist">${esc(song.artist)}　${song.bpm} BPM</span><span class="r-lv">${marks}</span>`
+    b.onclick = () => choose(i)
+    row.append(b)
+    list.append(row)
+    rows.push(row)
+  })
+  // 之後收錄的歌會直接排在清單裡；現在先留出空位，讓清單看得出可以擴充。
+  for (let i = 0; i < 2; i++) {
+    const slot = document.createElement('li')
+    slot.className = 'slot'
+    slot.innerHTML = '<span><b>即將收錄</b><small>下一首歌的位置</small></span>'
+    list.append(slot)
+  }
+  root.addEventListener('keydown', e => {
+    if (e.target instanceof HTMLInputElement || (e.code !== 'ArrowDown' && e.code !== 'ArrowUp')) return
+    e.preventDefault()
+    choose(Math.max(0, Math.min(songs.length - 1, chosen + (e.code === 'ArrowDown' ? 1 : -1))))
+  }, { signal })
+  choose(0)
+
+  const foot = document.createElement('div')
+  foot.className = 'foot'
+  const learn = button(tutorialDone() ? '操作教學' : '新手教學', () => location.hash = '#/tutorial', tutorialDone() ? 'quiet' : 'seal')
+  foot.append(learn, button('練習與設定', () => location.hash = '#/practice', 'quiet'))
+  root.append(foot)
+  signal.addEventListener('abort', () => { if (backdrop) backdrop.source = null }, { once: true })
 }

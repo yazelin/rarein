@@ -63,29 +63,75 @@ button.quiet { font-weight: 500 }
 
 h1, h2 { font-family: var(--serif); font-weight: 900; margin: 0; filter: url(#ink-rough) }
 
-/* 選歌 */
-#app > header { padding: clamp(36px, 9vh, 96px) 16px 8px }
-#app > header h1 {
-  font-size: clamp(44px, 11vw, 84px); letter-spacing: 0.22em; line-height: 1.15; padding-left: 0.22em;
-  text-shadow: 0 0 1px currentColor, 1px 1px 0 color-mix(in srgb, var(--ink) 40%, transparent);
+/* 選歌：封面、等級數字與試聽；背景是活墨環，只在後方輕輕流動。 */
+#app > header {
+  display: flex; align-items: baseline; gap: 16px; flex-wrap: wrap; text-align: left;
+  max-width: 1100px; margin: 0 auto; box-sizing: border-box;
+  padding: clamp(18px, 4vh, 38px) clamp(16px, 4vw, 40px) 0;
 }
-#app > header p { margin: 6px 0 0; color: var(--dim); letter-spacing: 0.4em; font-family: var(--serif) }
-#app > header::after {
-  content: "墨"; display: inline-block; margin-top: 14px; width: 34px; height: 34px; line-height: 34px;
-  background: var(--red); color: var(--on-red); font: 900 22px/34px var(--serif);
-  border-radius: 2px 4px 2px 5px; transform: rotate(-4deg); filter: url(#ink-rough);
+.brand { margin: 0; font: 900 clamp(24px, 3.6vw, 32px)/1.2 var(--serif); letter-spacing: 0.32em; filter: url(#ink-rough) }
+.brand span { margin-left: 16px; font: 500 12px var(--sans); letter-spacing: 0.4em; color: var(--dim) }
+.tag { margin: 0 0 0 auto; color: var(--dim); font: 500 13px var(--serif); letter-spacing: 0.34em }
+article.song {
+  position: relative; isolation: isolate; text-align: left;
+  display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(16px, 2.4vw, 26px); align-items: center;
+  margin: 0; padding: clamp(18px, 2.6vw, 32px);
 }
-#app > article { max-width: 520px; margin: 28px auto 0; padding: 22px 24px 24px; position: relative; isolation: isolate }
-#app > article::before {
+article.song::before {
   content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
-  background: var(--veil); border: 2.5px solid var(--ink);
-  border-radius: 3px 9px 4px 11px / 10px 3px 9px 4px; filter: url(#ink-rough);
+  background: color-mix(in srgb, var(--paper) 78%, transparent); backdrop-filter: blur(7px);
+  border: 2.5px solid var(--ink); border-radius: 3px 9px 4px 11px / 10px 3px 9px 4px; filter: url(#ink-rough);
 }
-#app > article h2 { font-size: 30px; letter-spacing: 0.18em; margin-bottom: 18px }
+@keyframes rise { from { opacity: 0; transform: translateY(18px) } to { opacity: 1; transform: none } }
+.jacket { position: relative; margin: 0; aspect-ratio: 16 / 9; background: color-mix(in srgb, var(--ink) 12%, transparent) }
+.jacket img {
+  display: block; width: 100%; height: 100%; object-fit: cover;
+  outline: 1px solid color-mix(in srgb, var(--ink) 55%, transparent); outline-offset: 5px;
+  box-shadow: 0 14px 34px rgb(0 0 0 / 0.32); filter: saturate(0.9) contrast(1.04);
+}
+.jacket-seal {
+  position: absolute; right: -10px; bottom: -12px; width: 34px; height: 34px; background: var(--red); color: var(--on-red);
+  font: 900 21px/34px var(--serif); text-align: center; border-radius: 2px 4px 2px 5px; transform: rotate(-5deg); filter: url(#ink-rough);
+}
+.no-jacket .jacket { display: none }
+.info { min-width: 0 }
+.kicker { margin: 0; color: var(--red); font: 700 14px var(--serif); letter-spacing: 0.34em }
+article.song h2 { font-size: clamp(34px, 4.4vw, 52px); letter-spacing: 0.16em; line-height: 1.15; margin: 8px 0 16px }
+.meta { display: flex; gap: 30px; margin: 0 }
+.meta div { display: flex; flex-direction: column-reverse }
+.meta dt { color: var(--dim); font: 500 12px var(--serif); letter-spacing: 0.34em }
+.meta dd { margin: 0; font: 900 24px/1.2 var(--serif); letter-spacing: 0.04em; font-variant-numeric: tabular-nums }
+.meta small { margin-left: 5px; font: 600 11px var(--sans); letter-spacing: 0.2em; color: var(--dim) }
+.levels { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 22px }
+button.level {
+  display: grid; grid-template-columns: auto 1fr; grid-template-areas: "num name" "num hint" "notes notes";
+  align-items: center; column-gap: 14px; row-gap: 2px; padding: 14px 16px 12px; text-align: left; letter-spacing: 0.08em; min-height: 104px;
+}
+.lv-num { grid-area: num; display: flex; align-items: baseline; gap: 3px; font-family: var(--serif) }
+.lv-num small { font-size: 12px; font-weight: 700; letter-spacing: 0.1em; opacity: 0.7 }
+.lv-num b { font-size: 48px; line-height: 1; font-weight: 900; font-variant-numeric: tabular-nums }
+.lv-name { grid-area: name; align-self: end; font-size: 22px; letter-spacing: 0.3em }
+.lv-hint { grid-area: hint; align-self: start; font: 500 12px/1.4 var(--sans); letter-spacing: 0.04em; opacity: 0.72 }
+.lv-notes { grid-area: notes; display: flex; align-items: center; gap: 10px; margin-top: 8px; font: 600 11px var(--sans); letter-spacing: 0.1em; opacity: 0.85 }
+.lv-notes i { flex: 1; height: 3px; background: color-mix(in srgb, currentColor 22%, transparent); position: relative }
+.lv-notes i::after { content: ""; position: absolute; inset: 0; width: calc(var(--w, 0) * 100%); background: currentColor; transition: width 0.9s 0.3s cubic-bezier(0.2, 0.8, 0.2, 1) }
+.lv-notes em { font-style: normal; min-width: 4.5em; text-align: right }
 .actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px }
 .actions button { flex: 1 1 96px }
-#app > article + button, #app > button { margin: 26px 0 40px }
-#app { display: block }
+.tools { justify-content: flex-start; margin-top: 18px; gap: 12px }
+.tools button { flex: 0 0 auto; font-size: 15px; padding: 8px 16px; min-height: 44px }
+.practice-link { display: block; margin: 22px auto 96px }
+@media (max-width: 820px) {
+  .tag { display: none }
+  .jacket img { outline-offset: 4px }
+}
+@media (max-width: 420px) {
+  .levels { gap: 10px }
+  button.level { grid-template-areas: "num name" "num hint" "notes notes"; padding: 12px 12px 10px; column-gap: 10px }
+  .lv-num b { font-size: 40px }
+  .lv-name { font-size: 19px; letter-spacing: 0.22em }
+  .lv-hint { display: none }
+}
 
 /* 開始畫面：大標題加一方朱印，不畫整個螢幕的框 */
 #start {
@@ -135,9 +181,6 @@ dialog .score b { font: 900 22px var(--serif) }
 dialog .actions { flex-direction: column; align-items: stretch }
 dialog .actions button { flex: none }
 
-/* 看 MV */
-#app > .mvbar { padding: 14px 16px; text-align: left }
-#app iframe { border: 0; background: #000 }
 .error { padding: 40vh 16px 0; font-family: var(--serif); font-size: 22px }
 
 /* 練習與設定 */
@@ -156,3 +199,224 @@ canvas.playing + #app { pointer-events: none }
 canvas.playing + #app > * { pointer-events: auto }
 
 body:has(canvas.playing) :is(.yz-cluster, .yz-bubble) { display: none !important }
+
+/* 轉場：新畫面從中心暈開 */
+.bloom {
+  position: fixed; inset: 0; z-index: 60; pointer-events: none; background: var(--paper) var(--paper-img, none);
+  -webkit-mask-image: radial-gradient(circle at 50% 50%, transparent var(--bloom), #000 calc(var(--bloom) + 26%));
+  mask-image: radial-gradient(circle at 50% 50%, transparent var(--bloom), #000 calc(var(--bloom) + 26%));
+}
+canvas.live-ink { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none }
+
+/* 遊玩中資訊層：只佔四角與底邊，八角舞台與判定角永遠在空地上。 */
+#hud {
+  position: fixed; inset: 0; z-index: 4; pointer-events: none !important; font-family: var(--serif);
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+  animation: hud-in 0.6s 0.1s ease-out both;
+}
+@keyframes hud-in { from { opacity: 0 } to { opacity: 1 } }
+.hud-bar { position: absolute; left: 0; right: 0; top: 0; height: 3px; background: color-mix(in srgb, var(--ink) 14%, transparent) }
+.hud-fill { position: absolute; inset: 0; background: var(--ink); transform-origin: 0 50%; transform: scaleX(0) }
+.hud-bar u { position: absolute; top: 0; bottom: 0; background: color-mix(in srgb, var(--red) 70%, transparent) }
+.hud-card { position: absolute; top: 16px; left: 16px; max-width: min(46vw, 340px); display: flex; flex-direction: column; align-items: flex-start; gap: 2px }
+.hud-level { display: inline-flex; align-items: baseline; gap: 8px; font-size: 12px; letter-spacing: 0.3em }
+.hud-level b { padding: 1px 8px 1px 10px; background: var(--ink); color: var(--paper); font-weight: 900 }
+.hud-level[data-level="hard"] b { background: var(--red); color: var(--on-red) }
+.hud-level em { font-style: normal; font-weight: 900; letter-spacing: 0.08em; font-variant-numeric: tabular-nums }
+.hud-card strong { margin-top: 4px; font-size: clamp(18px, 2.4vw, 24px); font-weight: 900; letter-spacing: 0.16em; line-height: 1.2; text-shadow: 0 0 10px var(--paper), 0 0 2px var(--paper) }
+.hud-artist { font-size: 12px; letter-spacing: 0.3em; color: var(--dim) }
+.hud-section { margin-top: 6px; min-height: 1.3em; font-size: 12px; letter-spacing: 0.4em; padding-left: 0.4em; color: var(--dim); transition: color 0.4s }
+.hud-section[data-kind="chorus"] { color: var(--red); font-weight: 900 }
+.hud-section:not(:empty)::before { content: "◆ "; font-size: 8px; vertical-align: 2px; letter-spacing: 0 }
+.hud-score { position: absolute; top: 68px; right: 16px; text-align: right; line-height: 1 }
+.hud-score small, .hud-combo small { display: block; font-size: 11px; letter-spacing: 0.4em; color: var(--dim); margin-bottom: 4px; padding-left: 0.4em }
+.hud-score b { font-size: clamp(30px, 4.4vw, 44px); font-weight: 900; font-variant-numeric: tabular-nums; letter-spacing: 0.01em }
+.hud-score i { font-style: normal; font-size: 15px; font-weight: 700; margin-left: 2px }
+.hud-combo { position: absolute; text-align: center; left: 50%; bottom: calc(max(14px, env(safe-area-inset-bottom)) + 62px); transform: translateX(-50%) }
+.hud-combo b { display: block; min-width: 3ch; font-size: clamp(54px, 13vmin, 96px); font-weight: 900; line-height: 1; font-variant-numeric: tabular-nums; text-shadow: 0 0 14px var(--paper), 0 0 3px var(--paper); will-change: transform }
+.hud-counts { position: absolute; margin: 0; padding: 0; list-style: none; display: flex; gap: clamp(12px, 3.6vw, 26px); left: 50%; bottom: max(14px, env(safe-area-inset-bottom)); transform: translateX(-50%) }
+.hud-counts li { display: flex; flex-direction: column; align-items: center; gap: 1px }
+.hud-counts span { font-size: 11px; letter-spacing: 0.3em; padding-left: 0.3em; color: var(--dim) }
+.hud-counts strong { font-size: 17px; font-weight: 900; font-variant-numeric: tabular-nums; min-width: 2ch; text-align: center }
+.hud-counts [data-grade="perfect"] strong { color: var(--red) }
+.hud-counts [data-grade="miss"] strong { color: var(--dim) }
+/* 橫向寬螢幕：資訊移到舞台兩側，連段放左下、判定數放右下。 */
+@media (min-aspect-ratio: 5/4) {
+  .hud-combo { left: clamp(16px, 4vw, 56px); bottom: 14vh; transform: none; text-align: left }
+  .hud-combo small { padding-left: 0 }
+  .hud-counts { left: auto; right: 16px; bottom: 14vh; transform: none; flex-direction: column; gap: 10px; align-items: flex-end }
+  .hud-counts li { flex-direction: row; gap: 12px; align-items: baseline }
+  .hud-counts span { order: 0 }
+}
+@media (max-height: 420px) {
+  .hud-card strong { font-size: 16px } .hud-artist { display: none } .hud-score { top: 58px } .hud-score b { font-size: 26px }
+  .hud-combo b { font-size: 44px } .hud-counts { gap: 4px } .hud-counts strong { font-size: 14px }
+}
+
+/* 暫停鈕 */
+#pause { top: calc(10px + env(safe-area-inset-top)); right: calc(10px + env(safe-area-inset-right)); font-size: 14px; letter-spacing: 0.2em; padding: 6px 14px }
+
+/* 結算 */
+dialog.result { width: min(92vw, 760px); padding: 26px clamp(16px, 4vw, 40px) 24px; text-align: left; max-height: 94dvh; overflow: auto }
+dialog.result h2 { font-size: 14px; letter-spacing: 0.6em; color: var(--dim); text-align: center; margin-bottom: 4px; filter: none }
+.r-song { margin: 0 0 4px; display: flex; justify-content: space-between; align-items: baseline; font-family: var(--serif); gap: 12px; flex-wrap: wrap }
+.r-song strong { font-size: clamp(20px, 3vw, 28px); letter-spacing: 0.2em; font-weight: 900 }
+.r-song span { color: var(--dim); letter-spacing: 0.2em }
+.r-main { display: grid; grid-template-columns: auto 1fr; grid-template-areas: "seal acc" "seal stamp" "rec rec"; align-items: center; column-gap: clamp(16px, 4vw, 40px); margin: 10px 0 6px }
+.r-seal {
+  grid-area: seal; position: relative; width: clamp(104px, 22vmin, 176px); aspect-ratio: 1; display: grid; place-items: center;
+  background: var(--red); color: var(--on-red); border-radius: 3px 6px 3px 7px; transform: rotate(-4deg); filter: url(#ink-rough);
+  animation: slam 0.55s 0.9s cubic-bezier(0.2, 1.4, 0.4, 1) both;
+}
+.r-seal::after { content: ""; position: absolute; inset: 7px; border: 2px solid color-mix(in srgb, var(--on-red) 65%, transparent); border-radius: 2px }
+.r-seal b { font: 900 clamp(64px, 14vmin, 112px)/1 var(--serif) }
+.r-seal small { position: absolute; right: 12px; bottom: 9px; font: 800 14px var(--sans); letter-spacing: 0.1em; opacity: 0.85 }
+.r-seal[data-rank="dan"] { background: transparent; color: var(--dim); outline: 3px solid var(--dim); outline-offset: -4px }
+.r-seal[data-rank="dan"]::after { border-color: var(--dim) }
+.r-seal img { width: 100%; height: 100% }
+@keyframes slam { 0% { opacity: 0; transform: rotate(-4deg) scale(2.1) } 100% { opacity: 1; transform: rotate(-4deg) scale(1) } }
+.r-acc { grid-area: acc; align-self: end }
+.r-record { grid-area: rec; margin: 12px 0 0; display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; font-family: var(--serif); animation: rise 0.5s 1.2s both }
+.r-record b { color: var(--red); font-size: 20px; letter-spacing: 0.3em; padding: 0 10px 0 12px; border: 2px solid var(--red) }
+.r-record span { font-size: 22px; font-weight: 900; font-variant-numeric: tabular-nums }
+.r-record em { font-style: normal; font-size: 13px; color: var(--dim); letter-spacing: 0.1em }
+.r-record[data-state="same"] span { font-size: 15px; font-weight: 600; color: var(--dim) }
+.r-acc small { display: block; color: var(--dim); font-size: 12px; letter-spacing: 0.5em }
+.r-acc b { font: 900 clamp(48px, 11vmin, 88px)/1.05 var(--serif); font-variant-numeric: tabular-nums }
+.r-acc i { font-style: normal; font: 700 22px var(--serif); margin-left: 4px }
+.r-stamp {
+  grid-area: stamp; justify-self: start; align-self: start; margin-top: 8px; padding: 2px 14px 2px 18px;
+  border: 3px solid var(--red); color: var(--red); font: 900 clamp(20px, 4vmin, 30px)/1.3 var(--serif); letter-spacing: 0.3em;
+  transform: rotate(-3deg); filter: url(#ink-rough); animation: slam 0.45s 1.5s cubic-bezier(0.2, 1.4, 0.4, 1) both;
+}
+.r-stamp[data-clear="allPerfect"] { background: var(--red); color: var(--on-red) }
+.r-stamp img { height: 56px }
+dialog.result .grades { margin: 16px 0 4px }
+dialog.result .grades > div { animation: rise 0.5s calc(0.35s + var(--i) * 0.09s) cubic-bezier(0.2, 0.8, 0.2, 1) both; text-align: center }
+dialog.result .grades b { font-size: clamp(26px, 5vmin, 38px); font-variant-numeric: tabular-nums }
+dialog.result .score { margin: 12px 0 18px }
+dialog.result .score span { line-height: 1.3 }
+dialog.result .score span:last-child { text-align: right }
+dialog.result .actions { flex-direction: row; justify-content: center }
+dialog.result .actions button { flex: 1 1 120px; max-width: 220px }
+@media (max-width: 420px) { .r-main { grid-template-areas: "seal acc" "stamp stamp" "rec rec"; } .r-stamp { margin-top: 12px } }
+@media (prefers-reduced-motion: reduce) {
+  article.song, #hud, .r-seal, .r-stamp, dialog.result .grades > div { animation: none }
+  .lv-notes i::after { transition: none }
+}
+
+/* 選歌：清單加詳細區。清單以 songs/index.json 驅動，幾十首也是同一個版面。 */
+.browser {
+  display: grid; grid-template-columns: minmax(250px, 0.78fr) minmax(0, 1.5fr); gap: clamp(16px, 2.6vw, 32px);
+  max-width: 1160px; margin: clamp(14px, 3vh, 30px) auto 0; padding: 0 clamp(16px, 4vw, 40px); box-sizing: border-box; text-align: left;
+  align-items: start; animation: rise 0.7s 0.1s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+.list { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px; max-height: calc(100dvh - 190px); overflow-y: auto; scrollbar-width: thin; padding: 4px 6px 4px 2px }
+.list li { display: block }
+button.row {
+  width: 100%; display: grid; grid-template-columns: 72px 1fr auto; grid-template-areas: "img title lv" "img artist lv";
+  column-gap: 12px; align-items: center; text-align: left; padding: 8px 12px 8px 8px; min-height: 64px; letter-spacing: 0.06em;
+}
+button.row::before { border-width: 2px; border-color: color-mix(in srgb, var(--ink) 38%, transparent); background: color-mix(in srgb, var(--paper) 70%, transparent); backdrop-filter: blur(5px) }
+button.row[aria-current="true"]::before { border-color: var(--ink); background: color-mix(in srgb, var(--paper) 88%, transparent) }
+button.row[aria-current="true"]::after { content: ""; position: absolute; left: -9px; top: 50%; width: 9px; height: 9px; margin-top: -4px; background: var(--red); transform: rotate(45deg) }
+button.row img { grid-area: img; width: 72px; aspect-ratio: 16 / 9; object-fit: cover; outline: 1px solid color-mix(in srgb, var(--ink) 50%, transparent) }
+.r-title { grid-area: title; font: 900 18px/1.25 var(--serif); letter-spacing: 0.14em }
+.r-artist { grid-area: artist; font: 500 12px var(--sans); color: var(--dim); letter-spacing: 0.1em }
+.r-lv { grid-area: lv; display: flex; gap: 6px }
+.r-lv i { position: relative; font: 900 14px/1 var(--serif); font-style: normal; padding: 4px 7px; border: 1.5px solid currentColor; letter-spacing: 0 }
+.r-lv i[data-level="hard"] { background: var(--red); border-color: var(--red); color: var(--on-red) }
+.r-lv s { position: absolute; right: -6px; top: -8px; width: 15px; height: 15px; line-height: 15px; text-align: center; font: 900 10px var(--serif); text-decoration: none; background: var(--red); color: var(--on-red); border-radius: 2px }
+.slot span { display: flex; flex-direction: column; gap: 2px; padding: 14px 16px; border: 2px dashed color-mix(in srgb, var(--ink) 30%, transparent); color: var(--dim); font-family: var(--serif); letter-spacing: 0.2em }
+.slot small { font: 500 11px var(--sans); letter-spacing: 0.15em }
+.detail { min-width: 0 }
+.lv-best { grid-area: best; display: flex; align-items: center; flex-wrap: wrap; gap: 3px 8px; margin-top: 8px; padding-top: 7px; border-top: 1px solid color-mix(in srgb, currentColor 28%, transparent); font: 600 12px var(--sans); letter-spacing: 0.06em }
+.lv-best b { font: 900 16px var(--serif); letter-spacing: 0.02em; font-variant-numeric: tabular-nums }
+.lv-best em { font-style: normal; opacity: 0.75; margin-left: auto }
+.lv-best u { text-decoration: none; padding: 0 6px; border: 1.5px solid currentColor; font: 800 11px var(--serif); letter-spacing: 0.12em }
+.mini-seal { font: 900 15px/20px var(--serif); font-style: normal; width: 22px; height: 22px; text-align: center; background: var(--red); color: var(--on-red); border-radius: 2px; transform: rotate(-4deg) }
+button.seal .mini-seal { background: var(--on-red); color: var(--red) }
+button.level { grid-template-areas: "num name" "num hint" "best best" "notes notes" }
+.levels { grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)) }
+.foot { display: flex; justify-content: center; gap: 14px; margin: 22px auto 96px; flex-wrap: wrap }
+.foot button { margin: 0 }
+@media (max-width: 820px) {
+  .browser { grid-template-columns: 1fr; gap: 14px }
+  .list { flex-direction: row; max-height: none; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x proximity; padding: 8px 4px 10px }
+  .list li { flex: 0 0 min(76vw, 280px); scroll-snap-align: start }
+  button.row[aria-current="true"]::after { left: 50%; top: auto; bottom: -9px; margin-left: -4px }
+}
+
+/* 教學關 */
+#tutorial {
+  position: fixed; z-index: 5; left: 50%; bottom: max(12px, env(safe-area-inset-bottom)); transform: translateX(-50%);
+  width: min(92vw, 520px); box-sizing: border-box; padding: 16px 20px 14px; text-align: left; isolation: isolate; font-family: var(--serif);
+}
+#tutorial::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: color-mix(in srgb, var(--paper) 88%, transparent);
+  border: 2.5px solid var(--ink); border-radius: 3px 9px 4px 11px / 10px 3px 9px 4px; filter: url(#ink-rough);
+}
+#tutorial h2 { font-size: 26px; letter-spacing: 0.2em; margin: 2px 0 6px }
+.tut-step { margin: 0; color: var(--red); font-size: 13px; font-weight: 800; letter-spacing: 0.3em }
+.tut-body { margin: 0 0 8px; font: 500 15px/1.7 var(--sans) }
+.tut-result { margin: 0 0 8px; min-height: 1.5em; color: var(--dim); font-weight: 700; letter-spacing: 0.1em }
+.tut-result[data-state="ok"] { color: var(--red) }
+#tutorial .actions { justify-content: flex-start; gap: 10px }
+#tutorial .actions button { flex: 0 0 auto; min-height: 40px; padding: 6px 14px; font-size: 14px }
+@media (min-aspect-ratio: 5/4) {
+  #tutorial { left: auto; right: clamp(12px, 3vw, 40px); top: 50%; bottom: auto; transform: translateY(-50%); width: min(28vw, 340px) }
+}
+@media (max-height: 420px) { #tutorial h2 { font-size: 20px } .tut-body { font-size: 13px; line-height: 1.5 } }
+
+/* 看 MV：滿版，影片等比最大化，操作鈕浮在角落 */
+body:has(.mv) { overflow: hidden }
+.mv { position: fixed; inset: 0; z-index: 8; background: #0b0b0a; display: grid; place-items: center; text-align: left }
+.mv iframe {
+  display: block; border: 0; background: #000;
+  width: min(100vw, 100dvh * 16 / 9); height: min(100dvh, 100vw * 9 / 16);
+}
+.mv-hot { position: absolute; left: 0; right: 0; top: 0; height: 72px }
+.mv-bar {
+  position: absolute; left: 0; right: 0; top: 0; display: flex; align-items: center; gap: 12px; color: #eeece8;
+  padding: max(10px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) 22px max(12px, env(safe-area-inset-left));
+  background: linear-gradient(#0b0b0acc, transparent); transition: opacity 0.5s; pointer-events: none;
+}
+.mv-bar > * { pointer-events: auto }
+.mv-bar button { color: #eeece8; font-size: 14px; min-height: 40px; padding: 6px 14px }
+.mv-bar button::before { border-color: #eeece8aa; background: #0b0b0a99 }
+.mv-title { order: 2; margin: 0 0 0 auto; display: flex; flex-direction: column; align-items: flex-end; font-family: var(--serif); line-height: 1.25; min-width: 0; padding: 2px 12px; background: #0b0b0aaa }
+.mv-title strong { font-size: 17px; letter-spacing: 0.16em; font-weight: 900 }
+.mv-title span { font-size: 12px; letter-spacing: 0.3em; opacity: 0.7 }
+.mv.idle .mv-bar { opacity: 0; pointer-events: none }
+.mv.idle .mv-bar > * { pointer-events: none }
+.mv.idle { cursor: none }
+@media (max-width: 480px) { .mv-title span { display: none } }
+
+@media (min-width: 1000px) {
+  .browser { grid-template-columns: minmax(250px, 0.62fr) minmax(0, 1.7fr) }
+  article.song { grid-template-columns: minmax(0, 1.02fr) minmax(0, 1fr); gap: clamp(18px, 2.4vw, 34px) }
+  article.song h2 { font-size: clamp(34px, 3.6vw, 48px) }
+}
+@media (min-width: 1000px) and (max-height: 640px) { .jacket { align-self: start } .meta { display: none } }
+
+.visual { min-width: 0; display: flex; flex-direction: column; gap: 14px }
+.structure { position: relative; height: 64px }
+.structure svg { position: absolute; left: 0; right: 0; top: 0; width: 100%; height: 40px; overflow: visible }
+.structure polyline { stroke: var(--ink); stroke-width: 1.5; opacity: 0.55 }
+.structure .blocks { position: absolute; left: 0; right: 0; bottom: 0; height: 18px; background: color-mix(in srgb, var(--ink) 10%, transparent) }
+.structure .blocks i { position: absolute; top: 0; bottom: 0; background: color-mix(in srgb, var(--ink) 34%, transparent); border-right: 2px solid var(--paper) }
+.structure .blocks i.chorus { background: var(--red) }
+.structure .blocks b { position: absolute; inset: 0; display: grid; place-items: center; font: 700 10px var(--serif); letter-spacing: 0.2em; color: var(--paper); white-space: nowrap; overflow: hidden }
+.structure .blocks i.chorus b { color: var(--on-red) }
+@media (min-width: 1000px) { .visual { align-self: start } }
+
+body:has(.mv) :is(.yz-cluster, .yz-bubble) { display: none !important }
+@media (max-width: 600px) {
+  #tutorial { padding: 12px 16px 10px }
+  #tutorial h2 { font-size: 21px; margin-bottom: 4px }
+  .tut-body { font-size: 14px; line-height: 1.55; margin-bottom: 4px }
+  .tut-result { margin-bottom: 6px; font-size: 14px }
+  #tutorial .actions button { min-height: 36px; padding: 4px 12px; font-size: 13px }
+}
+
+.mv-fs { order: 3 }

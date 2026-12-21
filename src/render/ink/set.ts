@@ -9,6 +9,7 @@ export interface InkSet {
   lyricIsland: Texture[]
   dot: Texture[]
   dotIsland: Texture[]
+  dotRed: Texture[]
   drop: Texture[]
   ring: Texture[]
   target: Texture
@@ -31,6 +32,7 @@ export function buildInkSet(theme: Theme, paper: HTMLCanvasElement, vignette: HT
     lyricIsland: [51, 53].map(s => tex(inkBlob(c, { seed: s, density: 0.55, splash: 0.5, island: true, size: 192 }))),
     dot: [61, 67, 71, 73, 79].map(s => tex(inkDot(c, s))),
     dotIsland: [83, 89].map(s => tex(inkBlob(c, { seed: s, splash: 0.6, island: true, jitter: 0.3, size: 96 }))),
+    dotRed: [141, 143, 147].map(s => tex(inkDot(red, s))),
     drop: [97, 101, 103].map(s => tex(inkBlob(c, { seed: s, density: 1, splash: 1.6, size: 128 }))),
     ring: [5, 9, 14].map(s => tex(brushRing(c, s, 256))),
     target: tex(brushRing(red, 21, 256)),
@@ -42,7 +44,7 @@ export function buildInkSet(theme: Theme, paper: HTMLCanvasElement, vignette: HT
     vignette: tex(vignette),
     all: [],
   }
-  set.all = [...set.lyric, ...set.lyricIsland, ...set.dot, ...set.dotIsland, ...set.drop, ...set.ring,
+  set.all = [...set.lyric, ...set.lyricIsland, ...set.dot, ...set.dotIsland, ...set.dotRed, ...set.drop, ...set.ring,
     set.target, ...set.band, ...set.bandRed, ...set.splatInk, ...set.splatRed, set.paper, set.vignette]
   return set
 }

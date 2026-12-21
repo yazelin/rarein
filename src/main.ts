@@ -4,12 +4,17 @@ import { listSongs } from './songs'
 import { loadSettings, type Settings } from './settings'
 import { select, back } from './screens/select'
 import { mv } from './screens/mv'
+import { tutorial } from './screens/tutorial'
 import { play } from './screens/play'
 import { applyPaper } from './render/ink/paper'
+import { Backdrop } from './render/backdrop'
+import { stageGeometry } from './render/geometry'
+import { bloom } from './ui/bloom'
 
 document.body.classList.toggle('embedded', inLarch(window))
 const root = document.querySelector<HTMLElement>('#app')!
 const canvas = document.querySelector('canvas')!
+let backdrop: Backdrop | undefined
 const start = document.querySelector<HTMLButtonElement>('#start')!
 
 function storage() {
@@ -29,6 +34,9 @@ start.onclick = async () => {
   try {
     const ctx = new AudioContext()
     const [songs] = await Promise.all([listSongs(), ctx.resume()])
+    backdrop = new Backdrop(document.body, loadSettings(storage(), matchMedia('(prefers-color-scheme: dark)').matches).theme,
+      matchMedia('(prefers-reduced-motion: reduce)').matches)
+    backdrop.run()
     window.addEventListener('keydown', () => { device = 'keyboard' })
     let session: AbortController
     async function route() {
@@ -38,15 +46,31 @@ start.onclick = async () => {
       root.replaceChildren()
       const settings = loadSettings(storage(), matchMedia('(prefers-color-scheme: dark)').matches)
       document.documentElement.style.colorScheme = settings.theme
+      backdrop?.setTheme(settings.theme)
+      const [, route0] = location.hash.split('/')
+      backdrop?.setVisible(route0 !== 'practice' && route0 !== 'mv' && route0 !== 'tutorial')
+      bloom()
       applyPaper(settings.theme)
       const [, page, id, level] = location.hash.split('/')
       const song = songs.find(s => s.id === id)
-      if (page === 'practice') await practice(root, canvas, ctx, settings, storage(), signal, device)
-      else if (page === 'mv' && song?.youtube) mv(root, song)
+      if (backdrop && route0 !== 'play' && route0 !== 'practice' && route0 !== 'mv' && route0 !== 'tutorial') {
+        // 選歌：墨環放在整個畫面後方，墨較淡，隨試聽的音樂起伏。
+        const place = () => {
+          const g = stageGeometry(innerWidth, innerHeight)
+          backdrop!.layout(innerWidth, innerHeight, g.cx, g.cy, g.radius * 1.12)
+        }
+        backdrop.setStrength(0.55)
+        void backdrop.load(songs[0]?.dir ?? '')
+        place()
+        window.addEventListener('resize', place, { signal })
+      }
+      if (page === 'tutorial') await tutorial(root, canvas, ctx, settings, signal, device)
+      else if (page === 'practice') await practice(root, canvas, ctx, settings, storage(), signal, device)
+      else if (page === 'mv' && song?.youtube) mv(root, song, signal)
       else if (page === 'play' && song && (level === 'normal' || level === 'hard')) {
         root.innerHTML = '<p class="error">載入中</p>'
         try {
-          await play(root, canvas, ctx, song, level, settings, signal, route, device)
+          await play(root, canvas, ctx, song, level, settings, signal, route, device, backdrop)
         } catch (error) {
           console.error(error)
           if (!signal.aborted) {
@@ -57,7 +81,7 @@ start.onclick = async () => {
             root.replaceChildren(failed, back())
           }
         }
-      } else select(root, songs)
+      } else select(root, songs, signal, backdrop)
     }
     window.addEventListener('hashchange', route)
     void route()

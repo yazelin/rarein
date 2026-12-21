@@ -33,6 +33,8 @@ export class Stage {
   private ink = new Container<Sprite>()
   private lines = new Graphics()
   private labelLayer = new Container<Text>()
+  private hintLayer = new Container<Text>()
+  private hints: string[] | null = null
   private texts = new Map<number, { text: Text; key: string }>()
   private set!: InkSet
   private used = 0
@@ -49,10 +51,13 @@ export class Stage {
   private flashes = new Map<number, { grade: Grade; start: number }>()
   private strokes = new Map<number, { glyph: Glyph; missed: boolean; start: number; end?: number }>()
   private line?: { glyphs: Glyph[]; start: number }
+  /** 背景活墨層接管紙面與大環時為 true：本 Stage 不畫紙與環，畫布透明。 */
+  private live = false
+  private beat = { pulse: 0, chorus: 0 }
 
   constructor(private app: Application, private theme: Theme) {
     app.stage.removeChildren()
-    app.stage.addChild(this.paper, this.vignette, this.ring, this.ink, this.lines, this.labelLayer)
+    app.stage.addChild(this.paper, this.vignette, this.ring, this.ink, this.lines, this.labelLayer, this.hintLayer)
     this.ring.anchor.set(0.5)
     this.loadSet()
     this.layout(app.screen.width, app.screen.height)
@@ -74,12 +79,12 @@ export class Stage {
     if (this.destroyed) return this.geometry
     this.geometry = stageGeometry(w, h)
     const { cx, cy, radius } = this.geometry
-    this.app.renderer.background.color = THEMES[this.theme].paper
+    this.paintBackground()
     this.paper.setSize(w, h)
     this.vignette.setSize(w, h)
     this.ring.position.set(cx, cy)
     this.ring.width = this.ring.height = GLYPH_UNITS * radius / VERTEX_UNITS
-    const fontSize = Math.max(15, Math.round(radius * 0.075))
+    const fontSize = Math.max(17, Math.round(radius * 0.095))
     for (const { text } of this.texts.values()) text.style.fontSize = fontSize
     const res = this.app.renderer.resolution
     const px = Math.min(2048, Math.max(512, Math.round(GLYPH_UNITS * radius / VERTEX_UNITS * res / 64) * 64))
@@ -104,7 +109,57 @@ export class Stage {
       if (immediate || this.ring.texture.width <= 1) load()
       else this.ringTimer = setTimeout(load, 160)
     }
+    this.placeHints()
     return this.geometry
+  }
+
+  /** 背景活墨層可用時改由它畫紙面與大環，本 Stage 的畫布轉為透明。 */
+  setLive(on: boolean) {
+    if (this.destroyed || on === this.live) return
+    this.live = on
+    this.paper.visible = !on
+    this.ring.visible = !on
+    this.paintBackground()
+  }
+
+  /** 畫布透明時清除色必須是 (0,0,0,0)：預乘透明度的畫布放非零色會被加亮成白色。 */
+  private paintBackground() {
+    const bg = this.app.renderer.background
+    bg.color = this.live ? 0x000000 : THEMES[this.theme].paper
+    bg.alpha = this.live ? 0 : 1
+  }
+
+  /** 節拍脈動（0 到 1）與副歌程度，由背景層每幀傳入。 */
+  setBeat(pulse: number, chorus: number) { this.beat = { pulse, chorus } }
+
+  get size() { return this.geometry }
+
+  /** 在九個判定點旁顯示對應的按鍵名（教學與練習用）。傳 null 關閉。 */
+  setKeyHints(names: string[] | null) {
+    this.hints = names
+    this.placeHints()
+  }
+
+  private placeHints() {
+    if (this.destroyed) return
+    const layer = this.hintLayer
+    layer.visible = this.hints !== null
+    if (!this.hints) return
+    const { radius, cx, cy, centerRadius } = this.geometry
+    this.hints.forEach((name, lane) => {
+      let text = layer.children[lane]
+      if (!text) {
+        text = new Text({ text: name, style: { fontFamily: font, fontWeight: '900', fontSize: 16, fill: THEMES[this.theme].ink } })
+        text.anchor.set(0.5)
+        layer.addChild(text)
+      }
+      text.text = name
+      text.style.fill = THEMES[this.theme].ink
+      text.style.fontSize = Math.max(14, Math.round(radius * 0.07))
+      text.alpha = 0.8
+      const at = lane === 8 ? { x: cx, y: cy + centerRadius * 1.9 } : this.point(lane, 1.15)
+      text.position.set(at.x, at.y)
+    })
   }
 
   setTheme(t: Theme) {
@@ -127,7 +182,7 @@ export class Stage {
     this.flashes.clear()
     this.strokes.clear()
     this.line = undefined
-    for (const child of [this.paper, this.vignette, this.ring, this.ink, this.lines, this.labelLayer]) {
+    for (const child of [this.paper, this.vignette, this.ring, this.ink, this.lines, this.labelLayer, this.hintLayer]) {
       child.removeFromParent()
       child.destroy({ children: true })
     }
@@ -176,10 +231,10 @@ export class Stage {
     for (const s of this.strokes.values()) s.end ??= this.time
   }
 
-  private label(lane: number, text: string, color: number, p: Point, alpha: number) {
+  private label(lane: number, text: string, color: number, p: Point, alpha: number, pop = 1) {
     let entry = this.texts.get(lane)
     if (!entry) {
-      const label = new Text({ text, style: { fontFamily: font, fontWeight: '900', fontSize: Math.max(15, Math.round(this.geometry.radius * 0.075)), fill: color } })
+      const label = new Text({ text, style: { fontFamily: font, fontWeight: '900', fontSize: Math.max(17, Math.round(this.geometry.radius * 0.095)), fill: color, letterSpacing: 2, stroke: { color: THEMES[this.theme].paper, width: 4 } } })
       label.anchor.set(0.5)
       this.labelLayer.addChild(label)
       this.texts.set(lane, entry = { text: label, key: '' })
@@ -189,9 +244,11 @@ export class Stage {
       entry.key = key
       entry.text.text = text
       entry.text.style.fill = color
+      entry.text.style.stroke = { color: THEMES[this.theme].paper, width: 4 }
     }
     entry.text.position.set(p.x, p.y)
     entry.text.alpha = alpha
+    entry.text.scale.set(pop)
     entry.text.visible = alpha > 0.01
   }
 
@@ -218,9 +275,9 @@ export class Stage {
       const red = wet > 0 ? strokeTexture(s.glyph, lane, this.theme, 'red') : undefined
       if (red) this.put(red, at, 0, { scale, alpha: wet * fade })
     }
-    // 擊中：墨濺粒子與判定字
+    // 擊中：三層回饋。底層墨暈、中層墨濺粒子、上層漣漪圈，最後是判定字（先彈出再淡去）。
     for (const [lane, { start, grade }] of this.flashes) {
-      const t = (this.time - start) / 0.55
+      const t = (this.time - start) / 0.6
       if (t < 0 || t >= 1) {
         this.flashes.delete(lane)
         const entry = this.texts.get(lane)
@@ -229,21 +286,34 @@ export class Stage {
       }
       const p = lane === 8 ? { x: cx, y: cy } : this.point(lane)
       const dir = lane === 8 ? -Math.PI / 2 : bearing(lane)
+      const power = grade === 'perfect' ? 1 : grade === 'great' ? 0.72 : grade === 'good' ? 0.5 : 0
+      const out = 1 - (1 - t) * (1 - t) * (1 - t)
       if (grade !== 'miss' && !this.lowQuality) {
-        const ease = 1 - (1 - t) * (1 - t)
         const red = grade === 'perfect'
-        for (let i = 0; i < 7; i++) {
-          const a = dir + (hash(lane * 7 + i + start * 13) - 0.5) * (lane === 8 ? 6.28 : 3.4)
-          const d = radius * (0.03 + 0.09 * hash(i * 3.1 + lane)) * 2 * ease + (lane === 8 ? centerRadius : 0)
-          const size = radius * (0.028 + 0.03 * hash(i * 1.7 + 4)) * (1 - 0.5 * t)
-          this.put(pick(red ? this.set.splatRed : this.set.splatInk, i), { x: p.x + Math.cos(a) * d, y: p.y + Math.sin(a) * d }, size * 2.4, { alpha: (1 - t) * 0.9 })
+        // 底層：一團暈開的墨
+        this.put(pick(red ? this.set.splatRed : this.set.splatInk, seedOf({ t: start, lane } as Note)), p,
+          radius * (0.16 + 0.26 * power) * (0.6 + 0.8 * out), { alpha: 0.55 * power * (1 - t) * (1 - t), rot: start * 5 })
+        // 中層：粒子，完美最多、飛得最遠
+        const n = Math.round(3 + 7 * power)
+        for (let i = 0; i < n; i++) {
+          const a = dir + (hash(lane * 7 + i + start * 13) - 0.5) * (lane === 8 ? 6.28 : 3.0)
+          const reach = (0.05 + 0.13 * hash(i * 3.1 + lane)) * (0.6 + 0.6 * power)
+          const d = radius * reach * 2 * out + (lane === 8 ? centerRadius : 0)
+          const size = radius * (0.026 + 0.032 * hash(i * 1.7 + 4)) * (1 - 0.55 * t) * (0.8 + 0.4 * power)
+          this.put(pick(red && i % 3 ? this.set.splatRed : this.set.splatInk, i), { x: p.x + Math.cos(a) * d, y: p.y + Math.sin(a) * d },
+            size * 2.4, { alpha: (1 - t) * 0.9, rot: i + start })
         }
+        // 上層：漣漪圈
+        const ring = radius * (0.05 + 0.2 * power) * out
+        this.lines.circle(p.x, p.y, radius * 0.05 + ring).stroke({ color: red ? accent : ink, width: 2.2 * (1 - t) + 0.4, alpha: 0.8 * (1 - t) * power })
       }
       if (lane === 8) {
         this.put(this.set.target, p, (centerRadius * 2 / 0.86) * (1 + 0.5 * t), { alpha: (1 - t) * 0.8, rot: start * 9 })
       }
-      const base = lane === 8 ? { x: cx, y: cy + centerRadius * 2.3 } : mix(p, { x: cx, y: cy }, 0.36)
-      this.label(lane, labels[grade], colors[grade], { x: base.x, y: base.y - 8 * t }, clamp(3 * (1 - t)) * clamp(t * 12))
+      const base = lane === 8 ? { x: cx, y: cy + centerRadius * 2.4 } : mix(p, { x: cx, y: cy }, 0.34)
+      // 判定字：0.1 秒內彈到最大再回穩，後半段淡出並微微上浮。
+      const pop = t < 0.17 ? 1 + 0.4 * Math.sin(t / 0.17 * Math.PI * 0.5) : 1.4 - 0.4 * clamp((t - 0.17) / 0.2)
+      this.label(lane, labels[grade], colors[grade], { x: base.x, y: base.y - radius * 0.05 * t }, clamp(2.4 * (1 - t)) * clamp(t * 20), pop)
     }
     if (this.line) {
       const { start, glyphs } = this.line
@@ -264,17 +334,69 @@ export class Stage {
     })
   }
 
-  private slide(note: Note, path: number[], t: number) {
+  /** 同一拍（相差 12 毫秒內）的音符成組：墨的 EACH，整組染朱紅並以一筆相連。 */
+  private eachGroups(visible: Note[]) {
+    const groups: Note[][] = []
+    const sorted = [...visible].sort((a, b) => a.t - b.t)
+    for (let i = 0; i < sorted.length;) {
+      let j = i + 1
+      while (j < sorted.length && sorted[j].t - sorted[i].t < 0.012) j++
+      if (j - i > 1) groups.push(sorted.slice(i, j))
+      i = j
+    }
+    return groups
+  }
+
+  private slide(note: Note, path: number[], age: number, approach: number) {
+    const { radius, cx, cy } = this.geometry
     const points = path.map(lane => this.point(lane))
-    const { radius } = this.geometry
-    const width = radius * 0.1
-    for (let i = 0; i < points.length - 1; i++) this.band(points[i], points[i + 1], width, 0.5, seedOf(note) + i, true)
-    if (t < 0) return
-    const step = clamp(t) * (points.length - 1)
-    const i = Math.min(Math.floor(step), points.length - 2)
-    const at = mix(points[i], points[i + 1], step - i)
-    this.put(pick(this.set.splatRed, seedOf(note)), at, radius * 0.4, { rot: seedOf(note), alpha: 0.8 })
-    this.put(pick(this.set.drop, seedOf(note)), at, radius * 0.32, { rot: seedOf(note) })
+    const len = note.len ?? 1
+    const seed = seedOf(note)
+    const lead = 1.7
+    const reveal = clamp((age + lead) / 0.5)
+    const done = age >= 0 ? clamp(age / len) : 0
+    const step = done * (points.length - 1)
+    const seg = Math.min(Math.floor(step), points.length - 2)
+    // 預告：路線先以淡墨點線出現，已寫成的部分改為朱紅實線。
+    for (let i = 0; i < points.length - 1; i++) {
+      const a = points[i], b = points[i + 1]
+      const written = clamp(step - i)
+      const span = Math.hypot(b.x - a.x, b.y - a.y)
+      if (written > 0) this.band(a, mix(a, b, written), radius * 0.1, 0.9, seed + i, true)
+      const n = Math.max(2, Math.round(span / (radius * 0.075)))
+      for (let k = 1; k < n; k++) {
+        const f = k / n
+        if (i + f < step) continue
+        const q = mix(a, b, f)
+        this.put(pick(this.set.dot, seed + i * 7 + k), q, radius * 0.034, { alpha: 0.5 * reveal, rot: k })
+      }
+    }
+    // 起點記號：朱紅毛筆圈，和一般音符的墨團明顯不同。
+    const start = points[0]
+    if (age < len) {
+      const throb = 1 + 0.06 * Math.sin(this.time * 8)
+      this.put(this.set.target, start, radius * 0.2 * throb, { rot: seed, alpha: 0.95 * reveal * (age < 0 ? 1 : clamp(1 - age / 0.3)) })
+    }
+    // 下一個要踩的角：收攏的圈告訴玩家何時到。
+    if (age >= -0.3 && age < len) {
+      const next = Math.min(seg + 1, points.length - 1)
+      const nextAge = age < 0 ? -age : (next * len / (points.length - 1)) - age
+      if (nextAge >= 0 && nextAge < 0.34) {
+        this.converge(points[next], 1 - nextAge / 0.34, true)
+      }
+    }
+    if (age < 0) return
+    const at = mix(points[seg], points[seg + 1], step - seg)
+    this.put(pick(this.set.splatRed, seed), at, radius * 0.46, { rot: seed + this.time, alpha: 0.85 })
+    this.put(pick(this.set.drop, seed), at, radius * 0.3, { rot: seed })
+    void cx; void cy; void approach
+  }
+
+  /** 判定點上收攏的預告圈：t 從 0 到 1，1 是正好該按。 */
+  private converge(p: Point, t: number, hot: boolean, base = this.geometry.radius * 0.05) {
+    const r = base * (1 + 2.4 * (1 - t) * (1 - t))
+    const color = hot ? THEMES[this.theme].accent : THEMES[this.theme].ink
+    this.lines.circle(p.x, p.y, r).stroke({ color, width: 1.6 + 1.4 * t, alpha: 0.25 + 0.7 * t })
   }
 
   render(notes: Note[], songTime: number, approach: number) {
@@ -292,13 +414,24 @@ export class Stage {
     resetStrokeBudget(1)
     const lines = this.lines.clear()
     const { radius, centerRadius, cx, cy } = this.geometry
-    const { accent } = THEMES[this.theme]
+    const { accent, ink } = THEMES[this.theme]
     const visible = notes.filter(n => {
       const age = songTime - n.t
-      return age >= -approach && age <= (n.len ?? 0) + 0.135
+      const lead = n.type === 'slide' ? 1.7 : approach
+      return age >= -lead && age <= (n.len ?? 0) + 0.135
     })
+    const groups = this.eachGroups(visible.filter(n => songTime - n.t >= -approach))
+    const grouped = new Set<Note>(groups.flat())
     // 判定圈（中央音符收到這裡）
     this.put(this.set.target, { x: cx, y: cy }, centerRadius * 2 / 0.86, { alpha: 0.5, rot: 0.6 })
+    // 八個判定角：細圈常駐，隨拍脈動；副歌時多一分亮度。
+    const pulse = this.beat.pulse
+    for (let lane = 0; lane < 8; lane++) {
+      const p = this.point(lane)
+      const r = radius * 0.05 * (1 + 0.16 * pulse)
+      lines.circle(p.x, p.y, r).stroke({ color: ink, width: 2, alpha: 0.6 + 0.3 * pulse })
+      lines.circle(p.x, p.y, radius * 0.011).fill({ color: ink, alpha: 0.55 })
+    }
     // 預載接下來要用的歌詞筆勢貼圖
     for (const n of notes) {
       if (n.t - songTime > 6) break
@@ -311,7 +444,7 @@ export class Stage {
     for (const note of visible) {
       const { t, len = 0, lane, type } = note
       const age = songTime - t
-      if (type === 'slide' && note.path) this.slide(note, note.path, age / len)
+      if (type === 'slide' && note.path) this.slide(note, note.path, age, approach)
       if (type === 'hold' && lane !== 8) {
         const head = this.point(lane, progressOf(age, approach))
         const tail = this.point(lane, progressOf(age - len, approach))
@@ -326,28 +459,50 @@ export class Stage {
         }
       }
     }
+    // 同拍連線：涉及中央 S 時，從角筆直穿過中央到對面；其餘角與角之間一筆相連。
+    for (const group of groups) {
+      const head = Math.max(...group.map(n => progressOf(songTime - n.t, approach)))
+      const seed = seedOf(group[0])
+      const hub = group.find(n => n.lane === 8)
+      const corners = group.filter(n => n.lane !== 8)
+      const reach = clamp(head * 1.15)
+      if (hub && corners.length) {
+        for (const n of corners) {
+          const p = this.point(n.lane, progressOf(songTime - n.t, approach))
+          const opposite = { x: 2 * cx - p.x, y: 2 * cy - p.y }
+          this.band(p, mix({ x: cx, y: cy }, opposite, reach), radius * 0.075, 0.82, seed + n.lane, true)
+        }
+      } else {
+        const points = corners.map(n => this.point(n.lane, progressOf(songTime - n.t, approach)))
+        for (let i = 1; i < points.length; i++) this.band(points[0], points[i], radius * 0.075, 0.82, seed + i, true)
+      }
+    }
     this.effects()
     // 音符
-    const groups = new Map<string, Point>()
+    const next = new Set<number>()
     for (const note of visible) {
-      const { t, lane, type, group, syl, island } = note
+      const { t, lane, type, syl, island } = note
       const age = songTime - t
-      if (type === 'slide' && note.path && age >= 0) continue
+      if (type === 'slide' && note.path) continue
       const progress = progressOf(age, approach)
       const p = this.point(lane, progress)
       const seed = seedOf(note)
-      if (group) {
-        const prev = groups.get(group)
-        if (prev) lines.moveTo(prev.x, prev.y).lineTo(p.x, p.y).stroke({ color: accent, width: 1.2, alpha: 0.9 })
-        groups.set(group, p)
+      const each = grouped.has(note)
+      // 預告：最後 0.3 秒，判定點上的圈向內收攏。
+      if (age < 0 && age > -0.3 && !next.has(lane)) {
+        next.add(lane)
+        if (lane === 8) this.converge({ x: cx, y: cy }, 1 + age / 0.3, each, centerRadius)
+        else this.converge(this.point(lane), 1 + age / 0.3, each)
       }
       if (lane === 8) {
         const ring = radius - (radius - centerRadius) * progress
         this.put(pick(this.set.ring, seed), { x: cx, y: cy }, ring * 2 / 0.86, { alpha: 0.45 + 0.55 * progress, rot: seed })
+        if (each) this.put(this.set.target, { x: cx, y: cy }, ring * 2 / 0.86 * 1.04, { alpha: 0.35 + 0.5 * progress, rot: seed + 1 })
         continue
       }
       const glyph = note.kind === 'lyric' && syl ? this.single(syl) : undefined
       const rot = island ? bearing(lane) : seed
+      if (each) this.put(pick(this.set.splatRed, seed), p, radius * 0.34 * (0.5 + 0.5 * progress), { rot, alpha: 0.5 * progress })
       if (glyph) {
         const size = radius * 0.46 * (0.4 + 0.6 * progress)
         const blob = island ? pick(this.set.lyricIsland, seed) : pick(this.set.lyric, seed)
@@ -359,10 +514,11 @@ export class Stage {
         }
       } else {
         const size = radius * 0.25 * (0.45 + 0.55 * progress)
-        const dot = island ? pick(this.set.dotIsland, seed) : pick(this.set.dot, seed)
+        const dot = each ? pick(this.set.dotRed, seed) : island ? pick(this.set.dotIsland, seed) : pick(this.set.dot, seed)
         this.put(dot, p, size, { rot, alpha: 0.4 + 0.6 * progress })
       }
     }
+    void accent
     for (let i = this.used; i < this.ink.children.length; i++) this.ink.children[i].visible = false
   }
 }

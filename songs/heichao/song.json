@@ -7,6 +7,7 @@
   "audio": "song.mp3",
   "youtube": "K3iyoi9aNKs",
   "duration": 182.83102,
+  "levels": { "normal": 4, "hard": 9 },
   "lines": [
     {
       "t0": 8.9,

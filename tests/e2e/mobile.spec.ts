@@ -40,7 +40,7 @@ for (const device of ['iPhone 13 landscape', 'Pixel 7']) {
       await page.getByText('回選歌').tap()
       await page.getByText('普通', { exact: true }).tap()
       await page.locator('#pause').waitFor()
-      const { width, height, x: left, y: top } = (await page.locator('canvas').boundingBox())!
+      const { width, height, x: left, y: top } = (await page.locator('canvas[aria-label]').boundingBox())!
       for (const note of normal) {
         const { x, y } = lanePoint(stageGeometry(width, height), note.lane, 0.58)
         expect.soft(await page.evaluate(([x, y]) => document.elementFromPoint(x, y)?.tagName, [left + x, top + y])).toBe('CANVAS')

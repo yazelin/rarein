@@ -1,4 +1,5 @@
 import { SongClock } from '../audio/clock'
+import { drumLoop } from '../audio/metronome'
 import { practiceChart, suggestOffset } from '../core/calibrate'
 import { DEFAULT_KEYS, NUMPAD_KEYS, rebind } from '../input/keymap'
 import { applyPaper } from '../render/ink/paper'
@@ -11,17 +12,6 @@ const beat = 60 / bpm
 const bars = 4
 const positions = ['上', '右上', '右', '右下', '下', '左下', '左', '左上', '中央']
 
-function drumLoop(ctx: AudioContext) {
-  const rate = ctx.sampleRate
-  const buffer = ctx.createBuffer(1, rate * beat * bars * 4, rate)
-  const data = buffer.getChannelData(0)
-  for (let i = 0; i < data.length; i++) {
-    const t = (i / rate) % beat
-    if (t < 0.1) data[i] = Math.sin(2 * Math.PI * 110 * t) * Math.exp(-65 * t)
-  }
-  return buffer
-}
-
 export async function practice(root: HTMLElement, canvas: HTMLCanvasElement, ctx: AudioContext,
   settings: Settings, storage: Storage | null, signal: AbortSignal, device: keyof Settings['offset']) {
   const app = await rendererFor(canvas)
@@ -29,6 +19,7 @@ export async function practice(root: HTMLElement, canvas: HTMLCanvasElement, ctx
   const save = () => saveSettings(storage, settings)
   root.innerHTML = `
     <style>
+      #practice .legend { margin: 4px 0 10px; font-size: 13px; line-height: 1.6; opacity: 0.8 }
       canvas.playing { width: calc(100% - 360px) !important; height: 100% !important }
       #practice { position: fixed; right: 0; width: 360px; height: 100%; overflow: auto;
         box-sizing: border-box; padding: 8px 16px 84px; font: 16px/1.6 system-ui }
@@ -54,6 +45,7 @@ export async function practice(root: HTMLElement, canvas: HTMLCanvasElement, ctx
       <h2>練習與設定</h2>
       <div id="actions"></div>
       <p id="hit" aria-live="polite">按鍵或點扇形試按</p>
+      <p class="legend">判定點是中央的圓圈與八個角上的小圈，旁邊標出對應的鍵。音符落在小圈的那一瞬間按下就是準拍；下方分布圖偏左代表按早了，偏右代表按晚了。</p>
       <div id="tempo"></div>
       <div id="spread" aria-label="早晚分布"></div>
       <div>早 250 毫秒　　準拍　　晚 250 毫秒</div>
@@ -62,7 +54,7 @@ export async function practice(root: HTMLElement, canvas: HTMLCanvasElement, ctx
       <div id="bindings" hidden><h2>換鍵</h2><div id="prompt"></div><div id="keys"></div></div>
     </section>`
   const get = (id: string) => root.querySelector<HTMLElement>('#' + id)!
-  const clock = new SongClock(ctx, drumLoop(ctx), true)
+  const clock = new SongClock(ctx, drumLoop(ctx, beat, bars), true)
   const chart = { song: 'practice', level: 'hard' as const, notes: practiceChart(bpm, bars) }
   const samples = { keyboard: [] as number[], touch: [] as number[] }
   const toggle = button('跟拍練習（120 BPM）', () => {
@@ -91,6 +83,7 @@ export async function practice(root: HTMLElement, canvas: HTMLCanvasElement, ctx
       refresh()
     },
   })
+  stage.setKeyHints(Array.from({ length: 9 }, (_, lane) => keyName(lane)))
   app.start()
   const theme = button('切換主題', () => {
     settings.theme = settings.theme === 'dark' ? 'light' : 'dark'
@@ -99,7 +92,7 @@ export async function practice(root: HTMLElement, canvas: HTMLCanvasElement, ctx
     stage.setTheme(settings.theme)
     save()
   })
-  get('actions').append(back(), theme)
+  get('actions').append(back(), theme, button('操作教學', () => { location.hash = '#/tutorial' }, 'quiet'))
 
   const suggestion = () => Math.max(-200, Math.min(200, suggestOffset(samples[device])))
   const apply = button('套用建議值', () => {
