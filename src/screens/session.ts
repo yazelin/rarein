@@ -55,6 +55,17 @@ export function session(app: Application, canvas: HTMLCanvasElement, clock: Song
     return time
   }
   function judgeTime() { return songTime() - settings.offset[device].judge / 1000 }
+  const held = new Set<number>()
+  function finishPause() {
+    const time = judgeTime()
+    for (const lane of held) feedback(judge.release(lane, time))
+    held.clear()
+    paused()
+  }
+  function pausePlayback() {
+    clock.pause()
+    finishPause()
+  }
   function handlers(source: typeof device) {
     function input(action: 'press' | 'release', lane: number) {
       const playing = clock.playing
@@ -65,6 +76,8 @@ export function session(app: Application, canvas: HTMLCanvasElement, clock: Song
         practice.down(lane, source, playing ? clock.time : undefined)
       }
       if (playing) {
+        if (action === 'press') held.add(lane)
+        else held.delete(lane)
         const time = judgeTime()
         feedback(judge[action](lane, time))
       }
@@ -74,7 +87,7 @@ export function session(app: Application, canvas: HTMLCanvasElement, clock: Song
   const detach = [
     attachKeyboard(window, () => settings.keys, handlers('keyboard')),
     attachTouch(canvas, geometry, handlers('touch')),
-    autoPauseOnHidden(document, clock, paused),
+    autoPauseOnHidden(document, clock, finishPause),
   ]
   function frame() {
     if (!clock.playing) {
@@ -116,5 +129,5 @@ export function session(app: Application, canvas: HTMLCanvasElement, clock: Song
       canvas.style.removeProperty('height')
     }
   }, { once: true })
-  return { stage, get judge() { return judge } }
+  return { stage, pausePlayback, get judge() { return judge } }
 }

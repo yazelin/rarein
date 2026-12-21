@@ -18,8 +18,7 @@ export async function play(root: HTMLElement, canvas: HTMLCanvasElement, ctx: Au
   const clock = new SongClock(ctx, buffer)
   const pause = button('暫停', () => {
     if (clock.playing) {
-      clock.pause()
-      paused()
+      pausePlayback()
     }
   })
   pause.id = 'pause'
@@ -52,7 +51,7 @@ export async function play(root: HTMLElement, canvas: HTMLCanvasElement, ctx: Au
   }
 
   let line = 0
-  const { judge } = session(app, canvas, clock, chart, settings, signal, device, paused, (stage, time) => {
+  const { judge, pausePlayback } = session(app, canvas, clock, chart, settings, signal, device, paused, (stage, time) => {
     if (line < song.lines.length && time >= song.lines[line].t1) {
       const syllables = chart.notes.filter(n => n.line === line && n.syl).map(n => n.syl!)
       if (syllables.length) stage.showLineGlyph(phraseGlyphs(syllables))

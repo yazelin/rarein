@@ -19,7 +19,6 @@ let device: keyof Settings['offset'] = 'keyboard'
 window.addEventListener('pointerdown', e => {
   if (e.pointerType === 'touch') device = 'touch'
 })
-window.addEventListener('keydown', () => { device = 'keyboard' })
 
 start.disabled = false
 start.onclick = async () => {
@@ -28,6 +27,7 @@ start.onclick = async () => {
   try {
     const ctx = new AudioContext()
     const [songs] = await Promise.all([listSongs(), ctx.resume()])
+    window.addEventListener('keydown', () => { device = 'keyboard' })
     let session: AbortController
     async function route() {
       session?.abort()

@@ -66,8 +66,7 @@ export async function practice(root: HTMLElement, canvas: HTMLCanvasElement, ctx
   const samples = { keyboard: [] as number[], touch: [] as number[] }
   const toggle = button('跟拍練習（120 BPM）', () => {
     if (clock.playing) {
-      clock.pause()
-      paused()
+      pausePlayback()
     } else {
       void ctx.resume()
       clock.play()
@@ -77,7 +76,7 @@ export async function practice(root: HTMLElement, canvas: HTMLCanvasElement, ctx
   function paused() { toggle.textContent = '繼續跟拍' }
   get('tempo').append(toggle)
   const keyName = (lane: number) => settings.keys[lane].replace(/^Key/, '')
-  const { stage } = session(app, canvas, clock, chart, settings, signal, device, paused, undefined, {
+  const { stage, pausePlayback } = session(app, canvas, clock, chart, settings, signal, device, paused, undefined, {
     down(lane, source, time) {
       device = source
       let text = positions[lane] + '　' + keyName(lane)
