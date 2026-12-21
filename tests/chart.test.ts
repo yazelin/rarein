@@ -63,3 +63,14 @@ test.each<[string, Note]>([
   expect(errors).toMatch(/音符 0.*無法辨識歌詞音節/)
   expect(errors).not.toContain('歌詞方位與音節不符')
 })
+
+test('長按結束時同一方位不可再起音', () => {
+  expect(check([hold, { ...tap, t: 2 }]).join()).toMatch(/長按/)
+  expect(check([hold, { ...tap, t: 2.001 }])).toEqual([])
+})
+
+test('滑動不可在長按期間經過同一方位', () => {
+  const center = { ...hold, lane: 8 }
+  expect(check([{ ...slide, t: 0.75 }, center]).join()).toMatch(/長按/)
+  expect(check([{ ...slide, t: 0.5 }, center])).toEqual([])
+})

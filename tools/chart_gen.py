@@ -39,10 +39,19 @@ def hard_chart(song, normal, drums, inst):
                 t = snap(t+HALF, song['offset'])
             slide(t, list(range(8)), 4)
 
+    for i, note in enumerate(notes):
+        if not note['syl'].endswith('n'):
+            continue
+        t = note['t']
+        line_end = song['lines'][note['line']]['t1']
+        duration = min(line_end - t, 2 * BEAT)
+        if i + 1 < len(notes):
+            duration = min(duration, notes[i + 1]['t'] - t - QUARTER)
+        if duration >= .25:
+            note.update(type='hold', len=duration)
+
     for a, b in gaps:
         length = b['t'] - a['t']
-        if a['syl'].endswith('n') and length - QUARTER >= .25:
-            a.update(type='hold', len=round(length-QUARTER, 5))
         if length >= 4*BEAT:
             start = snap(a['t']+HALF, song['offset'])
             for t in (start, *(snap(s['t']+s['len']+HALF, song['offset']) for s in slides)):

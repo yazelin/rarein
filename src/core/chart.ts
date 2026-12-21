@@ -81,6 +81,19 @@ export function validateChart({ level, notes }: Chart, song: Song): string[] {
       if (together) report(i, '普通譜不可同時按')
       return
     }
+    if (type === 'hold' && len > 0) {
+      const during = (time: number) => t < time && time <= t + len
+      notes.forEach((other, j) => {
+        if (other.lane === lane && during(other.t)) {
+          report(j, '長按期間同一方位不可有其他音符起點')
+        } else if (other.type === 'slide' && other.path && other.path.length >= 2) {
+          const step = (other.len ?? 0) / (other.path.length - 1)
+          if (other.path.some((corner, k) => corner === lane && during(other.t + step * k))) {
+            report(j, '滑動不可在長按期間經過同一方位')
+          }
+        }
+      })
+    }
     if (together && (group === undefined || group !== prev.group)) {
       report(i, '同時按的音符須標為同一組')
     }

@@ -23,3 +23,12 @@ test('黑潮之刃兩份譜都保留完整歌詞與方位', () => {
   expect(normal.notes.length).toBeGreaterThanOrEqual(155)
   expect(hard.notes.length).toBeGreaterThan(normal.notes.length * 1.5)
 })
+
+test('黑潮之刃困難譜長按最多兩拍', () => {
+  const song = read<Song>('song')
+  for (const note of read<Chart>('hard').notes) {
+    if (note.type !== 'hold') continue
+    expect(note.len).toBeLessThanOrEqual(120 / song.bpm)
+    expect(note.t + note.len!).toBeLessThanOrEqual(song.lines[note.line!].t1)
+  }
+})
