@@ -1,4 +1,4 @@
-import { Application, Container, Graphics, Sprite, Text, TilingSprite, type Texture } from 'pixi.js'
+import { Application, Assets, Container, Graphics, Sprite, Text, TilingSprite, type Texture } from 'pixi.js'
 import type { Note } from '../core/chart'
 import type { Grade } from '../core/judge'
 import { phraseGlyphs } from '../core/lexicon'
@@ -8,6 +8,7 @@ import { drawableGlyph, GLYPH_UNITS, pinRing, resetStrokeBudget, unpinRing, ring
 import { paperTexture, vignetteTexture } from './ink/paper'
 import { buildInkSet, type InkSet } from './ink/set'
 import { THEMES, type Theme } from './theme'
+import { ART } from '../ui/assets'
 
 type Point = { x: number; y: number }
 const clamp = (x: number) => Math.max(0, Math.min(1, x))
@@ -26,16 +27,29 @@ const syllableGlyphs = new Map<string, Glyph | undefined>()
 const slowMs = 24
 const slowFrames = 6
 
+/** 毛筆判定字（白色遮罩）：整頁共用，載入前或載入失敗時用 Text 當退路。 */
+const judgeTextures: Partial<Record<Grade, Texture>> = {}
+let judgeLoading: Promise<void> | undefined
+function loadJudgeTextures() {
+  if (typeof navigator !== 'undefined' && /jsdom/i.test(navigator.userAgent)) return Promise.resolve()
+  judgeLoading ??= Promise.all((Object.keys(ART.judgeText) as Grade[]).map(async grade => {
+    const url = ART.judgeText[grade]
+    if (!url) return
+    try { judgeTextures[grade] = await Assets.load<Texture>(url) } catch { /* 沿用 Text */ }
+  })).then(() => undefined)
+  return judgeLoading
+}
+
 export class Stage {
   private paper = new TilingSprite({ texture: undefined as unknown as Texture, width: 1, height: 1 })
   private vignette = new Sprite()
   private ring = new Sprite()
   private ink = new Container<Sprite>()
   private lines = new Graphics()
-  private labelLayer = new Container<Text>()
+  private labelLayer = new Container<Text | Sprite>()
   private hintLayer = new Container<Text>()
   private hints: string[] | null = null
-  private texts = new Map<number, { text: Text; key: string }>()
+  private texts = new Map<number, { text: Text; key: string; sprite?: Sprite }>()
   private set!: InkSet
   private used = 0
   private slow = 0
@@ -61,6 +75,7 @@ export class Stage {
     this.ring.anchor.set(0.5)
     this.loadSet()
     this.layout(app.screen.width, app.screen.height)
+    void loadJudgeTextures()
   }
 
   private loadSet() {
@@ -231,7 +246,7 @@ export class Stage {
     for (const s of this.strokes.values()) s.end ??= this.time
   }
 
-  private label(lane: number, text: string, color: number, p: Point, alpha: number, pop = 1) {
+  private label(lane: number, grade: Grade, text: string, color: number, p: Point, alpha: number, pop = 1) {
     let entry = this.texts.get(lane)
     if (!entry) {
       const label = new Text({ text, style: { fontFamily: font, fontWeight: '900', fontSize: Math.max(17, Math.round(this.geometry.radius * 0.095)), fill: color, letterSpacing: 2, stroke: { color: THEMES[this.theme].paper, width: 4 } } })
@@ -239,6 +254,27 @@ export class Stage {
       this.labelLayer.addChild(label)
       this.texts.set(lane, entry = { text: label, key: '' })
     }
+    const texture = judgeTextures[grade]
+    if (texture) {
+      // 毛筆字：白色遮罩依判定上色，寬度約為原本字的三倍多，筆畫飛白才看得出來。
+      if (!entry.sprite) {
+        entry.sprite = new Sprite()
+        entry.sprite.anchor.set(0.5)
+        this.labelLayer.addChild(entry.sprite)
+      }
+      const sprite = entry.sprite
+      sprite.texture = texture
+      sprite.tint = color
+      const width = Math.max(17, Math.round(this.geometry.radius * 0.095)) * 3.7 * pop
+      sprite.width = width
+      sprite.height = width * texture.height / texture.width
+      sprite.position.set(p.x, p.y)
+      sprite.alpha = alpha
+      sprite.visible = alpha > 0.01
+      entry.text.visible = false
+      return
+    }
+    if (entry.sprite) entry.sprite.visible = false
     const key = text + color
     if (key !== entry.key) {
       entry.key = key
@@ -281,7 +317,7 @@ export class Stage {
       if (t < 0 || t >= 1) {
         this.flashes.delete(lane)
         const entry = this.texts.get(lane)
-        if (entry) entry.text.visible = false
+        if (entry) { entry.text.visible = false; if (entry.sprite) entry.sprite.visible = false }
         continue
       }
       const p = lane === 8 ? { x: cx, y: cy } : this.point(lane)
@@ -307,7 +343,7 @@ export class Stage {
       const base = lane === 8 ? { x: cx, y: cy + centerRadius * 2.4 } : mix(p, { x: cx, y: cy }, 0.27)
       // 判定字：0.1 秒內彈到最大再回穩，後半段淡出並微微上浮。
       const pop = t < 0.17 ? 1 + 0.25 * Math.sin(t / 0.17 * Math.PI * 0.5) : 1.25 - 0.25 * clamp((t - 0.17) / 0.2)
-      this.label(lane, labels[grade], colors[grade], { x: base.x, y: base.y - radius * 0.05 * t }, clamp(2.4 * (1 - t)) * clamp(t * 20), pop)
+      this.label(lane, grade, labels[grade], colors[grade], { x: base.x, y: base.y - radius * 0.05 * t }, clamp(2.4 * (1 - t)) * clamp(t * 20), pop)
     }
     if (this.line) {
       const { start, glyphs } = this.line

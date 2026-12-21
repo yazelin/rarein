@@ -3,6 +3,8 @@ import type { Backdrop } from '../render/backdrop'
 import { getBest, warn } from '../records'
 import { read, type ListedSong } from '../songs'
 import { createPreview } from '../ui/preview'
+import { coverInk } from '../ui/cover'
+import { sealHtml, stampHtml } from '../ui/seal'
 import { clock, percent, RANKS } from '../ui/stats'
 import { tutorialDone } from '../ui/tutorialState'
 
@@ -57,7 +59,7 @@ function detail(song: ListedSong, signal: AbortSignal) {
   const el = document.createElement('article')
   el.className = 'song'
   el.innerHTML = `
-    <div class="visual"><figure class="jacket"><img src="./${song.dir}/${song.cover}" alt="${esc(song.title)} 封面" width="1280" height="720" decoding="async"><i class="jacket-seal">墨</i></figure>
+    <div class="visual"><figure class="jacket">${coverInk(song.title)}<img src="./${song.dir}/${song.cover}" alt="${esc(song.title)} 封面" width="1280" height="720" decoding="async"><i class="jacket-seal">墨</i></figure>
       <div class="structure" aria-label="歌曲結構"></div>
       <div class="honor" aria-label="這首歌的紀錄"></div></div>
     <div class="info">
@@ -82,7 +84,7 @@ function detail(song: ListedSong, signal: AbortSignal) {
     b.innerHTML = `<span class="lv-num"><small>Lv</small><b>${song.levels?.[id] ?? '–'}</b></span>
       <span class="lv-name">${name}</span><span class="lv-hint">${hint}</span>
       <span class="lv-best ${best ? 'has' : ''}">${best
-        ? `<i class="mini-seal" data-rank="${best.rank}">${markOf(best.rank)}</i><b>${percent(best.accuracy)}％</b>${best.clear ? `<u>${clearName[best.clear]}</u>` : ''}<em>${best.plays} 次</em>`
+        ? `${sealHtml(best.rank, 'lv-seal')}<b>${percent(best.accuracy)}％</b>${best.clear ? stampHtml(best.clear, 'lv-stamp') : ''}<em>${best.plays} 次</em>`
         : '<em>尚無紀錄</em>'}</span>
       <span class="lv-notes"><i></i><em data-role="count"></em></span>`
     b.onclick = () => location.hash = '#/play/' + song.id + '/' + id
@@ -101,7 +103,7 @@ function detail(song: ListedSong, signal: AbortSignal) {
     const top = bests.reduce((a, b) => (b.best!.accuracy > a.best!.accuracy ? b : a))
     const plays = bests.reduce((n, x) => n + x.best!.plays, 0)
     const clears = bests.filter(x => x.best!.clear).map(x => `${x.l.name}${clearName[x.best!.clear!]}`)
-    honor.innerHTML = `<div class="honor-seal" data-rank="${top.best!.rank}">${markOf(top.best!.rank)}</div>
+    honor.innerHTML = `<div class="honor-seal" data-rank="${top.best!.rank}">${sealHtml(top.best!.rank)}</div>
       <div class="honor-text"><small>最高評級（${top.l.name}）</small><b>${percent(top.best!.accuracy)}％</b>
       <span>${clears.length ? clears.join('、') : '尚未全連'}　累計 ${plays} 次</span></div>`
   }
@@ -112,7 +114,7 @@ function detail(song: ListedSong, signal: AbortSignal) {
 /** 選歌：左側（手機上方）是可捲動的歌曲清單，右側（手機下方）是選中歌曲的詳細區，選中即試聽副歌。 */
 export function select(root: HTMLElement, songs: ListedSong[], signal: AbortSignal, backdrop?: Backdrop) {
   root.innerHTML = `<header><p class="brand">墨律<span>RaRein</span></p><div class="head-tools"></div></header>
-    <div class="browser"><ol class="list" aria-label="歌曲清單"></ol><div class="detail"></div></div>`
+    <div class="browser"><div class="side"><div class="sortbar" role="group" aria-label="歌曲排序"></div><ol class="list" aria-label="歌曲清單"></ol></div><div class="detail"></div></div>`
   const list = root.querySelector<HTMLOListElement>('.list')!
   const pane = root.querySelector<HTMLElement>('.detail')!
   const rows: HTMLLIElement[] = []
@@ -143,16 +145,21 @@ export function select(root: HTMLElement, songs: ListedSong[], signal: AbortSign
     if (backdrop) { backdrop.source = () => preview.time(); void backdrop.load(song.dir) }
   }
 
-  const sort = document.createElement('select')
-  sort.setAttribute('aria-label','歌曲排序')
-  for (const label of ['收錄順序','歌名','等級','最佳成績','未玩過']) sort.add(new Option(label))
+  const modes = [
+    { label: '順序', full: '收錄順序' }, { label: '歌名', full: '歌名' }, { label: '等級', full: '難度等級' },
+    { label: '成績', full: '最佳成績' }, { label: '未玩', full: '未玩過的優先' },
+  ]
+  let mode = 0
+  const sort = root.querySelector<HTMLElement>('.sortbar')!
   const original = songs.slice()
   const best = (s: ListedSong) => Math.max(...levels.map(l=>getBest(s.id,l.id)?.accuracy ?? -1))
-  sort.onchange = () => {
+  function resort(next: number) {
+    mode = next
+    sort.querySelectorAll('button').forEach((b, i) => b.setAttribute('aria-pressed', String(i === mode)))
     const selected = songs[chosen]
     const pairs = songs.map((song,i)=>({song,row:rows[i]}))
     pairs.sort(({song:a},{song:b})=>{
-      switch(sort.selectedIndex){
+      switch(mode){
         case 1: return a.title.localeCompare(b.title,'zh-TW')
         case 2: return a.charts.hard.level - b.charts.hard.level || a.charts.normal.level - b.charts.normal.level
         case 3: return best(b)-best(a)
@@ -166,12 +173,21 @@ export function select(root: HTMLElement, songs: ListedSong[], signal: AbortSign
     chosen = songs.indexOf(selected)
     list.scrollTo(0,0)
   }
+  sort.append(Object.assign(document.createElement('span'), { textContent: '排序' }),
+    ...modes.map((m, i) => {
+      const b = document.createElement('button')
+      b.textContent = m.label
+      b.setAttribute('aria-label', m.full)
+      b.setAttribute('aria-pressed', String(i === 0))
+      b.onclick = () => resort(i)
+      return b
+    }))
   warn(root)
   if (document.body.classList.contains("embedded")) {
     const tools = root.querySelector(".head-tools")!
     root.querySelector(".browser")!.before(tools)
   }
-  root.querySelector('.head-tools')!.append(sort,button('墨帖',()=>location.hash='#/profile','quiet'))
+  root.querySelector('.head-tools')!.append(button('墨帖',()=>location.hash='#/profile','quiet'))
   songs.forEach((song, i) => {
     const row = document.createElement('li')
     const b = document.createElement('button')
@@ -179,11 +195,11 @@ export function select(root: HTMLElement, songs: ListedSong[], signal: AbortSign
     b.setAttribute('aria-label', song.title)
     const marks = levels.map(l => {
       const best = getBest(song.id, l.id)
-      return `<i data-level="${l.id}" title="${l.name}">${song.levels?.[l.id] ?? ''}${best ? `<s title="${markOf(best.rank)}">${markOf(best.rank)[0]}</s>` : ''}</i>`
+      return `<i data-level="${l.id}" title="${l.name}"><b>${song.levels?.[l.id] ?? ''}</b>${best ? `<s title="${markOf(best.rank)}">${sealHtml(best.rank, 'row-seal')}</s>` : ''}</i>`
     }).join('')
-    b.innerHTML = `<img src="./${song.dir}/thumb.webp" alt="" width="128" height="72" loading="lazy" decoding="async">
+    b.innerHTML = `<span class="thumb">${coverInk(song.title)}<img src="./${song.dir}/thumb.webp" alt="" width="128" height="72" loading="lazy" decoding="async"></span>
       <span class="r-title">${esc(song.title)}</span><span class="r-artist">${esc(song.artist)}　${song.bpm} BPM</span><span class="r-lv">${marks}</span>`
-    b.querySelector("img")!.onerror = () => { b.querySelector("img")!.style.visibility="hidden" }
+    b.querySelector("img")!.onerror = () => b.querySelector("img")!.remove()
     b.onclick = () => choose(rows.indexOf(row))
     row.append(b)
     list.append(row)
@@ -197,7 +213,7 @@ export function select(root: HTMLElement, songs: ListedSong[], signal: AbortSign
     list.append(slot)
   }
   root.addEventListener('keydown', e => {
-    if (e.target instanceof HTMLSelectElement || e.target instanceof HTMLInputElement || (e.code !== 'ArrowDown' && e.code !== 'ArrowUp')) return
+    if (e.target instanceof HTMLInputElement || (e.code !== 'ArrowDown' && e.code !== 'ArrowUp')) return
     e.preventDefault()
     choose(Math.max(0, Math.min(songs.length - 1, chosen + (e.code === 'ArrowDown' ? 1 : -1))))
   }, { signal })

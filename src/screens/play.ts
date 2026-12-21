@@ -6,6 +6,8 @@ import type { Settings } from '../settings'
 import type { Backdrop } from '../render/backdrop'
 import { book, getBest, warn } from '../records'
 import { createHud } from '../ui/hud'
+import { HitSound } from '../audio/hitsound'
+import { playIntro, playOutro } from '../ui/cinema'
 import { resultView } from '../ui/result'
 import { rendererFor, session, visualTime } from './session'
 import { read, type ListedSong } from '../songs'
@@ -68,7 +70,13 @@ export async function play(root: HTMLElement, canvas: HTMLCanvasElement, ctx: Au
     judge.tick(Infinity)
     const score = judge.score()
     book.save(song.id, level, score.accuracy, score.maxCombo, clearKind(score.grades), buffer.duration)
-    menu('演奏結束', false, resultView(song, level, judge.score(), chart.notes.length, before), 'result')
+    const clear = clearKind(score.grades)
+    const show = (stamped: boolean) => {
+      if (signal.aborted) return
+      menu('演奏結束', false, resultView(song, level, judge.score(), chart.notes.length, before), stamped ? 'result stamped' : 'result')
+    }
+    if (settings.cinematic) void playOutro(clear, signal, () => sound.stamp()).then(({ stamped }) => show(stamped))
+    else show(false)
   }
 
   let line = 0
@@ -79,6 +87,7 @@ export async function play(root: HTMLElement, canvas: HTMLCanvasElement, ctx: Au
     backdrop.setStrength(1)
     signal.addEventListener('abort', () => { backdrop.source = null; backdrop.setLyric([]) }, { once: true })
   }
+  const sound = new HitSound(ctx, () => settings.hitVolume)
   const { judge, pausePlayback } = session(app, canvas, clock, chart, settings, signal, device, paused, (stage, time) => {
     const sc = judge.score()
     hud.update(time, sc.grades, sc.combo)
@@ -96,7 +105,12 @@ export async function play(root: HTMLElement, canvas: HTMLCanvasElement, ctx: Au
       if (syllables.length) stage.showLineGlyph(phraseGlyphs(syllables))
       line++
     }
-  }, undefined, backdrop)
+  }, undefined, backdrop, sound)
+  if (settings.cinematic && !document.hidden) {
+    root.replaceChildren()
+    await playIntro({ title: song.title, artist: song.artist, level, lv: song.levels?.[level], best: before }, signal)
+    if (signal.aborted) return
+  }
   if (document.hidden) paused()
   else resume()
 }

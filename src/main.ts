@@ -11,6 +11,7 @@ import { applyPaper } from './render/ink/paper'
 import { Backdrop } from './render/backdrop'
 import { stageGeometry } from './render/geometry'
 import { bloom } from './ui/bloom'
+import { applyArt } from './ui/art'
 
 document.body.classList.toggle('embedded', inLarch(window))
 const root = document.querySelector<HTMLElement>('#app')!
@@ -23,6 +24,7 @@ function storage() {
 }
 
 applyPaper(matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
+void applyArt(matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
 let device: keyof Settings['offset'] = 'keyboard'
 window.addEventListener('pointerdown', e => {
   if (e.pointerType === 'touch') device = 'touch'
@@ -52,6 +54,8 @@ start.onclick = async () => {
       backdrop?.setVisible(route0 !== 'practice' && route0 !== 'mv' && route0 !== 'tutorial')
       bloom()
       applyPaper(settings.theme)
+      void applyArt(settings.theme)
+      document.body.classList.remove('outro')
       const [, page, id, level] = location.hash.split('/')
       const song = songs.find(s => s.id === id)
       if (backdrop && route0 !== 'play' && route0 !== 'practice' && route0 !== 'mv' && route0 !== 'tutorial') {

@@ -93,7 +93,9 @@ article.song::before {
   position: absolute; right: -10px; bottom: -12px; width: 34px; height: 34px; background: var(--red); color: var(--on-red);
   font: 900 21px/34px var(--serif); text-align: center; border-radius: 2px 4px 2px 5px; transform: rotate(-5deg); filter: url(#ink-rough);
 }
-.no-jacket .jacket { display: none }
+.jacket .cover-ink { display: none; width: 100%; height: 100%; color: var(--ink); outline: 1px solid color-mix(in srgb, var(--ink) 55%, transparent); outline-offset: 5px }
+.no-jacket .jacket img { display: none }
+.no-jacket .jacket .cover-ink { display: block }
 .info { min-width: 0 }
 .kicker { margin: 0; color: var(--red); font: 700 14px var(--serif); letter-spacing: 0.34em }
 article.song h2 { font-size: clamp(34px, 4.4vw, 52px); letter-spacing: 0.16em; line-height: 1.15; margin: 8px 0 16px }
@@ -290,6 +292,7 @@ dialog.result h2 { font-size: 14px; letter-spacing: 0.6em; color: var(--dim); te
 }
 .r-stamp[data-clear="allPerfect"] { background: var(--red); color: var(--on-red) }
 .r-stamp img { height: 56px }
+.r-seal img { display: block }
 dialog.result .grades { margin: 16px 0 4px }
 dialog.result .grades > div { animation: rise 0.5s calc(0.35s + var(--i) * 0.09s) cubic-bezier(0.2, 0.8, 0.2, 1) both; text-align: center }
 dialog.result .grades b { font-size: clamp(26px, 5vmin, 38px); font-variant-numeric: tabular-nums }
@@ -300,32 +303,30 @@ dialog.result .actions { flex-direction: row; justify-content: center }
 dialog.result .actions button { flex: 1 1 120px; max-width: 220px }
 @media (max-width: 420px) { .r-main { grid-template-areas: "seal acc" "stamp stamp" "rec rec"; } .r-stamp { margin-top: 12px } }
 @media (prefers-reduced-motion: reduce) {
-  article.song, #hud, .r-seal, .r-stamp, dialog.result .grades > div { animation: none }
+  article.song, #hud, .r-seal, .r-stamp, dialog.result .grades > div, .stamp-in, .p-bar i { animation: none }
   .lv-notes i::after { transition: none }
 }
 
 /* 選歌：清單加詳細區。清單以 songs/index.json 驅動，幾十首也是同一個版面。 */
 .browser {
-  display: grid; grid-template-columns: minmax(250px, 0.78fr) minmax(0, 1.5fr); gap: clamp(16px, 2.6vw, 32px);
+  display: grid; grid-template-columns: minmax(330px, 0.9fr) minmax(0, 1.5fr); gap: clamp(16px, 2.6vw, 32px);
   max-width: 1160px; margin: clamp(14px, 3vh, 30px) auto 0; padding: 0 clamp(16px, 4vw, 40px); box-sizing: border-box; text-align: left;
   align-items: start; animation: rise 0.7s 0.1s cubic-bezier(0.2, 0.8, 0.2, 1) both;
 }
-.list { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px; max-height: calc(100dvh - 190px); overflow-y: auto; scrollbar-width: thin; padding: 4px 6px 4px 2px }
+.list { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px; max-height: calc(100dvh - 232px); overflow-y: auto; scrollbar-width: thin; padding: 4px 6px 4px 2px }
 .list li { display: block }
 button.row {
-  width: 100%; display: grid; grid-template-columns: 72px 1fr auto; grid-template-areas: "img title lv" "img artist lv";
+  width: 100%; display: grid; grid-template-columns: 72px minmax(0, 1fr) auto; grid-template-areas: "img title lv" "img artist lv";
   column-gap: 12px; align-items: center; text-align: left; padding: 8px 12px 8px 8px; min-height: 64px; letter-spacing: 0.06em;
 }
 button.row::before { border-width: 2px; border-color: color-mix(in srgb, var(--ink) 38%, transparent); background: color-mix(in srgb, var(--paper) 70%, transparent); backdrop-filter: blur(5px) }
 button.row[aria-current="true"]::before { border-color: var(--ink); background: color-mix(in srgb, var(--paper) 88%, transparent) }
 button.row[aria-current="true"]::after { content: ""; position: absolute; left: -9px; top: 50%; width: 9px; height: 9px; margin-top: -4px; background: var(--red); transform: rotate(45deg) }
-button.row img { grid-area: img; width: 72px; aspect-ratio: 16 / 9; object-fit: cover; outline: 1px solid color-mix(in srgb, var(--ink) 50%, transparent) }
-.r-title { grid-area: title; font: 900 18px/1.25 var(--serif); letter-spacing: 0.14em }
-.r-artist { grid-area: artist; font: 500 12px var(--sans); color: var(--dim); letter-spacing: 0.1em }
-.r-lv { grid-area: lv; display: flex; gap: 6px }
-.r-lv i { position: relative; font: 900 14px/1 var(--serif); font-style: normal; padding: 4px 7px; border: 1.5px solid currentColor; letter-spacing: 0 }
-.r-lv i[data-level="hard"] { background: var(--red); border-color: var(--red); color: var(--on-red) }
-.r-lv s { position: absolute; right: -6px; top: -8px; width: 15px; height: 15px; line-height: 15px; text-align: center; font: 900 10px var(--serif); text-decoration: none; background: var(--red); color: var(--on-red); border-radius: 2px }
+button.row .thumb { grid-area: img; position: relative; width: 72px; aspect-ratio: 16 / 9; overflow: hidden; outline: 1px solid color-mix(in srgb, var(--ink) 50%, transparent); color: var(--ink) }
+button.row .thumb img, .thumb .cover-ink { position: absolute; inset: 0; width: 100%; height: 100% }
+button.row .thumb img { object-fit: cover }
+.r-title { grid-area: title; font: 900 18px/1.25 var(--serif); letter-spacing: 0.1em; min-width: 0 }
+.r-artist { grid-area: artist; font: 500 12px var(--sans); color: var(--dim); letter-spacing: 0.06em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0 }
 .slot span { display: flex; flex-direction: column; gap: 2px; padding: 14px 16px; border: 2px dashed color-mix(in srgb, var(--ink) 30%, transparent); color: var(--dim); font-family: var(--serif); letter-spacing: 0.2em }
 .slot small { font: 500 11px var(--sans); letter-spacing: 0.15em }
 .detail { min-width: 0 }
@@ -392,7 +393,7 @@ body:has(.mv) { overflow: hidden }
 @media (max-width: 480px) { .mv-title span { display: none } }
 
 @media (min-width: 1000px) {
-  .browser { grid-template-columns: minmax(250px, 0.62fr) minmax(0, 1.7fr) }
+  .browser { grid-template-columns: minmax(330px, 0.8fr) minmax(0, 1.7fr) }
   article.song { grid-template-columns: minmax(0, 1.02fr) minmax(0, 1fr); gap: clamp(18px, 2.4vw, 34px) }
   article.song h2 { font-size: clamp(34px, 3.6vw, 48px) }
 }
@@ -434,10 +435,161 @@ body:has(.mv) :is(.yz-cluster, .yz-bubble) { display: none !important }
 .honor-empty span { font: 500 12px var(--sans); letter-spacing: 0.06em }
 @media (max-width: 820px) { .head-tools button { font-size: 12px; padding: 4px 10px; min-height: 36px } }
 
-.profile { max-width: 640px; margin: auto; padding: 5vh 5vw; text-align: center }
-.profile textarea { width: 90%; background: transparent; color: inherit; margin-bottom: 1em }
-.stamps { display: grid; grid-template-columns: repeat(3,1fr); gap: 14px; justify-items: center }
-.stamps .mini-seal { background: transparent; width: auto; height: auto; padding: 10px; font: 900 clamp(14px, 3vw, 21px) var(--serif); color: var(--red); border: 2px solid; transform: rotate(-3deg) }
 .save-warning { position: fixed; bottom: 1em; left: 50%; transform: translateX(-50%); background: var(--red); color: var(--on-red); padding: .4em; z-index: 50; width: max-content; max-width: 90vw; white-space: normal; pointer-events: none }
 .head-tools, #app > header { flex-wrap: wrap }
-.head-tools select { font: inherit; background: transparent; color: inherit; padding: .4em }
+
+/* ===== 毛筆素材（art.ts 上色完成後 <html> 帶 .art）===== */
+/* 毛筆邊框：九宮格，取代程式畫的邊框。粗細約 5 到 6 像素，與原本的手繪邊框相近。 */
+.art dialog::before, .art article.song::before, .art #tutorial::before, .art .p-hero::before {
+  border: 8px solid transparent; border-image: var(--frame-ink) 60 / 8px stretch; border-radius: 0; filter: none;
+}
+.art .frame-red::before { border-image-source: var(--frame-red) }
+
+/* 評級朱印與全連、全完美蓋章 */
+.seal-art { display: inline-block; vertical-align: middle; object-fit: contain }
+.seal-art.wei { aspect-ratio: 1; position: relative; background: var(--seal-wei, none) center / contain no-repeat; font-style: normal }
+.seal-art.wei b { font: 900 0.34em/1 var(--serif); color: var(--dim); position: absolute; inset: 0; display: grid; place-items: center; box-shadow: inset 0 0 0 2px var(--dim) }
+.art .seal-art.wei b { font-size: 0; box-shadow: none }
+.stamp-art { height: 22px; width: auto; vertical-align: middle }
+.r-seal.art-seal { background: none; filter: none; border-radius: 0; outline: none; width: clamp(112px, 24vmin, 188px) }
+.r-seal.art-seal::after { display: none }
+.r-seal.art-seal .seal-art { width: 100%; height: 100%; filter: drop-shadow(0 6px 12px rgb(0 0 0 / 0.28)) }
+.r-stamp.art-stamp { border: 0; background: none; padding: 0; filter: none; margin-top: 10px }
+.r-stamp.art-stamp[data-clear] { background: none; color: inherit }
+.r-stamp.art-stamp img { height: clamp(52px, 11vmin, 84px); width: auto; display: block }
+.lv-seal { width: 30px; height: 30px }
+.lv-stamp { height: 20px; width: auto }
+.lv-best u.lv-stamp { height: auto }
+.honor-seal:has(.seal-art) { background: none; box-shadow: none; padding: 0; min-width: 0; width: 76px; transform: rotate(-3deg) }
+.honor-seal .seal-art { width: 100%; height: auto }
+
+/* 選歌清單一列右側：兩個難度各一格，等級數字在上、最佳品第朱印在下 */
+.r-lv { grid-area: lv; display: flex; gap: 8px; align-items: flex-start }
+.r-lv i { display: flex; flex-direction: column; align-items: center; gap: 3px; font-style: normal }
+.r-lv i b { display: block; min-width: 30px; box-sizing: border-box; padding: 4px 7px 3px; text-align: center; font: 900 14px/1.1 var(--serif); border: 1.5px solid currentColor }
+.r-lv i[data-level="hard"] b { background: var(--red); border-color: var(--red); color: var(--on-red) }
+.r-lv s { display: block; width: 26px; height: 26px; text-decoration: none; line-height: 0 }
+.r-lv s .seal-art { width: 100%; height: 100% }
+.r-lv s .mini-seal { font-size: 10px; line-height: 1.2; padding: 1px 2px; display: block; line-height: 26px; text-align: center }
+.art .r-lv i b { border: 0; min-width: 36px; padding: 8px 10px 6px; background: var(--blot-ink) center / 100% 100% no-repeat }
+.art .r-lv i[data-level="hard"] b { background: var(--blot-red) center / 100% 100% no-repeat; color: var(--on-red) }
+
+/* 等級數字底：普通是淡墨一團，困難是朱紅一團 */
+.art .lv-num { justify-content: center; min-width: 82px; padding: 12px 18px 8px 14px; background: var(--blot-ink) center / 100% 100% no-repeat }
+.art button.level.seal { color: var(--ink) }
+.art button.level.seal::before { background: transparent; border-color: var(--red) }
+.art button.level.seal::after { display: none }
+.art button.level.seal:hover::before, .art button.level.seal:focus-visible::before { background: color-mix(in srgb, var(--red) 12%, transparent) }
+.art button.level[data-level="hard"] .lv-num { background-image: var(--blot-red); color: var(--on-red) }
+.art button.level[data-level="hard"] .lv-num small { opacity: 0.85 }
+
+/* 排序：分段按鈕，選中的下面拖一筆朱紅 */
+.side { min-width: 0 }
+.sortbar { display: flex; align-items: center; gap: 2px; margin: 0 0 6px 2px; overflow-x: auto; scrollbar-width: none; font: 600 12px var(--serif); letter-spacing: 0.3em; color: var(--dim) }
+.sortbar span { margin-right: 8px; flex: none }
+.sortbar button { flex: none; min-height: 34px; min-width: 0; padding: 2px 11px; font: 700 14px var(--serif); letter-spacing: 0.14em; color: var(--dim) }
+.sortbar button::before { border: 0; border-bottom: 3px solid transparent; border-radius: 0; filter: none; background: none !important }
+.sortbar button:hover { color: var(--ink) }
+.sortbar button[aria-pressed="true"] { color: var(--ink) }
+.sortbar button[aria-pressed="true"]::before { border-bottom-color: var(--red); filter: url(#ink-rough) }
+@media (max-width: 820px) { .sortbar { margin-bottom: 0 } }
+
+/* 墨帖 */
+.profile { max-width: 800px; margin: 0 auto; padding: clamp(16px, 4vh, 40px) clamp(16px, 4vw, 40px) 90px; text-align: left; font-family: var(--serif) }
+.p-top { display: flex; align-items: baseline; gap: 18px; flex-wrap: wrap }
+.p-top h1 { font-size: clamp(30px, 5vw, 44px); letter-spacing: 0.3em; line-height: 1.2 }
+.p-sub { margin: 0; color: var(--dim); font-size: 13px; letter-spacing: 0.3em }
+.p-hero { position: relative; isolation: isolate; display: grid; grid-template-columns: auto 1fr; gap: clamp(18px, 4vw, 48px); align-items: center; margin: 18px 0 6px; padding: clamp(20px, 3.4vw, 34px) clamp(20px, 3.6vw, 38px) }
+.p-hero::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: color-mix(in srgb, var(--paper) 78%, transparent); backdrop-filter: blur(7px); border: 2.5px solid var(--ink); border-radius: 3px 9px 4px 11px / 10px 3px 9px 4px; filter: url(#ink-rough) }
+.p-ink small { display: block; color: var(--dim); font-size: 12px; letter-spacing: 0.6em }
+.p-points { display: block; font: 900 clamp(60px, 12vw, 108px)/1 var(--serif); font-variant-numeric: tabular-nums; letter-spacing: 0.01em; margin: 2px 0 20px }
+.p-tier { display: inline-block; padding: 2px 12px 2px 16px; background: var(--red); color: var(--on-red); font: 900 20px/1.4 var(--serif); letter-spacing: 0.3em; transform: rotate(-2deg); filter: url(#ink-rough) }
+.p-bar { position: relative; height: 10px; background: color-mix(in srgb, var(--ink) 14%, transparent); filter: url(#ink-rough) }
+.p-bar i { position: absolute; inset: 0; background: var(--ink); transform-origin: 0 50%; transform: scaleX(var(--w)); animation: grow 1.1s 0.2s cubic-bezier(0.2, 0.8, 0.2, 1) both }
+@keyframes grow { from { transform: scaleX(0) } }
+.p-next p { margin: 10px 0 18px; color: var(--dim); letter-spacing: 0.14em }
+.p-next p b { color: var(--red); font-size: 1.3em; font-variant-numeric: tabular-nums }
+.p-next .p-top-tier { color: var(--red); font-weight: 900; letter-spacing: 0.4em }
+.p-stats { display: flex; gap: clamp(14px, 3vw, 34px); margin: 0; flex-wrap: wrap }
+.p-stats div { display: flex; flex-direction: column-reverse }
+.p-stats dt { color: var(--dim); font-size: 12px; letter-spacing: 0.3em }
+.p-stats dd { margin: 0; font: 900 22px/1.3 var(--serif); font-variant-numeric: tabular-nums }
+.profile h2 { font-size: 20px; letter-spacing: 0.4em; margin: 34px 0 14px; display: flex; align-items: baseline; gap: 14px }
+.profile h2 small { font: 600 13px var(--serif); color: var(--dim); letter-spacing: 0.1em }
+.p-ranks { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; text-align: center }
+.p-ranks li { display: flex; flex-direction: column; align-items: center; gap: 4px; opacity: 0.26; filter: grayscale(0.7) }
+.p-ranks li.has { opacity: 1; filter: none }
+.seal-art.p-seal { width: min(64px, 100%); height: auto }
+.p-ranks b { font: 900 22px/1.2 var(--serif); font-variant-numeric: tabular-nums }
+.p-stamps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px 12px }
+.p-stamps li { display: flex; flex-direction: column; align-items: center; gap: 7px; text-align: center }
+.stamp-face { display: block; padding: 8px 14px 8px 18px; font: 900 clamp(15px, 2.8vw, 21px)/1.2 var(--serif); letter-spacing: 0.16em; white-space: nowrap }
+.p-stamps .on .stamp-face { color: var(--red); border: 3px solid var(--red); background: color-mix(in srgb, var(--red) 9%, transparent); transform: rotate(-3deg); filter: url(#ink-rough); animation: stamp-in 0.5s both }
+.p-stamps li:nth-child(even).on .stamp-face { transform: rotate(2deg) }
+@keyframes stamp-in { from { opacity: 0; transform: scale(1.5) rotate(-3deg) } }
+.p-stamps .off .stamp-face { color: var(--dim); border: 2px dashed color-mix(in srgb, var(--dim) 70%, transparent); opacity: 0.55 }
+.p-stamps span { font: 500 12px/1.4 var(--sans); color: var(--dim); letter-spacing: 0.05em }
+.p-stamps .on span { color: var(--red); font-weight: 700 }
+.p-stamps em { font: 700 12px var(--serif); font-style: normal; color: var(--ink); letter-spacing: 0.1em }
+.p-recent { list-style: none; margin: 0; padding: 0 }
+.p-recent li { display: grid; grid-template-columns: 38px minmax(0, 1fr) 76px auto 62px; gap: 12px; align-items: center; padding: 9px 4px; border-bottom: 1px solid color-mix(in srgb, var(--ink) 18%, transparent) }
+.seal-art.p-mini { width: 36px; height: 36px }
+.p-song strong { display: block; font-size: 17px; letter-spacing: 0.12em; line-height: 1.3; overflow-wrap: anywhere }
+.p-song small { color: var(--dim); font: 600 12px var(--sans); letter-spacing: 0.1em }
+.p-clear { height: 22px; width: auto; max-width: 76px; object-fit: contain }
+.p-acc { font: 900 22px/1 var(--serif); font-variant-numeric: tabular-nums; text-align: right }
+.p-acc i { font: 700 13px var(--serif); font-style: normal; margin-left: 2px }
+.p-recent time { color: var(--dim); font: 500 12px var(--sans); text-align: right; white-space: nowrap }
+.p-empty { color: var(--dim); letter-spacing: 0.1em; margin: 0 }
+.p-backup { margin-top: 38px; padding-top: 8px; border-top: 1px solid color-mix(in srgb, var(--ink) 22%, transparent); color: var(--dim) }
+.p-backup summary { cursor: pointer; padding: 10px 0; letter-spacing: 0.3em; font-weight: 700; min-height: 24px }
+.p-backup p { margin: 4px 0 10px; font: 500 13px var(--sans) }
+.profile textarea { display: block; width: 100%; box-sizing: border-box; min-height: 72px; margin-bottom: 12px; padding: 8px; background: transparent; color: var(--ink); border: 1.5px solid color-mix(in srgb, var(--ink) 40%, transparent); font: 12px/1.4 ui-monospace, Menlo, Consolas, monospace }
+.p-backup .actions { justify-content: flex-start }
+.p-backup output { display: block; margin-top: 8px; font: 600 13px var(--sans); color: var(--red) }
+.p-foot { margin-top: 28px; display: flex }
+@media (max-width: 560px) {
+  .p-hero { grid-template-columns: 1fr; gap: 12px }
+  .p-ranks { gap: 4px }
+  .p-stamps { grid-template-columns: repeat(2, 1fr) }
+  .p-recent li { grid-template-columns: 38px minmax(0, 1fr) auto; row-gap: 2px }
+  .p-recent .p-clear { display: none }
+  .p-recent time { grid-column: 2 / 4; text-align: left }
+}
+
+/* ===== 開場與收尾演出 ===== */
+@property --hole { syntax: "<percentage>"; inherits: false; initial-value: 120% }
+.intro { position: fixed; inset: 0; z-index: 70; font-family: var(--serif); color: var(--ink); cursor: pointer; -webkit-user-select: none; user-select: none }
+.intro-veil {
+  position: absolute; inset: 0; background: var(--paper) var(--paper-img, none);
+  -webkit-mask-image: radial-gradient(circle at 50% 50%, transparent var(--hole), #000 calc(var(--hole) + 22%));
+  mask-image: radial-gradient(circle at 50% 50%, transparent var(--hole), #000 calc(var(--hole) + 22%));
+}
+.intro-card { position: absolute; inset: 0; isolation: isolate; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 0 6vw; box-sizing: border-box }
+.intro-card::before { content: ""; position: absolute; inset: 16% 2%; z-index: -1; background: radial-gradient(ellipse at 50% 50%, var(--paper) 38%, transparent 72%) }
+.ic-kicker { margin: 0; color: var(--red); font-size: 14px; font-weight: 700; letter-spacing: 0.34em }
+.intro-card h2 { font-size: clamp(38px, 8vmin, 78px); letter-spacing: 0.16em; line-height: 1.15; margin: 10px 0 20px; padding-left: 0.16em }
+.ic-level { display: flex; align-items: center; gap: 16px; margin: 0 0 18px }
+.ic-lv { display: flex; align-items: baseline; justify-content: center; gap: 3px; min-width: 70px; padding: 8px 14px 4px; border: 2px solid currentColor }
+.ic-lv small { font-size: 12px; font-weight: 700; letter-spacing: 0.1em; opacity: 0.75 }
+.ic-lv b { font: 900 clamp(34px, 6vmin, 48px)/1 var(--serif); font-variant-numeric: tabular-nums }
+.ic-lv[data-level="hard"] { background: var(--red); border-color: var(--red); color: var(--on-red) }
+.art .ic-lv { border: 0; padding: 12px 20px 8px 16px; min-width: 88px; background: var(--blot-ink) center / 100% 100% no-repeat }
+.art .ic-lv[data-level="hard"] { background: var(--blot-red) center / 100% 100% no-repeat }
+.ic-name { font-size: clamp(22px, 3.6vmin, 30px); font-weight: 800; letter-spacing: 0.3em }
+.ic-best { display: flex; align-items: center; justify-content: center; gap: 12px; margin: 0; color: var(--dim); font-size: 15px; letter-spacing: 0.24em; min-height: 46px }
+.ic-best b { font: 900 clamp(24px, 4vmin, 32px)/1 var(--serif); color: var(--ink); font-variant-numeric: tabular-nums; letter-spacing: 0.02em }
+.ic-best i { font: 700 15px var(--serif); font-style: normal; margin-left: 2px }
+.seal-art.ic-seal { width: 46px; height: 46px }
+.stamp-art.ic-stamp { height: 28px }
+.ic-skip { margin: 26px 0 0; color: var(--dim); font: 500 12px var(--sans); letter-spacing: 0.3em; opacity: 0.8 }
+.intro-go { position: absolute; inset: 0; display: grid; place-items: center; font: 900 clamp(150px, 36vmin, 320px)/1 var(--serif); color: var(--red); filter: url(#ink-rough); pointer-events: none }
+canvas.playing { transition: opacity 0.65s ease, filter 0.65s ease }
+body.outro canvas.playing { opacity: 0; filter: blur(9px) }
+@keyframes fade-away { to { opacity: 0 } }
+body.outro #hud, body.outro #pause { animation: fade-away 0.45s forwards }
+.outro-stamp { position: fixed; inset: 0; z-index: 55; display: grid; place-items: center; pointer-events: none }
+.outro-stamp .os-img { width: min(80vw, 580px); height: auto; filter: drop-shadow(0 10px 28px rgb(0 0 0 / 0.35)) }
+.outro-stamp u.os-img { font: 900 clamp(60px, 14vmin, 120px) var(--serif); color: var(--red); border: 6px solid var(--red); padding: 0 0.4em; transform: rotate(-3deg); text-decoration: none }
+dialog.stamped .r-stamp { animation: none }
+@media (prefers-reduced-motion: reduce) { canvas.playing { transition: none } }

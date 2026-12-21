@@ -3,6 +3,8 @@ import { drumLoop } from '../audio/metronome'
 import { practiceChart, suggestOffset } from '../core/calibrate'
 import { DEFAULT_KEYS, NUMPAD_KEYS, rebind } from '../input/keymap'
 import { applyPaper } from '../render/ink/paper'
+import { applyArt } from '../ui/art'
+import { HitSound } from '../audio/hitsound'
 import { saveSettings, type Settings } from '../settings'
 import { back, button } from './select'
 import { rendererFor, session } from './session'
@@ -27,6 +29,8 @@ export async function practice(root: HTMLElement, canvas: HTMLCanvasElement, ctx
       #practice h2 { margin: 8px 0; font-size: 20px }
       #practice label { display: block; margin: 8px 0 }
       #practice input { vertical-align: middle; width: 44% }
+      #practice input[type=checkbox] { width: auto; margin-right: 8px }
+      #sound input[type=range] { width: 40% }
       #keys { display: grid; grid-template-columns: repeat(3, 1fr) }
       #keys button { overflow-wrap: anywhere; padding: 5px 0 }
       #spread { height: 32px; display: flex; align-items: end; background:
@@ -51,6 +55,7 @@ export async function practice(root: HTMLElement, canvas: HTMLCanvasElement, ctx
       <div>早 250 毫秒　　準拍　　晚 250 毫秒</div>
       <div id="summary"></div>
       <div id="offsets"></div>
+      <div id="sound"><h2>音效與演出</h2></div>
       <div id="bindings" hidden><h2>換鍵</h2><div id="prompt"></div><div id="keys"></div></div>
     </section>`
   const get = (id: string) => root.querySelector<HTMLElement>('#' + id)!
@@ -69,6 +74,7 @@ export async function practice(root: HTMLElement, canvas: HTMLCanvasElement, ctx
   function paused() { toggle.textContent = '繼續跟拍' }
   get('tempo').append(toggle)
   const keyName = (lane: number) => settings.keys[lane].replace(/^Key/, '')
+  const sound = new HitSound(ctx, () => settings.hitVolume)
   const { stage, pausePlayback } = session(app, canvas, clock, chart, settings, signal, device, paused, undefined, {
     down(lane, source, time) {
       device = source
@@ -82,13 +88,14 @@ export async function practice(root: HTMLElement, canvas: HTMLCanvasElement, ctx
       get('hit').textContent = text
       refresh()
     },
-  })
+  }, undefined, sound)
   stage.setKeyHints(Array.from({ length: 9 }, (_, lane) => keyName(lane)))
   app.start()
   const theme = button('切換主題', () => {
     settings.theme = settings.theme === 'dark' ? 'light' : 'dark'
     document.documentElement.style.colorScheme = settings.theme
     applyPaper(settings.theme)
+    void applyArt(settings.theme)
     stage.setTheme(settings.theme)
     save()
   })
@@ -118,6 +125,25 @@ export async function practice(root: HTMLElement, canvas: HTMLCanvasElement, ctx
       output.value = range.value + ' 毫秒'
     }
   })
+  // 打擊音效音量與演出開關：記在設定裡，遊玩時共用。
+  {
+    const label = document.createElement('label')
+    const range = document.createElement('input')
+    Object.assign(range, { type: 'range', min: '0', max: '100', step: '1', value: String(Math.round(settings.hitVolume * 100)) })
+    range.setAttribute('aria-label', '打擊音效音量')
+    const output = document.createElement('output')
+    const show = () => { output.value = range.value + '％' }
+    show()
+    range.oninput = () => { settings.hitVolume = range.valueAsNumber / 100; show(); save() }
+    range.onchange = () => { void ctx.resume(); sound.hit(0, 'perfect') }
+    label.append('打擊音效音量', range, output)
+    const cinematic = document.createElement('label')
+    const box = document.createElement('input')
+    Object.assign(box, { type: 'checkbox', checked: settings.cinematic })
+    box.onchange = () => { settings.cinematic = box.checked; save() }
+    cinematic.append(box, '開場與結算演出（可隨時按鍵略過）')
+    get('sound').append(label, cinematic)
+  }
   function refresh() {
     const list = samples[device]
     const bins = Array<number>(51).fill(0)

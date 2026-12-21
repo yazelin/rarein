@@ -15,8 +15,10 @@ export const at = (page: Page, t: number) => page.evaluate(time => {
   Object.defineProperty(AudioContext.prototype, 'currentTime', { configurable: true, value: time })
 }, t)
 
-export async function start(page: Page) {
-  await page.addInitScript(() => {
+export async function start(page: Page, { cinema = false } = {}) {
+  await page.addInitScript((cinema) => {
+    // 開場與結算演出預設關閉（每個測試都要多等幾秒），專門測演出的測試才開。
+    try { if (!cinema && !localStorage.getItem('rarein.settings.v1')) localStorage.setItem('rarein.settings.v1', '{"cinematic":false}') } catch { /* 儲存空間被擋 */ }
     // at() 會凍結歌曲時間，輸入也模擬零排隊時間，避免把實際排隊時間扣在靜止的時鐘上。
     for (const type of ['keydown', 'keyup', 'touchstart', 'touchmove', 'touchend', 'touchcancel']) {
       window.addEventListener(type, event => {
@@ -27,7 +29,7 @@ export async function start(page: Page) {
     AudioContext.prototype.decodeAudioData = async function () {
       return this.createBuffer(1, this.sampleRate * 5, this.sampleRate)
     }
-  })
+  }, cinema)
   await page.route('**/heichao/song.mp3', route => route.fulfill({ body: '' }))
   for (const [level, notes] of Object.entries({ normal, hard })) {
     await page.route('**/heichao/' + level + '.json', route => route.fulfill({

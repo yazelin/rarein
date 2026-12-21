@@ -37,3 +37,23 @@ export function clearKind(g: Grades): 'allPerfect' | 'fullCombo' | null {
 
 export const percent = (x: number) => (x * 100).toFixed(2)
 export const clock = (seconds: number) => `${Math.floor(seconds / 60)}:${String(Math.floor(seconds % 60)).padStart(2, '0')}`
+
+/**
+ * 墨階：累計墨點（各曲各難度最佳達成率乘等級後加總）對應的稱號。名稱與門檻只在這裡定義。
+ */
+export const INK_TIERS = [
+  { name: '初墨', from: 0 }, { name: '淡墨', from: 300 }, { name: '清墨', from: 800 }, { name: '濃墨', from: 1600 },
+  { name: '焦墨', from: 3000 }, { name: '潑墨', from: 5000 }, { name: '入神', from: 8000 },
+] as const
+
+export function inkTier(points: number) {
+  const index = INK_TIERS.reduce((at, t, i) => (points >= t.from ? i : at), 0)
+  const tier = INK_TIERS[index]
+  const next = INK_TIERS[index + 1] ?? null
+  return {
+    tier, next, index,
+    /** 在本階內的進度，0 到 1；最高階為 1。 */
+    progress: next ? (points - tier.from) / (next.from - tier.from) : 1,
+    remaining: next ? next.from - points : 0,
+  }
+}

@@ -82,3 +82,18 @@ it('每個品第門檻與門檻下方',()=>{
     expect(rankOf(value-.000001).name).toBe(names[i+1])
   }
 })
+
+import { INK_TIERS, inkTier } from '../src/ui/stats'
+it('墨階稱號依門檻晉階，進度與剩餘量一致', () => {
+  expect(inkTier(0).tier.name).toBe('初墨')
+  expect(inkTier(299).tier.name).toBe('初墨')
+  expect(inkTier(300).tier.name).toBe('淡墨')
+  const mid = inkTier(550)
+  expect(mid.next?.name).toBe('清墨')
+  expect(mid.progress).toBeCloseTo(0.5)
+  expect(mid.remaining).toBe(250)
+  const top = inkTier(99999)
+  expect(top.tier).toBe(INK_TIERS[INK_TIERS.length - 1])
+  expect(top.next).toBeNull()
+  expect(top.progress).toBe(1)
+})

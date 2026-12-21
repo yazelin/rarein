@@ -20,6 +20,8 @@ const defaults: Settings = {
   theme: 'dark',
   keys: DEFAULT_KEYS,
   offset: { keyboard: { judge: 0, visual: 0 }, touch: { judge: 0, visual: 0 } },
+  hitVolume: 0.7,
+  cinematic: true,
 }
 
 it('未儲存時依系統配色，預設鍵位各自獨立', () => {
@@ -76,4 +78,14 @@ it('無法寫入時不拋錯', () => {
   blocked.setItem = () => { throw new Error('blocked') }
   expect(() => saveSettings(blocked, defaults)).not.toThrow()
   expect(() => saveSettings(null, defaults)).not.toThrow()
+})
+
+it('打擊音量夾在 0 到 1，壞值用預設；演出開關只收布林', () => {
+  const read = (saved: object) => loadSettings(fakeStorage(JSON.stringify(saved)), true)
+  expect(read({ hitVolume: 0 }).hitVolume).toBe(0)
+  expect(read({ hitVolume: 3 }).hitVolume).toBe(1)
+  expect(read({ hitVolume: -1 }).hitVolume).toBe(0)
+  expect(read({ hitVolume: 'loud' }).hitVolume).toBe(0.7)
+  expect(read({ cinematic: false }).cinematic).toBe(false)
+  expect(read({ cinematic: 'no' }).cinematic).toBe(true)
 })

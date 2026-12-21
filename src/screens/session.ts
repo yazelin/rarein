@@ -6,6 +6,7 @@ import { attachKeyboard } from '../input/keyboard'
 import { attachTouch, laneAt } from '../input/touch'
 import { stageGeometry } from '../render/geometry'
 import type { Backdrop } from '../render/backdrop'
+import type { HitSound } from '../audio/hitsound'
 import { Stage } from '../render/stage'
 import type { Settings } from '../settings'
 
@@ -27,7 +28,7 @@ export const visualTime = (raw: number, settings: Settings, device: keyof Settin
 
 export function session(app: Application, canvas: HTMLCanvasElement, clock: SongClock,
   chart: Chart, settings: Settings, signal: AbortSignal, device: Device,
-  paused: () => void, onFrame?: (stage: Stage, time: number) => void, practice?: Practice, backdrop?: Backdrop) {
+  paused: () => void, onFrame?: (stage: Stage, time: number) => void, practice?: Practice, backdrop?: Backdrop, sound?: HitSound) {
   let judge = new Judge(chart.notes)
   const stage = new Stage(app, settings.theme)
   if (backdrop?.active) stage.setLive(true)
@@ -47,9 +48,21 @@ export function session(app: Application, canvas: HTMLCanvasElement, clock: Song
     const g = stageGeometry(width, height)
     return { ...g, cx: left + g.cx, cy: top + g.cy }
   }
-  function feedback(result: JudgeEvent | null) {
+  function feedback(result: JudgeEvent | null, via: 'press' | 'release' | 'tick' = 'tick') {
     if (!result) return
     const { note, grade } = result
+    if (sound && !practice) {
+      // 音效在按下的當下播，不等畫面；練習頁另在按下時播，不經判定。
+      if (via === 'press') {
+        sound.hit(note.lane, grade)
+        if (note.type === 'hold' && grade !== 'miss') sound.holdStart(note.lane)
+      } else if (via === 'release') {
+        if (note.type === 'hold') sound.holdEnd(note.lane, grade !== 'miss')
+      } else if (via === 'tick') {
+        if (grade === 'miss') sound.hit(note.lane, 'miss')
+        if (note.type === 'hold') sound.holdEnd(note.lane, grade !== 'miss')
+      }
+    }
     stage.flash(note.lane, grade)
     backdrop?.hit(note.lane, grade)
     stage.writeStroke(note, grade === 'miss')
@@ -69,8 +82,9 @@ export function session(app: Application, canvas: HTMLCanvasElement, clock: Song
   const held = new Set<number>()
   function finishPause() {
     const time = judgeTime()
-    for (const lane of held) feedback(judge.release(lane, time))
+    for (const lane of held) feedback(judge.release(lane, time), 'release')
     held.clear()
+    sound?.stopAll()
     paused()
   }
   function pausePlayback() {
@@ -84,14 +98,16 @@ export function session(app: Application, canvas: HTMLCanvasElement, clock: Song
       device = source
       const raw = playing ? songTime(stamp) : undefined
       if (practice && action === 'press') {
-        if (!practice.silent) stage.flash(lane, 'perfect')
+        if (!practice.silent) { stage.flash(lane, 'perfect'); sound?.hit(lane, 'perfect') }
         practice.down(lane, source, raw)
       }
       if (playing) {
         if (action === 'press') held.add(lane)
         else held.delete(lane)
         const time = judgeTime(raw)
-        feedback(judge[action](lane, time))
+        const result = judge[action](lane, time)
+        if (action === 'release' && !result) sound?.holdEnd(lane, false)
+        feedback(result, action)
       }
     }
     return { down: (lane: number, stamp?: number) => input('press', lane, stamp),
@@ -109,7 +125,7 @@ export function session(app: Application, canvas: HTMLCanvasElement, clock: Song
     }
     const raw = songTime()
     const now = judgeTime(raw)
-    judge.tick(now).forEach(feedback)
+    judge.tick(now).forEach(result => feedback(result))
     const time = visualTime(raw, settings, device)
     if (backdrop) stage.setLive(backdrop.active)
     if (backdrop) stage.setBeat(backdrop.pulseValue, backdrop.chorusValue)
@@ -138,6 +154,7 @@ export function session(app: Application, canvas: HTMLCanvasElement, clock: Song
     app.stop()
     app.ticker.remove(frame)
     detach.forEach(fn => fn())
+    sound?.stopAll()
     stage.destroy()
     app.stage.removeChildren().forEach(child => child.destroy({ children: true }))
     canvas.classList.remove('playing')

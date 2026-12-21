@@ -1,5 +1,6 @@
 import type { Chart, Song } from '../core/chart'
 import type { Best } from '../records'
+import { sealHtml } from './seal'
 import { ART } from './assets'
 import { clearKind, percent, rankOf, type Grades } from './stats'
 
@@ -21,12 +22,12 @@ export function resultView(song: Song, level: Chart['level'], score: { grades: G
   box.innerHTML = `
     <p class="r-song"><strong>${song.title}</strong><span>${levelName[level]}${lv ? ` Lv ${lv}` : ''}</span></p>
     <div class="r-main">
-      <div class="r-seal" data-rank="${rank.id}">${seal ? `<img src="${seal}" alt="">` : `<b>${rank.name}</b>`}</div>
+      <div class="r-seal${seal ? ' art-seal' : ''}" data-rank="${rank.id}">${seal ? sealHtml(rank.id) : `<b>${rank.name}</b>`}</div>
       <div class="r-acc"><small>達成率</small><b data-acc="${percent(accuracy)}">0.00</b><i>％</i></div>
       ${diff === null ? '<p class="r-record" data-state="new"><b>新紀錄</b></p>' : diff > 0
         ? `<p class="r-record" data-state="new"><b>新紀錄</b><span>＋${diff.toFixed(2)}％</span><em>先前最佳 ${percent(previous!.accuracy)}％</em></p>`
         : `<p class="r-record" data-state="same"><span>先前最佳 ${percent(previous!.accuracy)}％　差 ${diff.toFixed(2).replace('-', '－')}％</span></p>`}
-      ${clear ? `<div class="r-stamp" data-clear="${clear}">${stamp ? `<img src="${stamp}" alt="">` : clear === 'allPerfect' ? '全完美' : '全連'}</div>` : ''}
+      ${clear ? `<div class="r-stamp${stamp ? ' art-stamp' : ''}" data-clear="${clear}">${stamp ? `<img src="${stamp}" alt="${clear === 'allPerfect' ? '全完美' : '全連'}">` : clear === 'allPerfect' ? '全完美' : '全連'}</div>` : ''}
     </div>
     <div class="grades">${cell('perfect', '完美', g.perfect, 0)}${cell('great', '良好', g.great, 1)}${cell('good', '可', g.good, 2)}${cell('miss', '失誤', g.miss, 3)}</div>
     <div class="score"><span>最大連段<br><b>${maxCombo}</b></span><span>音符總數<br><b>${total}</b></span></div>`

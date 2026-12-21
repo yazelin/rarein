@@ -7,7 +7,13 @@ export type Settings = {
   theme: 'dark' | 'light'
   keys: KeyMap
   offset: { keyboard: Offset; touch: Offset }
+  /** 打擊音效音量，0 到 1。 */
+  hitVolume: number
+  /** 開場與結算演出；關閉時選難度後直接開始。 */
+  cinematic: boolean
 }
+
+export const DEFAULT_HIT_VOLUME = 0.7
 
 function validKeys(keys: unknown): keys is KeyMap {
   return Array.isArray(keys) && keys.length === 9
@@ -34,7 +40,7 @@ export function loadSettings(storage: Storage | null, prefersDark: boolean): Set
     // 儲存空間受限或資料損壞時沿用預設值。
   }
 
-  const { theme, keys, offset } = saved
+  const { theme, keys, offset, hitVolume, cinematic } = saved
   return {
     theme: theme === 'dark' || theme === 'light' ? theme : (prefersDark ? 'dark' : 'light'),
     keys: validKeys(keys) ? keys : [...DEFAULT_KEYS],
@@ -42,6 +48,8 @@ export function loadSettings(storage: Storage | null, prefersDark: boolean): Set
       keyboard: readOffset(offset?.keyboard),
       touch: readOffset(offset?.touch),
     },
+    hitVolume: typeof hitVolume === 'number' && Number.isFinite(hitVolume) ? Math.max(0, Math.min(1, hitVolume)) : DEFAULT_HIT_VOLUME,
+    cinematic: typeof cinematic === 'boolean' ? cinematic : true,
   }
 }
 
