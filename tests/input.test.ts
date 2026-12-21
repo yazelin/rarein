@@ -56,3 +56,45 @@ test('滑入、取消與兩指共按', () => {
   send('touchstart', 4)
   expect(on.log.at(-1)).toBe('-0')
 })
+
+test('視窗失焦放開所有鍵，回來可重新按下', () => {
+  const el = document.createElement('div')
+  const on = record()
+  const detach = attachKeyboard(el, () => DEFAULT_KEYS, on)
+  const down = (code: string) => el.dispatchEvent(new KeyboardEvent('keydown', { code }))
+  down('KeyW')
+  down('KeyE')
+  window.dispatchEvent(new Event('blur'))
+  down('KeyW')
+  detach()
+  expect(on.log).toEqual(['+0', '+1', '-0', '-1', '+0'])
+})
+
+test('保留瀏覽器組合鍵', () => {
+  const el = document.createElement('div')
+  const on = record()
+  const detach = attachKeyboard(el, () => DEFAULT_KEYS, on)
+  const allowed = []
+  for (const modifier of ['ctrlKey', 'metaKey', 'altKey']) {
+    for (const type of ['keydown', 'keyup']) {
+      allowed.push(el.dispatchEvent(new KeyboardEvent(type, {
+        code: 'KeyW', [modifier]: true, cancelable: true,
+      })))
+    }
+  }
+  detach()
+  expect(allowed.every(Boolean)).toBe(true)
+  expect(on.log).toEqual([])
+})
+
+test('移除觸控監聽時每個仍按住的方位只放開一次', () => {
+  const el = document.createElement('div')
+  const on = record()
+  const detach = attachTouch(el, () => ({ cx: 0, cy: 0, centerRadius: 20 }), on)
+  const changedTouches = [0, 0, 100].map((clientX, identifier) =>
+    ({ identifier, clientX, clientY: -100 } as Touch))
+  el.dispatchEvent(new TouchEvent('touchstart', { changedTouches }))
+  detach()
+  detach()
+  expect(on.log).toEqual(['+0', '+0', '+1', '-0', '-1'])
+})

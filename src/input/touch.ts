@@ -33,5 +33,8 @@ export function attachTouch(el: HTMLElement, geometry: () => Geometry, on: Handl
   for (const type of types) el.addEventListener(type, handle, { passive: false })
   return () => {
     for (const type of types) el.removeEventListener(type, handle)
+    const lanes = new Set(fingers.values())
+    fingers.clear()
+    for (const lane of lanes) on.up(lane)
   }
 }

@@ -77,3 +77,21 @@ test('中途持續按住，按下終點時立即完成', () => {
   expect(j.press(2, .6)?.grade).toBe('perfect')
   expect(j.tick(1)).toEqual([])
 })
+
+test('同一按優先判點按，持續按住也不能兼判滑動中間格', () => {
+  const middle = { ...tap, lane: 1, t: .3 }
+  const j = new Judge([slide, middle])
+  j.press(0, 0)
+  expect(j.press(1, .3)?.note).toBe(middle)
+  j.tick(.32)
+  j.release(1, .35)
+  expect(j.tick(.44)).toMatchObject([{ note: slide, grade: 'miss' }])
+})
+
+test('亂序音符依時間判定且保留原陣列順序', () => {
+  const later = { ...tap, t: 1 }
+  const notes = [later, tap]
+  expect(new Judge(notes).press(0, 0)?.note).toBe(tap)
+  expect(new Judge(notes).tick(.2)).toMatchObject([{ note: tap, grade: 'miss' }])
+  expect(notes).toEqual([later, tap])
+})

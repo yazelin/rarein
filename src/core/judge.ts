@@ -25,7 +25,7 @@ export class Judge {
   private total: number
 
   constructor(notes: Note[]) {
-    this.pending = new Set(notes)
+    this.pending = new Set([...notes].sort((a, b) => a.t - b.t))
     this.total = notes.length
   }
 
@@ -37,23 +37,25 @@ export class Judge {
   }
 
   press(lane: number, t: number): JudgeEvent | null {
+    for (const note of this.pending) {
+      if (note.t > t + WINDOWS.good + epsilon) break
+      const delta = t - note.t
+      const rating = grade(delta)
+      if (note.lane !== lane || rating === 'miss') continue
+      // 起點優先，已用於音符的按鍵不能再算作滑動經過。
+      this.held.delete(lane)
+      this.pending.delete(note)
+      const start = { note, grade: rating, delta }
+      if (note.type === 'tap') return this.finish(start)
+      this.active.add({ start, next: 1 })
+      return start
+    }
     this.held.set(lane, t)
     for (const active of this.active) {
       const { note } = active.start
       if (note.type !== 'slide' || !note.path!.includes(lane, active.next)) continue
       const result = this.advance(active, t)
       if (result) return result
-    }
-    for (const note of this.pending) {
-      if (note.t > t + WINDOWS.good + epsilon) break
-      const delta = t - note.t
-      const rating = grade(delta)
-      if (note.lane !== lane || rating === 'miss') continue
-      this.pending.delete(note)
-      const start = { note, grade: rating, delta }
-      if (note.type === 'tap') return this.finish(start)
-      this.active.add({ start, next: 1 })
-      return start
     }
     return null
   }
