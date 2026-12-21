@@ -3,6 +3,7 @@ import type { Backdrop } from '../render/backdrop'
 import { getBest, warn } from '../records'
 import { read, type ListedSong } from '../songs'
 import { createPreview } from '../ui/preview'
+import { mountMvPreview } from '../ui/mvPreview'
 import { coverInk } from '../ui/cover'
 import { sealHtml, stampHtml } from '../ui/seal'
 import { clock, percent, RANKS } from '../ui/stats'
@@ -73,6 +74,7 @@ function detail(song: ListedSong, signal: AbortSignal) {
       <div class="actions tools"></div>
     </div>`
   el.querySelector('img')!.onerror = () => el.classList.add('no-jacket')
+  if (song.youtube) mountMvPreview(el.querySelector('.jacket')!, song, signal)
   void structure(song, el.querySelector('.structure')!, signal)
   const box = el.querySelector('.levels')!
   for (const { id, name, hint } of levels) {

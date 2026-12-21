@@ -12,12 +12,16 @@ import { Backdrop } from './render/backdrop'
 import { stageGeometry } from './render/geometry'
 import { bloom } from './ui/bloom'
 import { applyArt } from './ui/art'
+import { book } from './records'
+import { connectLarch } from './larch'
 
 document.body.classList.toggle('embedded', inLarch(window))
 const root = document.querySelector<HTMLElement>('#app')!
 const canvas = document.querySelector('canvas')!
 let backdrop: Backdrop | undefined
 const start = document.querySelector<HTMLButtonElement>('#start')!
+// 在 Larch 裡：載入玩家進度並與本機紀錄合併；不在 Larch 或逾時就照常。
+const linked = connectLarch({ book, storage: (() => { try { return window.localStorage } catch { return null } })() }).catch(() => null)
 
 function storage() {
   try { return window.localStorage } catch { return null }
@@ -36,7 +40,7 @@ start.onclick = async () => {
   canvas.focus()
   try {
     const ctx = new AudioContext()
-    const [songs] = await Promise.all([listSongs(), ctx.resume()])
+    const [songs] = await Promise.all([listSongs(), ctx.resume(), linked])
     backdrop = new Backdrop(document.body, loadSettings(storage(), matchMedia('(prefers-color-scheme: dark)').matches).theme,
       matchMedia('(prefers-reduced-motion: reduce)').matches)
     backdrop.run()

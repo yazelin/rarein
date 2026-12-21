@@ -198,6 +198,10 @@
     "youtube": {
       "type": "string",
       "pattern": "^[a-zA-Z0-9_-]{11}$"
+    },
+    "mvOffset": {
+      "type": "number",
+      "minimum": 0
     }
   }
 }

@@ -12,6 +12,7 @@ import { resultView } from '../ui/result'
 import { rendererFor, session, visualTime } from './session'
 import { read, type ListedSong } from '../songs'
 import { back, button } from './select'
+import { larchVolume, onLarchVolume, setPauseHandler } from '../larch'
 
 export async function play(root: HTMLElement, canvas: HTMLCanvasElement, ctx: AudioContext,
   song: ListedSong, level: Chart['level'], settings: Settings, signal: AbortSignal,
@@ -24,7 +25,12 @@ export async function play(root: HTMLElement, canvas: HTMLCanvasElement, ctx: Au
   ])
   if (signal.aborted) return
   song = {...song,lines:metadata.lines}
-  const clock = new SongClock(ctx, buffer)
+  const out = ctx.createGain()
+  out.connect(ctx.destination)
+  out.gain.value = larchVolume()
+  const offVolume = onLarchVolume(v => { out.gain.value = v })
+  signal.addEventListener('abort', () => { offVolume(); setPauseHandler(null) }, { once: true })
+  const clock = new SongClock(ctx, buffer, false, out)
   await backdrop?.load(song.dir)
   if (signal.aborted) return
   const before = getBest(song.id, level)
@@ -67,6 +73,11 @@ export async function play(root: HTMLElement, canvas: HTMLCanvasElement, ctx: Au
     if (opening) pauseAfterIntro = true
     else pause.click()
   }, { signal })
+  // Larch 蓋上畫面（存檔、選單、劇情卡）時，跟按暫停鍵、Esc 走同一條路。
+  setPauseHandler(() => {
+    if (opening) pauseAfterIntro = true
+    else pause.click()
+  })
   let finished = false
   clock.onEnded = () => {
     if (finished || signal.aborted) return
@@ -92,7 +103,7 @@ export async function play(root: HTMLElement, canvas: HTMLCanvasElement, ctx: Au
     backdrop.setStrength(1)
     signal.addEventListener('abort', () => { backdrop.source = null; backdrop.setLyric([]) }, { once: true })
   }
-  const sound = new HitSound(ctx, () => settings.hitVolume)
+  const sound = new HitSound(ctx, () => settings.hitVolume * larchVolume())
   const { judge, pausePlayback } = session(app, canvas, clock, chart, settings, signal, device, paused, (stage, time) => {
     const sc = judge.score()
     hud.update(time, sc.grades, sc.combo)

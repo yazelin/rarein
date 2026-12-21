@@ -22,6 +22,8 @@ export type Song = {
   offset: number
   audio: string
   youtube?: string
+  /** MV 與音檔的時間差（秒，預設 0）；選歌頁的 MV 預覽從「試聽起點加這個值」開始。 */
+  mvOffset?: number
   duration: number
   /** 選歌畫面顯示的難度等級數字，由作者依譜面密度訂定。 */
   levels?: Partial<Record<'normal' | 'hard', number>>

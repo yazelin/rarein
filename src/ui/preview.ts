@@ -1,4 +1,5 @@
 import type { Song } from '../core/chart'
+import { larchVolume, onLarchVolume } from '../larch'
 
 const KEY = 'rarein.preview'
 export function previewEnabled() {
@@ -23,7 +24,7 @@ export function createPreview(song: Song & { dir: string; preview?: {from:number
     if (!playing) return
     const t = audio.currentTime
     const fade = Math.min(1, (t - from) / 1.2, (to - t) / 1.2)
-    audio.volume = Math.max(0, Math.min(1, fade)) * peak
+    audio.volume = Math.max(0, Math.min(1, fade)) * peak * larchVolume()
     if (t >= to - 0.02 || t < from - 0.1) audio.currentTime = from
   }
   async function start() {
@@ -41,7 +42,8 @@ export function createPreview(song: Song & { dir: string; preview?: {from:number
     clearInterval(timer)
     audio.pause()
   }
-  signal.addEventListener('abort', () => { stop(); audio.removeAttribute('src'); audio.load() }, { once: true })
+  const offVolume = onLarchVolume(tick)
+  signal.addEventListener('abort', () => { offVolume(); stop(); audio.removeAttribute('src'); audio.load() }, { once: true })
   void start()
   return {
     get on() { return on },

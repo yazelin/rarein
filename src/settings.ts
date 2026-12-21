@@ -53,10 +53,49 @@ export function loadSettings(storage: Storage | null, prefersDark: boolean): Set
   }
 }
 
+const STAMP_KEY = STORAGE_KEY + '.at'
+type SavedListener = (settings: Settings, at: number) => void
+const listeners = new Set<SavedListener>()
+/** 每次存設定之後通知（Larch 進度同步用）；回傳取消函式。 */
+export function onSettingsSaved(fn: SavedListener) { listeners.add(fn); return () => { listeners.delete(fn) } }
+
+/** 設定最後一次儲存的時間（毫秒時間戳）；沒存過或讀不到時為 0。 */
+export function settingsStamp(storage: Pick<Storage, 'getItem'> | null): number {
+  try {
+    const n = Number(storage?.getItem(STAMP_KEY))
+    return Number.isFinite(n) && n > 0 ? n : 0
+  } catch { return 0 }
+}
+
+/** 本機存著的設定原樣（沒存過或壞掉時為 null），給進度同步用。 */
+export function storedSettings(storage: Pick<Storage, 'getItem'> | null): unknown {
+  try {
+    const raw = storage?.getItem(STORAGE_KEY)
+    const value = raw ? JSON.parse(raw) : null
+    return typeof value === 'object' && value !== null && !Array.isArray(value) ? value : null
+  } catch { return null }
+}
+
+/** 採用另一份設定（Larch 進度）：驗證後寫入本機並記下它的修改時間。 */
+export function adoptSettings(storage: Storage | null, value: unknown, at: number): boolean {
+  if (typeof value !== 'object' || value === null || Array.isArray(value)) return false
+  const text = JSON.stringify(value)
+  const carrier = { getItem: () => text } as unknown as Storage
+  const next = loadSettings(carrier, true)
+  try {
+    storage?.setItem(STORAGE_KEY, JSON.stringify(next))
+    storage?.setItem(STAMP_KEY, String(at))
+    return !!storage
+  } catch { return false }
+}
+
 export function saveSettings(storage: Storage | null, s: Settings): void {
+  const at = Date.now()
   try {
     storage?.setItem(STORAGE_KEY, JSON.stringify(s))
+    storage?.setItem(STAMP_KEY, String(at))
   } catch {
     // 無法儲存時仍可沿用本次遊戲的設定。
   }
+  listeners.forEach(fn => { try { fn(s, at) } catch { /* 同步失敗不影響設定 */ } })
 }

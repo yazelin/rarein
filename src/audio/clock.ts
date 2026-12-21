@@ -7,7 +7,7 @@ export class SongClock {
   private startedAt = 0
   private timer?: ReturnType<typeof setTimeout>
 
-  constructor(private ctx: AudioContext, private buffer: AudioBuffer, private loop = false) {}
+  constructor(private ctx: AudioContext, private buffer: AudioBuffer, private loop = false, private output: AudioNode = ctx.destination) {}
 
   play(from?: number): void {
     if (from === undefined && this.source) return
@@ -16,7 +16,7 @@ export class SongClock {
     const source = this.ctx.createBufferSource()
     source.loop = this.loop
     source.buffer = this.buffer
-    source.connect(this.ctx.destination)
+    source.connect(this.output)
     source.onended = () => this.checkTail(source)
     if (from !== undefined) this.completedLoops = 0
     this.latency = this.ctx.outputLatency ?? 0

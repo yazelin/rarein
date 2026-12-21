@@ -37,10 +37,10 @@ export function listHistory(): HistoryEntry[] {
 }
 
 export const ink = (level: number, accuracy: number) => Math.round(level * accuracy * 100)
-type Data = { version: 2; playerId?: string; bests: HistoryEntry[]; history: HistoryEntry[]; seconds: number }
-const blank = (): Data => ({ version: 2, bests: [], history: [], seconds: 0 })
+export type RecordData = { version: 2; playerId?: string; bests: HistoryEntry[]; history: HistoryEntry[]; seconds: number }
+const blank = (): RecordData => ({ version: 2, bests: [], history: [], seconds: 0 })
 const key = 'rarein.records'
-function aggregate(data: Data, entry: HistoryEntry) {
+function aggregate(data: RecordData, entry: HistoryEntry) {
   const old = data.bests.find((x) => x.songId === entry.songId && x.level === entry.level)
   if (!old) data.bests.push({ ...entry, plays: 1 })
   else {
@@ -88,7 +88,7 @@ function entries(value: unknown, limit: number): HistoryEntry[] {
   })
 }
 
-function parse(raw: string): Data {
+function parse(raw: string): RecordData {
   if (raw.length > maxLength) throw Error('紀錄碼太長')
   let d: unknown
   try {
@@ -96,6 +96,11 @@ function parse(raw: string): Data {
   } catch {
     throw Error('紀錄碼不是有效的 JSON')
   }
+  return parseData(d)
+}
+
+/** 驗證並整理已解析的紀錄資料（含第一版格式）；有誤時拋錯。 */
+export function parseData(d: unknown): RecordData {
   if (!object(d) || (d.version !== 1 && d.version !== 2)) throw Error('不支援此紀錄版本')
   const { playerId, seconds } = d
   if (playerId !== undefined && (typeof playerId !== 'string' || !/^lp_[\w-]{1,128}$/.test(playerId)))
@@ -114,8 +119,43 @@ function parse(raw: string): Data {
   return { version: 2, playerId, bests, history, seconds }
 }
 
+const clearRank = (e: HistoryEntry) => (e.clear === 'allPerfect' ? 2 : e.clear === 'fullCombo' ? 1 : 0)
+const better = (a: HistoryEntry, b: HistoryEntry) =>
+  a.accuracy !== b.accuracy ? a.accuracy > b.accuracy
+    : clearRank(a) !== clearRank(b) ? clearRank(a) > clearRank(b) : a.maxCombo >= b.maxCombo
+
+/**
+ * 合併兩份紀錄（本機與 Larch 進度）：每份譜面取較高成績與其細項，遊玩次數、時間取較大者，
+ * 最近遊玩依時間合併去重並截到 50 筆。任一邊是 null 就回傳另一邊的副本。
+ */
+export function mergeData(a: RecordData | null, b: RecordData | null): RecordData {
+  const out = blank()
+  const left = a ?? blank(), right = b ?? blank()
+  out.playerId = left.playerId ?? right.playerId
+  if (out.playerId === undefined) delete out.playerId
+  out.seconds = Math.max(left.seconds, right.seconds)
+  const map = new Map<string, HistoryEntry>()
+  for (const e of [...left.bests, ...right.bests]) {
+    const k = e.songId + '/' + e.level
+    const old = map.get(k)
+    const plays = Math.max(e.plays, old?.plays ?? 0)
+    const at = Math.max(e.at, old?.at ?? 0)
+    const win = !old || better(e, old) ? e : old
+    map.set(k, { ...win, plays, at })
+  }
+  out.bests = [...map.values()]
+  const seen = new Set<string>()
+  out.history = [...left.history, ...right.history]
+    .sort((x, y) => y.at - x.at)
+    .filter(h => { const k = `${h.songId}/${h.level}/${h.at}/${h.accuracy}`; return !seen.has(k) && seen.add(k) })
+    .slice(0, 50)
+  return out
+}
+
 export function createBook(storage?: Pick<Storage, 'getItem' | 'setItem'>) {
   let data = blank()
+  const listeners = new Set<() => void>()
+  const notify = () => listeners.forEach(fn => { try { fn() } catch { /* 同步失敗不影響遊戲 */ } })
   let temporary = false
   let warning = ''
   let last: string | null = null
@@ -173,6 +213,20 @@ export function createBook(storage?: Pick<Storage, 'getItem' | 'setItem'>) {
     best: (id: string, level: Level) => data.bests.find((e) => e.songId === id && e.level === level) ?? null,
     history: () => data.history.slice(),
     export: () => JSON.stringify(data),
+    /** 目前紀錄的副本（給 Larch 進度同步用）。 */
+    snapshot: (): RecordData => { refresh(); return JSON.parse(JSON.stringify(data)) },
+    /** 每次寫入（結算、匯入、重設）之後通知；回傳取消函式。 */
+    subscribe(fn: () => void) { listeners.add(fn); return () => { listeners.delete(fn) } },
+    /** 把另一份紀錄（例如 Larch 進度）併進本機；資料有誤、本機紀錄壞掉時回傳 false 且不動本機。不觸發通知。 */
+    merge(remote: unknown): boolean {
+      refresh()
+      if (warning || remote === null || remote === undefined) return false
+      let incoming: RecordData
+      try { incoming = parseData(remote) } catch { return false }
+      data = mergeData(data, incoming)
+      persist()
+      return true
+    },
     reset() {
       const next = blank()
       const raw = JSON.stringify(next)
@@ -185,12 +239,14 @@ export function createBook(storage?: Pick<Storage, 'getItem' | 'setItem'>) {
       warning = ''
       temporary = false
       data = next
+      notify()
     },
     restore(raw: string) {
       refresh()
       if (warning) throw Error('請先重設紀錄')
       data = parse(raw)
       persist()
+      notify()
     },
     save(
       songId: string,
@@ -215,6 +271,7 @@ export function createBook(storage?: Pick<Storage, 'getItem' | 'setItem'>) {
       data.history = [entry, ...data.history.slice(0, 49)]
       data.seconds += seconds
       persist()
+      notify()
     },
   }
 }
