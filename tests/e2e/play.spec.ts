@@ -132,6 +132,16 @@ test('選歌清單可擴充：有選中的歌、空位與教學入口，教學�
   const songs = (JSON.parse(readFileSync('songs/index.json', 'utf8')) as unknown[]).length
   await expect(page.locator('.list .slot')).toHaveCount(Math.max(0, 3 - songs))
   await expect(page.locator('.list button.row')).toHaveCount(songs)
+  // 曲庫只有一首時留兩個「即將收錄」空位。
+  await page.route('**/songs/index.json', async route => {
+    const list = await (await route.fetch()).json()
+    await route.fulfill({ json: list.slice(0, 1) })
+  })
+  await page.reload()
+  await page.locator('#start').click()
+  await expect(page.locator('.list button.row')).toHaveCount(1)
+  await expect(page.locator('.list .slot')).toHaveCount(2)
+  await expect(page.locator('.list .slot').first()).toContainText('即將收錄')
   await expect(page.locator('button[data-level=hard] .lv-best')).toContainText('尚無紀錄')
   await click(page, '新手教學')
   await expect(page.locator('#tutorial h2')).toHaveText('八個角，八個鍵')

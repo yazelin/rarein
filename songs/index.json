@@ -86,6 +86,7 @@
     "lyricsVerified": true,
     "credits": {
       "author": "林亞澤",
+      "authorRole": "演唱：格莉奇，AI 合成",
       "work": "格莉奇",
       "videoUrl": "https://youtu.be/bQKrFd35btA"
     },
@@ -139,7 +140,7 @@
       "hard": {
         "author": "未標示",
         "file": "hard.json",
-        "level": 12
+        "level": 13
       }
     },
     "id": "glitch4kb",
@@ -295,7 +296,7 @@
       "hard": {
         "author": "未標示",
         "file": "hard.json",
-        "level": 9
+        "level": 10
       }
     },
     "lyricsVerified": true,

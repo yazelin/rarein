@@ -4,11 +4,21 @@
   g k h → 0 時間　d t → 1 空間　z c s → 2 主體　zh ch sh r → 3 客體
   b p f w → 4 行為　m n → 5 狀態　j q x → 6 因果　l、y、沒有聲母 → 7 意識
 w、y 照拼音寫法算聲母（pypinyin 非嚴格模式），所以「我」落 4、「有」落 7。
+查拼音前先轉成簡體（pypinyin 的詞組讀音以簡體為主），正體的破音字才查得到：銀行、人參、乾淨。
 歌詞裡夾的英文字：全大寫的縮寫逐字母唸（KB → K、B），其他照母音組算音節；數字換成國字再查。
 """
 import re
 
+import opencc
 from pypinyin import Style, pinyin
+
+_T2S = opencc.OpenCC('t2s')
+
+
+def simplified(han):
+    """逐字轉簡體查拼音用；轉換改變字數（少見的詞組換字）時用原文，讀音才對得回原字。"""
+    out = _T2S.convert(han)
+    return out if len(out) == len(han) else han
 
 GROUPS = [('g k h', 0), ('d t', 1), ('z c s', 2), ('zh ch sh r', 3),
           ('b p f w', 4), ('m n', 5), ('j q x', 6), ('l y', 7)]
@@ -45,7 +55,7 @@ def latin(word):
 def split(text):
     tokens = [DIGITS.get(t, t) for t in TOKEN.findall(text)]
     # 整段一起查拼音，破音字才看得到前後文（長大、還有）。
-    han = ''.join(t for t in tokens if not t.isascii())
+    han = simplified(''.join(t for t in tokens if not t.isascii()))
     initials = iter(p[0] for p in pinyin(han, style=Style.INITIALS, strict=False))
     finals = iter(p[0] for p in pinyin(han, style=Style.FINALS, strict=False))
     out = []
@@ -62,7 +72,7 @@ def key(syl):
     """比對辨識稿與正式歌詞用的讀音（不分聲調），同音錯字也對得上。"""
     if syl.isascii():
         return syl.lower()
-    return pinyin(syl, style=Style.NORMAL, strict=False)[0][0]
+    return pinyin(simplified(syl), style=Style.NORMAL, strict=False)[0][0]
 
 
 def spans(text):

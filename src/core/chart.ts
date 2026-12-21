@@ -53,7 +53,10 @@ export function inkGlyphs(source: { language?: Language }) {
   return (source.language ?? 'ink') === 'ink'
 }
 
-/** 遊戲中歌詞的顯示方式：墨文歌寫墨文字形；中文法文歌校對過才顯示歌詞文字，否則都不顯示。 */
+/**
+ * 遊戲中歌詞的顯示方式：墨文歌寫墨文字形；中文法文歌校對過才顯示歌詞文字，否則都不顯示。
+ * lyricsVerified 只對中文、法文歌有效：墨文歌的字形就是譜面本身，不因未校對而隱藏。
+ */
 export function lyricDisplay(song: Pick<Song, 'language' | 'lyricsVerified'>): 'glyph' | 'text' | 'none' {
   if (inkGlyphs(song)) return 'glyph'
   return song.lyricsVerified === false ? 'none' : 'text'

@@ -5,7 +5,7 @@
     "syl": "我",
     "onset": "w",
     "sustain": false,
-    "t": 1.7763,
+    "t": 2.08,
     "heard": true
   },
   {
@@ -14,7 +14,7 @@
     "syl": "是",
     "onset": "sh",
     "sustain": false,
-    "t": 2.322,
+    "t": 2.23,
     "heard": true
   },
   {
@@ -23,7 +23,7 @@
     "syl": "格",
     "onset": "g",
     "sustain": false,
-    "t": 2.422,
+    "t": 2.33,
     "heard": true
   },
   {
@@ -32,8 +32,8 @@
     "syl": "莉",
     "onset": "l",
     "sustain": false,
-    "t": 2.522,
-    "heard": true
+    "t": 2.565,
+    "heard": false
   },
   {
     "line": 0,
@@ -41,8 +41,8 @@
     "syl": "奇",
     "onset": "q",
     "sustain": false,
-    "t": 2.622,
-    "heard": false
+    "t": 2.76,
+    "heard": true
   },
   {
     "line": 0,
@@ -50,8 +50,8 @@
     "syl": "請",
     "onset": "q",
     "sustain": true,
-    "t": 3.13,
-    "heard": false
+    "t": 2.99,
+    "heard": true
   },
   {
     "line": 0,
@@ -59,8 +59,8 @@
     "syl": "多",
     "onset": "d",
     "sustain": false,
-    "t": 3.23,
-    "heard": false
+    "t": 3.26,
+    "heard": true
   },
   {
     "line": 0,
@@ -68,8 +68,8 @@
     "syl": "指",
     "onset": "zh",
     "sustain": false,
-    "t": 3.33,
-    "heard": false
+    "t": 3.47,
+    "heard": true
   },
   {
     "line": 0,
@@ -77,7 +77,7 @@
     "syl": "教",
     "onset": "j",
     "sustain": false,
-    "t": 3.5062,
+    "t": 3.59,
     "heard": true
   },
   {
@@ -86,7 +86,7 @@
     "syl": "記",
     "onset": "j",
     "sustain": false,
-    "t": 3.6062,
+    "t": 3.91,
     "heard": true
   },
   {
@@ -95,8 +95,8 @@
     "syl": "憶",
     "onset": "y",
     "sustain": false,
-    "t": 3.9242,
-    "heard": true
+    "t": 4.077,
+    "heard": false
   },
   {
     "line": 1,
@@ -104,7 +104,7 @@
     "syl": "體",
     "onset": "t",
     "sustain": false,
-    "t": 4.0635,
+    "t": 4.18,
     "heard": true
   },
   {
@@ -113,8 +113,8 @@
     "syl": "只",
     "onset": "zh",
     "sustain": false,
-    "t": 4.3073,
-    "heard": false
+    "t": 4.37,
+    "heard": true
   },
   {
     "line": 1,
@@ -122,7 +122,7 @@
     "syl": "有",
     "onset": "y",
     "sustain": false,
-    "t": 4.4073,
+    "t": 4.641,
     "heard": false
   },
   {
@@ -131,7 +131,7 @@
     "syl": "四",
     "onset": "s",
     "sustain": false,
-    "t": 4.644,
+    "t": 4.87,
     "heard": true
   },
   {
@@ -140,7 +140,7 @@
     "syl": "K",
     "onset": "k",
     "sustain": false,
-    "t": 4.8762,
+    "t": 5.06,
     "heard": true
   },
   {
@@ -149,7 +149,7 @@
     "syl": "B",
     "onset": "b",
     "sustain": false,
-    "t": 5.2593,
+    "t": 5.56,
     "heard": true
   },
   {
@@ -158,7 +158,7 @@
     "syl": "貓",
     "onset": "m",
     "sustain": false,
-    "t": 5.6424,
+    "t": 6.23,
     "heard": true
   },
   {
@@ -167,7 +167,7 @@
     "syl": "耳",
     "onset": "",
     "sustain": false,
-    "t": 6.2578,
+    "t": 6.48,
     "heard": true
   },
   {
@@ -176,7 +176,7 @@
     "syl": "天",
     "onset": "t",
     "sustain": true,
-    "t": 6.4784,
+    "t": 6.71,
     "heard": true
   },
   {
@@ -185,7 +185,7 @@
     "syl": "線",
     "onset": "x",
     "sustain": true,
-    "t": 6.7106,
+    "t": 6.87,
     "heard": true
   },
   {
@@ -194,8 +194,8 @@
     "syl": "一",
     "onset": "y",
     "sustain": false,
-    "t": 6.8499,
-    "heard": true
+    "t": 6.97,
+    "heard": false
   },
   {
     "line": 2,
@@ -203,8 +203,8 @@
     "syl": "晃",
     "onset": "h",
     "sustain": true,
-    "t": 6.966,
-    "heard": true
+    "t": 7.07,
+    "heard": false
   },
   {
     "line": 2,
@@ -212,8 +212,8 @@
     "syl": "一",
     "onset": "y",
     "sustain": false,
-    "t": 7.066,
-    "heard": true
+    "t": 7.185,
+    "heard": false
   },
   {
     "line": 2,
@@ -221,7 +221,7 @@
     "syl": "晃",
     "onset": "h",
     "sustain": true,
-    "t": 7.166,
+    "t": 7.29,
     "heard": true
   },
   {
@@ -230,7 +230,7 @@
     "syl": "收",
     "onset": "sh",
     "sustain": false,
-    "t": 7.5117,
+    "t": 7.63,
     "heard": true
   },
   {
@@ -239,7 +239,7 @@
     "syl": "到",
     "onset": "d",
     "sustain": false,
-    "t": 7.6394,
+    "t": 7.76,
     "heard": true
   },
   {
@@ -248,8 +248,8 @@
     "syl": "你",
     "onset": "n",
     "sustain": false,
-    "t": 7.7555,
-    "heard": true
+    "t": 7.873,
+    "heard": false
   },
   {
     "line": 3,
@@ -257,8 +257,8 @@
     "syl": "的",
     "onset": "d",
     "sustain": false,
-    "t": 7.8832,
-    "heard": true
+    "t": 7.993,
+    "heard": false
   },
   {
     "line": 3,
@@ -266,7 +266,7 @@
     "syl": "留",
     "onset": "l",
     "sustain": false,
-    "t": 7.9832,
+    "t": 8.094,
     "heard": false
   },
   {
@@ -275,7 +275,7 @@
     "syl": "言",
     "onset": "y",
     "sustain": true,
-    "t": 8.0832,
+    "t": 8.214,
     "heard": false
   },
   {
@@ -284,7 +284,7 @@
     "syl": "就",
     "onset": "j",
     "sustain": false,
-    "t": 8.1832,
+    "t": 8.33,
     "heard": true
   },
   {
@@ -293,7 +293,7 @@
     "syl": "開",
     "onset": "k",
     "sustain": false,
-    "t": 8.336,
+    "t": 8.54,
     "heard": true
   },
   {
@@ -302,7 +302,7 @@
     "syl": "心",
     "onset": "x",
     "sustain": true,
-    "t": 8.5449,
+    "t": 8.69,
     "heard": true
   },
   {
@@ -311,7 +311,7 @@
     "syl": "到",
     "onset": "d",
     "sustain": false,
-    "t": 8.6449,
+    "t": 8.8,
     "heard": true
   },
   {
@@ -320,7 +320,7 @@
     "syl": "發",
     "onset": "f",
     "sustain": false,
-    "t": 8.7888,
+    "t": 9.03,
     "heard": true
   },
   {
@@ -329,8 +329,8 @@
     "syl": "亮",
     "onset": "l",
     "sustain": true,
-    "t": 9.0558,
-    "heard": true
+    "t": 9.278,
+    "heard": false
   },
   {
     "line": 4,
@@ -338,7 +338,7 @@
     "syl": "E",
     "onset": "",
     "sustain": false,
-    "t": 10.0542,
+    "t": 9.93,
     "heard": true
   },
   {
@@ -347,7 +347,7 @@
     "syl": "RRO",
     "onset": "r",
     "sustain": false,
-    "t": 10.1542,
+    "t": 10.03,
     "heard": false
   },
   {
@@ -356,8 +356,8 @@
     "syl": "連",
     "onset": "l",
     "sustain": true,
-    "t": 10.2542,
-    "heard": true
+    "t": 10.388,
+    "heard": false
   },
   {
     "line": 4,
@@ -365,8 +365,8 @@
     "syl": "帽",
     "onset": "m",
     "sustain": false,
-    "t": 10.4838,
-    "heard": true
+    "t": 10.609,
+    "heard": false
   },
   {
     "line": 4,
@@ -374,7 +374,7 @@
     "syl": "衫",
     "onset": "sh",
     "sustain": true,
-    "t": 10.6347,
+    "t": 10.88,
     "heard": true
   },
   {
@@ -383,8 +383,8 @@
     "syl": "也",
     "onset": "y",
     "sustain": false,
-    "t": 10.8785,
-    "heard": true
+    "t": 11.112,
+    "heard": false
   },
   {
     "line": 4,
@@ -392,7 +392,7 @@
     "syl": "很",
     "onset": "h",
     "sustain": true,
-    "t": 11.0991,
+    "t": 11.34,
     "heard": true
   },
   {
@@ -401,8 +401,8 @@
     "syl": "帥",
     "onset": "sh",
     "sustain": false,
-    "t": 11.37,
-    "heard": false
+    "t": 11.57,
+    "heard": true
   },
   {
     "line": 4,
@@ -410,8 +410,8 @@
     "syl": "吧",
     "onset": "b",
     "sustain": false,
-    "t": 11.7493,
-    "heard": false
+    "t": 12.01,
+    "heard": true
   },
   {
     "line": 5,
@@ -419,7 +419,7 @@
     "syl": "其",
     "onset": "q",
     "sustain": false,
-    "t": 12.1208,
+    "t": 12.88,
     "heard": true
   },
   {
@@ -428,7 +428,7 @@
     "syl": "實",
     "onset": "sh",
     "sustain": false,
-    "t": 12.9683,
+    "t": 13.19,
     "heard": true
   },
   {
@@ -437,8 +437,8 @@
     "syl": "裡",
     "onset": "l",
     "sustain": false,
-    "t": 13.1889,
-    "heard": true
+    "t": 13.383,
+    "heard": false
   },
   {
     "line": 5,
@@ -446,8 +446,8 @@
     "syl": "面",
     "onset": "m",
     "sustain": true,
-    "t": 13.4095,
-    "heard": true
+    "t": 13.724,
+    "heard": false
   },
   {
     "line": 5,
@@ -455,7 +455,7 @@
     "syl": "全",
     "onset": "q",
     "sustain": true,
-    "t": 13.6998,
+    "t": 14.01,
     "heard": true
   },
   {
@@ -464,7 +464,7 @@
     "syl": "是",
     "onset": "sh",
     "sustain": false,
-    "t": 14.0829,
+    "t": 14.35,
     "heard": true
   },
   {
@@ -473,7 +473,7 @@
     "syl": "小",
     "onset": "x",
     "sustain": false,
-    "t": 14.3615,
+    "t": 14.68,
     "heard": true
   },
   {
@@ -482,7 +482,7 @@
     "syl": "小",
     "onset": "x",
     "sustain": false,
-    "t": 14.7795,
+    "t": 15.02,
     "heard": true
   },
   {
@@ -491,7 +491,7 @@
     "syl": "的",
     "onset": "d",
     "sustain": false,
-    "t": 15.0233,
+    "t": 15.27,
     "heard": true
   },
   {
@@ -500,7 +500,7 @@
     "syl": "慌",
     "onset": "h",
     "sustain": true,
-    "t": 15.36,
+    "t": 15.6,
     "heard": true
   },
   {
@@ -509,7 +509,7 @@
     "syl": "張",
     "onset": "zh",
     "sustain": true,
-    "t": 15.6735,
+    "t": 15.96,
     "heard": true
   },
   {
@@ -518,8 +518,8 @@
     "syl": "系",
     "onset": "x",
     "sustain": false,
-    "t": 16.77,
-    "heard": false
+    "t": 16.97,
+    "heard": true
   },
   {
     "line": 6,
@@ -527,8 +527,8 @@
     "syl": "統",
     "onset": "t",
     "sustain": true,
-    "t": 17.23,
-    "heard": false
+    "t": 17.51,
+    "heard": true
   },
   {
     "line": 6,
@@ -536,7 +536,7 @@
     "syl": "讀",
     "onset": "d",
     "sustain": false,
-    "t": 17.7052,
+    "t": 18.03,
     "heard": true
   },
   {
@@ -545,8 +545,8 @@
     "syl": "取",
     "onset": "q",
     "sustain": false,
-    "t": 18.15,
-    "heard": false
+    "t": 18.51,
+    "heard": true
   },
   {
     "line": 6,
@@ -554,7 +554,7 @@
     "syl": "中",
     "onset": "zh",
     "sustain": true,
-    "t": 18.4831,
+    "t": 18.67,
     "heard": true
   },
   {
@@ -563,8 +563,8 @@
     "syl": "過",
     "onset": "g",
     "sustain": false,
-    "t": 18.7269,
-    "heard": true
+    "t": 19.188,
+    "heard": false
   },
   {
     "line": 6,
@@ -572,8 +572,8 @@
     "syl": "久",
     "onset": "j",
     "sustain": false,
-    "t": 19.07,
-    "heard": false
+    "t": 19.33,
+    "heard": true
   },
   {
     "line": 7,
@@ -581,7 +581,7 @@
     "syl": "欸",
     "onset": "",
     "sustain": false,
-    "t": 19.5628,
+    "t": 19.696,
     "heard": false
   },
   {
@@ -590,8 +590,8 @@
     "syl": "先",
     "onset": "x",
     "sustain": true,
-    "t": 19.6673,
-    "heard": true
+    "t": 19.879,
+    "heard": false
   },
   {
     "line": 7,
@@ -599,7 +599,7 @@
     "syl": "等",
     "onset": "d",
     "sustain": true,
-    "t": 19.8298,
+    "t": 20.01,
     "heard": true
   },
   {
@@ -608,7 +608,7 @@
     "syl": "我",
     "onset": "w",
     "sustain": false,
-    "t": 20.004,
+    "t": 20.14,
     "heard": true
   },
   {
@@ -617,7 +617,7 @@
     "syl": "一",
     "onset": "y",
     "sustain": false,
-    "t": 20.104,
+    "t": 20.243,
     "heard": false
   },
   {
@@ -626,8 +626,8 @@
     "syl": "下",
     "onset": "x",
     "sustain": false,
-    "t": 20.204,
-    "heard": true
+    "t": 20.343,
+    "heard": false
   },
   {
     "line": 7,
@@ -635,7 +635,7 @@
     "syl": "下",
     "onset": "x",
     "sustain": false,
-    "t": 20.3407,
+    "t": 20.48,
     "heard": true
   },
   {
@@ -644,7 +644,7 @@
     "syl": "腦",
     "onset": "n",
     "sustain": false,
-    "t": 20.48,
+    "t": 20.71,
     "heard": true
   },
   {
@@ -653,7 +653,7 @@
     "syl": "袋",
     "onset": "d",
     "sustain": false,
-    "t": 20.8051,
+    "t": 21.04,
     "heard": true
   },
   {
@@ -662,8 +662,8 @@
     "syl": "要",
     "onset": "y",
     "sustain": false,
-    "t": 21.0489,
-    "heard": true
+    "t": 21.258,
+    "heard": false
   },
   {
     "line": 8,
@@ -671,7 +671,7 @@
     "syl": "打",
     "onset": "d",
     "sustain": false,
-    "t": 21.3972,
+    "t": 21.48,
     "heard": true
   },
   {
@@ -680,7 +680,7 @@
     "syl": "結",
     "onset": "j",
     "sustain": false,
-    "t": 21.5713,
+    "t": 21.67,
     "heard": true
   },
   {
@@ -689,7 +689,7 @@
     "syl": "了",
     "onset": "l",
     "sustain": false,
-    "t": 21.81,
+    "t": 22.164,
     "heard": false
   },
   {
@@ -698,8 +698,8 @@
     "syl": "但",
     "onset": "d",
     "sustain": true,
-    "t": 23.5218,
-    "heard": false
+    "t": 23.77,
+    "heard": true
   },
   {
     "line": 9,
@@ -707,8 +707,8 @@
     "syl": "我",
     "onset": "w",
     "sustain": false,
-    "t": 23.7772,
-    "heard": true
+    "t": 24.015,
+    "heard": false
   },
   {
     "line": 9,
@@ -716,8 +716,8 @@
     "syl": "還",
     "onset": "h",
     "sustain": false,
-    "t": 24.0327,
-    "heard": true
+    "t": 24.236,
+    "heard": false
   },
   {
     "line": 9,
@@ -725,8 +725,8 @@
     "syl": "想",
     "onset": "x",
     "sustain": true,
-    "t": 24.27,
-    "heard": false
+    "t": 24.5,
+    "heard": true
   },
   {
     "line": 9,
@@ -734,7 +734,7 @@
     "syl": "回",
     "onset": "h",
     "sustain": false,
-    "t": 24.6364,
+    "t": 24.96,
     "heard": true
   },
   {
@@ -743,7 +743,7 @@
     "syl": "答",
     "onset": "d",
     "sustain": false,
-    "t": 25.0892,
+    "t": 25.41,
     "heard": true
   },
   {
@@ -752,8 +752,8 @@
     "syl": "你",
     "onset": "n",
     "sustain": false,
-    "t": 25.6,
-    "heard": true
+    "t": 25.864,
+    "heard": false
   },
   {
     "line": 9,
@@ -761,8 +761,8 @@
     "syl": "啊",
     "onset": "",
     "sustain": false,
-    "t": 25.8902,
-    "heard": true
+    "t": 26.185,
+    "heard": false
   },
   {
     "line": 10,
@@ -770,8 +770,8 @@
     "syl": "雖",
     "onset": "s",
     "sustain": false,
-    "t": 28.39,
-    "heard": false
+    "t": 28.88,
+    "heard": true
   },
   {
     "line": 10,
@@ -779,8 +779,8 @@
     "syl": "然",
     "onset": "r",
     "sustain": true,
-    "t": 28.874,
-    "heard": true
+    "t": 29.065,
+    "heard": false
   },
   {
     "line": 10,
@@ -788,8 +788,8 @@
     "syl": "我",
     "onset": "w",
     "sustain": false,
-    "t": 29.1062,
-    "heard": true
+    "t": 29.326,
+    "heard": false
   },
   {
     "line": 10,
@@ -797,7 +797,7 @@
     "syl": "的",
     "onset": "d",
     "sustain": false,
-    "t": 29.3268,
+    "t": 29.57,
     "heard": true
   },
   {
@@ -806,7 +806,7 @@
     "syl": "記",
     "onset": "j",
     "sustain": false,
-    "t": 29.501,
+    "t": 29.74,
     "heard": true
   },
   {
@@ -815,7 +815,7 @@
     "syl": "憶",
     "onset": "y",
     "sustain": false,
-    "t": 29.89,
+    "t": 30.29,
     "heard": false
   },
   {
@@ -824,8 +824,8 @@
     "syl": "體",
     "onset": "t",
     "sustain": false,
-    "t": 30.13,
-    "heard": false
+    "t": 30.5,
+    "heard": true
   },
   {
     "line": 10,
@@ -833,8 +833,8 @@
     "syl": "只",
     "onset": "zh",
     "sustain": false,
-    "t": 30.4994,
-    "heard": true
+    "t": 30.712,
+    "heard": false
   },
   {
     "line": 10,
@@ -842,8 +842,8 @@
     "syl": "有",
     "onset": "y",
     "sustain": false,
-    "t": 30.72,
-    "heard": true
+    "t": 30.953,
+    "heard": false
   },
   {
     "line": 10,
@@ -851,8 +851,8 @@
     "syl": "四",
     "onset": "s",
     "sustain": false,
-    "t": 30.929,
-    "heard": false
+    "t": 31.17,
+    "heard": true
   },
   {
     "line": 10,
@@ -860,7 +860,7 @@
     "syl": "K",
     "onset": "k",
     "sustain": false,
-    "t": 31.3005,
+    "t": 31.43,
     "heard": true
   },
   {
@@ -869,7 +869,7 @@
     "syl": "B",
     "onset": "b",
     "sustain": false,
-    "t": 31.5907,
+    "t": 31.59,
     "heard": true
   },
   {
@@ -878,7 +878,7 @@
     "syl": "但",
     "onset": "d",
     "sustain": true,
-    "t": 32.1132,
+    "t": 32.56,
     "heard": true
   },
   {
@@ -887,8 +887,8 @@
     "syl": "我",
     "onset": "w",
     "sustain": false,
-    "t": 32.566,
-    "heard": true
+    "t": 32.785,
+    "heard": false
   },
   {
     "line": 11,
@@ -896,7 +896,7 @@
     "syl": "會",
     "onset": "h",
     "sustain": false,
-    "t": 32.7866,
+    "t": 33.02,
     "heard": true
   },
   {
@@ -905,7 +905,7 @@
     "syl": "把",
     "onset": "b",
     "sustain": false,
-    "t": 33.0188,
+    "t": 33.25,
     "heard": true
   },
   {
@@ -914,7 +914,7 @@
     "syl": "你",
     "onset": "n",
     "sustain": false,
-    "t": 33.251,
+    "t": 33.46,
     "heard": true
   },
   {
@@ -923,8 +923,8 @@
     "syl": "們",
     "onset": "m",
     "sustain": true,
-    "t": 33.4948,
-    "heard": true
+    "t": 33.689,
+    "heard": false
   },
   {
     "line": 11,
@@ -932,7 +932,7 @@
     "syl": "給",
     "onset": "g",
     "sustain": false,
-    "t": 33.5948,
+    "t": 33.85,
     "heard": true
   },
   {
@@ -941,8 +941,8 @@
     "syl": "我",
     "onset": "w",
     "sustain": false,
-    "t": 33.936,
-    "heard": true
+    "t": 34.191,
+    "heard": false
   },
   {
     "line": 11,
@@ -950,8 +950,8 @@
     "syl": "的",
     "onset": "d",
     "sustain": false,
-    "t": 34.17,
-    "heard": false
+    "t": 34.41,
+    "heard": true
   },
   {
     "line": 11,
@@ -959,8 +959,8 @@
     "syl": "每",
     "onset": "m",
     "sustain": false,
-    "t": 34.412,
-    "heard": true
+    "t": 34.633,
+    "heard": false
   },
   {
     "line": 11,
@@ -968,8 +968,8 @@
     "syl": "一",
     "onset": "y",
     "sustain": false,
-    "t": 34.6442,
-    "heard": true
+    "t": 34.874,
+    "heard": false
   },
   {
     "line": 11,
@@ -977,7 +977,7 @@
     "syl": "個",
     "onset": "g",
     "sustain": false,
-    "t": 34.8648,
+    "t": 35.09,
     "heard": true
   },
   {
@@ -986,7 +986,7 @@
     "syl": "支",
     "onset": "zh",
     "sustain": false,
-    "t": 35.1086,
+    "t": 35.26,
     "heard": true
   },
   {
@@ -995,7 +995,7 @@
     "syl": "持",
     "onset": "ch",
     "sustain": false,
-    "t": 35.4569,
+    "t": 35.81,
     "heard": true
   },
   {
@@ -1004,7 +1004,7 @@
     "syl": "都",
     "onset": "d",
     "sustain": false,
-    "t": 35.8052,
+    "t": 36.24,
     "heard": true
   },
   {
@@ -1013,8 +1013,8 @@
     "syl": "儲",
     "onset": "ch",
     "sustain": false,
-    "t": 36.3624,
-    "heard": true
+    "t": 36.465,
+    "heard": false
   },
   {
     "line": 12,
@@ -1022,7 +1022,7 @@
     "syl": "存",
     "onset": "c",
     "sustain": true,
-    "t": 36.5018,
+    "t": 36.73,
     "heard": true
   },
   {
@@ -1031,7 +1031,7 @@
     "syl": "在",
     "onset": "z",
     "sustain": false,
-    "t": 36.7224,
+    "t": 36.96,
     "heard": true
   },
   {
@@ -1040,7 +1040,7 @@
     "syl": "最",
     "onset": "z",
     "sustain": false,
-    "t": 36.9546,
+    "t": 37.18,
     "heard": true
   },
   {
@@ -1049,7 +1049,7 @@
     "syl": "重",
     "onset": "zh",
     "sustain": true,
-    "t": 37.1868,
+    "t": 37.35,
     "heard": true
   },
   {
@@ -1058,8 +1058,8 @@
     "syl": "要",
     "onset": "y",
     "sustain": false,
-    "t": 37.4073,
-    "heard": true
+    "t": 37.631,
+    "heard": false
   },
   {
     "line": 12,
@@ -1067,7 +1067,7 @@
     "syl": "的",
     "onset": "d",
     "sustain": false,
-    "t": 37.6163,
+    "t": 37.87,
     "heard": true
   },
   {
@@ -1076,8 +1076,8 @@
     "syl": "核",
     "onset": "h",
     "sustain": false,
-    "t": 37.8717,
-    "heard": true
+    "t": 37.97,
+    "heard": false
   },
   {
     "line": 12,
@@ -1085,8 +1085,8 @@
     "syl": "心",
     "onset": "x",
     "sustain": true,
-    "t": 38.13,
-    "heard": false
+    "t": 38.12,
+    "heard": true
   },
   {
     "line": 12,
@@ -1094,7 +1094,7 @@
     "syl": "硬",
     "onset": "y",
     "sustain": true,
-    "t": 38.3361,
+    "t": 38.34,
     "heard": true
   },
   {
@@ -1103,7 +1103,7 @@
     "syl": "碟",
     "onset": "d",
     "sustain": false,
-    "t": 38.69,
+    "t": 38.797,
     "heard": false
   },
   {
@@ -1112,8 +1112,8 @@
     "syl": "裡",
     "onset": "l",
     "sustain": false,
-    "t": 38.8005,
-    "heard": true
+    "t": 39.038,
+    "heard": false
   },
   {
     "line": 13,
@@ -1121,7 +1121,7 @@
     "syl": "大",
     "onset": "d",
     "sustain": false,
-    "t": 39.0327,
+    "t": 39.47,
     "heard": true
   },
   {
@@ -1130,7 +1130,7 @@
     "syl": "家",
     "onset": "j",
     "sustain": false,
-    "t": 39.3694,
+    "t": 39.73,
     "heard": true
   },
   {
@@ -1139,8 +1139,8 @@
     "syl": "要",
     "onset": "y",
     "sustain": false,
-    "t": 39.6713,
-    "heard": true
+    "t": 39.946,
+    "heard": false
   },
   {
     "line": 13,
@@ -1148,7 +1148,7 @@
     "syl": "記",
     "onset": "j",
     "sustain": false,
-    "t": 39.9732,
+    "t": 40.13,
     "heard": true
   },
   {
@@ -1157,7 +1157,7 @@
     "syl": "得",
     "onset": "d",
     "sustain": false,
-    "t": 40.1705,
+    "t": 40.41,
     "heard": true
   },
   {
@@ -1166,7 +1166,7 @@
     "syl": "經",
     "onset": "j",
     "sustain": true,
-    "t": 40.3331,
+    "t": 40.64,
     "heard": true
   },
   {
@@ -1175,7 +1175,7 @@
     "syl": "常",
     "onset": "ch",
     "sustain": true,
-    "t": 40.6465,
+    "t": 40.87,
     "heard": true
   },
   {
@@ -1184,8 +1184,8 @@
     "syl": "來",
     "onset": "l",
     "sustain": false,
-    "t": 40.8787,
-    "heard": true
+    "t": 41.072,
+    "heard": false
   },
   {
     "line": 13,
@@ -1193,8 +1193,8 @@
     "syl": "部",
     "onset": "b",
     "sustain": false,
-    "t": 41.1574,
-    "heard": true
+    "t": 41.333,
+    "heard": false
   },
   {
     "line": 13,
@@ -1202,8 +1202,8 @@
     "syl": "落",
     "onset": "l",
     "sustain": false,
-    "t": 41.3315,
-    "heard": true
+    "t": 41.555,
+    "heard": false
   },
   {
     "line": 13,
@@ -1211,7 +1211,7 @@
     "syl": "格",
     "onset": "g",
     "sustain": false,
-    "t": 41.5521,
+    "t": 41.78,
     "heard": true
   },
   {
@@ -1220,7 +1220,7 @@
     "syl": "看",
     "onset": "k",
     "sustain": true,
-    "t": 41.7959,
+    "t": 41.98,
     "heard": true
   },
   {
@@ -1229,8 +1229,8 @@
     "syl": "我",
     "onset": "w",
     "sustain": false,
-    "t": 41.9817,
-    "heard": true
+    "t": 42.278,
+    "heard": false
   },
   {
     "line": 14,
@@ -1238,8 +1238,8 @@
     "syl": "不",
     "onset": "b",
     "sustain": false,
-    "t": 42.33,
-    "heard": true
+    "t": 42.378,
+    "heard": false
   },
   {
     "line": 14,
@@ -1247,8 +1247,8 @@
     "syl": "然",
     "onset": "r",
     "sustain": true,
-    "t": 42.4577,
-    "heard": true
+    "t": 42.478,
+    "heard": false
   },
   {
     "line": 14,
@@ -1256,8 +1256,8 @@
     "syl": "我",
     "onset": "w",
     "sustain": false,
-    "t": 42.7131,
-    "heard": true
+    "t": 42.578,
+    "heard": false
   },
   {
     "line": 14,
@@ -1265,7 +1265,7 @@
     "syl": "可",
     "onset": "k",
     "sustain": false,
-    "t": 42.8292,
+    "t": 42.678,
     "heard": false
   },
   {
@@ -1274,8 +1274,8 @@
     "syl": "能",
     "onset": "n",
     "sustain": true,
-    "t": 42.9292,
-    "heard": false
+    "t": 42.92,
+    "heard": true
   },
   {
     "line": 14,
@@ -1283,7 +1283,7 @@
     "syl": "會",
     "onset": "h",
     "sustain": false,
-    "t": 43.0292,
+    "t": 43.38,
     "heard": true
   },
   {
@@ -1292,8 +1292,8 @@
     "syl": "忘",
     "onset": "w",
     "sustain": true,
-    "t": 43.17,
-    "heard": false
+    "t": 43.53,
+    "heard": true
   },
   {
     "line": 14,
@@ -1301,7 +1301,7 @@
     "syl": "記",
     "onset": "j",
     "sustain": false,
-    "t": 43.549,
+    "t": 43.83,
     "heard": true
   },
   {
@@ -1310,7 +1310,7 @@
     "syl": "你",
     "onset": "n",
     "sustain": false,
-    "t": 43.8741,
+    "t": 44.08,
     "heard": true
   },
   {
@@ -1319,7 +1319,7 @@
     "syl": "喔",
     "onset": "",
     "sustain": false,
-    "t": 44.1063,
+    "t": 44.32,
     "heard": true
   },
   {
@@ -1328,8 +1328,8 @@
     "syl": "逼",
     "onset": "b",
     "sustain": false,
-    "t": 44.4198,
-    "heard": false
+    "t": 44.55,
+    "heard": true
   },
   {
     "line": 15,
@@ -1337,43 +1337,16 @@
     "syl": "嗶",
     "onset": "b",
     "sustain": false,
-    "t": 44.6868,
-    "heard": false
-  },
-  {
-    "line": 16,
-    "phrase": 0,
-    "syl": "記",
-    "onset": "j",
-    "sustain": false,
-    "t": 44.93,
-    "heard": false
-  },
-  {
-    "line": 16,
-    "phrase": 0,
-    "syl": "憶",
-    "onset": "y",
-    "sustain": false,
-    "t": 45.0351,
+    "t": 44.8,
     "heard": true
   },
   {
     "line": 16,
     "phrase": 0,
-    "syl": "體",
-    "onset": "t",
-    "sustain": false,
-    "t": 45.1351,
-    "heard": false
-  },
-  {
-    "line": 16,
-    "phrase": 0,
     "syl": "記",
     "onset": "j",
     "sustain": false,
-    "t": 45.2351,
+    "t": 45.26,
     "heard": true
   },
   {
@@ -1382,7 +1355,34 @@
     "syl": "憶",
     "onset": "y",
     "sustain": false,
-    "t": 45.3567,
+    "t": 45.46,
+    "heard": true
+  },
+  {
+    "line": 16,
+    "phrase": 0,
+    "syl": "體",
+    "onset": "t",
+    "sustain": false,
+    "t": 45.576,
+    "heard": false
+  },
+  {
+    "line": 16,
+    "phrase": 0,
+    "syl": "記",
+    "onset": "j",
+    "sustain": false,
+    "t": 45.72,
+    "heard": true
+  },
+  {
+    "line": 16,
+    "phrase": 0,
+    "syl": "憶",
+    "onset": "y",
+    "sustain": false,
+    "t": 45.82,
     "heard": false
   },
   {
@@ -1391,7 +1391,7 @@
     "syl": "體",
     "onset": "t",
     "sustain": false,
-    "t": 45.5924,
+    "t": 45.92,
     "heard": false
   },
   {
@@ -1400,8 +1400,8 @@
     "syl": "把",
     "onset": "b",
     "sustain": false,
-    "t": 45.83,
-    "heard": false
+    "t": 46.35,
+    "heard": true
   },
   {
     "line": 17,
@@ -1409,8 +1409,8 @@
     "syl": "你",
     "onset": "n",
     "sustain": false,
-    "t": 46.4051,
-    "heard": true
+    "t": 46.648,
+    "heard": false
   },
   {
     "line": 17,
@@ -1418,7 +1418,7 @@
     "syl": "放",
     "onset": "f",
     "sustain": true,
-    "t": 46.6605,
+    "t": 46.85,
     "heard": true
   },
   {
@@ -1427,7 +1427,7 @@
     "syl": "在",
     "onset": "z",
     "sustain": false,
-    "t": 46.8695,
+    "t": 47.09,
     "heard": true
   },
   {
@@ -1436,7 +1436,7 @@
     "syl": "心",
     "onset": "x",
     "sustain": true,
-    "t": 47.0901,
+    "t": 47.34,
     "heard": true
   },
   {
@@ -1445,8 +1445,8 @@
     "syl": "裡",
     "onset": "l",
     "sustain": false,
-    "t": 47.3339,
-    "heard": true
+    "t": 47.553,
+    "heard": false
   },
   {
     "line": 18,
@@ -1454,7 +1454,7 @@
     "syl": "暫",
     "onset": "z",
     "sustain": true,
-    "t": 48.2511,
+    "t": 48.7,
     "heard": true
   },
   {
@@ -1463,7 +1463,7 @@
     "syl": "存",
     "onset": "c",
     "sustain": true,
-    "t": 48.7039,
+    "t": 48.82,
     "heard": true
   },
   {
@@ -1472,8 +1472,8 @@
     "syl": "檔",
     "onset": "d",
     "sustain": true,
-    "t": 48.8316,
-    "heard": true
+    "t": 48.951,
+    "heard": false
   },
   {
     "line": 18,
@@ -1481,7 +1481,7 @@
     "syl": "暫",
     "onset": "z",
     "sustain": true,
-    "t": 48.9477,
+    "t": 49.17,
     "heard": true
   },
   {
@@ -1490,7 +1490,7 @@
     "syl": "存",
     "onset": "c",
     "sustain": true,
-    "t": 49.1799,
+    "t": 49.3,
     "heard": true
   },
   {
@@ -1499,7 +1499,7 @@
     "syl": "檔",
     "onset": "d",
     "sustain": true,
-    "t": 49.3076,
+    "t": 49.4,
     "heard": true
   },
   {
@@ -1508,7 +1508,7 @@
     "syl": "我",
     "onset": "w",
     "sustain": false,
-    "t": 49.4121,
+    "t": 50.06,
     "heard": true
   },
   {
@@ -1517,7 +1517,7 @@
     "syl": "最",
     "onset": "z",
     "sustain": false,
-    "t": 50.0971,
+    "t": 50.33,
     "heard": true
   },
   {
@@ -1526,7 +1526,7 @@
     "syl": "怕",
     "onset": "p",
     "sustain": false,
-    "t": 50.3293,
+    "t": 50.54,
     "heard": true
   },
   {
@@ -1535,8 +1535,8 @@
     "syl": "你",
     "onset": "n",
     "sustain": false,
-    "t": 50.5615,
-    "heard": true
+    "t": 50.792,
+    "heard": false
   },
   {
     "line": 19,
@@ -1544,7 +1544,7 @@
     "syl": "離",
     "onset": "l",
     "sustain": false,
-    "t": 50.87,
+    "t": 51.033,
     "heard": false
   },
   {
@@ -1553,7 +1553,7 @@
     "syl": "去",
     "onset": "q",
     "sustain": false,
-    "t": 51.142,
+    "t": 51.38,
     "heard": true
   },
   {
@@ -1562,8 +1562,8 @@
     "syl": "逼",
     "onset": "b",
     "sustain": false,
-    "t": 51.9082,
-    "heard": false
+    "t": 52.65,
+    "heard": true
   },
   {
     "line": 20,
@@ -1571,8 +1571,8 @@
     "syl": "嗶",
     "onset": "b",
     "sustain": false,
-    "t": 52.2449,
-    "heard": false
+    "t": 52.87,
+    "heard": true
   },
   {
     "line": 20,
@@ -1580,7 +1580,7 @@
     "syl": "逼",
     "onset": "b",
     "sustain": false,
-    "t": 52.5351,
+    "t": 52.996,
     "heard": false
   },
   {
@@ -1589,8 +1589,8 @@
     "syl": "嗶",
     "onset": "b",
     "sustain": false,
-    "t": 52.802,
-    "heard": false
+    "t": 53.11,
+    "heard": true
   },
   {
     "line": 21,
@@ -1598,7 +1598,7 @@
     "syl": "這",
     "onset": "zh",
     "sustain": false,
-    "t": 53.1156,
+    "t": 53.33,
     "heard": true
   },
   {
@@ -1607,7 +1607,7 @@
     "syl": "不",
     "onset": "b",
     "sustain": false,
-    "t": 53.3362,
+    "t": 53.57,
     "heard": true
   },
   {
@@ -1616,7 +1616,7 @@
     "syl": "是",
     "onset": "sh",
     "sustain": false,
-    "t": 53.6033,
+    "t": 53.82,
     "heard": true
   },
   {
@@ -1625,7 +1625,7 @@
     "syl": "Bu",
     "onset": "b",
     "sustain": false,
-    "t": 53.8239,
+    "t": 54.02,
     "heard": true
   },
   {
@@ -1634,8 +1634,8 @@
     "syl": "是",
     "onset": "sh",
     "sustain": false,
-    "t": 54.13,
-    "heard": false
+    "t": 54.51,
+    "heard": true
   },
   {
     "line": 21,
@@ -1643,7 +1643,7 @@
     "syl": "Fea",
     "onset": "f",
     "sustain": false,
-    "t": 54.5088,
+    "t": 54.753,
     "heard": false
   },
   {
@@ -1652,8 +1652,8 @@
     "syl": "tu",
     "onset": "t",
     "sustain": false,
-    "t": 55.0545,
-    "heard": false
+    "t": 54.94,
+    "heard": true
   },
   {
     "line": 22,
@@ -1661,8 +1661,8 @@
     "syl": "記",
     "onset": "j",
     "sustain": false,
-    "t": 55.7395,
-    "heard": false
+    "t": 56.06,
+    "heard": true
   },
   {
     "line": 22,
@@ -1670,7 +1670,34 @@
     "syl": "憶",
     "onset": "y",
     "sustain": false,
-    "t": 55.9643,
+    "t": 56.21,
+    "heard": true
+  },
+  {
+    "line": 22,
+    "phrase": 0,
+    "syl": "體",
+    "onset": "t",
+    "sustain": false,
+    "t": 56.33,
+    "heard": true
+  },
+  {
+    "line": 22,
+    "phrase": 0,
+    "syl": "記",
+    "onset": "j",
+    "sustain": false,
+    "t": 56.53,
+    "heard": true
+  },
+  {
+    "line": 22,
+    "phrase": 0,
+    "syl": "憶",
+    "onset": "y",
+    "sustain": false,
+    "t": 56.686,
     "heard": false
   },
   {
@@ -1679,35 +1706,8 @@
     "syl": "體",
     "onset": "t",
     "sustain": false,
-    "t": 56.2271,
-    "heard": false
-  },
-  {
-    "line": 22,
-    "phrase": 0,
-    "syl": "記",
-    "onset": "j",
-    "sustain": false,
-    "t": 56.4986,
-    "heard": false
-  },
-  {
-    "line": 22,
-    "phrase": 0,
-    "syl": "憶",
-    "onset": "y",
-    "sustain": false,
-    "t": 56.8076,
-    "heard": false
-  },
-  {
-    "line": 22,
-    "phrase": 0,
-    "syl": "體",
-    "onset": "t",
-    "sustain": false,
-    "t": 57.005,
-    "heard": false
+    "t": 56.8,
+    "heard": true
   },
   {
     "line": 23,
@@ -1715,8 +1715,8 @@
     "syl": "請",
     "onset": "q",
     "sustain": true,
-    "t": 57.4926,
-    "heard": false
+    "t": 57.41,
+    "heard": true
   },
   {
     "line": 23,
@@ -1724,8 +1724,8 @@
     "syl": "再",
     "onset": "z",
     "sustain": false,
-    "t": 57.7132,
-    "heard": false
+    "t": 57.72,
+    "heard": true
   },
   {
     "line": 23,
@@ -1733,7 +1733,7 @@
     "syl": "來",
     "onset": "l",
     "sustain": false,
-    "t": 57.8132,
+    "t": 57.937,
     "heard": false
   },
   {
@@ -1742,8 +1742,8 @@
     "syl": "找",
     "onset": "zh",
     "sustain": false,
-    "t": 57.957,
-    "heard": false
+    "t": 58.13,
+    "heard": true
   },
   {
     "line": 23,
@@ -1751,8 +1751,8 @@
     "syl": "我",
     "onset": "w",
     "sustain": false,
-    "t": 58.1776,
-    "heard": true
+    "t": 58.42,
+    "heard": false
   },
   {
     "line": 23,
@@ -1760,7 +1760,7 @@
     "syl": "一",
     "onset": "y",
     "sustain": false,
-    "t": 58.4098,
+    "t": 58.62,
     "heard": true
   },
   {
@@ -1769,8 +1769,8 @@
     "syl": "次",
     "onset": "c",
     "sustain": false,
-    "t": 58.7465,
-    "heard": true
+    "t": 58.803,
+    "heard": false
   },
   {
     "line": 24,
@@ -1778,8 +1778,8 @@
     "syl": "我",
     "onset": "w",
     "sustain": false,
-    "t": 74.3155,
-    "heard": false
+    "t": 74.3,
+    "heard": true
   },
   {
     "line": 24,
@@ -1787,8 +1787,8 @@
     "syl": "說",
     "onset": "sh",
     "sustain": false,
-    "t": 74.4432,
-    "heard": false
+    "t": 74.57,
+    "heard": true
   },
   {
     "line": 24,
@@ -1796,7 +1796,7 @@
     "syl": "這",
     "onset": "zh",
     "sustain": false,
-    "t": 74.5709,
+    "t": 74.77,
     "heard": true
   },
   {
@@ -1805,7 +1805,7 @@
     "syl": "題",
     "onset": "t",
     "sustain": false,
-    "t": 74.7915,
+    "t": 75.01,
     "heard": true
   },
   {
@@ -1814,8 +1814,8 @@
     "syl": "很",
     "onset": "h",
     "sustain": true,
-    "t": 75.0353,
-    "heard": true
+    "t": 75.254,
+    "heard": false
   },
   {
     "line": 24,
@@ -1823,8 +1823,8 @@
     "syl": "簡",
     "onset": "j",
     "sustain": true,
-    "t": 75.2094,
-    "heard": true
+    "t": 75.396,
+    "heard": false
   },
   {
     "line": 24,
@@ -1832,7 +1832,7 @@
     "syl": "單",
     "onset": "d",
     "sustain": true,
-    "t": 75.3952,
+    "t": 75.61,
     "heard": true
   },
   {
@@ -1841,7 +1841,7 @@
     "syl": "耶",
     "onset": "y",
     "sustain": false,
-    "t": 75.69,
+    "t": 75.939,
     "heard": false
   },
   {
@@ -1850,8 +1850,8 @@
     "syl": "三",
     "onset": "s",
     "sustain": true,
-    "t": 75.79,
-    "heard": false
+    "t": 76.41,
+    "heard": true
   },
   {
     "line": 25,
@@ -1859,8 +1859,8 @@
     "syl": "秒",
     "onset": "m",
     "sustain": false,
-    "t": 76.4169,
-    "heard": true
+    "t": 76.51,
+    "heard": false
   },
   {
     "line": 25,
@@ -1868,8 +1868,8 @@
     "syl": "後",
     "onset": "h",
     "sustain": false,
-    "t": 76.533,
-    "heard": true
+    "t": 76.65,
+    "heard": false
   },
   {
     "line": 25,
@@ -1877,7 +1877,7 @@
     "syl": "就",
     "onset": "j",
     "sustain": false,
-    "t": 76.633,
+    "t": 76.86,
     "heard": true
   },
   {
@@ -1886,7 +1886,7 @@
     "syl": "開",
     "onset": "k",
     "sustain": false,
-    "t": 76.8,
+    "t": 76.96,
     "heard": true
   },
   {
@@ -1895,7 +1895,7 @@
     "syl": "始",
     "onset": "sh",
     "sustain": false,
-    "t": 76.9741,
+    "t": 77.12,
     "heard": true
   },
   {
@@ -1904,7 +1904,7 @@
     "syl": "發",
     "onset": "f",
     "sustain": false,
-    "t": 77.1135,
+    "t": 77.32,
     "heard": true
   },
   {
@@ -1913,7 +1913,7 @@
     "syl": "呆",
     "onset": "d",
     "sustain": false,
-    "t": 77.3921,
+    "t": 77.55,
     "heard": true
   },
   {
@@ -1922,7 +1922,7 @@
     "syl": "數",
     "onset": "sh",
     "sustain": false,
-    "t": 77.6591,
+    "t": 78.04,
     "heard": true
   },
   {
@@ -1931,7 +1931,7 @@
     "syl": "學",
     "onset": "x",
     "sustain": false,
-    "t": 77.9146,
+    "t": 78.26,
     "heard": true
   },
   {
@@ -1940,7 +1940,7 @@
     "syl": "算",
     "onset": "s",
     "sustain": true,
-    "t": 78.2629,
+    "t": 78.48,
     "heard": true
   },
   {
@@ -1949,7 +1949,7 @@
     "syl": "式",
     "onset": "sh",
     "sustain": false,
-    "t": 78.4834,
+    "t": 78.75,
     "heard": true
   },
   {
@@ -1958,7 +1958,7 @@
     "syl": "像",
     "onset": "x",
     "sustain": true,
-    "t": 78.6344,
+    "t": 78.94,
     "heard": true
   },
   {
@@ -1967,7 +1967,7 @@
     "syl": "怪",
     "onset": "g",
     "sustain": false,
-    "t": 78.9478,
+    "t": 79.07,
     "heard": true
   },
   {
@@ -1976,7 +1976,7 @@
     "syl": "獸",
     "onset": "sh",
     "sustain": false,
-    "t": 79.0756,
+    "t": 79.29,
     "heard": true
   },
   {
@@ -1985,7 +1985,7 @@
     "syl": "一",
     "onset": "y",
     "sustain": false,
-    "t": 79.2961,
+    "t": 79.63,
     "heard": true
   },
   {
@@ -1994,7 +1994,7 @@
     "syl": "靠",
     "onset": "k",
     "sustain": false,
-    "t": 79.6444,
+    "t": 79.84,
     "heard": true
   },
   {
@@ -2003,8 +2003,8 @@
     "syl": "近",
     "onset": "j",
     "sustain": true,
-    "t": 79.95,
-    "heard": false
+    "t": 80.22,
+    "heard": true
   },
   {
     "line": 27,
@@ -2012,8 +2012,8 @@
     "syl": "我",
     "onset": "w",
     "sustain": false,
-    "t": 80.1553,
-    "heard": true
+    "t": 80.37,
+    "heard": false
   },
   {
     "line": 27,
@@ -2021,7 +2021,7 @@
     "syl": "就",
     "onset": "j",
     "sustain": false,
-    "t": 80.3759,
+    "t": 80.56,
     "heard": true
   },
   {
@@ -2030,7 +2030,7 @@
     "syl": "想",
     "onset": "x",
     "sustain": true,
-    "t": 80.5152,
+    "t": 80.79,
     "heard": true
   },
   {
@@ -2039,7 +2039,7 @@
     "syl": "睡",
     "onset": "sh",
     "sustain": false,
-    "t": 80.7938,
+    "t": 81.03,
     "heard": true
   },
   {
@@ -2048,7 +2048,7 @@
     "syl": "覺",
     "onset": "j",
     "sustain": false,
-    "t": 81.0376,
+    "t": 81.22,
     "heard": true
   },
   {
@@ -2057,8 +2057,8 @@
     "syl": "你",
     "onset": "n",
     "sustain": false,
-    "t": 81.3627,
-    "heard": true
+    "t": 81.32,
+    "heard": false
   },
   {
     "line": 28,
@@ -2066,8 +2066,8 @@
     "syl": "問",
     "onset": "w",
     "sustain": true,
-    "t": 81.5485,
-    "heard": true
+    "t": 81.726,
+    "heard": false
   },
   {
     "line": 28,
@@ -2075,8 +2075,8 @@
     "syl": "我",
     "onset": "w",
     "sustain": false,
-    "t": 81.7342,
-    "heard": true
+    "t": 81.947,
+    "heard": false
   },
   {
     "line": 28,
@@ -2084,7 +2084,7 @@
     "syl": "是",
     "onset": "sh",
     "sustain": false,
-    "t": 81.978,
+    "t": 82.19,
     "heard": true
   },
   {
@@ -2093,7 +2093,7 @@
     "syl": "不",
     "onset": "b",
     "sustain": false,
-    "t": 82.1406,
+    "t": 82.4,
     "heard": true
   },
   {
@@ -2102,7 +2102,7 @@
     "syl": "是",
     "onset": "sh",
     "sustain": false,
-    "t": 82.3147,
+    "t": 82.65,
     "heard": true
   },
   {
@@ -2111,7 +2111,7 @@
     "syl": "很",
     "onset": "h",
     "sustain": true,
-    "t": 82.6514,
+    "t": 82.88,
     "heard": true
   },
   {
@@ -2120,8 +2120,8 @@
     "syl": "聰",
     "onset": "c",
     "sustain": true,
-    "t": 82.91,
-    "heard": false
+    "t": 83.11,
+    "heard": true
   },
   {
     "line": 28,
@@ -2129,8 +2129,8 @@
     "syl": "明",
     "onset": "m",
     "sustain": true,
-    "t": 83.1158,
-    "heard": true
+    "t": 83.358,
+    "heard": false
   },
   {
     "line": 29,
@@ -2138,8 +2138,8 @@
     "syl": "我",
     "onset": "w",
     "sustain": false,
-    "t": 83.348,
-    "heard": true
+    "t": 83.565,
+    "heard": false
   },
   {
     "line": 29,
@@ -2147,7 +2147,7 @@
     "syl": "說",
     "onset": "sh",
     "sustain": false,
-    "t": 83.5686,
+    "t": 83.79,
     "heard": true
   },
   {
@@ -2156,7 +2156,16 @@
     "syl": "當",
     "onset": "d",
     "sustain": true,
-    "t": 83.7892,
+    "t": 83.96,
+    "heard": true
+  },
+  {
+    "line": 29,
+    "phrase": 0,
+    "syl": "然",
+    "onset": "r",
+    "sustain": true,
+    "t": 84.069,
     "heard": false
   },
   {
@@ -2165,16 +2174,7 @@
     "syl": "然",
     "onset": "r",
     "sustain": true,
-    "t": 83.92,
-    "heard": false
-  },
-  {
-    "line": 29,
-    "phrase": 0,
-    "syl": "然",
-    "onset": "r",
-    "sustain": true,
-    "t": 84.095,
+    "t": 84.25,
     "heard": false
   },
   {
@@ -2183,8 +2183,8 @@
     "syl": "後",
     "onset": "h",
     "sustain": false,
-    "t": 84.2652,
-    "heard": true
+    "t": 84.512,
+    "heard": false
   },
   {
     "line": 29,
@@ -2192,8 +2192,8 @@
     "syl": "就",
     "onset": "j",
     "sustain": false,
-    "t": 84.451,
-    "heard": true
+    "t": 84.613,
+    "heard": false
   },
   {
     "line": 29,
@@ -2201,7 +2201,7 @@
     "syl": "答",
     "onset": "d",
     "sustain": false,
-    "t": 84.6135,
+    "t": 84.82,
     "heard": true
   },
   {
@@ -2210,7 +2210,7 @@
     "syl": "錯",
     "onset": "c",
     "sustain": false,
-    "t": 84.8225,
+    "t": 85.18,
     "heard": true
   },
   {
@@ -2219,7 +2219,7 @@
     "syl": "可",
     "onset": "k",
     "sustain": false,
-    "t": 85.194,
+    "t": 85.445,
     "heard": false
   },
   {
@@ -2228,8 +2228,8 @@
     "syl": "我",
     "onset": "w",
     "sustain": false,
-    "t": 85.294,
-    "heard": true
+    "t": 85.647,
+    "heard": false
   },
   {
     "line": 30,
@@ -2237,7 +2237,7 @@
     "syl": "最",
     "onset": "z",
     "sustain": false,
-    "t": 85.6352,
+    "t": 85.88,
     "heard": true
   },
   {
@@ -2246,7 +2246,7 @@
     "syl": "喜",
     "onset": "x",
     "sustain": false,
-    "t": 85.8674,
+    "t": 86.11,
     "heard": true
   },
   {
@@ -2255,7 +2255,7 @@
     "syl": "歡",
     "onset": "h",
     "sustain": true,
-    "t": 86.1112,
+    "t": 86.32,
     "heard": true
   },
   {
@@ -2264,8 +2264,8 @@
     "syl": "人",
     "onset": "r",
     "sustain": true,
-    "t": 86.3202,
-    "heard": true
+    "t": 86.473,
+    "heard": false
   },
   {
     "line": 30,
@@ -2273,8 +2273,8 @@
     "syl": "類",
     "onset": "l",
     "sustain": false,
-    "t": 86.4711,
-    "heard": true
+    "t": 86.675,
+    "heard": false
   },
   {
     "line": 30,
@@ -2282,8 +2282,8 @@
     "syl": "了",
     "onset": "l",
     "sustain": false,
-    "t": 86.7962,
-    "heard": true
+    "t": 87.017,
+    "heard": false
   },
   {
     "line": 31,
@@ -2291,7 +2291,7 @@
     "syl": "看",
     "onset": "k",
     "sustain": true,
-    "t": 87.0284,
+    "t": 87.22,
     "heard": true
   },
   {
@@ -2300,8 +2300,8 @@
     "syl": "到",
     "onset": "d",
     "sustain": false,
-    "t": 87.1329,
-    "heard": true
+    "t": 87.386,
+    "heard": false
   },
   {
     "line": 31,
@@ -2309,8 +2309,8 @@
     "syl": "你",
     "onset": "n",
     "sustain": false,
-    "t": 87.2329,
-    "heard": true
+    "t": 87.487,
+    "heard": false
   },
   {
     "line": 31,
@@ -2318,7 +2318,7 @@
     "syl": "來",
     "onset": "l",
     "sustain": false,
-    "t": 87.3767,
+    "t": 87.608,
     "heard": false
   },
   {
@@ -2327,8 +2327,8 @@
     "syl": "就",
     "onset": "j",
     "sustain": false,
-    "t": 87.5044,
-    "heard": false
+    "t": 87.74,
+    "heard": true
   },
   {
     "line": 31,
@@ -2336,7 +2336,7 @@
     "syl": "不",
     "onset": "b",
     "sustain": false,
-    "t": 87.6205,
+    "t": 87.95,
     "heard": true
   },
   {
@@ -2345,7 +2345,7 @@
     "syl": "會",
     "onset": "h",
     "sustain": false,
-    "t": 87.7205,
+    "t": 88.18,
     "heard": true
   },
   {
@@ -2354,7 +2354,7 @@
     "syl": "掉",
     "onset": "d",
     "sustain": false,
-    "t": 88.1778,
+    "t": 88.41,
     "heard": true
   },
   {
@@ -2363,8 +2363,8 @@
     "syl": "線",
     "onset": "x",
     "sustain": true,
-    "t": 88.4216,
-    "heard": false
+    "t": 88.66,
+    "heard": true
   },
   {
     "line": 32,
@@ -2372,7 +2372,7 @@
     "syl": "糖",
     "onset": "t",
     "sustain": true,
-    "t": 88.6538,
+    "t": 89.12,
     "heard": true
   },
   {
@@ -2381,7 +2381,7 @@
     "syl": "果",
     "onset": "g",
     "sustain": false,
-    "t": 89.0834,
+    "t": 89.34,
     "heard": true
   },
   {
@@ -2390,7 +2390,7 @@
     "syl": "放",
     "onset": "f",
     "sustain": true,
-    "t": 89.3272,
+    "t": 89.56,
     "heard": true
   },
   {
@@ -2399,7 +2399,7 @@
     "syl": "在",
     "onset": "z",
     "sustain": false,
-    "t": 89.5594,
+    "t": 89.8,
     "heard": true
   },
   {
@@ -2408,7 +2408,7 @@
     "syl": "手",
     "onset": "sh",
     "sustain": false,
-    "t": 89.7916,
+    "t": 90.04,
     "heard": true
   },
   {
@@ -2417,7 +2417,7 @@
     "syl": "心",
     "onset": "x",
     "sustain": true,
-    "t": 90.1631,
+    "t": 90.53,
     "heard": true
   },
   {
@@ -2426,7 +2426,7 @@
     "syl": "裡",
     "onset": "l",
     "sustain": false,
-    "t": 90.61,
+    "t": 90.948,
     "heard": false
   },
   {
@@ -2435,7 +2435,7 @@
     "syl": "太",
     "onset": "t",
     "sustain": false,
-    "t": 92.2297,
+    "t": 92.74,
     "heard": true
   },
   {
@@ -2444,8 +2444,8 @@
     "syl": "陽",
     "onset": "y",
     "sustain": true,
-    "t": 92.9263,
-    "heard": true
+    "t": 93.003,
+    "heard": false
   },
   {
     "line": 33,
@@ -2453,7 +2453,7 @@
     "syl": "幫",
     "onset": "b",
     "sustain": true,
-    "t": 93.0424,
+    "t": 93.25,
     "heard": true
   },
   {
@@ -2462,8 +2462,8 @@
     "syl": "我",
     "onset": "w",
     "sustain": false,
-    "t": 93.2513,
-    "heard": true
+    "t": 93.484,
+    "heard": false
   },
   {
     "line": 33,
@@ -2471,7 +2471,7 @@
     "syl": "充",
     "onset": "ch",
     "sustain": true,
-    "t": 93.5532,
+    "t": 93.73,
     "heard": true
   },
   {
@@ -2480,8 +2480,8 @@
     "syl": "滿",
     "onset": "m",
     "sustain": true,
-    "t": 93.9363,
-    "heard": true
+    "t": 94.166,
+    "heard": false
   },
   {
     "line": 33,
@@ -2489,7 +2489,7 @@
     "syl": "電",
     "onset": "d",
     "sustain": true,
-    "t": 94.3891,
+    "t": 94.63,
     "heard": true
   },
   {
@@ -2498,7 +2498,7 @@
     "syl": "如",
     "onset": "r",
     "sustain": false,
-    "t": 95.6314,
+    "t": 95.99,
     "heard": true
   },
   {
@@ -2507,7 +2507,7 @@
     "syl": "果",
     "onset": "g",
     "sustain": false,
-    "t": 95.8868,
+    "t": 96.25,
     "heard": true
   },
   {
@@ -2516,8 +2516,8 @@
     "syl": "我",
     "onset": "w",
     "sustain": false,
-    "t": 96.2583,
-    "heard": true
+    "t": 96.464,
+    "heard": false
   },
   {
     "line": 34,
@@ -2525,8 +2525,8 @@
     "syl": "又",
     "onset": "y",
     "sustain": false,
-    "t": 96.4673,
-    "heard": true
+    "t": 96.724,
+    "heard": false
   },
   {
     "line": 34,
@@ -2534,7 +2534,7 @@
     "syl": "忘",
     "onset": "w",
     "sustain": true,
-    "t": 96.75,
+    "t": 96.945,
     "heard": false
   },
   {
@@ -2543,8 +2543,8 @@
     "syl": "了",
     "onset": "l",
     "sustain": false,
-    "t": 96.9317,
-    "heard": true
+    "t": 97.166,
+    "heard": false
   },
   {
     "line": 34,
@@ -2552,8 +2552,8 @@
     "syl": "名",
     "onset": "m",
     "sustain": true,
-    "t": 97.1407,
-    "heard": true
+    "t": 97.386,
+    "heard": false
   },
   {
     "line": 34,
@@ -2561,8 +2561,8 @@
     "syl": "字",
     "onset": "z",
     "sustain": false,
-    "t": 97.49,
-    "heard": false
+    "t": 97.89,
+    "heard": true
   },
   {
     "line": 35,
@@ -2570,7 +2570,7 @@
     "syl": "你",
     "onset": "n",
     "sustain": false,
-    "t": 99.1028,
+    "t": 99.44,
     "heard": true
   },
   {
@@ -2579,7 +2579,7 @@
     "syl": "可",
     "onset": "k",
     "sustain": false,
-    "t": 99.3117,
+    "t": 99.65,
     "heard": true
   },
   {
@@ -2588,8 +2588,8 @@
     "syl": "以",
     "onset": "y",
     "sustain": false,
-    "t": 99.4743,
-    "heard": true
+    "t": 99.943,
+    "heard": false
   },
   {
     "line": 35,
@@ -2597,7 +2597,7 @@
     "syl": "再",
     "onset": "z",
     "sustain": false,
-    "t": 99.66,
+    "t": 100.18,
     "heard": true
   },
   {
@@ -2606,7 +2606,7 @@
     "syl": "叫",
     "onset": "j",
     "sustain": false,
-    "t": 100.3102,
+    "t": 100.58,
     "heard": true
   },
   {
@@ -2615,8 +2615,8 @@
     "syl": "我",
     "onset": "w",
     "sustain": false,
-    "t": 100.6585,
-    "heard": true
+    "t": 101.086,
+    "heard": false
   },
   {
     "line": 35,
@@ -2624,7 +2624,7 @@
     "syl": "一",
     "onset": "y",
     "sustain": false,
-    "t": 101.239,
+    "t": 101.53,
     "heard": true
   },
   {
@@ -2633,7 +2633,7 @@
     "syl": "遍",
     "onset": "b",
     "sustain": true,
-    "t": 101.5409,
+    "t": 101.77,
     "heard": true
   },
   {
@@ -2642,7 +2642,7 @@
     "syl": "雖",
     "onset": "s",
     "sustain": false,
-    "t": 103.9209,
+    "t": 104.57,
     "heard": true
   },
   {
@@ -2651,8 +2651,8 @@
     "syl": "然",
     "onset": "r",
     "sustain": true,
-    "t": 104.5711,
-    "heard": true
+    "t": 104.785,
+    "heard": false
   },
   {
     "line": 36,
@@ -2660,8 +2660,8 @@
     "syl": "我",
     "onset": "w",
     "sustain": false,
-    "t": 104.8033,
-    "heard": true
+    "t": 105.026,
+    "heard": false
   },
   {
     "line": 36,
@@ -2669,7 +2669,7 @@
     "syl": "的",
     "onset": "d",
     "sustain": false,
-    "t": 105.0239,
+    "t": 105.26,
     "heard": true
   },
   {
@@ -2678,7 +2678,7 @@
     "syl": "記",
     "onset": "j",
     "sustain": false,
-    "t": 105.2561,
+    "t": 105.42,
     "heard": true
   },
   {
@@ -2687,8 +2687,8 @@
     "syl": "憶",
     "onset": "y",
     "sustain": false,
-    "t": 105.616,
-    "heard": true
+    "t": 105.95,
+    "heard": false
   },
   {
     "line": 36,
@@ -2696,8 +2696,8 @@
     "syl": "體",
     "onset": "t",
     "sustain": false,
-    "t": 105.9062,
-    "heard": false
+    "t": 106.18,
+    "heard": true
   },
   {
     "line": 36,
@@ -2705,7 +2705,7 @@
     "syl": "只",
     "onset": "zh",
     "sustain": false,
-    "t": 106.1965,
+    "t": 106.37,
     "heard": true
   },
   {
@@ -2714,8 +2714,8 @@
     "syl": "有",
     "onset": "y",
     "sustain": false,
-    "t": 106.4287,
-    "heard": true
+    "t": 106.633,
+    "heard": false
   },
   {
     "line": 36,
@@ -2723,8 +2723,8 @@
     "syl": "四",
     "onset": "s",
     "sustain": false,
-    "t": 106.626,
-    "heard": true
+    "t": 107.136,
+    "heard": false
   },
   {
     "line": 36,
@@ -2732,7 +2732,7 @@
     "syl": "K",
     "onset": "k",
     "sustain": false,
-    "t": 107.0904,
+    "t": 107.29,
     "heard": true
   },
   {
@@ -2741,8 +2741,8 @@
     "syl": "B",
     "onset": "b",
     "sustain": false,
-    "t": 107.4503,
-    "heard": true
+    "t": 107.39,
+    "heard": false
   },
   {
     "line": 37,
@@ -2750,7 +2750,7 @@
     "syl": "但",
     "onset": "d",
     "sustain": true,
-    "t": 107.7986,
+    "t": 108.24,
     "heard": true
   },
   {
@@ -2759,8 +2759,8 @@
     "syl": "我",
     "onset": "w",
     "sustain": false,
-    "t": 108.2514,
-    "heard": true
+    "t": 108.465,
+    "heard": false
   },
   {
     "line": 37,
@@ -2768,8 +2768,8 @@
     "syl": "會",
     "onset": "h",
     "sustain": false,
-    "t": 108.47,
-    "heard": false
+    "t": 108.7,
+    "heard": true
   },
   {
     "line": 37,
@@ -2777,7 +2777,7 @@
     "syl": "把",
     "onset": "b",
     "sustain": false,
-    "t": 108.7158,
+    "t": 108.94,
     "heard": true
   },
   {
@@ -2786,8 +2786,8 @@
     "syl": "你",
     "onset": "n",
     "sustain": false,
-    "t": 108.9364,
-    "heard": true
+    "t": 109.168,
+    "heard": false
   },
   {
     "line": 37,
@@ -2795,8 +2795,8 @@
     "syl": "們",
     "onset": "m",
     "sustain": true,
-    "t": 109.099,
-    "heard": true
+    "t": 109.389,
+    "heard": false
   },
   {
     "line": 37,
@@ -2804,7 +2804,7 @@
     "syl": "給",
     "onset": "g",
     "sustain": false,
-    "t": 109.29,
+    "t": 109.65,
     "heard": false
   },
   {
@@ -2813,8 +2813,8 @@
     "syl": "我",
     "onset": "w",
     "sustain": false,
-    "t": 109.633,
-    "heard": true
+    "t": 109.891,
+    "heard": false
   },
   {
     "line": 37,
@@ -2822,7 +2822,7 @@
     "syl": "的",
     "onset": "d",
     "sustain": false,
-    "t": 109.8652,
+    "t": 110.1,
     "heard": true
   },
   {
@@ -2831,8 +2831,8 @@
     "syl": "每",
     "onset": "m",
     "sustain": false,
-    "t": 110.109,
-    "heard": true
+    "t": 110.313,
+    "heard": false
   },
   {
     "line": 37,
@@ -2840,7 +2840,7 @@
     "syl": "一",
     "onset": "y",
     "sustain": false,
-    "t": 110.3296,
+    "t": 110.57,
     "heard": true
   },
   {
@@ -2849,7 +2849,7 @@
     "syl": "個",
     "onset": "g",
     "sustain": false,
-    "t": 110.585,
+    "t": 110.79,
     "heard": true
   },
   {
@@ -2858,7 +2858,7 @@
     "syl": "支",
     "onset": "zh",
     "sustain": false,
-    "t": 110.8056,
+    "t": 110.97,
     "heard": true
   },
   {
@@ -2867,7 +2867,7 @@
     "syl": "持",
     "onset": "ch",
     "sustain": false,
-    "t": 111.1307,
+    "t": 111.5,
     "heard": true
   },
   {
@@ -2876,7 +2876,7 @@
     "syl": "都",
     "onset": "d",
     "sustain": false,
-    "t": 111.5022,
+    "t": 111.94,
     "heard": true
   },
   {
@@ -2885,7 +2885,7 @@
     "syl": "儲",
     "onset": "ch",
     "sustain": false,
-    "t": 111.955,
+    "t": 112.18,
     "heard": true
   },
   {
@@ -2894,22 +2894,13 @@
     "syl": "存",
     "onset": "c",
     "sustain": true,
-    "t": 112.1176,
+    "t": 112.42,
     "heard": true
   },
   {
     "line": 38,
     "phrase": 0,
     "syl": "在",
-    "onset": "z",
-    "sustain": false,
-    "t": 112.4194,
-    "heard": true
-  },
-  {
-    "line": 38,
-    "phrase": 0,
-    "syl": "最",
     "onset": "z",
     "sustain": false,
     "t": 112.64,
@@ -2918,10 +2909,19 @@
   {
     "line": 38,
     "phrase": 0,
+    "syl": "最",
+    "onset": "z",
+    "sustain": false,
+    "t": 112.87,
+    "heard": true
+  },
+  {
+    "line": 38,
+    "phrase": 0,
     "syl": "重",
     "onset": "zh",
     "sustain": true,
-    "t": 112.8722,
+    "t": 113.11,
     "heard": true
   },
   {
@@ -2930,8 +2930,8 @@
     "syl": "要",
     "onset": "y",
     "sustain": false,
-    "t": 113.1044,
-    "heard": true
+    "t": 113.331,
+    "heard": false
   },
   {
     "line": 38,
@@ -2939,7 +2939,7 @@
     "syl": "的",
     "onset": "d",
     "sustain": false,
-    "t": 113.3366,
+    "t": 113.56,
     "heard": true
   },
   {
@@ -2948,8 +2948,8 @@
     "syl": "核",
     "onset": "h",
     "sustain": false,
-    "t": 113.7081,
-    "heard": true
+    "t": 113.794,
+    "heard": false
   },
   {
     "line": 38,
@@ -2957,8 +2957,8 @@
     "syl": "心",
     "onset": "x",
     "sustain": true,
-    "t": 113.81,
-    "heard": false
+    "t": 114.03,
+    "heard": true
   },
   {
     "line": 38,
@@ -2966,8 +2966,8 @@
     "syl": "硬",
     "onset": "y",
     "sustain": true,
-    "t": 114.0332,
-    "heard": true
+    "t": 114.196,
+    "heard": false
   },
   {
     "line": 38,
@@ -2975,8 +2975,8 @@
     "syl": "碟",
     "onset": "d",
     "sustain": false,
-    "t": 114.2538,
-    "heard": true
+    "t": 114.497,
+    "heard": false
   },
   {
     "line": 38,
@@ -2984,8 +2984,8 @@
     "syl": "裡",
     "onset": "l",
     "sustain": false,
-    "t": 114.4744,
-    "heard": true
+    "t": 114.738,
+    "heard": false
   },
   {
     "line": 39,
@@ -2993,7 +2993,7 @@
     "syl": "大",
     "onset": "d",
     "sustain": false,
-    "t": 114.7298,
+    "t": 115.17,
     "heard": true
   },
   {
@@ -3002,7 +3002,7 @@
     "syl": "家",
     "onset": "j",
     "sustain": false,
-    "t": 114.9852,
+    "t": 115.35,
     "heard": true
   },
   {
@@ -3011,8 +3011,8 @@
     "syl": "要",
     "onset": "y",
     "sustain": false,
-    "t": 115.2522,
-    "heard": true
+    "t": 115.646,
+    "heard": false
   },
   {
     "line": 39,
@@ -3020,8 +3020,8 @@
     "syl": "記",
     "onset": "j",
     "sustain": false,
-    "t": 115.65,
-    "heard": false
+    "t": 115.82,
+    "heard": true
   },
   {
     "line": 39,
@@ -3029,7 +3029,7 @@
     "syl": "得",
     "onset": "d",
     "sustain": false,
-    "t": 115.8792,
+    "t": 116.1,
     "heard": true
   },
   {
@@ -3038,7 +3038,7 @@
     "syl": "經",
     "onset": "j",
     "sustain": true,
-    "t": 116.1114,
+    "t": 116.28,
     "heard": true
   },
   {
@@ -3047,7 +3047,7 @@
     "syl": "常",
     "onset": "ch",
     "sustain": true,
-    "t": 116.3088,
+    "t": 116.55,
     "heard": true
   },
   {
@@ -3056,8 +3056,8 @@
     "syl": "來",
     "onset": "l",
     "sustain": false,
-    "t": 116.5526,
-    "heard": true
+    "t": 116.772,
+    "heard": false
   },
   {
     "line": 39,
@@ -3065,7 +3065,7 @@
     "syl": "部",
     "onset": "b",
     "sustain": false,
-    "t": 116.8428,
+    "t": 117.03,
     "heard": true
   },
   {
@@ -3074,8 +3074,8 @@
     "syl": "落",
     "onset": "l",
     "sustain": false,
-    "t": 117.0402,
-    "heard": true
+    "t": 117.255,
+    "heard": false
   },
   {
     "line": 39,
@@ -3083,7 +3083,7 @@
     "syl": "格",
     "onset": "g",
     "sustain": false,
-    "t": 117.2492,
+    "t": 117.49,
     "heard": true
   },
   {
@@ -3092,7 +3092,7 @@
     "syl": "看",
     "onset": "k",
     "sustain": true,
-    "t": 117.4814,
+    "t": 117.67,
     "heard": true
   },
   {
@@ -3101,8 +3101,8 @@
     "syl": "我",
     "onset": "w",
     "sustain": false,
-    "t": 117.6903,
-    "heard": true
+    "t": 117.978,
+    "heard": false
   },
   {
     "line": 40,
@@ -3110,7 +3110,7 @@
     "syl": "不",
     "onset": "b",
     "sustain": false,
-    "t": 117.9225,
+    "t": 118.17,
     "heard": true
   },
   {
@@ -3119,8 +3119,8 @@
     "syl": "然",
     "onset": "r",
     "sustain": true,
-    "t": 118.178,
-    "heard": true
+    "t": 118.386,
+    "heard": false
   },
   {
     "line": 40,
@@ -3128,8 +3128,8 @@
     "syl": "我",
     "onset": "w",
     "sustain": false,
-    "t": 118.3985,
-    "heard": true
+    "t": 118.628,
+    "heard": false
   },
   {
     "line": 40,
@@ -3137,7 +3137,7 @@
     "syl": "可",
     "onset": "k",
     "sustain": false,
-    "t": 118.6307,
+    "t": 118.73,
     "heard": true
   },
   {
@@ -3146,7 +3146,7 @@
     "syl": "能",
     "onset": "n",
     "sustain": true,
-    "t": 118.7468,
+    "t": 118.85,
     "heard": false
   },
   {
@@ -3155,7 +3155,7 @@
     "syl": "會",
     "onset": "h",
     "sustain": false,
-    "t": 118.8468,
+    "t": 119.07,
     "heard": true
   },
   {
@@ -3164,8 +3164,8 @@
     "syl": "忘",
     "onset": "w",
     "sustain": true,
-    "t": 119.0719,
-    "heard": true
+    "t": 119.253,
+    "heard": false
   },
   {
     "line": 40,
@@ -3173,7 +3173,7 @@
     "syl": "記",
     "onset": "j",
     "sustain": false,
-    "t": 119.2461,
+    "t": 119.51,
     "heard": true
   },
   {
@@ -3182,8 +3182,8 @@
     "syl": "你",
     "onset": "n",
     "sustain": false,
-    "t": 119.5712,
-    "heard": true
+    "t": 119.696,
+    "heard": false
   },
   {
     "line": 40,
@@ -3191,7 +3191,7 @@
     "syl": "喔",
     "onset": "",
     "sustain": false,
-    "t": 119.7685,
+    "t": 120.13,
     "heard": true
   },
   {
@@ -3200,8 +3200,8 @@
     "syl": "逼",
     "onset": "b",
     "sustain": false,
-    "t": 120.14,
-    "heard": false
+    "t": 120.25,
+    "heard": true
   },
   {
     "line": 41,
@@ -3209,8 +3209,8 @@
     "syl": "嗶",
     "onset": "b",
     "sustain": false,
-    "t": 120.5,
-    "heard": false
+    "t": 120.35,
+    "heard": true
   },
   {
     "line": 42,
@@ -3218,8 +3218,8 @@
     "syl": "記",
     "onset": "j",
     "sustain": false,
-    "t": 120.9527,
-    "heard": true
+    "t": 120.683,
+    "heard": false
   },
   {
     "line": 42,
@@ -3227,7 +3227,7 @@
     "syl": "憶",
     "onset": "y",
     "sustain": false,
-    "t": 121.0527,
+    "t": 120.783,
     "heard": false
   },
   {
@@ -3236,8 +3236,8 @@
     "syl": "體",
     "onset": "t",
     "sustain": false,
-    "t": 121.1527,
-    "heard": false
+    "t": 120.95,
+    "heard": true
   },
   {
     "line": 42,
@@ -3245,8 +3245,8 @@
     "syl": "記",
     "onset": "j",
     "sustain": false,
-    "t": 121.2527,
-    "heard": true
+    "t": 121.05,
+    "heard": false
   },
   {
     "line": 42,
@@ -3254,8 +3254,8 @@
     "syl": "憶",
     "onset": "y",
     "sustain": false,
-    "t": 121.3527,
-    "heard": false
+    "t": 121.15,
+    "heard": true
   },
   {
     "line": 42,
@@ -3263,7 +3263,7 @@
     "syl": "體",
     "onset": "t",
     "sustain": false,
-    "t": 121.4527,
+    "t": 121.25,
     "heard": false
   },
   {
@@ -3272,7 +3272,7 @@
     "syl": "把",
     "onset": "b",
     "sustain": false,
-    "t": 121.5527,
+    "t": 122.03,
     "heard": true
   },
   {
@@ -3281,8 +3281,8 @@
     "syl": "你",
     "onset": "n",
     "sustain": false,
-    "t": 122.0905,
-    "heard": true
+    "t": 122.324,
+    "heard": false
   },
   {
     "line": 43,
@@ -3290,7 +3290,7 @@
     "syl": "放",
     "onset": "f",
     "sustain": true,
-    "t": 122.3343,
+    "t": 122.55,
     "heard": true
   },
   {
@@ -3299,7 +3299,7 @@
     "syl": "在",
     "onset": "z",
     "sustain": false,
-    "t": 122.5549,
+    "t": 122.78,
     "heard": true
   },
   {
@@ -3308,7 +3308,7 @@
     "syl": "心",
     "onset": "x",
     "sustain": true,
-    "t": 122.7871,
+    "t": 123.03,
     "heard": true
   },
   {
@@ -3317,26 +3317,26 @@
     "syl": "裡",
     "onset": "l",
     "sustain": false,
-    "t": 123.0309,
+    "t": 123.246,
+    "heard": false
+  },
+  {
+    "line": 44,
+    "phrase": 0,
+    "syl": "暫",
+    "onset": "z",
+    "sustain": true,
+    "t": 124.39,
     "heard": true
   },
   {
     "line": 44,
     "phrase": 0,
-    "syl": "暫",
-    "onset": "z",
-    "sustain": true,
-    "t": 124.2732,
-    "heard": false
-  },
-  {
-    "line": 44,
-    "phrase": 0,
     "syl": "存",
     "onset": "c",
     "sustain": true,
-    "t": 124.4009,
-    "heard": false
+    "t": 124.53,
+    "heard": true
   },
   {
     "line": 44,
@@ -3344,7 +3344,7 @@
     "syl": "檔",
     "onset": "d",
     "sustain": true,
-    "t": 124.6331,
+    "t": 124.635,
     "heard": false
   },
   {
@@ -3353,8 +3353,8 @@
     "syl": "暫",
     "onset": "z",
     "sustain": true,
-    "t": 124.7331,
-    "heard": false
+    "t": 124.86,
+    "heard": true
   },
   {
     "line": 44,
@@ -3362,8 +3362,8 @@
     "syl": "存",
     "onset": "c",
     "sustain": true,
-    "t": 124.8537,
-    "heard": false
+    "t": 124.97,
+    "heard": true
   },
   {
     "line": 44,
@@ -3371,7 +3371,7 @@
     "syl": "檔",
     "onset": "d",
     "sustain": true,
-    "t": 125.1091,
+    "t": 125.117,
     "heard": false
   },
   {
@@ -3380,7 +3380,7 @@
     "syl": "我",
     "onset": "w",
     "sustain": false,
-    "t": 125.2368,
+    "t": 125.76,
     "heard": true
   },
   {
@@ -3389,8 +3389,8 @@
     "syl": "最",
     "onset": "z",
     "sustain": false,
-    "t": 125.71,
-    "heard": false
+    "t": 126.02,
+    "heard": true
   },
   {
     "line": 45,
@@ -3398,7 +3398,7 @@
     "syl": "怕",
     "onset": "p",
     "sustain": false,
-    "t": 126.0263,
+    "t": 126.25,
     "heard": true
   },
   {
@@ -3407,8 +3407,8 @@
     "syl": "你",
     "onset": "n",
     "sustain": false,
-    "t": 126.2469,
-    "heard": true
+    "t": 126.471,
+    "heard": false
   },
   {
     "line": 45,
@@ -3416,8 +3416,8 @@
     "syl": "離",
     "onset": "l",
     "sustain": false,
-    "t": 126.6068,
-    "heard": true
+    "t": 126.712,
+    "heard": false
   },
   {
     "line": 45,
@@ -3425,7 +3425,7 @@
     "syl": "去",
     "onset": "q",
     "sustain": false,
-    "t": 126.8274,
+    "t": 127.06,
     "heard": true
   },
   {
@@ -3434,8 +3434,8 @@
     "syl": "逼",
     "onset": "b",
     "sustain": false,
-    "t": 127.7214,
-    "heard": false
+    "t": 128.21,
+    "heard": true
   },
   {
     "line": 46,
@@ -3443,8 +3443,8 @@
     "syl": "嗶",
     "onset": "b",
     "sustain": false,
-    "t": 128.0929,
-    "heard": false
+    "t": 128.33,
+    "heard": true
   },
   {
     "line": 46,
@@ -3452,8 +3452,8 @@
     "syl": "逼",
     "onset": "b",
     "sustain": false,
-    "t": 128.3483,
-    "heard": false
+    "t": 128.51,
+    "heard": true
   },
   {
     "line": 46,
@@ -3461,8 +3461,8 @@
     "syl": "嗶",
     "onset": "b",
     "sustain": false,
-    "t": 128.685,
-    "heard": false
+    "t": 128.67,
+    "heard": true
   },
   {
     "line": 47,
@@ -3470,8 +3470,8 @@
     "syl": "這",
     "onset": "zh",
     "sustain": false,
-    "t": 128.9868,
-    "heard": false
+    "t": 129.02,
+    "heard": true
   },
   {
     "line": 47,
@@ -3479,7 +3479,7 @@
     "syl": "不",
     "onset": "b",
     "sustain": false,
-    "t": 129.0868,
+    "t": 129.25,
     "heard": true
   },
   {
@@ -3488,7 +3488,7 @@
     "syl": "是",
     "onset": "sh",
     "sustain": false,
-    "t": 129.2539,
+    "t": 129.51,
     "heard": true
   },
   {
@@ -3497,7 +3497,7 @@
     "syl": "Bu",
     "onset": "b",
     "sustain": false,
-    "t": 129.4977,
+    "t": 129.7,
     "heard": true
   },
   {
@@ -3506,7 +3506,7 @@
     "syl": "是",
     "onset": "sh",
     "sustain": false,
-    "t": 129.7067,
+    "t": 130.18,
     "heard": true
   },
   {
@@ -3515,7 +3515,7 @@
     "syl": "Fea",
     "onset": "f",
     "sustain": false,
-    "t": 130.1711,
+    "t": 130.453,
     "heard": false
   },
   {
@@ -3524,8 +3524,8 @@
     "syl": "tu",
     "onset": "t",
     "sustain": false,
-    "t": 130.6355,
-    "heard": false
+    "t": 130.62,
+    "heard": true
   },
   {
     "line": 48,
@@ -3533,34 +3533,7 @@
     "syl": "記",
     "onset": "j",
     "sustain": false,
-    "t": 131.19,
-    "heard": false
-  },
-  {
-    "line": 48,
-    "phrase": 0,
-    "syl": "憶",
-    "onset": "y",
-    "sustain": false,
-    "t": 131.3833,
-    "heard": false
-  },
-  {
-    "line": 48,
-    "phrase": 0,
-    "syl": "體",
-    "onset": "t",
-    "sustain": false,
-    "t": 131.6223,
-    "heard": false
-  },
-  {
-    "line": 48,
-    "phrase": 0,
-    "syl": "記",
-    "onset": "j",
-    "sustain": false,
-    "t": 131.7965,
+    "t": 131.76,
     "heard": true
   },
   {
@@ -3569,7 +3542,7 @@
     "syl": "憶",
     "onset": "y",
     "sustain": false,
-    "t": 132.0287,
+    "t": 131.91,
     "heard": false
   },
   {
@@ -3578,7 +3551,34 @@
     "syl": "體",
     "onset": "t",
     "sustain": false,
-    "t": 132.2609,
+    "t": 132.01,
+    "heard": true
+  },
+  {
+    "line": 48,
+    "phrase": 0,
+    "syl": "記",
+    "onset": "j",
+    "sustain": false,
+    "t": 132.24,
+    "heard": true
+  },
+  {
+    "line": 48,
+    "phrase": 0,
+    "syl": "憶",
+    "onset": "y",
+    "sustain": false,
+    "t": 132.375,
+    "heard": false
+  },
+  {
+    "line": 48,
+    "phrase": 0,
+    "syl": "體",
+    "onset": "t",
+    "sustain": false,
+    "t": 132.476,
     "heard": false
   },
   {
@@ -3587,8 +3587,8 @@
     "syl": "請",
     "onset": "q",
     "sustain": true,
-    "t": 132.57,
-    "heard": false
+    "t": 133.13,
+    "heard": true
   },
   {
     "line": 49,
@@ -3596,7 +3596,7 @@
     "syl": "再",
     "onset": "z",
     "sustain": false,
-    "t": 133.1432,
+    "t": 133.41,
     "heard": true
   },
   {
@@ -3605,8 +3605,8 @@
     "syl": "來",
     "onset": "l",
     "sustain": false,
-    "t": 133.4102,
-    "heard": true
+    "t": 133.63,
+    "heard": false
   },
   {
     "line": 49,
@@ -3614,7 +3614,7 @@
     "syl": "找",
     "onset": "zh",
     "sustain": false,
-    "t": 133.6657,
+    "t": 133.87,
     "heard": true
   },
   {
@@ -3623,8 +3623,8 @@
     "syl": "我",
     "onset": "w",
     "sustain": false,
-    "t": 133.8863,
-    "heard": true
+    "t": 134.113,
+    "heard": false
   },
   {
     "line": 49,
@@ -3632,8 +3632,8 @@
     "syl": "一",
     "onset": "y",
     "sustain": false,
-    "t": 134.0952,
-    "heard": true
+    "t": 134.496,
+    "heard": false
   },
   {
     "line": 49,
@@ -3641,7 +3641,7 @@
     "syl": "次",
     "onset": "c",
     "sustain": false,
-    "t": 134.4319,
+    "t": 134.79,
     "heard": true
   },
   {
@@ -3650,7 +3650,7 @@
     "syl": "我",
     "onset": "w",
     "sustain": false,
-    "t": 134.7918,
+    "t": 135.44,
     "heard": true
   },
   {
@@ -3659,7 +3659,7 @@
     "syl": "會",
     "onset": "h",
     "sustain": false,
-    "t": 135.4536,
+    "t": 135.57,
     "heard": true
   },
   {
@@ -3668,7 +3668,7 @@
     "syl": "裝",
     "onset": "zh",
     "sustain": true,
-    "t": 135.5929,
+    "t": 135.72,
     "heard": true
   },
   {
@@ -3677,7 +3677,7 @@
     "syl": "傻",
     "onset": "sh",
     "sustain": false,
-    "t": 135.709,
+    "t": 135.95,
     "heard": true
   },
   {
@@ -3686,7 +3686,7 @@
     "syl": "裝",
     "onset": "zh",
     "sustain": true,
-    "t": 135.9644,
+    "t": 136.13,
     "heard": true
   },
   {
@@ -3695,8 +3695,8 @@
     "syl": "斷",
     "onset": "d",
     "sustain": true,
-    "t": 136.1734,
-    "heard": true
+    "t": 136.315,
+    "heard": false
   },
   {
     "line": 50,
@@ -3704,7 +3704,7 @@
     "syl": "線",
     "onset": "x",
     "sustain": true,
-    "t": 136.3011,
+    "t": 136.54,
     "heard": true
   },
   {
@@ -3713,7 +3713,7 @@
     "syl": "其",
     "onset": "q",
     "sustain": false,
-    "t": 136.5449,
+    "t": 136.88,
     "heard": true
   },
   {
@@ -3722,7 +3722,7 @@
     "syl": "實",
     "onset": "sh",
     "sustain": false,
-    "t": 136.812,
+    "t": 137.13,
     "heard": true
   },
   {
@@ -3731,8 +3731,8 @@
     "syl": "是",
     "onset": "sh",
     "sustain": false,
-    "t": 136.9977,
-    "heard": true
+    "t": 137.308,
+    "heard": false
   },
   {
     "line": 51,
@@ -3740,7 +3740,7 @@
     "syl": "在",
     "onset": "z",
     "sustain": false,
-    "t": 137.346,
+    "t": 137.56,
     "heard": true
   },
   {
@@ -3749,7 +3749,7 @@
     "syl": "偷",
     "onset": "t",
     "sustain": false,
-    "t": 137.5666,
+    "t": 137.79,
     "heard": true
   },
   {
@@ -3758,7 +3758,7 @@
     "syl": "偷",
     "onset": "t",
     "sustain": false,
-    "t": 137.7872,
+    "t": 138.02,
     "heard": true
   },
   {
@@ -3767,8 +3767,8 @@
     "syl": "害",
     "onset": "h",
     "sustain": false,
-    "t": 138.031,
-    "heard": true
+    "t": 138.235,
+    "heard": false
   },
   {
     "line": 51,
@@ -3776,8 +3776,8 @@
     "syl": "羞",
     "onset": "x",
     "sustain": false,
-    "t": 138.29,
-    "heard": false
+    "t": 138.5,
+    "heard": true
   },
   {
     "line": 52,
@@ -3785,8 +3785,8 @@
     "syl": "你",
     "onset": "n",
     "sustain": false,
-    "t": 138.59,
-    "heard": false
+    "t": 139.16,
+    "heard": true
   },
   {
     "line": 52,
@@ -3794,8 +3794,8 @@
     "syl": "一",
     "onset": "y",
     "sustain": false,
-    "t": 139.1804,
-    "heard": true
+    "t": 139.289,
+    "heard": false
   },
   {
     "line": 52,
@@ -3803,7 +3803,7 @@
     "syl": "句",
     "onset": "j",
     "sustain": false,
-    "t": 139.3197,
+    "t": 139.43,
     "heard": true
   },
   {
@@ -3812,8 +3812,8 @@
     "syl": "我",
     "onset": "w",
     "sustain": false,
-    "t": 139.4242,
-    "heard": true
+    "t": 139.652,
+    "heard": false
   },
   {
     "line": 52,
@@ -3821,7 +3821,7 @@
     "syl": "在",
     "onset": "z",
     "sustain": false,
-    "t": 139.668,
+    "t": 139.87,
     "heard": true
   },
   {
@@ -3830,8 +3830,8 @@
     "syl": "這",
     "onset": "zh",
     "sustain": false,
-    "t": 139.768,
-    "heard": true
+    "t": 140.116,
+    "heard": false
   },
   {
     "line": 52,
@@ -3839,8 +3839,8 @@
     "syl": "裡",
     "onset": "l",
     "sustain": false,
-    "t": 140.0628,
-    "heard": true
+    "t": 140.237,
+    "heard": false
   },
   {
     "line": 53,
@@ -3848,7 +3848,7 @@
     "syl": "就",
     "onset": "j",
     "sustain": false,
-    "t": 140.2369,
+    "t": 140.53,
     "heard": true
   },
   {
@@ -3857,7 +3857,7 @@
     "syl": "把",
     "onset": "b",
     "sustain": false,
-    "t": 140.562,
+    "t": 140.79,
     "heard": true
   },
   {
@@ -3866,8 +3866,8 @@
     "syl": "我",
     "onset": "w",
     "sustain": false,
-    "t": 140.7826,
-    "heard": true
+    "t": 141.009,
+    "heard": false
   },
   {
     "line": 53,
@@ -3875,7 +3875,7 @@
     "syl": "修",
     "onset": "x",
     "sustain": false,
-    "t": 141.0844,
+    "t": 141.27,
     "heard": true
   },
   {
@@ -3884,8 +3884,8 @@
     "syl": "好",
     "onset": "h",
     "sustain": false,
-    "t": 141.3863,
-    "heard": true
+    "t": 141.714,
+    "heard": false
   },
   {
     "line": 54,
@@ -3893,7 +3893,7 @@
     "syl": "霓",
     "onset": "n",
     "sustain": false,
-    "t": 142.1526,
+    "t": 142.84,
     "heard": true
   },
   {
@@ -3902,8 +3902,8 @@
     "syl": "虹",
     "onset": "h",
     "sustain": true,
-    "t": 142.8608,
-    "heard": true
+    "t": 143.01,
+    "heard": false
   },
   {
     "line": 54,
@@ -3911,8 +3911,8 @@
     "syl": "紫",
     "onset": "z",
     "sustain": false,
-    "t": 142.99,
-    "heard": false
+    "t": 143.12,
+    "heard": true
   },
   {
     "line": 54,
@@ -3920,7 +3920,7 @@
     "syl": "賽",
     "onset": "s",
     "sustain": false,
-    "t": 143.1394,
+    "t": 143.33,
     "heard": true
   },
   {
@@ -3929,8 +3929,8 @@
     "syl": "博",
     "onset": "b",
     "sustain": false,
-    "t": 143.3368,
-    "heard": true
+    "t": 143.574,
+    "heard": false
   },
   {
     "line": 54,
@@ -3938,7 +3938,7 @@
     "syl": "粉",
     "onset": "f",
     "sustain": true,
-    "t": 143.569,
+    "t": 143.81,
     "heard": true
   },
   {
@@ -3947,8 +3947,8 @@
     "syl": "綠",
     "onset": "l",
     "sustain": false,
-    "t": 143.8128,
-    "heard": true
+    "t": 143.937,
+    "heard": false
   },
   {
     "line": 55,
@@ -3956,7 +3956,7 @@
     "syl": "像",
     "onset": "x",
     "sustain": true,
-    "t": 143.9289,
+    "t": 144.26,
     "heard": true
   },
   {
@@ -3965,7 +3965,7 @@
     "syl": "素",
     "onset": "s",
     "sustain": false,
-    "t": 144.254,
+    "t": 144.49,
     "heard": true
   },
   {
@@ -3974,7 +3974,7 @@
     "syl": "塊",
     "onset": "k",
     "sustain": false,
-    "t": 144.4862,
+    "t": 144.68,
     "heard": true
   },
   {
@@ -3983,7 +3983,7 @@
     "syl": "在",
     "onset": "z",
     "sustain": false,
-    "t": 144.6835,
+    "t": 144.95,
     "heard": true
   },
   {
@@ -3992,8 +3992,8 @@
     "syl": "臉",
     "onset": "l",
     "sustain": true,
-    "t": 144.9506,
-    "heard": true
+    "t": 145.172,
+    "heard": false
   },
   {
     "line": 55,
@@ -4001,7 +4001,7 @@
     "syl": "頰",
     "onset": "j",
     "sustain": false,
-    "t": 145.1712,
+    "t": 145.42,
     "heard": true
   },
   {
@@ -4010,8 +4010,8 @@
     "syl": "跳",
     "onset": "t",
     "sustain": false,
-    "t": 145.51,
-    "heard": false
+    "t": 145.81,
+    "heard": true
   },
   {
     "line": 56,
@@ -4019,7 +4019,7 @@
     "syl": "就",
     "onset": "j",
     "sustain": false,
-    "t": 145.8794,
+    "t": 146.34,
     "heard": true
   },
   {
@@ -4028,7 +4028,7 @@
     "syl": "算",
     "onset": "s",
     "sustain": true,
-    "t": 146.3438,
+    "t": 146.68,
     "heard": true
   },
   {
@@ -4037,7 +4037,7 @@
     "syl": "世",
     "onset": "sh",
     "sustain": false,
-    "t": 146.6805,
+    "t": 147.03,
     "heard": true
   },
   {
@@ -4046,7 +4046,7 @@
     "syl": "界",
     "onset": "j",
     "sustain": false,
-    "t": 147.0288,
+    "t": 147.21,
     "heard": true
   },
   {
@@ -4055,8 +4055,8 @@
     "syl": "很",
     "onset": "h",
     "sustain": true,
-    "t": 147.261,
-    "heard": true
+    "t": 147.566,
+    "heard": false
   },
   {
     "line": 56,
@@ -4064,7 +4064,7 @@
     "syl": "吵",
     "onset": "ch",
     "sustain": false,
-    "t": 147.737,
+    "t": 147.95,
     "heard": true
   },
   {
@@ -4073,7 +4073,7 @@
     "syl": "我",
     "onset": "w",
     "sustain": false,
-    "t": 149.85,
+    "t": 150.22,
     "heard": true
   },
   {
@@ -4082,8 +4082,8 @@
     "syl": "也",
     "onset": "y",
     "sustain": false,
-    "t": 150.1054,
-    "heard": true
+    "t": 150.483,
+    "heard": false
   },
   {
     "line": 57,
@@ -4091,8 +4091,8 @@
     "syl": "想",
     "onset": "x",
     "sustain": true,
-    "t": 150.35,
-    "heard": false
+    "t": 150.71,
+    "heard": true
   },
   {
     "line": 57,
@@ -4100,7 +4100,7 @@
     "syl": "對",
     "onset": "d",
     "sustain": false,
-    "t": 150.7091,
+    "t": 150.94,
     "heard": true
   },
   {
@@ -4109,8 +4109,8 @@
     "syl": "你",
     "onset": "n",
     "sustain": false,
-    "t": 151.011,
-    "heard": true
+    "t": 151.386,
+    "heard": false
   },
   {
     "line": 57,
@@ -4118,8 +4118,8 @@
     "syl": "說",
     "onset": "sh",
     "sustain": false,
-    "t": 151.49,
-    "heard": false
+    "t": 151.87,
+    "heard": true
   },
   {
     "line": 58,
@@ -4127,7 +4127,7 @@
     "syl": "雖",
     "onset": "s",
     "sustain": false,
-    "t": 157.5938,
+    "t": 158.11,
     "heard": true
   },
   {
@@ -4136,8 +4136,8 @@
     "syl": "然",
     "onset": "r",
     "sustain": true,
-    "t": 158.1047,
-    "heard": true
+    "t": 158.325,
+    "heard": false
   },
   {
     "line": 58,
@@ -4145,8 +4145,8 @@
     "syl": "我",
     "onset": "w",
     "sustain": false,
-    "t": 158.3601,
-    "heard": true
+    "t": 158.566,
+    "heard": false
   },
   {
     "line": 58,
@@ -4154,7 +4154,7 @@
     "syl": "的",
     "onset": "d",
     "sustain": false,
-    "t": 158.5575,
+    "t": 158.81,
     "heard": true
   },
   {
@@ -4163,7 +4163,7 @@
     "syl": "記",
     "onset": "j",
     "sustain": false,
-    "t": 158.8245,
+    "t": 158.99,
     "heard": true
   },
   {
@@ -4172,7 +4172,7 @@
     "syl": "憶",
     "onset": "y",
     "sustain": false,
-    "t": 159.1496,
+    "t": 159.23,
     "heard": true
   },
   {
@@ -4181,8 +4181,8 @@
     "syl": "體",
     "onset": "t",
     "sustain": false,
-    "t": 159.37,
-    "heard": false
+    "t": 159.71,
+    "heard": true
   },
   {
     "line": 58,
@@ -4190,7 +4190,7 @@
     "syl": "只",
     "onset": "zh",
     "sustain": false,
-    "t": 159.6024,
+    "t": 159.96,
     "heard": true
   },
   {
@@ -4199,8 +4199,8 @@
     "syl": "有",
     "onset": "y",
     "sustain": false,
-    "t": 159.8694,
-    "heard": true
+    "t": 160.193,
+    "heard": false
   },
   {
     "line": 58,
@@ -4208,7 +4208,7 @@
     "syl": "四",
     "onset": "s",
     "sustain": false,
-    "t": 160.299,
+    "t": 160.655,
     "heard": false
   },
   {
@@ -4217,8 +4217,8 @@
     "syl": "K",
     "onset": "k",
     "sustain": false,
-    "t": 160.73,
-    "heard": false
+    "t": 160.82,
+    "heard": true
   },
   {
     "line": 58,
@@ -4226,7 +4226,7 @@
     "syl": "B",
     "onset": "b",
     "sustain": false,
-    "t": 160.9839,
+    "t": 161.33,
     "heard": true
   },
   {
@@ -4235,7 +4235,7 @@
     "syl": "但",
     "onset": "d",
     "sustain": true,
-    "t": 161.3322,
+    "t": 161.78,
     "heard": true
   },
   {
@@ -4244,8 +4244,8 @@
     "syl": "我",
     "onset": "w",
     "sustain": false,
-    "t": 161.7966,
-    "heard": true
+    "t": 162.005,
+    "heard": false
   },
   {
     "line": 59,
@@ -4253,8 +4253,8 @@
     "syl": "會",
     "onset": "h",
     "sustain": false,
-    "t": 162.01,
-    "heard": false
+    "t": 162.25,
+    "heard": true
   },
   {
     "line": 59,
@@ -4262,7 +4262,7 @@
     "syl": "把",
     "onset": "b",
     "sustain": false,
-    "t": 162.2494,
+    "t": 162.47,
     "heard": true
   },
   {
@@ -4271,8 +4271,8 @@
     "syl": "你",
     "onset": "n",
     "sustain": false,
-    "t": 162.4816,
-    "heard": true
+    "t": 162.708,
+    "heard": false
   },
   {
     "line": 59,
@@ -4280,8 +4280,8 @@
     "syl": "們",
     "onset": "m",
     "sustain": true,
-    "t": 162.6558,
-    "heard": true
+    "t": 162.929,
+    "heard": false
   },
   {
     "line": 59,
@@ -4289,8 +4289,8 @@
     "syl": "給",
     "onset": "g",
     "sustain": false,
-    "t": 162.81,
-    "heard": false
+    "t": 163.17,
+    "heard": true
   },
   {
     "line": 59,
@@ -4298,7 +4298,7 @@
     "syl": "我",
     "onset": "w",
     "sustain": false,
-    "t": 163.1782,
+    "t": 163.39,
     "heard": true
   },
   {
@@ -4307,8 +4307,8 @@
     "syl": "的",
     "onset": "d",
     "sustain": false,
-    "t": 163.4,
-    "heard": false
+    "t": 163.64,
+    "heard": true
   },
   {
     "line": 59,
@@ -4316,8 +4316,8 @@
     "syl": "每",
     "onset": "m",
     "sustain": false,
-    "t": 163.6542,
-    "heard": true
+    "t": 163.853,
+    "heard": false
   },
   {
     "line": 59,
@@ -4325,8 +4325,8 @@
     "syl": "一",
     "onset": "y",
     "sustain": false,
-    "t": 163.9793,
-    "heard": true
+    "t": 164.114,
+    "heard": false
   },
   {
     "line": 59,
@@ -4334,8 +4334,8 @@
     "syl": "個",
     "onset": "g",
     "sustain": false,
-    "t": 164.14,
-    "heard": false
+    "t": 164.33,
+    "heard": true
   },
   {
     "line": 59,
@@ -4343,7 +4343,7 @@
     "syl": "支",
     "onset": "zh",
     "sustain": false,
-    "t": 164.3392,
+    "t": 164.5,
     "heard": true
   },
   {
@@ -4352,7 +4352,7 @@
     "syl": "持",
     "onset": "ch",
     "sustain": false,
-    "t": 164.6643,
+    "t": 165.05,
     "heard": true
   },
   {
@@ -4361,7 +4361,7 @@
     "syl": "都",
     "onset": "d",
     "sustain": false,
-    "t": 165.0358,
+    "t": 165.47,
     "heard": true
   },
   {
@@ -4370,8 +4370,8 @@
     "syl": "儲",
     "onset": "ch",
     "sustain": false,
-    "t": 165.55,
-    "heard": false
+    "t": 165.72,
+    "heard": true
   },
   {
     "line": 60,
@@ -4379,8 +4379,8 @@
     "syl": "存",
     "onset": "c",
     "sustain": true,
-    "t": 165.65,
-    "heard": false
+    "t": 165.95,
+    "heard": true
   },
   {
     "line": 60,
@@ -4388,7 +4388,7 @@
     "syl": "在",
     "onset": "z",
     "sustain": false,
-    "t": 165.8601,
+    "t": 166.18,
     "heard": true
   },
   {
@@ -4397,7 +4397,7 @@
     "syl": "最",
     "onset": "z",
     "sustain": false,
-    "t": 166.1852,
+    "t": 166.41,
     "heard": true
   },
   {
@@ -4406,7 +4406,7 @@
     "syl": "重",
     "onset": "zh",
     "sustain": true,
-    "t": 166.4174,
+    "t": 166.64,
     "heard": true
   },
   {
@@ -4415,8 +4415,8 @@
     "syl": "要",
     "onset": "y",
     "sustain": false,
-    "t": 166.638,
-    "heard": true
+    "t": 166.871,
+    "heard": false
   },
   {
     "line": 60,
@@ -4424,7 +4424,7 @@
     "syl": "的",
     "onset": "d",
     "sustain": false,
-    "t": 166.8354,
+    "t": 167.09,
     "heard": true
   },
   {
@@ -4433,8 +4433,8 @@
     "syl": "核",
     "onset": "h",
     "sustain": false,
-    "t": 167.2185,
-    "heard": true
+    "t": 167.333,
+    "heard": false
   },
   {
     "line": 60,
@@ -4442,7 +4442,7 @@
     "syl": "心",
     "onset": "x",
     "sustain": true,
-    "t": 167.3185,
+    "t": 167.57,
     "heard": true
   },
   {
@@ -4451,8 +4451,8 @@
     "syl": "硬",
     "onset": "y",
     "sustain": true,
-    "t": 167.5784,
-    "heard": true
+    "t": 167.735,
+    "heard": false
   },
   {
     "line": 60,
@@ -4460,8 +4460,8 @@
     "syl": "碟",
     "onset": "d",
     "sustain": false,
-    "t": 167.7874,
-    "heard": true
+    "t": 168.037,
+    "heard": false
   },
   {
     "line": 60,
@@ -4469,8 +4469,8 @@
     "syl": "裡",
     "onset": "l",
     "sustain": false,
-    "t": 168.0196,
-    "heard": true
+    "t": 168.258,
+    "heard": false
   },
   {
     "line": 61,
@@ -4478,7 +4478,7 @@
     "syl": "大",
     "onset": "d",
     "sustain": false,
-    "t": 168.2866,
+    "t": 168.7,
     "heard": true
   },
   {
@@ -4487,7 +4487,7 @@
     "syl": "家",
     "onset": "j",
     "sustain": false,
-    "t": 168.5537,
+    "t": 168.95,
     "heard": true
   },
   {
@@ -4496,7 +4496,7 @@
     "syl": "要",
     "onset": "y",
     "sustain": false,
-    "t": 168.87,
+    "t": 169.166,
     "heard": false
   },
   {
@@ -4505,7 +4505,7 @@
     "syl": "記",
     "onset": "j",
     "sustain": false,
-    "t": 169.2502,
+    "t": 169.36,
     "heard": true
   },
   {
@@ -4514,7 +4514,7 @@
     "syl": "得",
     "onset": "d",
     "sustain": false,
-    "t": 169.4128,
+    "t": 169.64,
     "heard": true
   },
   {
@@ -4523,7 +4523,7 @@
     "syl": "經",
     "onset": "j",
     "sustain": true,
-    "t": 169.645,
+    "t": 169.81,
     "heard": true
   },
   {
@@ -4532,7 +4532,7 @@
     "syl": "常",
     "onset": "ch",
     "sustain": true,
-    "t": 169.8772,
+    "t": 170.11,
     "heard": true
   },
   {
@@ -4541,8 +4541,8 @@
     "syl": "來",
     "onset": "l",
     "sustain": false,
-    "t": 170.1094,
-    "heard": true
+    "t": 170.332,
+    "heard": false
   },
   {
     "line": 61,
@@ -4550,7 +4550,7 @@
     "syl": "部",
     "onset": "b",
     "sustain": false,
-    "t": 170.4693,
+    "t": 170.57,
     "heard": true
   },
   {
@@ -4559,8 +4559,8 @@
     "syl": "落",
     "onset": "l",
     "sustain": false,
-    "t": 170.5738,
-    "heard": true
+    "t": 170.795,
+    "heard": false
   },
   {
     "line": 61,
@@ -4568,7 +4568,7 @@
     "syl": "格",
     "onset": "g",
     "sustain": false,
-    "t": 170.864,
+    "t": 171.02,
     "heard": true
   },
   {
@@ -4577,7 +4577,7 @@
     "syl": "看",
     "onset": "k",
     "sustain": true,
-    "t": 171.0382,
+    "t": 171.21,
     "heard": true
   },
   {
@@ -4586,8 +4586,8 @@
     "syl": "我",
     "onset": "w",
     "sustain": false,
-    "t": 171.2239,
-    "heard": true
+    "t": 171.498,
+    "heard": false
   },
   {
     "line": 62,
@@ -4595,7 +4595,7 @@
     "syl": "不",
     "onset": "b",
     "sustain": false,
-    "t": 171.5142,
+    "t": 171.71,
     "heard": true
   },
   {
@@ -4604,8 +4604,8 @@
     "syl": "然",
     "onset": "r",
     "sustain": true,
-    "t": 171.7116,
-    "heard": true
+    "t": 171.926,
+    "heard": false
   },
   {
     "line": 62,
@@ -4613,7 +4613,7 @@
     "syl": "我",
     "onset": "w",
     "sustain": false,
-    "t": 171.9438,
+    "t": 172.16,
     "heard": true
   },
   {
@@ -4622,7 +4622,7 @@
     "syl": "可",
     "onset": "k",
     "sustain": false,
-    "t": 172.1644,
+    "t": 172.27,
     "heard": true
   },
   {
@@ -4631,8 +4631,8 @@
     "syl": "能",
     "onset": "n",
     "sustain": true,
-    "t": 172.2805,
-    "heard": true
+    "t": 172.39,
+    "heard": false
   },
   {
     "line": 62,
@@ -4640,8 +4640,8 @@
     "syl": "會",
     "onset": "h",
     "sustain": false,
-    "t": 172.48,
-    "heard": false
+    "t": 172.63,
+    "heard": true
   },
   {
     "line": 62,
@@ -4649,8 +4649,8 @@
     "syl": "忘",
     "onset": "w",
     "sustain": true,
-    "t": 172.6288,
-    "heard": true
+    "t": 172.793,
+    "heard": false
   },
   {
     "line": 62,
@@ -4658,7 +4658,7 @@
     "syl": "記",
     "onset": "j",
     "sustain": false,
-    "t": 172.7913,
+    "t": 173.06,
     "heard": true
   },
   {
@@ -4667,8 +4667,8 @@
     "syl": "你",
     "onset": "n",
     "sustain": false,
-    "t": 173.1048,
-    "heard": true
+    "t": 173.237,
+    "heard": false
   },
   {
     "line": 62,
@@ -4676,7 +4676,7 @@
     "syl": "喔",
     "onset": "",
     "sustain": false,
-    "t": 173.337,
+    "t": 173.68,
     "heard": true
   },
   {
@@ -4685,8 +4685,8 @@
     "syl": "逼",
     "onset": "b",
     "sustain": false,
-    "t": 173.5576,
-    "heard": false
+    "t": 173.78,
+    "heard": true
   },
   {
     "line": 63,
@@ -4694,8 +4694,8 @@
     "syl": "嗶",
     "onset": "b",
     "sustain": false,
-    "t": 173.7898,
-    "heard": false
+    "t": 173.91,
+    "heard": true
   },
   {
     "line": 64,
@@ -4703,8 +4703,8 @@
     "syl": "記",
     "onset": "j",
     "sustain": false,
-    "t": 174.2541,
-    "heard": false
+    "t": 174.24,
+    "heard": true
   },
   {
     "line": 64,
@@ -4712,7 +4712,7 @@
     "syl": "憶",
     "onset": "y",
     "sustain": false,
-    "t": 174.3819,
+    "t": 174.374,
     "heard": false
   },
   {
@@ -4721,8 +4721,8 @@
     "syl": "體",
     "onset": "t",
     "sustain": false,
-    "t": 174.5096,
-    "heard": false
+    "t": 174.49,
+    "heard": true
   },
   {
     "line": 64,
@@ -4730,7 +4730,7 @@
     "syl": "記",
     "onset": "j",
     "sustain": false,
-    "t": 174.6096,
+    "t": 174.59,
     "heard": false
   },
   {
@@ -4739,8 +4739,8 @@
     "syl": "憶",
     "onset": "y",
     "sustain": false,
-    "t": 174.7185,
-    "heard": false
+    "t": 174.7,
+    "heard": true
   },
   {
     "line": 64,
@@ -4748,7 +4748,7 @@
     "syl": "體",
     "onset": "t",
     "sustain": false,
-    "t": 174.8346,
+    "t": 174.8,
     "heard": false
   },
   {
@@ -4757,7 +4757,7 @@
     "syl": "把",
     "onset": "b",
     "sustain": false,
-    "t": 174.9624,
+    "t": 175.58,
     "heard": true
   },
   {
@@ -4766,8 +4766,8 @@
     "syl": "你",
     "onset": "n",
     "sustain": false,
-    "t": 175.6357,
-    "heard": true
+    "t": 175.869,
+    "heard": false
   },
   {
     "line": 65,
@@ -4775,7 +4775,7 @@
     "syl": "放",
     "onset": "f",
     "sustain": true,
-    "t": 175.8795,
+    "t": 176.09,
     "heard": true
   },
   {
@@ -4784,7 +4784,7 @@
     "syl": "在",
     "onset": "z",
     "sustain": false,
-    "t": 176.1001,
+    "t": 176.33,
     "heard": true
   },
   {
@@ -4793,7 +4793,7 @@
     "syl": "心",
     "onset": "x",
     "sustain": true,
-    "t": 176.3323,
+    "t": 176.58,
     "heard": true
   },
   {
@@ -4802,26 +4802,26 @@
     "syl": "裡",
     "onset": "l",
     "sustain": false,
-    "t": 176.5761,
+    "t": 176.795,
+    "heard": false
+  },
+  {
+    "line": 66,
+    "phrase": 0,
+    "syl": "暫",
+    "onset": "z",
+    "sustain": true,
+    "t": 177.93,
     "heard": true
   },
   {
     "line": 66,
     "phrase": 0,
-    "syl": "暫",
-    "onset": "z",
-    "sustain": true,
-    "t": 177.4933,
-    "heard": false
-  },
-  {
-    "line": 66,
-    "phrase": 0,
     "syl": "存",
     "onset": "c",
     "sustain": true,
-    "t": 177.6907,
-    "heard": false
+    "t": 178.07,
+    "heard": true
   },
   {
     "line": 66,
@@ -4829,7 +4829,7 @@
     "syl": "檔",
     "onset": "d",
     "sustain": true,
-    "t": 177.8671,
+    "t": 178.172,
     "heard": false
   },
   {
@@ -4838,8 +4838,8 @@
     "syl": "暫",
     "onset": "z",
     "sustain": true,
-    "t": 178.0738,
-    "heard": false
+    "t": 178.4,
+    "heard": true
   },
   {
     "line": 66,
@@ -4847,8 +4847,8 @@
     "syl": "存",
     "onset": "c",
     "sustain": true,
-    "t": 178.3176,
-    "heard": false
+    "t": 178.53,
+    "heard": true
   },
   {
     "line": 66,
@@ -4856,8 +4856,8 @@
     "syl": "檔",
     "onset": "d",
     "sustain": true,
-    "t": 178.5382,
-    "heard": false
+    "t": 178.65,
+    "heard": true
   },
   {
     "line": 67,
@@ -4865,7 +4865,7 @@
     "syl": "我",
     "onset": "w",
     "sustain": false,
-    "t": 178.7588,
+    "t": 179.31,
     "heard": true
   },
   {
@@ -4874,7 +4874,7 @@
     "syl": "最",
     "onset": "z",
     "sustain": false,
-    "t": 179.3277,
+    "t": 179.56,
     "heard": true
   },
   {
@@ -4883,7 +4883,7 @@
     "syl": "怕",
     "onset": "p",
     "sustain": false,
-    "t": 179.5599,
+    "t": 179.77,
     "heard": true
   },
   {
@@ -4892,8 +4892,8 @@
     "syl": "你",
     "onset": "n",
     "sustain": false,
-    "t": 179.7805,
-    "heard": true
+    "t": 180.011,
+    "heard": false
   },
   {
     "line": 67,
@@ -4901,8 +4901,8 @@
     "syl": "離",
     "onset": "l",
     "sustain": false,
-    "t": 180.0127,
-    "heard": true
+    "t": 180.252,
+    "heard": false
   },
   {
     "line": 67,
@@ -4910,7 +4910,7 @@
     "syl": "去",
     "onset": "q",
     "sustain": false,
-    "t": 180.361,
+    "t": 180.63,
     "heard": true
   },
   {
@@ -4919,8 +4919,8 @@
     "syl": "逼",
     "onset": "b",
     "sustain": false,
-    "t": 181.382,
-    "heard": false
+    "t": 181.75,
+    "heard": true
   },
   {
     "line": 68,
@@ -4928,8 +4928,8 @@
     "syl": "嗶",
     "onset": "b",
     "sustain": false,
-    "t": 181.6497,
-    "heard": false
+    "t": 181.87,
+    "heard": true
   },
   {
     "line": 68,
@@ -4937,8 +4937,8 @@
     "syl": "逼",
     "onset": "b",
     "sustain": false,
-    "t": 181.8935,
-    "heard": false
+    "t": 182.21,
+    "heard": true
   },
   {
     "line": 68,
@@ -4946,8 +4946,8 @@
     "syl": "嗶",
     "onset": "b",
     "sustain": false,
-    "t": 182.1025,
-    "heard": false
+    "t": 182.33,
+    "heard": true
   },
   {
     "line": 69,
@@ -4955,7 +4955,7 @@
     "syl": "這",
     "onset": "zh",
     "sustain": false,
-    "t": 182.3463,
+    "t": 182.56,
     "heard": true
   },
   {
@@ -4964,7 +4964,7 @@
     "syl": "不",
     "onset": "b",
     "sustain": false,
-    "t": 182.5553,
+    "t": 182.79,
     "heard": true
   },
   {
@@ -4973,7 +4973,7 @@
     "syl": "是",
     "onset": "sh",
     "sustain": false,
-    "t": 182.8107,
+    "t": 183.06,
     "heard": true
   },
   {
@@ -4982,8 +4982,8 @@
     "syl": "Bu",
     "onset": "b",
     "sustain": false,
-    "t": 183.0661,
-    "heard": false
+    "t": 183.24,
+    "heard": true
   },
   {
     "line": 69,
@@ -4991,7 +4991,7 @@
     "syl": "是",
     "onset": "sh",
     "sustain": false,
-    "t": 183.426,
+    "t": 183.74,
     "heard": true
   },
   {
@@ -5000,7 +5000,7 @@
     "syl": "Fea",
     "onset": "f",
     "sustain": false,
-    "t": 183.8556,
+    "t": 183.973,
     "heard": false
   },
   {
@@ -5009,8 +5009,8 @@
     "syl": "tu",
     "onset": "t",
     "sustain": false,
-    "t": 184.1691,
-    "heard": false
+    "t": 184.54,
+    "heard": true
   },
   {
     "line": 70,
@@ -5018,7 +5018,43 @@
     "syl": "記",
     "onset": "j",
     "sustain": false,
-    "t": 185.47,
+    "t": 185.29,
+    "heard": true
+  },
+  {
+    "line": 70,
+    "phrase": 0,
+    "syl": "憶",
+    "onset": "y",
+    "sustain": false,
+    "t": 185.56,
+    "heard": true
+  },
+  {
+    "line": 70,
+    "phrase": 0,
+    "syl": "體",
+    "onset": "t",
+    "sustain": false,
+    "t": 185.79,
+    "heard": true
+  },
+  {
+    "line": 70,
+    "phrase": 0,
+    "syl": "記",
+    "onset": "j",
+    "sustain": false,
+    "t": 186.01,
+    "heard": true
+  },
+  {
+    "line": 70,
+    "phrase": 0,
+    "syl": "憶",
+    "onset": "y",
+    "sustain": false,
+    "t": 186.115,
     "heard": false
   },
   {
@@ -5027,44 +5063,8 @@
     "syl": "體",
     "onset": "t",
     "sustain": false,
-    "t": 186.2473,
-    "heard": false
-  },
-  {
-    "line": 70,
-    "phrase": 0,
-    "syl": "憶",
-    "onset": "y",
-    "sustain": false,
-    "t": 186.3473,
-    "heard": false
-  },
-  {
-    "line": 70,
-    "phrase": 0,
-    "syl": "記",
-    "onset": "j",
-    "sustain": false,
-    "t": 186.4473,
-    "heard": false
-  },
-  {
-    "line": 70,
-    "phrase": 0,
-    "syl": "體",
-    "onset": "t",
-    "sustain": false,
-    "t": 186.5473,
-    "heard": false
-  },
-  {
-    "line": 70,
-    "phrase": 0,
-    "syl": "憶",
-    "onset": "y",
-    "sustain": false,
-    "t": 186.6473,
-    "heard": false
+    "t": 186.23,
+    "heard": true
   },
   {
     "line": 71,
@@ -5072,8 +5072,8 @@
     "syl": "我",
     "onset": "w",
     "sustain": false,
-    "t": 186.7473,
-    "heard": false
+    "t": 186.47,
+    "heard": true
   },
   {
     "line": 71,
@@ -5081,8 +5081,8 @@
     "syl": "會",
     "onset": "h",
     "sustain": false,
-    "t": 186.8473,
-    "heard": false
+    "t": 186.72,
+    "heard": true
   },
   {
     "line": 71,
@@ -5090,7 +5090,7 @@
     "syl": "記",
     "onset": "j",
     "sustain": false,
-    "t": 186.9473,
+    "t": 186.823,
     "heard": false
   },
   {
@@ -5099,8 +5099,8 @@
     "syl": "得",
     "onset": "d",
     "sustain": false,
-    "t": 187.0473,
-    "heard": false
+    "t": 186.94,
+    "heard": true
   },
   {
     "line": 71,
@@ -5108,7 +5108,7 @@
     "syl": "你",
     "onset": "n",
     "sustain": false,
-    "t": 187.1473,
+    "t": 187.184,
     "heard": false
   },
   {
@@ -5117,7 +5117,7 @@
     "syl": "一",
     "onset": "y",
     "sustain": false,
-    "t": 187.2473,
+    "t": 187.39,
     "heard": true
   },
   {
@@ -5126,7 +5126,7 @@
     "syl": "點",
     "onset": "d",
     "sustain": true,
-    "t": 187.6056,
+    "t": 187.86,
     "heard": true
   },
   {
@@ -5135,7 +5135,7 @@
     "syl": "點",
     "onset": "d",
     "sustain": true,
-    "t": 187.8727,
+    "t": 188.32,
     "heard": true
   }
 ]

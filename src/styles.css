@@ -725,9 +725,9 @@ article.song .credit button.link { font-size: 13px; padding: 2px 12px; min-heigh
 }
 /* 遊戲中的歌詞（中文、法文歌校對過才顯示）：底邊置中一行。 */
 /* 文字歌詞不壓在墨環的角上：直式放在墨環正下方，橫向寬螢幕放在舞台左側、左方角的上面。 */
-.hud-lyric { position: fixed; left: 50%; top: calc(50% + min(50vw, 50vh) + 4px); transform: translateX(-50%); width: min(92vw, 640px); margin: 0; text-align: center; font: 700 clamp(15px, 2.2vw, 22px)/1.4 var(--serif); letter-spacing: 0.1em; color: var(--ink); text-shadow: 0 0 6px var(--paper), 0 0 14px var(--paper); opacity: 0; transition: opacity .25s; pointer-events: none }
+.hud-lyric { position: fixed; left: 50%; top: calc(50% + min(50vw, 50vh) + 4px); transform: translateX(-50%); width: min(92vw, 640px); margin: 0; text-align: center; text-wrap: balance; font: 700 clamp(15px, 2.2vw, 22px)/1.4 var(--serif); letter-spacing: 0.1em; color: var(--ink); text-shadow: 0 0 6px var(--paper), 0 0 14px var(--paper); opacity: 0; transition: opacity .25s; pointer-events: none }
 @media (min-aspect-ratio: 5/4) {
-  .hud-lyric { left: clamp(16px, 4vw, 56px); top: 34%; transform: translateY(-50%); width: max(150px, calc(50vw - 48vh - 40px)); text-align: left }
+  .hud-lyric { left: clamp(16px, 4vw, 56px); top: max(34%, 140px); transform: translateY(-50%); width: max(150px, calc(50vw - 48vh - 40px)); text-align: left }
 }
 .hud-lyric.on { opacity: 0.92 }
 .hud-lyric small { display: block; margin-top: 2px; font-size: 0.72em; font-weight: 600; letter-spacing: 0.1em; color: var(--dim) }

@@ -119,6 +119,16 @@ test.describe('MV 用遊戲自帶的影片檔', () => {
     const t = await video.evaluate((v: HTMLVideoElement) => v.currentTime)
     expect(t).toBeGreaterThanOrEqual(1.9)
     expect(t).toBeLessThan(3)
+    // 正對照：正常播放時，數得到預覽監看（watch）的 rAF；函式改名時這裡會先失敗，下面的 0 才有意義。
+    const live = await page.evaluate(async () => {
+      let n = 0
+      const raf = window.requestAnimationFrame
+      window.requestAnimationFrame = cb => { if (cb.name === 'watch') n++; return raf(cb) }
+      await new Promise(r => setTimeout(r, 500))
+      window.requestAnimationFrame = raf
+      return n
+    })
+    expect(live).toBeGreaterThan(5)
     // autoplay 被拒：play() 失敗時沒有 playing 事件，也就不啟動 rAF 監看。
     const frames = await page.evaluate(async () => {
       // 模擬瀏覽器擋自動播放：autoplay 屬性無效、play() 被拒。

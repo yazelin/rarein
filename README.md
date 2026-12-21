@@ -79,13 +79,13 @@ npm run test:e2e
 
 ### 做譜工具需要的環境
 
-準備 Python 3、uv、FFmpeg（含 ffprobe）。以下用 CPU 版 PyTorch 建立 Demucs 分軌環境，並安裝 NumPy。
+準備 Python 3、uv、FFmpeg（含 ffprobe）。以下用 CPU 版 PyTorch 建立 Demucs 分軌環境，並安裝 NumPy；pypinyin、opencc-python-reimplemented 給中文歌查拼音、轉正體用。
 
 ```sh
 uv venv --system-site-packages ~/.cache/rarein-tools
 source ~/.cache/rarein-tools/bin/activate
 uv pip install torch==2.7.1 torchaudio==2.7.1 --index-url https://download.pytorch.org/whl/cpu
-uv pip install numpy demucs pyyaml jsonschema
+uv pip install numpy demucs pyyaml jsonschema pypinyin opencc-python-reimplemented
 ```
 
 ### 放入歌曲與製譜
@@ -144,7 +144,15 @@ tools/asr_lyrics.py asr.json --out words.json --language zh --drop '李宗盛|Zi
 tools/asr_lyrics.py words.json --out words.json --language zh --lrc lyrics.lrc
 ```
 
-辨識不出來的段落（戲曲唱腔、合唱）可用 `--lines` 給手標時間的正式歌詞行，那幾行的音節照人聲起音排。笑聲這類照樣顯示、不出音符的行用 `--no-notes`。只有辨識稿的歌在 `meta.yaml` 寫 `lyricsVerified: false`，遊戲裡不顯示歌詞，譜面照常；作者校對好歌詞後換掉 `song.json` 的 `lines[].text`，改成 true 就會顯示。
+辨識不出來的段落（戲曲唱腔、合唱）可用 `--lines` 給手標時間的正式歌詞行，那幾行的音節照人聲起音排。笑聲這類照樣顯示、不出音符的行用 `--no-notes`。只有辨識稿的歌，words.json 會標成未校對（`lyricsVerified: false`），遊戲裡不顯示歌詞，譜面照常。作者校對好歌詞後不要只換 `song.json` 的字，音符的角是照辨識字的聲母算的：把校對後的歌詞用 `--text` 重跑 `asr_lyrics.py`、再跑 `ctc_align.py`，刪掉舊的歌曲資料夾後用收歌工具重產，歌詞、落角與時間一起更新。
+
+有正式歌詞（或校對過）時，再用 CTC 強制對齊補上逐音節時間，比辨識稿的逐字時間準（法文一個字有好幾個音節，辨識稿只能內插）。模型是 torchaudio 的 MMS_FA，第一次執行會下載約 1.3 GB：
+
+```sh
+tools/ctc_align.py words.json vocals.wav --out words.json
+```
+
+收歌工具拿到時間後，用單調動態規劃把每個音節吸附到人聲起音（30 毫秒內人聲音量上升超過 6 dB 的點）：照順序、一個起音只給一個音節、前後至少相隔 0.1 秒；附近沒有起音的音節保留估計時間，標成待聽。終端機最後會印出「離人聲起音 50 毫秒內」的比例，抽查也用同一個起音定義。
 
 ### 作者署名
 

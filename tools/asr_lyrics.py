@@ -206,8 +206,14 @@ def from_lrc(lrc, source):
 def proof(lines, title):
     mm = lambda t: f'{int(t // 60)}:{t % 60:05.2f}'
     out = [f'# {title} 歌詞待校對', '',
-           '這份是語音辨識的結果，錯字很多。請照實際歌詞改「歌詞」欄，時間不用動。改好交回後，',
-           '換掉 song.json 的 `lines[].text`，把 `lyricsVerified` 改成 true，遊戲才會顯示歌詞。', '',
+           '這份是語音辨識的結果，錯字很多。請照實際歌詞改「歌詞」欄，時間不用動。',
+           '',
+           '改好交回後不要只換 song.json 的字：音符的角是照每個字的聲母算的，錯字的聲母會留在譜上。',
+           '把改好的歌詞存成一行一句的文字檔，重跑整條流程，歌詞、落角與時間一起更新：',
+           '',
+           '1. `tools/asr_lyrics.py asr.json --out words.json --language zh --text 校對後歌詞.txt`',
+           '2. `tools/ctc_align.py words.json vocals.wav --out words.json`',
+           '3. 用了 `--text` 的 words.json 會標成已校對；刪掉舊的歌曲資料夾，用 `tools/add_song.py` 重產（meta.yaml 若寫了 `lyricsVerified: false` 要拿掉）。', '',
            '| 開始 | 結束 | 歌詞（辨識稿） |', '|---|---|---|']
     for line in lines:
         out.append(f"| {mm(line['t0'])} | {mm(line['t1'])} | {line['text'].replace('|', '／')} |")

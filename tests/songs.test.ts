@@ -202,3 +202,27 @@ print(bad)
     expect(missing).toEqual(['un nouveau destin'])
   })
 })
+
+test('鼓點偵測：拍速穩定的歌，局部相位對拍的結果與全曲單一相位相同（〈黑潮之刃〉沒有重產）', () => {
+  const out = execFileSync('python3', ['-c', `
+import sys, wave, tempfile, numpy as np
+sys.path.insert(0, 'tools')
+import drums
+sr, bpm = 11025, 120
+beat = 60 / bpm
+x = np.random.default_rng(1).normal(0, .002, int(sr * 40))
+for k in range(int(40 / beat) - 1):
+    i = int((0.25 + k * beat) * sr)
+    n = np.arange(int(.08 * sr))
+    x[i:i + len(n)] += np.sin(2 * np.pi * 60 * n / sr) * np.exp(-n / (.02 * sr)) * (.9 if k % 2 else .6)
+path = tempfile.mktemp(suffix='.wav')
+with wave.open(path, 'w') as w:
+    w.setnchannels(1); w.setsampwidth(2); w.setframerate(sr)
+    w.writeframes((x * 32000).astype('<i2').tobytes())
+offset, hits, _ = drums.detect(path, bpm)
+grid = [abs(((t - offset) / (beat / 2)) - round((t - offset) / (beat / 2))) * beat / 2 for t in hits]
+print(len(hits), max(grid) < .002)
+`]).toString().trim().split(' ')
+  expect(Number(out[0])).toBeGreaterThan(10)
+  expect(out[1]).toBe('True')
+}, 30000)
