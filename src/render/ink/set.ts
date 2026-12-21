@@ -1,0 +1,48 @@
+import { Texture } from 'pixi.js'
+import { brushBand, brushRing, inkBlob, inkDot } from './brush'
+import { hex } from './rng'
+import { THEMES, type Theme } from '../theme'
+
+/** 一個主題用的全套程序墨跡貼圖。換主題時重建。 */
+export interface InkSet {
+  lyric: Texture[]
+  lyricIsland: Texture[]
+  dot: Texture[]
+  dotIsland: Texture[]
+  drop: Texture[]
+  ring: Texture[]
+  target: Texture
+  band: Texture[]
+  bandRed: Texture[]
+  splatInk: Texture[]
+  splatRed: Texture[]
+  paper: Texture
+  vignette: Texture
+  all: Texture[]
+}
+
+export function buildInkSet(theme: Theme, paper: HTMLCanvasElement, vignette: HTMLCanvasElement): InkSet {
+  const { ink, accent } = THEMES[theme]
+  const c = hex(ink), red = hex(accent)
+  const tex = (canvas: HTMLCanvasElement) => Texture.from(canvas)
+  const seeds = [11, 23, 37, 41]
+  const set: InkSet = {
+    lyric: seeds.map(s => tex(inkBlob(c, { seed: s, density: 0.55, splash: 1.1, size: 192 }))),
+    lyricIsland: [51, 53].map(s => tex(inkBlob(c, { seed: s, density: 0.55, splash: 0.5, island: true, size: 192 }))),
+    dot: [61, 67, 71, 73, 79].map(s => tex(inkDot(c, s))),
+    dotIsland: [83, 89].map(s => tex(inkBlob(c, { seed: s, splash: 0.6, island: true, jitter: 0.3, size: 96 }))),
+    drop: [97, 101, 103].map(s => tex(inkBlob(c, { seed: s, density: 1, splash: 1.6, size: 128 }))),
+    ring: [5, 9, 14].map(s => tex(brushRing(c, s, 256))),
+    target: tex(brushRing(red, 21, 256)),
+    band: [3, 8, 13].map(s => tex(brushBand(c, s))),
+    bandRed: [4, 9].map(s => tex(brushBand(red, s))),
+    splatInk: [107, 109, 113].map(s => tex(inkBlob(c, { seed: s, splash: 0.3, size: 64 }))),
+    splatRed: [127, 131, 137].map(s => tex(inkBlob(red, { seed: s, splash: 0.3, size: 64 }))),
+    paper: tex(paper),
+    vignette: tex(vignette),
+    all: [],
+  }
+  set.all = [...set.lyric, ...set.lyricIsland, ...set.dot, ...set.dotIsland, ...set.drop, ...set.ring,
+    set.target, ...set.band, ...set.bandRed, ...set.splatInk, ...set.splatRed, set.paper, set.vignette]
+  return set
+}

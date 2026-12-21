@@ -1,0 +1,153 @@
+/* 墨律 RaRein 介面：宣紙與濃墨，毛筆框與朱紅印章。字體只用系統字體。 */
+:root {
+  --serif: "Noto Serif TC", "Source Han Serif TC", "Songti TC", "STSong", "PMingLiU", "Noto Serif CJK TC", serif;
+  --sans: system-ui, -apple-system, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+}
+:root[data-theme="dark"] {
+  --paper: #141414; --ink: #eeece8; --red: #f25840; --dim: #9a948a; --veil: rgba(20, 20, 20, 0.9); --on-red: #141414;
+}
+:root, :root[data-theme="light"] {
+  --paper: #eeece8; --ink: #141414; --red: #b83522; --dim: #6f6a62; --veil: rgba(238, 236, 232, 0.92); --on-red: #f6f2ea;
+}
+:root[data-theme="dark"] { color-scheme: dark }
+:root[data-theme="light"] { color-scheme: light }
+
+body {
+  margin: 0;
+  background: var(--paper) var(--paper-img, none);
+  color: var(--ink);
+  font: 17px/1.7 var(--sans);
+  -webkit-tap-highlight-color: transparent;
+}
+#app { min-height: 100dvh; box-sizing: border-box }
+
+/* 毛筆邊框：偽元素畫框，再用位移濾鏡把邊緣弄毛，文字本身維持清晰。 */
+.brush { position: relative; isolation: isolate }
+.brush::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  border: 2.5px solid var(--ink);
+  border-radius: 3px 9px 4px 11px / 10px 3px 9px 4px;
+  filter: url(#ink-rough);
+}
+
+/* 按鈕 */
+button {
+  font: 700 17px/1.2 var(--serif); letter-spacing: 0.14em;
+  min-height: 44px; min-width: 44px; padding: 10px 20px;
+  color: var(--ink); background: transparent; border: 0; cursor: pointer;
+  position: relative; isolation: isolate;
+  transition: transform 0.12s, color 0.15s;
+}
+button::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  border: 2.5px solid var(--ink);
+  border-radius: 3px 10px 4px 12px / 11px 3px 10px 4px;
+  filter: url(#ink-rough);
+  transition: background 0.15s;
+}
+button:hover::before, button:focus-visible::before { background: color-mix(in srgb, var(--ink) 12%, transparent) }
+button:active { transform: translateY(1px) scale(0.985) }
+button:focus-visible { outline: 2px dashed var(--red); outline-offset: 4px }
+button:disabled { opacity: 0.45; cursor: default }
+/* 朱紅印章鈕 */
+button.seal { color: var(--on-red); letter-spacing: 0.2em }
+button.seal::before { background: var(--red); border-color: var(--red); border-radius: 3px 4px 3px 5px }
+button.seal::after {
+  content: ""; position: absolute; inset: 5px; z-index: -1; pointer-events: none;
+  border: 1.5px solid color-mix(in srgb, var(--on-red) 70%, transparent);
+  border-radius: 2px; filter: url(#ink-rough);
+}
+button.seal:hover::before, button.seal:focus-visible::before { background: color-mix(in srgb, var(--red) 88%, var(--ink)) }
+button.quiet::before { border-color: color-mix(in srgb, var(--ink) 60%, transparent); border-width: 2px }
+button.quiet { font-weight: 500 }
+
+h1, h2 { font-family: var(--serif); font-weight: 900; margin: 0; filter: url(#ink-rough) }
+
+/* 選歌 */
+#app > header { padding: clamp(36px, 9vh, 96px) 16px 8px }
+#app > header h1 {
+  font-size: clamp(44px, 11vw, 84px); letter-spacing: 0.22em; line-height: 1.15; padding-left: 0.22em;
+  text-shadow: 0 0 1px currentColor, 1px 1px 0 color-mix(in srgb, var(--ink) 40%, transparent);
+}
+#app > header p { margin: 6px 0 0; color: var(--dim); letter-spacing: 0.4em; font-family: var(--serif) }
+#app > header::after {
+  content: "墨"; display: inline-block; margin-top: 14px; width: 34px; height: 34px; line-height: 34px;
+  background: var(--red); color: var(--on-red); font: 900 22px/34px var(--serif);
+  border-radius: 2px 4px 2px 5px; transform: rotate(-4deg); filter: url(#ink-rough);
+}
+#app > article { max-width: 520px; margin: 28px auto 0; padding: 22px 24px 24px; position: relative; isolation: isolate }
+#app > article::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: var(--veil); border: 2.5px solid var(--ink);
+  border-radius: 3px 9px 4px 11px / 10px 3px 9px 4px; filter: url(#ink-rough);
+}
+#app > article h2 { font-size: 30px; letter-spacing: 0.18em; margin-bottom: 18px }
+.actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px }
+.actions button { flex: 1 1 96px }
+#app > article + button, #app > button { margin: 26px 0 40px }
+#app { display: block }
+
+/* 開始畫面：大標題加一方朱印，不畫整個螢幕的框 */
+#start {
+  display: flex; align-items: flex-end; justify-content: center; padding-bottom: 24vh;
+  font-size: 26px; letter-spacing: 0.4em; border-radius: 0;
+  background: var(--paper) var(--paper-img, none); color: var(--ink);
+}
+#start::before {
+  content: "墨律 RaRein"; position: absolute; inset: auto 0 auto 0; top: 24vh; z-index: 0;
+  border: 0; border-radius: 0; filter: url(#ink-rough);
+  font: 900 clamp(38px, 10.5vw, 96px)/1.2 var(--serif); letter-spacing: 0.1em; text-align: center; white-space: nowrap;
+  text-shadow: 0 0 1px currentColor, 1px 1px 0 color-mix(in srgb, var(--ink) 40%, transparent);
+}
+#start::after {
+  content: "墨"; position: absolute; top: calc(24vh + clamp(52px, 13vw, 118px)); left: 50%; margin-left: -19px;
+  width: 38px; height: 38px; background: var(--red); color: var(--on-red); z-index: 0;
+  font: 900 24px/38px var(--serif); letter-spacing: 0; border-radius: 2px 4px 2px 5px;
+  transform: rotate(-4deg); filter: url(#ink-rough);
+}
+#start:hover::before { background: transparent }
+#start:disabled { opacity: 1; color: var(--ink) }
+#start > * { position: relative }
+
+/* 遊戲中：暫停鈕與對話框 */
+#pause { position: fixed; top: 10px; right: 10px; z-index: 5; min-height: 44px; padding: 8px 14px; font-size: 15px }
+#pause::before { background: var(--veil) }
+dialog {
+  display: block; position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%);
+  z-index: 10; width: min(86vw, 420px); box-sizing: border-box; margin: 0;
+  padding: 30px 26px 26px; border: 0; color: var(--ink); text-align: center; background: transparent;
+  isolation: isolate;
+}
+dialog::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: var(--veil) var(--paper-img, none); border: 3px solid var(--ink);
+  border-radius: 3px 10px 4px 13px / 12px 3px 10px 4px; filter: url(#ink-rough);
+  box-shadow: 0 0 0 100vmax color-mix(in srgb, var(--paper) 55%, transparent);
+}
+dialog h2 { font-size: 34px; letter-spacing: 0.3em; padding-left: 0.3em; margin-bottom: 10px }
+dialog p { margin: 8px 0 20px; font-family: var(--serif); letter-spacing: 0.06em }
+dialog .grades { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin: 14px 0 6px; font-family: var(--serif) }
+dialog .grades b { display: block; font-size: 26px; line-height: 1.2 }
+dialog .grades span { font-size: 14px; letter-spacing: 0.2em; color: var(--dim) }
+dialog .grades .perfect b { color: var(--red) }
+dialog .score { display: flex; justify-content: space-between; border-top: 1.5px solid color-mix(in srgb, var(--ink) 35%, transparent); padding-top: 10px; margin: 12px 0 20px }
+dialog .score b { font: 900 22px var(--serif) }
+dialog .actions { flex-direction: column; align-items: stretch }
+dialog .actions button { flex: none }
+
+/* 看 MV */
+#app > .mvbar { padding: 14px 16px; text-align: left }
+#app iframe { border: 0; background: #000 }
+.error { padding: 40vh 16px 0; font-family: var(--serif); font-size: 22px }
+
+/* 練習與設定 */
+body #practice { background: var(--veil) var(--paper-img, none); color: var(--ink); text-align: left;
+  border-left: 3px solid var(--ink); font-family: var(--sans) }
+body #practice h2 { letter-spacing: 0.2em; font-size: 24px }
+body #practice button { padding: 8px 12px; margin: 4px; font-size: 15px; letter-spacing: 0.08em; min-height: 44px }
+body #practice input[type="range"] { accent-color: var(--red); min-height: 32px }
+body #spread { border-bottom: 1.5px solid var(--ink) }
+body #spread i { background: var(--red) }
+@media (max-width: 740px) and (orientation: portrait) { body #practice { border-left: 0; border-top: 3px solid var(--ink) } }
+
+@media (prefers-reduced-motion: reduce) { button { transition: none } }

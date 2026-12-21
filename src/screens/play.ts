@@ -29,25 +29,37 @@ export async function play(root: HTMLElement, canvas: HTMLCanvasElement, ctx: Au
     clock.play()
     app.start()
   }
-  function menu(text: string, canResume: boolean) {
+  function menu(text: string, canResume: boolean, detail?: HTMLElement) {
     app.stop()
     const dialog = document.createElement('dialog')
     dialog.open = true
-    const title = document.createElement('p')
+    const title = document.createElement('h2')
     title.textContent = text
     dialog.append(title)
-    if (canResume) dialog.append(button('繼續', resume))
-    dialog.append(button('重來', restart), back())
+    if (detail) dialog.append(detail)
+    const actions = document.createElement('div')
+    actions.className = 'actions'
+    if (canResume) actions.append(button('繼續', resume, 'seal'))
+    actions.append(button('重來', restart, canResume ? undefined : 'seal'), back())
+    dialog.append(actions)
     root.replaceChildren(dialog)
   }
   function paused() { menu('已暫停', true) }
+  function result(g: Record<'perfect' | 'great' | 'good' | 'miss', number>, maxCombo: number, accuracy: number) {
+    const box = document.createElement('div')
+    const cell = (cls: string, label: string, n: number) =>
+      `<div class="${cls}"><b>${n}</b><span>${label}</span></div>`
+    box.innerHTML = `<div class="grades">${cell('perfect', '完美', g.perfect)}${cell('great', '良好', g.great)}${cell('good', '可', g.good)}${cell('miss', '失誤', g.miss)}</div>
+      <div class="score"><span>最大連擊<br><b>${maxCombo}</b></span><span>準確率<br><b>${(accuracy * 100).toFixed(2)}％</b></span></div>`
+    return box
+  }
   window.addEventListener('keydown', e => {
     if (e.code === 'Escape' && !e.repeat) pause.click()
   }, { signal })
   clock.onEnded = () => {
     judge.tick(Infinity)
     const { grades: g, maxCombo, accuracy } = judge.score()
-    menu(`完美 ${g.perfect}　良好 ${g.great}　可 ${g.good}　失誤 ${g.miss}　最大連擊 ${maxCombo}　準確率 ${(accuracy * 100).toFixed(2)}％`, false)
+    menu('演奏結束', false, result(g, maxCombo, accuracy))
   }
 
   let line = 0
