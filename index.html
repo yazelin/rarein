@@ -7,5 +7,8 @@
   </head>
   <body>
     <main id="app"><h1>墨律 RaRein</h1></main>
+    <script type="module">
+      if (new URLSearchParams(location.search).has("stage-demo")) import("/src/render/demo.ts")
+    </script>
   </body>
 </html>
