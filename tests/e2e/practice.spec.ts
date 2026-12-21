@@ -110,6 +110,10 @@ test('判定偏移校準：固定晚 60 毫秒，套用建議值後再按一輪�
   await expect(bar).toHaveAttribute('data-count', '12')
   expect(Math.abs(Number(await bar.getAttribute('data-mean')))).toBeLessThanOrEqual(10)
   await expect(page.locator('#summary')).toContainText('目前偏移已經準了')
+  // 最新一下的刻度落在中線附近（45% 到 55%）。
+  const left = parseFloat((await bar.locator('i.last').evaluate(el => (el as HTMLElement).style.left)))
+  expect(left).toBeGreaterThan(45)
+  expect(left).toBeLessThan(55)
   // 觸控是另一份偏移，沒有被動到。
   await click(page, '觸控')
   await expect(page.locator('#target')).toContainText('觸控')
@@ -150,3 +154,21 @@ test('畫面偏移校準：左右鍵與滑桿即時改變音符的畫面時間�
   expect((await readSettings(page)).offset.keyboard.visual).toBe(-1)
   expect((await readSettings(page)).offset.touch.visual).toBe(0)
 })
+
+for (const [name, hash] of [['練習頁', '練習與設定'], ['教學頁', '新手教學']] as const) {
+  test(`${name}進行到一半離開：鼓點音源全部停止`, async ({ page }) => {
+    await page.addInitScript(() => {
+      const w = window as unknown as { __live: number }
+      w.__live = 0
+      const start = AudioBufferSourceNode.prototype.start, stop = AudioBufferSourceNode.prototype.stop
+      AudioBufferSourceNode.prototype.start = function (...a) { w.__live++; return start.apply(this, a as never) }
+      AudioBufferSourceNode.prototype.stop = function (...a) { w.__live--; return stop.apply(this, a as never) }
+    })
+    await start(page)
+    await click(page, hash)
+    await expect.poll(() => page.evaluate(() => (window as unknown as { __live: number }).__live), { timeout: 15000 }).toBeGreaterThan(0)
+    await page.evaluate(() => { location.hash = '#/' })
+    await expect(page.locator('article')).toBeVisible()
+    await expect.poll(() => page.evaluate(() => (window as unknown as { __live: number }).__live)).toBe(0)
+  })
+}

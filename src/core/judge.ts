@@ -7,7 +7,7 @@ type Active = { start: JudgeEvent; next: number }
 
 // 容許秒數相減時的浮點誤差。
 const epsilon = 1e-9
-function grade(delta: number): Grade {
+export function grade(delta: number): Grade {
   const distance = Math.abs(delta)
   if (distance <= WINDOWS.perfect + epsilon) return 'perfect'
   if (distance <= WINDOWS.great + epsilon) return 'great'

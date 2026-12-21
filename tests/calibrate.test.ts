@@ -56,3 +56,12 @@ test('分布條位置：中線 50，正負 150 毫秒貼邊，超出也貼邊', 
   expect(barPosition(-400)).toBe(0)
   expect(barPosition(75)).toBe(75)
 })
+
+import { Judge } from '../src/core/judge'
+
+test('套用 +60 後，晚 60 毫秒的輸入被 Judge 判成完美（沒套用時只有良好）', () => {
+  const note = calibrationChart(120, 4)[0]
+  const press = (offset: number) => new Judge([note]).press(note.lane, note.t + 0.06 - offset / 1000)!.grade
+  expect(press(0)).toBe('great')
+  expect(press(60)).toBe('perfect')
+})

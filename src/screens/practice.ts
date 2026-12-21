@@ -1,7 +1,7 @@
 import { SongClock } from '../audio/clock'
 import { drumLoop } from '../audio/metronome'
 import { barPosition, calibrationChart, CALIBRATION_RANGE, offsetStats, rawDelta, SUGGEST_MIN } from '../core/calibrate'
-import { WINDOWS } from '../core/judge'
+import { grade, WINDOWS } from '../core/judge'
 import { DEFAULT_KEYS, NUMPAD_KEYS, rebind } from '../input/keymap'
 import { applyPaper } from '../render/ink/paper'
 import { applyArt } from '../ui/art'
@@ -78,10 +78,7 @@ export async function practice(root: HTMLElement, canvas: HTMLCanvasElement, ctx
   let notice = ''
   const keyName = (lane: number) => settings.keys[lane].replace(/^Key/, '')
   const sound = new HitSound(ctx, () => settings.hitVolume)
-  const gradeOf = (ms: number) => {
-    const d = Math.abs(ms) / 1000
-    return d <= WINDOWS.perfect ? 'perfect' : d <= WINDOWS.great ? 'great' : d <= WINDOWS.good ? 'good' : 'miss'
-  }
+  const gradeOf = (ms: number) => grade(ms / 1000)
   const live = session(app, canvas, clock, chart, settings, signal, device, () => { toggle.textContent = '繼續' }, (stage, time) => {
     // 畫面偏移：不判定，音符到達判定點的瞬間（畫面時間）閃一下，和鼓聲比對。
     if (mode === 'visual') {
