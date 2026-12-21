@@ -3,6 +3,8 @@ import subprocess
 from pathlib import Path
 import jsonschema
 
+ROOT = Path(__file__).resolve().parents[1]
+
 
 def read(path):
     return json.loads(path.read_text())
@@ -12,9 +14,14 @@ def write(path, data):
     path.write_text(json.dumps(data, ensure_ascii=False, indent=2)+'\n')
 
 
-def check(folder):
+def validate(folders):
+    if folders:
+        subprocess.run([ROOT/'node_modules/.bin/tsx', ROOT/'tools/validate.ts', *folders], check=True)
+
+
+def check(folder, *, batch=False):
     song = read(folder/'song.json')
-    jsonschema.validate(song, read(Path('songs/song.schema.json')))
+    jsonschema.validate(song, read(ROOT/'songs/song.schema.json'))
     if folder.name != song['id']:
         raise ValueError(f'{folder} 與歌曲代號不符')
     if not song['preview']['from'] < song['preview']['to'] <= song['duration']:
@@ -26,7 +33,8 @@ def check(folder):
         chart = read(folder/info['file'])
         if chart['level'] != level or chart['song'] != song['id'] or not chart['notes']:
             raise ValueError(f'{folder} 的 {level} 譜面為空或歌曲、難度不符')
-    subprocess.run(['node_modules/.bin/tsx','tools/validate.ts',folder],check=True)
+    if not batch:
+        validate([folder])
     return dict({k:v for k,v in song.items() if k!='lines'},dir='songs/'+folder.name)
 
 
@@ -38,12 +46,15 @@ def build(root):
         raise ValueError(f'找不到歌曲資料夾：{set(ids)-folders}')
     if len(ids)!=len(set(ids)):
         raise ValueError('歌曲代號重複')
-    return [check(root/i) for i in ids+sorted(folders-set(ids))]
+    paths = [root/i for i in ids+sorted(folders-set(ids))]
+    entries = [check(path, batch=True) for path in paths]
+    validate(paths)
+    return entries
 
 
 if __name__ == '__main__':
     import sys
-    index = Path('songs/index.json')
+    index = ROOT/'songs/index.json'
     entries = build(index.parent)
     if '--update' in sys.argv:
         write(index, entries)

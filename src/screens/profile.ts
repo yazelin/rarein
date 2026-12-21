@@ -30,11 +30,25 @@ export function profile(root: HTMLElement, songs: ListedSong[]) {
     code.value=book.export()
     code.select()
   }),button('匯入紀錄',()=>{
+    if (book.history().length && !confirm('確定要用匯入的紀錄取代目前紀錄嗎？')) return
     try {
       book.restore(code.value)
       profile(root,songs)
       root.querySelector('output')!.textContent='已匯入紀錄'
-    } catch { root.querySelector('output')!.textContent='紀錄碼有誤' }
+    } catch (error) {
+      root.querySelector('output')!.textContent = error instanceof Error ? error.message : '紀錄碼有誤'
+    }
   }),back())
+  if (book.warning) {
+    root.querySelector('.actions')!.prepend(button('重設紀錄', () => {
+      if (!confirm('確定要清除本機與本次的紀錄嗎？')) return
+      try {
+        book.reset()
+        profile(root, songs)
+      } catch {
+        root.querySelector('output')!.textContent = '無法重設紀錄'
+      }
+    }))
+  }
   warn(root)
 }

@@ -102,7 +102,8 @@ def generate(folder, backing):
     for level, notes in [('normal', normal), ('hard', hard)]:
         data = dict(song=song['id'], level=level, notes=notes)
         (folder/f'{level}.json').write_text(json.dumps(data, indent=2)+'\n')
-    subprocess.run(['npx', 'tsx', 'tools/validate.ts', folder], check=True)
+    root = Path(__file__).resolve().parents[1]
+    subprocess.run([root/'node_modules/.bin/tsx', root/'tools/validate.ts', folder], check=True)
 
 
 if __name__ == '__main__':

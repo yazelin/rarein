@@ -78,7 +78,7 @@ if __name__ == '__main__':
     parser.add_argument('--root',type=Path,default=Path('songs'))
     parser.add_argument('--stems',type=Path)
     args = parser.parse_args()
-    if not re.fullmatch('[a-z0-9_-]+',args.id) or (args.root/args.id).exists():
+    if not re.fullmatch('[a-z0-9-]{1,64}',args.id) or (args.root/args.id).exists():
         parser.error('代號不合法或歌曲已存在')
     try:
         args.root.mkdir(parents=True,exist_ok=True)

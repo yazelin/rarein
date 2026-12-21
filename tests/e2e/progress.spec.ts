@@ -14,7 +14,7 @@ for(const theme of ['dark','light'] as const){
   test('墨帖 '+theme,async({page})=>{
     const shot=async(name:string)=>{
       await page.waitForTimeout(2300)
-      await page.screenshot({path:'shots/taskP-'+name+'-'+theme+'.png'})
+      await page.screenshot({path:'.superpowers/sdd/plan/shots/taskP-'+name+'-'+theme+'.png'})
     }
     await page.emulateMedia({colorScheme:theme})
     await start(page)
@@ -64,9 +64,22 @@ for(const theme of ['dark','light'] as const){
     await expect.poll(()=>seen.size).toBe(2)
     expect(await page.locator('.list').evaluate(el=>el.scrollTop)).toBeGreaterThan(0)
     await page.waitForTimeout(600)
-    await page.screenshot({path:'shots/taskP-list-'+theme+'.png'})
+    await page.screenshot({path:'.superpowers/sdd/plan/shots/taskP-list-'+theme+'.png'})
     await page.getByLabel("歌曲排序").selectOption({label:"歌名"})
     await click(page,"試聽曲 12")
     await expect(page.locator(".song h2")).toHaveText("試聽曲 12")
   })
 }
+
+test('新版紀錄保留到墨帖確認重設', async ({page}) => {
+  await page.goto('/')
+  await page.evaluate(() => localStorage.setItem('rarein.records','{"version":9}'))
+  await page.reload()
+  await page.locator('#start').click()
+  await click(page, '墨帖')
+  await expect(page.locator('.save-warning')).toContainText('已另存備份')
+  page.once('dialog', dialog => dialog.accept())
+  await click(page, '重設紀錄')
+  await expect(page.locator('.save-warning')).toHaveCount(0)
+  expect(await page.evaluate(() => JSON.parse(localStorage['rarein.records']).version)).toBe(2)
+})

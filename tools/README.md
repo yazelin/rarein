@@ -1,34 +1,23 @@
-# 製作〈黑潮之刃〉譜面
+# 收一首新歌
 
-在專案根目錄執行。需要 Python 3、NumPy、FFmpeg、Node.js 和專案的開發套件。原始錄音與分軌放在本機，請保留兩條分軌的開頭靜音。
+在專案根目錄執行 `npm ci`，再照[做譜環境與歌曲資料範例](../README.md#收一首新歌)安裝分軌工具、準備錄音與封面，填好 `meta.yaml`。請填入這首歌的每分鐘拍數（`bpm`）、試聽起訖秒數、創作人與兩種難度的譜師。封面路徑從資料檔所在的資料夾算起。
 
-```bash
-wav=~/octaink/music/raw/suno_rec/finale_A_suno_rec1.wav
-stem=.stems/htdemucs/finale_A_suno_rec1
-song=songs/heichao
-ffmpeg -i "$wav" -af afade=t=out:st=181:d=0.2 -ac 2 -b:a 128k "$song/song.mp3"
-ffprobe -v error -show_entries format=duration "$song/song.mp3"
-python3 -B tools/drums.py "$stem/no_vocals.wav" /tmp/drums.json
-python3 -B tools/align.py "$wav" "$song/song.json" "$song/syllables.json" --vocals "$stem/vocals.wav"
-python3 -B tools/chart_gen.py "$song" --backing "$stem/no_vocals.wav"
-npx tsx tools/validate.ts "$song"
+歌詞檔 `lyrics.json` 需含 `lines` 和 `sections`。時間以秒計，每行的 `say` 用空格分隔音節。已有對齊好的音節時，可把這兩欄移到 `meta.yaml`，並將下方的 `lyrics.json` 換成 `syllables.json`。
+
+```sh
+source ~/.cache/rarein-tools/bin/activate
+tools/add_song.py new-song --audio new-song.wav --lyrics lyrics.json --meta meta.yaml
+```
+
+把 `new-song` 換成尚未使用的歌曲代號，限一至六十四個小寫英文字母、數字或連字號。已有分軌可加上 `--stems 分軌資料夾`，資料夾內須有 `vocals.wav` 和 `no_vocals.wav`，兩者都要保留開頭的靜音。若只想試跑，可加上 `--root /tmp/rarein-songs`，另建測試曲庫。
+
+工具會轉檔、量曲長、分離人聲，依歌曲的拍速估算第一拍、對齊音節並分析鼓點，接著產生兩份譜面、能量資料、WebP 封面與縮圖。檢查通過才會放入曲庫並更新索引。若中途失敗，請依終端機的訊息修正後重跑。
+
+## 試聽與調整
+
+逐一聽過標為「待聽」的音節，保留歌手吞掉的音節。試玩兩種難度，特別留意長按與滑動交疊處。工具會根據音符密度、同時按、長按與滑動建議等級。要調整等級，請修改歌曲資料 `song.json` 裡各難度的 `level`，再更新索引並檢查曲庫。
+
+```sh
+python3 tools/catalog.py --update
 npm test -- tests/songs.test.ts
 ```
-
-轉檔只需做一次。製譜前，先把實測曲長和鼓點分析印出的第一拍秒數填入歌曲資料的 `duration` 和 `offset`。歌詞沿用 `lyrics_finale.json` 的行時間、原文與讀音。依歌曲段落表標記三段副歌和橋段，前奏、預副歌和尾聲歸入主歌。
-
-鼓點分析取低於 200 Hz 的起音中最強的兩成，以強度加權估算每分鐘 156 拍的相位。太鼓與全頻伴奏起音都對齊半拍，重疊時保留太鼓。製譜時會從分軌重新計算，不必保存鼓點清單。
-
-已有分軌時請指定 `--vocals`。省略時會用本機的 Demucs 分離人聲。對齊結果的行號及行內分句編號從零起算，分句以逗號區隔。終端機列出的行號從一開始，依序顯示候選數、音節數及補拍數。請先聽過 `heard: false` 的位置，必要時修改音節時間，再執行製譜。重跑對齊會覆寫手調時間。
-
-製譜會覆寫兩份譜面，自動呼叫驗證程式，發現錯誤就以非零狀態結束。驗證只檢查譜面規則，仍需試玩長按與滑動交疊處。
-
-## 畫面連動用的能量資料
-
-背景活墨、墨環脈動與副歌加強都讀 `songs/<id>/energy.json`。收新歌時，在譜面完成後（需要 `song.json` 與分軌）執行：
-
-```bash
-python3 -B tools/energy.py songs/heichao .stems/htdemucs/finale_A_suno_rec1
-```
-
-輸出每 1/60 秒的低頻、全頻、人聲能量（0 到 1）、鼓點時刻與強度，以及補齊前奏、間奏、尾聲的段落表。沒有這個檔時遊戲照常進行，只是背景不隨音樂起伏。

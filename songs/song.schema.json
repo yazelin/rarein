@@ -21,7 +21,7 @@
   "properties": {
     "id": {
       "type": "string",
-      "pattern": "^[a-z0-9_-]+$"
+      "pattern": "^[a-z0-9-]{1,64}$"
     },
     "title": {
       "type": "string",

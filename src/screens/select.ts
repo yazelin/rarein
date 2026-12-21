@@ -125,7 +125,7 @@ export function select(root: HTMLElement, songs: ListedSong[], signal: AbortSign
     chosen = i
     rows.forEach((r, k) => r.classList.toggle('on', k === i))
     rows[i].querySelector('button')!.setAttribute('aria-current', 'true')
-    if (i) rows[i].scrollIntoView({block:"nearest",inline:"nearest"})
+    if (i > 0 || list.scrollTop) rows[i].scrollIntoView({ block: 'nearest', inline: 'nearest' })
     rows.forEach((r, k) => k !== i && r.querySelector('button')!.removeAttribute('aria-current'))
     ctrl?.abort()
     ctrl = new AbortController()
@@ -154,7 +154,7 @@ export function select(root: HTMLElement, songs: ListedSong[], signal: AbortSign
     pairs.sort(({song:a},{song:b})=>{
       switch(sort.selectedIndex){
         case 1: return a.title.localeCompare(b.title,'zh-TW')
-        case 2: return a.charts.hard.level-b.charts.hard.level
+        case 2: return a.charts.hard.level - b.charts.hard.level || a.charts.normal.level - b.charts.normal.level
         case 3: return best(b)-best(a)
         case 4: return Number(best(a)>=0)-Number(best(b)>=0)
         default: return original.indexOf(a)-original.indexOf(b)
@@ -190,7 +190,7 @@ export function select(root: HTMLElement, songs: ListedSong[], signal: AbortSign
     rows.push(row)
   })
   // 之後收錄的歌會直接排在清單裡；現在先留出空位，讓清單看得出可以擴充。
-  for (let i = 0; i < 2; i++) {
+  for (let i = songs.length; i < 3; i++) {
     const slot = document.createElement('li')
     slot.className = 'slot'
     slot.innerHTML = '<span><b>即將收錄</b><small>下一首歌的位置</small></span>'
