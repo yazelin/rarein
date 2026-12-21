@@ -4,7 +4,7 @@ import type { Grade } from '../core/judge'
 import { phraseGlyphs } from '../core/lexicon'
 import type { Glyph } from '../../vendor/octaink/core/types'
 import { lanePoint, progressOf, stageGeometry } from './geometry'
-import { drawableGlyph, GLYPH_UNITS, resetStrokeBudget, ringTexture, STROKE_PX_PER_UNIT, strokeTexture, VERTEX_UNITS } from './glyphTextures'
+import { drawableGlyph, GLYPH_UNITS, pinRing, resetStrokeBudget, unpinRing, ringTexture, STROKE_PX_PER_UNIT, strokeTexture, VERTEX_UNITS } from './glyphTextures'
 import { paperTexture, vignetteTexture } from './ink/paper'
 import { buildInkSet, type InkSet } from './ink/set'
 import { THEMES, type Theme } from './theme'
@@ -21,6 +21,8 @@ const labels: Record<Grade, string> = { perfect: '完美', great: '良好', good
 const font = '"Noto Serif TC","Source Han Serif TC","Songti TC","STSong","PMingLiU","Noto Serif CJK TC",serif'
 /** 筆勢貼圖縮小，讓外側的筆勢盡量留在畫面內。 */
 const strokeFit = 0.7
+/** 單音節字形不可變，跨 Stage 共用，筆勢貼圖才會以物件身分命中快取。 */
+const syllableGlyphs = new Map<string, Glyph | undefined>()
 const slowMs = 24
 const slowFrames = 6
 
@@ -40,9 +42,10 @@ export class Stage {
   private lowQuality = false
   private ringToken = 0
   private ringKey = ''
+  private ringPinned?: Texture
   private ringTimer?: ReturnType<typeof setTimeout>
   private geometry = { cx: 0, cy: 0, radius: 0, centerRadius: 0 }
-  private syllables = new Map<string, Glyph | undefined>()
+  private destroyed = false
   private flashes = new Map<number, { grade: Grade; start: number }>()
   private strokes = new Map<number, { glyph: Glyph; missed: boolean; start: number; end?: number }>()
   private line?: { glyphs: Glyph[]; start: number }
@@ -67,7 +70,8 @@ export class Stage {
     return lanePoint(this.geometry, lane, progress)
   }
 
-  layout(w: number, h: number) {
+  layout(w: number, h: number, immediate = false) {
+    if (this.destroyed) return this.geometry
     this.geometry = stageGeometry(w, h)
     const { cx, cy, radius } = this.geometry
     this.app.renderer.background.color = THEMES[this.theme].paper
@@ -84,26 +88,56 @@ export class Stage {
       this.ringKey = key
       clearTimeout(this.ringTimer)
       const token = ++this.ringToken
-      const load = () => ringTexture(this.theme, px).then(texture => {
-        if (token === this.ringToken) this.ring.texture = texture
-      }, console.error)
-      if (this.ring.texture.width <= 1) void load()
+      const theme = this.theme
+      const load = () => {
+        this.ringTimer = undefined
+        if (this.destroyed || token !== this.ringToken) return
+        ringTexture(theme, px).then(texture => {
+          if (this.destroyed || token !== this.ringToken) return
+          const old = this.ringPinned
+          pinRing(texture)
+          this.ring.texture = texture
+          this.ringPinned = texture
+          if (old && old !== texture) unpinRing(old)
+        }, console.error)
+      }
+      if (immediate || this.ring.texture.width <= 1) load()
       else this.ringTimer = setTimeout(load, 160)
     }
     return this.geometry
   }
 
   setTheme(t: Theme) {
-    if (t === this.theme) return
+    if (this.destroyed || t === this.theme) return
     this.theme = t
     this.loadSet()
     this.strokes.clear()
-    this.layout(this.geometry.cx * 2, this.geometry.cy * 2)
+    this.layout(this.geometry.cx * 2, this.geometry.cy * 2, true)
+  }
+
+  /** 離開遊玩時釋放：取消計時與進行中的環載入、銷毀精靈與本 Stage 建的貼圖。 */
+  destroy() {
+    if (this.destroyed) return
+    this.destroyed = true
+    this.ringToken++
+    clearTimeout(this.ringTimer)
+    this.ringTimer = undefined
+    if (this.ringPinned) unpinRing(this.ringPinned)
+    this.ringPinned = undefined
+    this.flashes.clear()
+    this.strokes.clear()
+    this.line = undefined
+    for (const child of [this.paper, this.vignette, this.ring, this.ink, this.lines, this.labelLayer]) {
+      child.removeFromParent()
+      child.destroy({ children: true })
+    }
+    this.texts.clear()
+    for (const t of this.set.all) t.destroy(true)
   }
 
   private single(syl: string) {
-    if (!this.syllables.has(syl)) this.syllables.set(syl, phraseGlyphs([syl])[0])
-    return this.syllables.get(syl)
+    if (!syllableGlyphs.has(syl)) syllableGlyphs.set(syl, phraseGlyphs([syl])[0])
+    return syllableGlyphs.get(syl)
   }
 
   /** 從池子取一個精靈（每幀依序取用，畫面順序＝取用順序）。 */
@@ -244,6 +278,7 @@ export class Stage {
   }
 
   render(notes: Note[], songTime: number, approach: number) {
+    if (this.destroyed) return
     const now = performance.now()
     const dt = now - this.lastFrame
     // 掉幀時降級：關掉濺粒；降級後不再恢復。

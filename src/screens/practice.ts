@@ -1,6 +1,7 @@
 import { SongClock } from '../audio/clock'
 import { practiceChart, suggestOffset } from '../core/calibrate'
 import { DEFAULT_KEYS, NUMPAD_KEYS, rebind } from '../input/keymap'
+import { applyPaper } from '../render/ink/paper'
 import { saveSettings, type Settings } from '../settings'
 import { back, button } from './select'
 import { rendererFor, session } from './session'
@@ -94,6 +95,7 @@ export async function practice(root: HTMLElement, canvas: HTMLCanvasElement, ctx
   const theme = button('切換主題', () => {
     settings.theme = settings.theme === 'dark' ? 'light' : 'dark'
     document.documentElement.style.colorScheme = settings.theme
+    applyPaper(settings.theme)
     stage.setTheme(settings.theme)
     save()
   })

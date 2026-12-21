@@ -101,21 +101,37 @@ async function rasterSvg(svg: string, size: number, theme: Theme, passes = 2) {
 export const voidGlyph: Glyph = { ...blankGlyph(), core: 'void' }
 
 const rings = new Map<string, Promise<Texture>>()
+const pinned = new Set<Texture>()
+/** 標記某張環貼圖正被舞台使用，淘汰快取時不得銷毀。 */
+export function pinRing(texture: Texture) { pinned.add(texture) }
+export function unpinRing(texture: Texture) { pinned.delete(texture) }
+
 /** 舞台大環。texture 涵蓋 512 單位，頂點在 160 單位處。 */
 export function ringTexture(theme: Theme, size: number): Promise<Texture> {
   const key = theme + size
   let hit = rings.get(key)
-  if (!hit) {
-    const { ink, paper } = THEMES[theme]
-    const svg = renderGlyph(voidGlyph, { ink: hex(ink), background: hex(paper), rotation: 0, size, terminalSize: 1.1, strokeWidth: 26 },
-      { transparent: true, id: 'ring' })
-    rings.set(key, hit = rasterSvg(svg, size, theme, 3))
-    for (const [k, v] of rings) if (k !== key && rings.size > 3) { rings.delete(k); void v.then(t => t.destroy(true), () => {}) }
+  if (hit) {
+    // 重新排到最後，淘汰時保留最近使用的。
+    rings.delete(key)
+    rings.set(key, hit)
+    return hit
+  }
+  const { ink, paper } = THEMES[theme]
+  const svg = renderGlyph(voidGlyph, { ink: hex(ink), background: hex(paper), rotation: 0, size, terminalSize: 1.1, strokeWidth: 26 },
+    { transparent: true, id: 'ring' })
+  const made: Promise<Texture> = rasterSvg(svg, size, theme, 3)
+  rings.set(key, hit = made)
+  made.catch(() => { if (rings.get(key) === made) rings.delete(key) })
+  while (rings.size > 3) {
+    const [oldKey, old] = rings.entries().next().value!
+    if (oldKey === key) break
+    rings.delete(oldKey)
+    void old.then(t => { if (!pinned.has(t)) t.destroy(true) }, () => {})
   }
   return hit
 }
 
-const crops = new Map<string, Entry>()
+const crops = new Map<Glyph, Map<number, Entry>>()
 /** 裁切貼圖每個單位幾個像素；筆勢可能伸出 512 單位的畫布，所以改用 -128…640 的大畫布再裁。 */
 export const STROKE_PX_PER_UNIT = 1.25
 const cropHalfUnits = 130
@@ -162,24 +178,29 @@ export function resetStrokeBudget(n = 1) { budget = n }
 
 /** 只含端點筆勢的字形貼圖（去掉主環、接縫、暈染），以該方位的頂點為中心裁切。 */
 export function strokeTexture(glyph: Glyph, lane: number, theme: Theme, tone: 'ink' | 'red' = 'ink'): Texture | undefined {
-  const key = JSON.stringify([glyph, lane, theme, tone])
-  let entry = crops.get(key)
+  // 數字鍵：每幀都會呼叫，不能再組字串。glyph 物件由舞台快取，身分穩定。
+  const key = lane + (theme === 'dark' ? 9 : 0) + (tone === 'red' ? 18 : 0)
+  let perGlyph = crops.get(glyph)
+  let entry = perGlyph?.get(key)
   if (!entry && budget <= 0) return undefined
   if (!entry) {
     budget--
+    if (!perGlyph) {
+      crops.set(glyph, perGlyph = new Map())
+      if (crops.size > capacity) {
+        const [oldGlyph, oldMap] = crops.entries().next().value!
+        crops.delete(oldGlyph)
+        for (const old of oldMap.values()) void old.pending.then(t => t.destroy(true), () => {})
+      }
+    }
     const { ink, paper, accent } = THEMES[theme]
     let svg = renderGlyph(glyph, { ink: hex(tone === 'red' ? accent : ink), background: hex(paper), rotation: 0, terminalSize: 1.35, size: GLYPH_UNITS },
       { transparent: true, id: 'stroke' })
     for (const layer of ['main-stroke', 'seam', 'bleeding']) svg = removeLayer(svg, layer)
     const made: Entry = { pending: rasterCrop(svg, theme, lane, tone === 'red') }
-    crops.set(key, entry = made)
-    made.pending.then(t => { made.texture = t }, error => { crops.delete(key); console.error(error) })
-    if (crops.size > capacity) {
-      const oldest = crops.keys().next().value!
-      const old = crops.get(oldest)!
-      crops.delete(oldest)
-      void old.pending.then(t => t.destroy(true), () => {})
-    }
+    perGlyph.set(key, entry = made)
+    const map = perGlyph
+    made.pending.then(t => { made.texture = t }, error => { map.delete(key); console.error(error) })
   }
   return entry.texture
 }

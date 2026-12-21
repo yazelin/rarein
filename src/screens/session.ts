@@ -122,6 +122,7 @@ export function session(app: Application, canvas: HTMLCanvasElement, clock: Song
     app.stop()
     app.ticker.remove(frame)
     detach.forEach(fn => fn())
+    stage.destroy()
     app.stage.removeChildren().forEach(child => child.destroy({ children: true }))
     canvas.classList.remove('playing')
     if (practice) {
