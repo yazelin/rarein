@@ -49,14 +49,14 @@ it('HUD 的連段、達成率與判定數來自 Judge', () => {
   hud.update(2, s.grades, s.combo)
   const text = (sel: string) => hud.el.querySelector(sel)!.textContent
   expect(text('[data-role=combo]')).toBe('2')
-  expect(text('[data-role=score]')).toBe('100.00')
+  expect(text('[data-role=score]')).toBe('101.00')
   expect(text('[data-grade=perfect] strong')).toBe('2')
   judge.tick(10)
   s = judge.score()
   hud.update(10, s.grades, s.combo)
   expect(text('[data-role=combo]')).toBe('0')
   expect(text('[data-grade=miss] strong')).toBe('3')
-  expect(text('[data-role=score]')).toBe(((2 / 5) * 100).toFixed(2))
+  expect(text('[data-role=score]')).toBe(((2.02 / 5) * 100).toFixed(2))
 })
 
 it('結算畫面的數字與評級來自 Judge，並依先前最佳顯示新紀錄', () => {
@@ -66,11 +66,19 @@ it('結算畫面的數字與評級來自 Judge，並依先前最佳顯示新紀�
   expect([b('perfect'), b('great'), b('good'), b('miss')]).toEqual(['1', '1', '1', '2'])
   expect(view.querySelector('.score b')!.textContent).toBe(String(score.maxCombo))
   expect(view.querySelector('.r-seal')!.getAttribute('data-rank')).toBe(rankOf(score.accuracy).id)
-  expect(view.querySelector('.r-record')).toBeNull()
+  expect(view.querySelector('.r-record')?.textContent).toContain('新紀錄')
   const best = { accuracy: score.accuracy - 0.1, rank: 'jia' as const, maxCombo: 1, clear: null, plays: 3, at: 1 }
   const withBest = resultView(song, 'hard', score, notes.length, best)
   expect(withBest.querySelector('.r-record')!.getAttribute('data-state')).toBe('new')
   expect(withBest.querySelector('.r-record span')!.textContent).toBe('＋10.00％')
   const worse = resultView(song, 'hard', score, notes.length, { ...best, accuracy: score.accuracy + 0.1 })
   expect(worse.querySelector('.r-record')!.getAttribute('data-state')).toBe('same')
+})
+
+it('每個品第門檻與門檻下方',()=>{
+  const names=['逸品','神品','妙品','能品','佳作','及格','未及']
+  for(const [i,value] of [1.005,1,.99,.97,.94,.8].entries()){
+    expect(rankOf(value).name).toBe(names[i])
+    expect(rankOf(value-.000001).name).toBe(names[i+1])
+  }
 })

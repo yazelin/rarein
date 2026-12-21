@@ -1,3 +1,4 @@
+import { profile } from './screens/profile'
 import { practice } from './screens/practice'
 import { inLarch } from './embed'
 import { listSongs } from './songs'
@@ -60,11 +61,11 @@ start.onclick = async () => {
           backdrop!.layout(innerWidth, innerHeight, g.cx, g.cy, g.radius * 1.12)
         }
         backdrop.setStrength(0.55)
-        void backdrop.load(songs[0]?.dir ?? '')
         place()
         window.addEventListener('resize', place, { signal })
       }
       if (page === 'tutorial') await tutorial(root, canvas, ctx, settings, signal, device)
+      else if (page === 'profile') profile(root, songs)
       else if (page === 'practice') await practice(root, canvas, ctx, settings, storage(), signal, device)
       else if (page === 'mv' && song?.youtube) mv(root, song, signal)
       else if (page === 'play' && song && (level === 'normal' || level === 'hard')) {

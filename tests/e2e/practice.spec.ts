@@ -31,7 +31,7 @@ test('九鍵回饋、交換、實戰與還原', async ({ page }) => {
   await page.keyboard.press('w')
   await at(page, 5)
   await expect(page.locator('.perfect b')).toHaveText('2')
-  await click(page, '重來')
+  await click(page, '再挑戰')
   await click(page, '暫停')
   await click(page, '回選歌')
   await click(page, '練習與設定')

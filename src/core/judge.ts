@@ -121,7 +121,7 @@ export class Judge {
 
   score() {
     const { perfect, great, good } = this.grades
-    const accuracy = this.total ? (perfect + great * .7 + good * .4) / this.total : 0
+    const accuracy = this.total ? (101 * perfect + 80 * great + 50 * good) / (100 * this.total) : 0
     return { grades: { ...this.grades }, combo: this.combo, maxCombo: this.maxCombo, accuracy }
   }
 }

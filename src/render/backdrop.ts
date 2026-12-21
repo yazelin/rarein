@@ -146,11 +146,13 @@ export class Backdrop {
     return this.seed / 4294967296
   }
 
+  private loadId = 0
   async load(dir: string) {
+    const id = ++this.loadId
     this.energy = undefined
     try {
       const energy = await (await read(dir + '/energy.json')).json() as Energy
-      if (!this.disposed) this.energy = energy
+      if (!this.disposed && id === this.loadId) this.energy = energy
     } catch { /* 沒有能量資料時，背景只剩節拍與鼓點以外的緩慢流動。 */ }
   }
 

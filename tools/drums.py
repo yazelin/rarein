@@ -10,8 +10,8 @@ BEAT = 60 / 156
 HALF = BEAT / 2
 
 
-def snap(t, offset):
-    return round(offset + round((t - offset) / HALF) * HALF, 4)
+def snap(t, offset, half=HALF):
+    return round(offset + round((t - offset) / half) * half, 4)
 
 
 def peaks(wav, low=False):
@@ -31,15 +31,16 @@ def peaks(wav, low=False):
             if v > .08 and v == flux[max(0, i-3):i+4].max()]
 
 
-def detect(wav):
+def detect(wav, bpm=156):
+    beat = 60 / bpm
     hits = peaks(wav, low=True)
     cutoff = np.percentile([v for _, v in hits], 80)
     strong = [(t, v) for t, v in hits if v >= cutoff]
     # 以強度加權的圓平均擬合拍點，避免跨拍邊界的相位被平均到半拍。
-    phase = sum(v * np.exp(2j * np.pi * t / BEAT) for t, v in strong)
-    offset = round(float(np.angle(phase) / (2 * np.pi) % 1 * BEAT), 6)
-    drums = {snap(t, offset) for t, _ in strong}
-    inst = {snap(t, offset) for t, v in peaks(wav) if v >= .15} - drums
+    phase = sum(v * np.exp(2j * np.pi * t / beat) for t, v in strong)
+    offset = round(float(np.angle(phase) / (2 * np.pi) % 1 * beat), 6)
+    drums = {snap(t, offset, beat/2) for t, _ in strong}
+    inst = {snap(t, offset, beat/2) for t, v in peaks(wav) if v >= .15} - drums
     return offset, sorted(drums), sorted(inst)
 
 

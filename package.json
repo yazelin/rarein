@@ -8,7 +8,7 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run --exclude tests/e2e",
     "test:e2e": "playwright test",
-    "build": "vite build",
+    "build": "python3 tools/catalog.py && vite build",
     "preview": "vite preview"
   },
   "dependencies": {

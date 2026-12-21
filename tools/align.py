@@ -4,10 +4,10 @@ import json
 import subprocess
 from pathlib import Path
 
-from drums import HALF, peaks, snap
+from drums import peaks, snap
 
 
-def match(candidates, count, start, end, offset):
+def match(candidates, count, start, end, offset, half):
     times = []
     for t, strength in sorted(candidates, key=lambda p: -p[1]):
         if strength >= .16 and all(abs(t-u) >= .21 for u in times):
@@ -16,9 +16,9 @@ def match(candidates, count, start, end, offset):
     matched = {t: True for t in times[:count]}
     while len(matched) < count:
         # 在最空的拍點插入，兩端各預留一個音節的間距。
-        spacing = max(HALF, (end-start-.3) / count)
+        spacing = max(half, (end-start-.3) / count)
         anchors = [start-spacing, *matched, end]
-        grid = [snap(start+i*HALF, offset) for i in range(int((end-start)/HALF)+2)]
+        grid = [snap(start+i*half, offset, half) for i in range(int((end-start)/half)+2)]
         options = [t for t in grid if start <= t <= end and
                    all(abs(t-u) >= .1 for u in matched)]
         t = max(options, key=lambda t: min(abs(t-u) for u in anchors))
@@ -37,7 +37,7 @@ def align(song, vocals):
             start = max(start, result[-1]['t'] + .1)
         end = line['t1'] + .15
         candidates = [(t, v) for t, v in hits if start <= t <= end]
-        found, pairs = match(candidates, len(words), start, end, song['offset'])
+        found, pairs = match(candidates, len(words), start, end, song["offset"], 30 / song["bpm"])
         print(f'{i+1:02}　{found}／{len(words)}　補 {max(0,len(words)-found)}')
         for (phrase, syl), (t, heard) in zip(words, pairs):
             result.append(dict(line=i, phrase=phrase, syl=syl, t=t, heard=heard))

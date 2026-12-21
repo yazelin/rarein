@@ -433,3 +433,11 @@ body:has(.mv) :is(.yz-cluster, .yz-bubble) { display: none !important }
 .honor-empty b { font: 800 16px var(--serif); letter-spacing: 0.2em }
 .honor-empty span { font: 500 12px var(--sans); letter-spacing: 0.06em }
 @media (max-width: 820px) { .head-tools button { font-size: 12px; padding: 4px 10px; min-height: 36px } }
+
+.profile { max-width: 640px; margin: auto; padding: 5vh 5vw; text-align: center }
+.profile textarea { width: 90%; background: transparent; color: inherit; margin-bottom: 1em }
+.stamps { display: grid; grid-template-columns: repeat(3,1fr); gap: 14px; justify-items: center }
+.stamps .mini-seal { background: transparent; width: auto; height: auto; padding: 10px; font: 900 clamp(14px, 3vw, 21px) var(--serif); color: var(--red); border: 2px solid; transform: rotate(-3deg) }
+.save-warning { position: fixed; bottom: 1em; left: 50%; transform: translateX(-50%); background: var(--red); color: var(--on-red); padding: .4em; z-index: 50; white-space: nowrap }
+.head-tools, #app > header { flex-wrap: wrap }
+.head-tools select { font: inherit; background: transparent; color: inherit; padding: .4em }

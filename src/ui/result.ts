@@ -11,7 +11,6 @@ export function resultView(song: Song, level: Chart['level'], score: { grades: G
   const rank = rankOf(accuracy)
   const clear = clearKind(g)
   const lv = song.levels?.[level]
-  // 與該難度先前最佳比較。沒有先前紀錄時不編造「新紀錄」，只在有紀錄可比時演出。
   const diff = previous ? (accuracy - previous.accuracy) * 100 : null
   const box = document.createElement('div')
   box.className = 'result-body'
@@ -24,7 +23,7 @@ export function resultView(song: Song, level: Chart['level'], score: { grades: G
     <div class="r-main">
       <div class="r-seal" data-rank="${rank.id}">${seal ? `<img src="${seal}" alt="">` : `<b>${rank.name}</b>`}</div>
       <div class="r-acc"><small>達成率</small><b data-acc="${percent(accuracy)}">0.00</b><i>％</i></div>
-      ${diff === null ? '' : diff > 0
+      ${diff === null ? '<p class="r-record" data-state="new"><b>新紀錄</b></p>' : diff > 0
         ? `<p class="r-record" data-state="new"><b>新紀錄</b><span>＋${diff.toFixed(2)}％</span><em>先前最佳 ${percent(previous!.accuracy)}％</em></p>`
         : `<p class="r-record" data-state="same"><span>先前最佳 ${percent(previous!.accuracy)}％　差 ${diff.toFixed(2).replace('-', '－')}％</span></p>`}
       ${clear ? `<div class="r-stamp" data-clear="${clear}">${stamp ? `<img src="${stamp}" alt="">` : clear === 'allPerfect' ? '全完美' : '全連'}</div>` : ''}

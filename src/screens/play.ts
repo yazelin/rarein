@@ -1,9 +1,10 @@
+import { clearKind } from '../ui/stats'
 import { SongClock } from '../audio/clock'
 import type { Chart } from '../core/chart'
 import { phraseGlyphs } from '../core/lexicon'
 import type { Settings } from '../settings'
 import type { Backdrop } from '../render/backdrop'
-import { getBest } from '../records'
+import { book, getBest, warn } from '../records'
 import { createHud } from '../ui/hud'
 import { resultView } from '../ui/result'
 import { rendererFor, session, visualTime } from './session'
@@ -13,12 +14,14 @@ import { back, button } from './select'
 export async function play(root: HTMLElement, canvas: HTMLCanvasElement, ctx: AudioContext,
   song: ListedSong, level: Chart['level'], settings: Settings, signal: AbortSignal,
   restart: () => void, device: keyof Settings['offset'], backdrop?: Backdrop) {
-  const [app, buffer, chart] = await Promise.all([
+  const [app, buffer, chart, metadata] = await Promise.all([
     rendererFor(canvas),
     read(song.dir + '/' + song.audio).then(r => r.arrayBuffer()).then(data => ctx.decodeAudioData(data)),
-    read(song.dir + '/' + level + '.json').then(r => r.json() as Promise<Chart>),
+    read(song.dir + '/' + song.charts[level].file).then(r => r.json() as Promise<Chart>),
+    read(song.dir + '/song.json').then(r=>r.json()),
   ])
   if (signal.aborted) return
+  song = {...song,lines:metadata.lines}
   const clock = new SongClock(ctx, buffer)
   await backdrop?.load(song.dir)
   if (signal.aborted) return
@@ -49,16 +52,22 @@ export async function play(root: HTMLElement, canvas: HTMLCanvasElement, ctx: Au
     const actions = document.createElement('div')
     actions.className = 'actions'
     if (canResume) actions.append(button('繼續', resume, 'seal'))
-    actions.append(button('重來', restart, canResume ? undefined : 'seal'), back())
+    actions.append(button(canResume ? '重來' : '再挑戰', restart, canResume ? undefined : 'seal'), back())
     dialog.append(actions)
+    if (!canResume) warn(dialog)
     root.replaceChildren(dialog)
   }
   function paused() { menu('已暫停', true) }
   window.addEventListener('keydown', e => {
     if (e.code === 'Escape' && !e.repeat) pause.click()
   }, { signal })
+  let finished = false
   clock.onEnded = () => {
+    if (finished || signal.aborted) return
+    finished = true
     judge.tick(Infinity)
+    const score = judge.score()
+    book.save(song.id, level, score.accuracy, score.maxCombo, clearKind(score.grades), buffer.duration)
     menu('演奏結束', false, resultView(song, level, judge.score(), chart.notes.length, before), 'result')
   }
 

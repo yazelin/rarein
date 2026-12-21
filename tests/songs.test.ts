@@ -32,3 +32,24 @@ test('黑潮之刃困難譜長按最多兩拍', () => {
     expect(note.t + note.len!).toBeLessThanOrEqual(song.lines[note.line!].t1)
   }
 })
+
+import { execFileSync } from 'node:child_process'
+test('全曲索引、歌曲格式、必要檔案與兩種難度',()=>{
+  execFileSync('python3',['tools/catalog.py'])
+},30000)
+
+test('缺少作品資料或譜師時拒絕收錄',()=>{
+  execFileSync('python3',['-c',`
+import json, jsonschema
+schema = json.load(open('songs/song.schema.json'))
+for field in ['work','author']:
+    song = json.load(open('songs/heichao/song.json'))
+    del (song if field=='work' else song['charts']['hard'])[field]
+    try:
+        jsonschema.validate(song, schema)
+    except jsonschema.ValidationError as e:
+        assert field in e.message
+    else:
+        raise ValueError(field)
+`])
+})

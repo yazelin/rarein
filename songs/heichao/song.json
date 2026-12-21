@@ -7,7 +7,6 @@
   "audio": "song.mp3",
   "youtube": "K3iyoi9aNKs",
   "duration": 182.83102,
-  "levels": { "normal": 4, "hard": 9 },
   "lines": [
     {
       "t0": 8.9,
@@ -262,5 +261,26 @@
       "to": 178.2,
       "kind": "verse"
     }
-  ]
+  ],
+  "work": "黑刃",
+  "lyricist": "未標示",
+  "composer": "未標示",
+  "cover": "cover.webp",
+  "preview": {
+    "from": 42.5,
+    "to": 54.7
+  },
+  "version": 1,
+  "charts": {
+    "normal": {
+      "level": 4,
+      "file": "normal.json",
+      "author": "未標示"
+    },
+    "hard": {
+      "level": 9,
+      "file": "hard.json",
+      "author": "未標示"
+    }
+  }
 }

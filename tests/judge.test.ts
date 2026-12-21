@@ -15,7 +15,7 @@ test('各級判定、連擊與準確率', () => {
   expect(j.tick(3.136)).toMatchObject([{ grade: 'miss' }])
   expect(j.score()).toEqual({
     grades: { perfect: 1, great: 1, good: 1, miss: 1 },
-    combo: 0, maxCombo: 3, accuracy: .525,
+    combo: 0, maxCombo: 3, accuracy: .5775,
   })
 })
 
@@ -33,7 +33,7 @@ test.each([.7, .865, 1.135, 2])('長按在 %s 秒放開只計一次', t => {
   expect(j.press(0, 0)?.grade).toBe('perfect')
   expect(j.release(0, t)?.grade).toBe(t < .865 ? 'miss' : 'perfect')
   expect(j.tick(3)).toEqual([])
-  expect(j.score().accuracy).toBe(t < .865 ? 0 : 1)
+  expect(j.score().accuracy).toBe(t < .865 ? 0 : 1.01)
 })
 
 test('按到尾端自動完成', () => {
@@ -48,7 +48,7 @@ test('滑動沿用起點等級', () => {
   j.press(0, .08)
   j.press(1, .3)
   expect(j.press(2, .6)?.grade).toBe('great')
-  expect(j.score().accuracy).toBe(.7)
+  expect(j.score().accuracy).toBe(.8)
 })
 
 test('跨幀持續按著也算經過', () => {
@@ -58,7 +58,7 @@ test('跨幀持續按著也算經過', () => {
   j.release(1, .31)
   j.press(2, .4)
   j.tick(1)
-  expect(j.score().accuracy).toBe(1)
+  expect(j.score().accuracy).toBe(1.01)
 })
 
 test('漏掉中間一格', () => {

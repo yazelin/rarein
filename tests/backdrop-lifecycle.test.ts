@@ -83,3 +83,20 @@ it('Backdrop：context 丟失變為非活墨，還原後重建；分頁隱藏不
   backdrop.dispose()
   expect(inks[1].dispose).toHaveBeenCalled()
 })
+
+it('切歌後遲到的能量資料不覆蓋目前歌曲',async()=>{
+  const backdrop = new Backdrop(document.body,'dark',false,()=>fakeInk())
+  let finish!: (r:Response)=>void
+  const pending = new Promise<Response>(resolve=>{ finish=resolve })
+  vi.stubGlobal('fetch',vi.fn().mockReturnValueOnce(pending).mockResolvedValueOnce(Response.json({bpm:120})))
+  try {
+    const first = backdrop.load('old')
+    await backdrop.load('new')
+    finish(Response.json({bpm:156}))
+    await first
+    expect(backdrop.energy?.bpm).toBe(120)
+  } finally {
+    vi.unstubAllGlobals()
+    backdrop.dispose()
+  }
+})

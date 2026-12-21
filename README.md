@@ -28,9 +28,15 @@
 
 開啟「跟拍練習」，跟著鼓聲按至少八次，看早晚分布，再按「套用建議值」。也可以分別拖曳判定偏移與畫面偏移。鍵盤、觸控各記一份。初次開啟時主題跟隨系統，可按「切換主題」改變明暗。瀏覽器無法儲存設定時仍可用預設值遊玩。
 
+## 墨帖與成績
+
+完美、良好、可、失誤分別得 101、80、50、0 分，平均就是達成率，達到 80％ 即過關。墨階把每首歌各難度的最佳達成率（百分數）乘以譜面等級，四捨五入後加總。只計入完整演奏。
+
+選歌時按「墨帖」查看印譜。換裝置前先按「匯出紀錄」，複製整段文字。在新裝置貼上後按「匯入紀錄」，會取代該裝置上的紀錄。
+
 ## 本機開發
 
-使用 Node.js 24。在專案根目錄執行下列指令，開啟終端機顯示的網址。
+使用 Node.js 24。測試與建置會用 Python 3 的 jsonschema 套件檢查曲庫，請在 Python 虛擬環境執行 `python3 -m pip install jsonschema`。在專案根目錄執行下列指令，開啟終端機顯示的網址。
 
 ```sh
 npm ci
@@ -46,9 +52,7 @@ npm run build
 npm run test:e2e
 ```
 
-## 加入新歌
-
-目前分析與製譜工具固定使用每分鐘 156 拍。其他拍速須先調整 `tools/drums.py` 的拍長和 `tools/chart_gen.py` 的拍速檢查。
+## 收一首新歌
 
 ### 做譜工具需要的環境
 
@@ -58,30 +62,37 @@ npm run test:e2e
 uv venv --system-site-packages ~/.cache/rarein-tools
 source ~/.cache/rarein-tools/bin/activate
 uv pip install torch==2.7.1 torchaudio==2.7.1 --index-url https://download.pytorch.org/whl/cpu
-uv pip install numpy demucs
+uv pip install numpy demucs pyyaml jsonschema
 ```
 
 ### 放入歌曲與製譜
 
-以 `new-song` 為例，將原始錄音放在本機的 `new-song.wav`。仿照 `songs/heichao/song.json` 建立歌曲資料，填入識別碼、曲名、歌手、拍速、音檔名、逐行起訖秒數、歌詞、墨文讀音與段落。在 `songs/index.json` 陣列加入 `{"id":"new-song","dir":"songs/new-song"}`。
+準備錄音、封面與歌詞。歌詞檔 `lyrics.json` 請照 `songs/heichao/song.json` 的 `lines`、`sections` 兩個欄位填寫，時間用秒，每行的 `say` 用空格分隔音節。也可以直接提供已對齊的 `syllables.json`，這時需把上述兩欄寫進歌曲資料。
 
-```sh
-song=songs/new-song
-mkdir -p "$song"
-ffmpeg -i new-song.wav -ac 2 -b:a 128k "$song/song.mp3"
-ffprobe -v error -show_entries format=duration "$song/song.mp3"
-python -m demucs -d cpu -n htdemucs --two-stems vocals -o .stems new-song.wav
-stem=.stems/htdemucs/new-song
-python tools/drums.py "$stem/no_vocals.wav" /tmp/drums.json
+將以下範例存成 `meta.yaml`，換成實際資料。封面路徑相對於這份檔案。若有 MV，可加上 `youtube` 欄位填寫影片代號。
+
+```yaml
+title: 新曲
+work: 作品名稱
+artist: 演唱者
+lyricist: 作詞者
+composer: 作曲者
+bpm: 120
+version: 1
+cover: cover.webp
+preview: {from: 15, to: 30}
+charts:
+  normal: {author: 譜師}
+  hard: {author: 譜師}
 ```
 
-把曲長填入 `duration`，第一拍秒數填入 `offset`。兩條分軌都要保留開頭靜音。執行音節對齊後，先聽過 `syllables.json` 中標為 `heard: false` 的位置，修正時間，再執行製譜。被吞掉的音節仍要保留。
-
 ```sh
-python tools/align.py new-song.wav "$song/song.json" "$song/syllables.json" --vocals "$stem/vocals.wav"
-python tools/chart_gen.py "$song" --backing "$stem/no_vocals.wav"
-npx tsx tools/validate.ts "$song"
+tools/add_song.py new-song --audio new-song.wav --lyrics lyrics.json --meta meta.yaml
 ```
+
+工具會分軌、估算第一拍、對齊音節、分析鼓點、製譜、計算能量、轉換封面並檢查曲庫。全部通過才會更新索引。已有分軌可加 `--stems` 指定含有 `vocals.wav` 和 `no_vocals.wav` 的資料夾。請聽過標為「待聽」的音節，確認被吞掉的音節也有保留。
+
+工具會依音符密度、同時按、長按與滑動建議等級。可在 `song.json` 修改各難度的 `level`，再執行 `python3 tools/catalog.py --update` 更新索引。
 
 在開發站開啟 `/editor/?song=new-song&level=normal`，按「播放」聽拍點，拖動音符對齊半拍，按住 Shift 可對齊四分之一拍。按「存檔」後把網址的 `normal` 改成 `hard` 再修一次。回選歌頁試玩兩種難度。重跑對齊或製譜會覆寫手調結果，請先備份。另見[製譜範例](tools/README.md)。
 

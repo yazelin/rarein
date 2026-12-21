@@ -9,9 +9,9 @@ function remember(on: boolean) {
 }
 
 /** 選歌試聽：從第一段副歌開始，淡入淡出並在副歌內循環。回傳目前歌曲秒數（沒在播時為 null）。 */
-export function createPreview(song: Song & { dir: string }, signal: AbortSignal) {
-  const chorus = song.sections.find(s => s.kind === 'chorus') ?? { from: 0, to: Math.min(30, song.duration) }
-  const from = chorus.from, to = Math.min(chorus.to, from + 28)
+export function createPreview(song: Song & { dir: string; preview?: {from:number; to:number} }, signal: AbortSignal) {
+  const chorus = song.preview ?? song.sections.find(s => s.kind === 'chorus') ?? { from: 0, to: Math.min(30, song.duration) }
+  const from = chorus.from, to = chorus.to
   const audio = new Audio(`./${song.dir}/${song.audio}`)
   audio.preload = 'auto'
   audio.volume = 0
@@ -31,6 +31,7 @@ export function createPreview(song: Song & { dir: string }, signal: AbortSignal)
     try {
       audio.currentTime = from
       await audio.play()
+      if (signal.aborted || !on) return
       playing = true
       timer = window.setInterval(tick, 50)
     } catch { /* 瀏覽器擋自動播放或檔案載入失敗：靜默略過 */ }

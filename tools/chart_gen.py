@@ -4,9 +4,8 @@ import json
 import subprocess
 from pathlib import Path
 
-from drums import BEAT, HALF, detect, snap
+from drums import detect, snap as quantize
 
-QUARTER = BEAT / 4
 
 
 def lyrics(rows):
@@ -24,6 +23,10 @@ def lyrics(rows):
 
 
 def hard_chart(song, normal, drums, inst):
+    BEAT = 60 / song["bpm"]
+    HALF, QUARTER = BEAT / 2, BEAT / 4
+    def snap(t, offset):
+        return quantize(t, offset, HALF)
     notes = [n.copy() for n in normal]
     gaps = list(zip(notes, notes[1:]))
     slides = []
@@ -91,8 +94,8 @@ def hard_chart(song, normal, drums, inst):
 
 def generate(folder, backing):
     song = json.loads((folder/'song.json').read_text())
-    offset, drums, inst = detect(backing)
-    if song['offset'] != offset or song['bpm'] != 156:
+    offset, drums, inst = detect(backing, song["bpm"])
+    if song['offset'] != offset:
         raise ValueError(f'請確認歌曲拍速及第一拍時間（{offset} 秒），再重新對齊')
     normal = lyrics(json.loads((folder/'syllables.json').read_text()))
     hard = hard_chart(song, normal, drums, inst)

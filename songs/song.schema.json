@@ -1,0 +1,203 @@
+{
+  "type": "object",
+  "required": [
+    "id",
+    "title",
+    "artist",
+    "work",
+    "lyricist",
+    "composer",
+    "bpm",
+    "offset",
+    "duration",
+    "audio",
+    "cover",
+    "preview",
+    "version",
+    "charts",
+    "lines",
+    "sections"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9_-]+$"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "artist": {
+      "type": "string",
+      "minLength": 1
+    },
+    "work": {
+      "type": "string",
+      "minLength": 1
+    },
+    "lyricist": {
+      "type": "string",
+      "minLength": 1
+    },
+    "composer": {
+      "type": "string",
+      "minLength": 1
+    },
+    "bpm": {
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "offset": {
+      "type": "number",
+      "minimum": 0
+    },
+    "duration": {
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "audio": {
+      "const": "song.mp3"
+    },
+    "cover": {
+      "const": "cover.webp"
+    },
+    "preview": {
+      "type": "object",
+      "required": [
+        "from",
+        "to"
+      ],
+      "properties": {
+        "from": {
+          "type": "number",
+          "minimum": 0
+        },
+        "to": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        }
+      }
+    },
+    "version": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "charts": {
+      "type": "object",
+      "required": [
+        "normal",
+        "hard"
+      ],
+      "properties": {
+        "normal": {
+          "type": "object",
+          "required": [
+            "level",
+            "file",
+            "author"
+          ],
+          "properties": {
+            "level": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "file": {
+              "type": "string",
+              "pattern": "^[\\w-]+\\.json$"
+            },
+            "author": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "hard": {
+          "type": "object",
+          "required": [
+            "level",
+            "file",
+            "author"
+          ],
+          "properties": {
+            "level": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "file": {
+              "type": "string",
+              "pattern": "^[\\w-]+\\.json$"
+            },
+            "author": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        }
+      }
+    },
+    "lines": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "t0",
+          "t1",
+          "text",
+          "say"
+        ],
+        "properties": {
+          "t0": {
+            "type": "number",
+            "minimum": 0
+          },
+          "t1": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "text": {
+            "type": "string",
+            "minLength": 1
+          },
+          "say": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "sections": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "from",
+          "to",
+          "kind"
+        ],
+        "properties": {
+          "from": {
+            "type": "number",
+            "minimum": 0
+          },
+          "to": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "kind": {
+            "enum": [
+              "verse",
+              "chorus",
+              "bridge",
+              "other"
+            ]
+          }
+        }
+      }
+    },
+    "youtube": {
+      "type": "string",
+      "pattern": "^[a-zA-Z0-9_-]{11}$"
+    }
+  }
+}
