@@ -42,7 +42,9 @@ export function phraseGlyphs(syllables: string[]): Glyph[] {
     const { dimension, side, terminal } = entry
     const { press, reach } = gestureStack(terminal)
     let sector = glyphs.at(-1)?.sectors[dimension]
-    if (!sector || (press && sector[side].press) || (reach && sector[side].reach)) {
+    const occupied = sector && (sector.inner.press || sector.inner.reach || sector.outer.press || sector.outer.reach)
+    const negateConflict = occupied && (sector?.modifier?.negate ?? false) !== negate
+    if (!sector || negateConflict || (press && sector[side].press) || (reach && sector[side].reach)) {
       const glyph = makeGlyph<StackedSector>(() => ({
         inner: gestureStack(0), outer: gestureStack(0),
       }))

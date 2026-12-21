@@ -53,3 +53,12 @@ test('同類衝突就分字，否定跟著下一詞', () => {
   expect(gs[0].sectors[7].modifier?.negate).toBeFalsy()
   expect(gs[1].sectors[7].modifier?.negate).toBe(true)
 })
+
+test.each([
+  { phrase: ['le', 'ha', 'la'], expected: [false, true] },
+  { phrase: ['ha', 'le', 'la'], expected: [true, false] },
+])('同方位否定狀態不同就分字，只有 ha 後的詞帶否定：$phrase', ({ phrase, expected }) => {
+  const gs = phraseGlyphs(phrase)
+  expect(gs).toHaveLength(2)
+  expect(gs.map(g => g.sectors[7].modifier?.negate ?? false)).toEqual(expected)
+})
