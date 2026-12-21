@@ -1,0 +1,122 @@
+import type { Note } from './chart'
+
+export type Grade = 'perfect' | 'great' | 'good' | 'miss'
+export const WINDOWS = { perfect: 0.045, great: 0.09, good: 0.135 }
+export type JudgeEvent = { note: Note; grade: Grade; delta: number }
+type Active = { start: JudgeEvent; next: number }
+
+// 容許秒數相減時的浮點誤差。
+const epsilon = 1e-9
+function grade(delta: number): Grade {
+  const distance = Math.abs(delta)
+  if (distance <= WINDOWS.perfect + epsilon) return 'perfect'
+  if (distance <= WINDOWS.great + epsilon) return 'great'
+  if (distance <= WINDOWS.good + epsilon) return 'good'
+  return 'miss'
+}
+
+export class Judge {
+  private pending: Set<Note>
+  private active = new Set<Active>()
+  private held = new Map<number, number>()
+  private grades = { perfect: 0, great: 0, good: 0, miss: 0 }
+  private combo = 0
+  private maxCombo = 0
+  private total: number
+
+  constructor(notes: Note[]) {
+    this.pending = new Set(notes)
+    this.total = notes.length
+  }
+
+  private finish(event: JudgeEvent) {
+    this.grades[event.grade]++
+    this.combo = event.grade === 'miss' ? 0 : this.combo + 1
+    this.maxCombo = Math.max(this.maxCombo, this.combo)
+    return event
+  }
+
+  press(lane: number, t: number): JudgeEvent | null {
+    this.held.set(lane, t)
+    for (const active of this.active) {
+      const { note } = active.start
+      if (note.type !== 'slide' || !note.path!.includes(lane, active.next)) continue
+      const result = this.advance(active, t)
+      if (result) return result
+    }
+    for (const note of this.pending) {
+      if (note.t > t + WINDOWS.good + epsilon) break
+      const delta = t - note.t
+      const rating = grade(delta)
+      if (note.lane !== lane || rating === 'miss') continue
+      this.pending.delete(note)
+      const start = { note, grade: rating, delta }
+      if (note.type === 'tap') return this.finish(start)
+      this.active.add({ start, next: 1 })
+      return start
+    }
+    return null
+  }
+
+  release(lane: number, t: number): JudgeEvent | null {
+    let result: JudgeEvent | null = null
+    for (const active of this.active) {
+      const { note } = active.start
+      if (note.type === 'hold' ? note.lane === lane : note.path!.includes(lane, active.next)) {
+        result = this.advance(active, t, true) ?? result
+      }
+    }
+    this.held.delete(lane)
+    return result
+  }
+
+  private advance(active: Active, t: number, releasing = false): JudgeEvent | null {
+    const { start } = active
+    const { note } = start
+    const end = note.t + note.len!
+    let missedAt: number | undefined
+    if (note.type === 'hold') {
+      if (!releasing && t < end) return null
+      if (t < end - WINDOWS.good - epsilon) missedAt = end
+    } else {
+      const path = note.path!
+      const step = note.len! / (path.length - 1)
+      while (active.next < path.length) {
+        const due = note.t + step * active.next
+        const since = this.held.get(path[active.next])
+        // 即使兩幀相隔超過判定窗，仍檢查按住的區間。
+        if (since !== undefined && since <= due + WINDOWS.good + epsilon &&
+            t >= due - WINDOWS.good - epsilon) {
+          active.next++
+          continue
+        }
+        if (t <= due + WINDOWS.good + epsilon) return null
+        missedAt = due
+        break
+      }
+    }
+    this.active.delete(active)
+    return this.finish(missedAt === undefined ? start : { note, grade: 'miss', delta: t - missedAt })
+  }
+
+  tick(t: number): JudgeEvent[] {
+    const events: JudgeEvent[] = []
+    for (const active of this.active) {
+      const result = this.advance(active, t)
+      if (result) events.push(result)
+    }
+    for (const note of this.pending) {
+      const delta = t - note.t
+      if (delta <= WINDOWS.good + epsilon) break
+      this.pending.delete(note)
+      events.push(this.finish({ note, grade: 'miss', delta }))
+    }
+    return events
+  }
+
+  score() {
+    const { perfect, great, good } = this.grades
+    const accuracy = this.total ? (perfect + great * .7 + good * .4) / this.total : 0
+    return { grades: { ...this.grades }, combo: this.combo, maxCombo: this.maxCombo, accuracy }
+  }
+}

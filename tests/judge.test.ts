@@ -1,0 +1,79 @@
+import { expect, test } from 'vitest'
+import type { Note } from '../src/core/chart'
+import { Judge } from '../src/core/judge'
+
+const tap: Note = { t: 0, lane: 0, kind: 'inst', type: 'tap' }
+const hold: Note = { ...tap, type: 'hold', len: 1 }
+const slide: Note = { ...tap, type: 'slide', path: [0, 1, 2], len: 0.6 }
+
+test('各級判定、連擊與準確率', () => {
+  const j = new Judge([0, 1, 2, 3].map(t => ({ ...tap, t })))
+  expect(j.press(0, .03)?.grade).toBe('perfect')
+  expect(j.press(0, 1.08)?.grade).toBe('great')
+  expect(j.press(0, 2.13)?.grade).toBe('good')
+  expect(j.tick(3.135)).toEqual([])
+  expect(j.tick(3.136)).toMatchObject([{ grade: 'miss' }])
+  expect(j.score()).toEqual({
+    grades: { perfect: 1, great: 1, good: 1, miss: 1 },
+    combo: 0, maxCombo: 3, accuracy: .525,
+  })
+})
+
+test('同拍分開判，同方位先判最早一顆', () => {
+  const first = { ...tap, group: 'a' }
+  const j = new Judge([first, { ...first, lane: 8 }, { ...tap, t: .1 }])
+  expect(j.press(2, 0)).toBeNull()
+  expect(j.press(0, .09)?.note).toBe(first)
+  expect(j.press(8, .09)?.grade).toBe('great')
+  expect(j.press(0, .1)?.note.t).toBe(.1)
+})
+
+test.each([.7, .865, 1.135, 2])('長按在 %s 秒放開只計一次', t => {
+  const j = new Judge([hold])
+  expect(j.press(0, 0)?.grade).toBe('perfect')
+  expect(j.release(0, t)?.grade).toBe(t < .865 ? 'miss' : 'perfect')
+  expect(j.tick(3)).toEqual([])
+  expect(j.score().accuracy).toBe(t < .865 ? 0 : 1)
+})
+
+test('按到尾端自動完成', () => {
+  const j = new Judge([hold])
+  j.press(0, .08)
+  expect(j.tick(1)).toMatchObject([{ grade: 'great' }])
+  expect(j.release(0, 2)).toBeNull()
+})
+
+test('滑動沿用起點等級', () => {
+  const j = new Judge([slide])
+  j.press(0, .08)
+  j.press(1, .3)
+  expect(j.press(2, .6)?.grade).toBe('great')
+  expect(j.score().accuracy).toBe(.7)
+})
+
+test('跨幀持續按著也算經過', () => {
+  const j = new Judge([slide])
+  j.press(0, 0)
+  j.press(1, .1)
+  j.release(1, .31)
+  j.press(2, .4)
+  j.tick(1)
+  expect(j.score().accuracy).toBe(1)
+})
+
+test('漏掉中間一格', () => {
+  const j = new Judge([slide])
+  j.press(0, 0)
+  j.press(2, .6)
+  j.tick(1)
+  expect(j.score().grades.miss).toBe(1)
+  expect(j.score().combo).toBe(0)
+})
+
+test('中途持續按住，按下終點時立即完成', () => {
+  const j = new Judge([slide])
+  j.press(0, 0)
+  j.press(1, .1)
+  expect(j.press(2, .6)?.grade).toBe('perfect')
+  expect(j.tick(1)).toEqual([])
+})
