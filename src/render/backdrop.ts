@@ -218,10 +218,10 @@ export class Backdrop {
     const c = this.chorus, s = this.strength
     return {
       ink: rgb(p.ink), accent: rgb(p.accent),
-      ringAlpha: s * (0.26 + 0.12 * c + 0.07 * this.pulse + 0.06 * this.kick),
-      washAlpha: s * (dark ? 0.26 : 0.32) * (0.7 + 0.5 * c),
+      ringAlpha: s * (0.62 + 0.18 * c + 0.1 * this.pulse + 0.08 * this.kick),
+      washAlpha: s * (dark ? 0.2 : 0.24) * (0.7 + 0.5 * c),
       redAlpha: s * (0.34 + 0.22 * c),
-      outline: 0.78,
+      outline: 0.92,
       recover: 1.5 + 0.5 * c,
       drag: 3.6 - 1.5 * c,
       fade: 0.95 - 0.25 * c,

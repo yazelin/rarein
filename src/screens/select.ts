@@ -22,7 +22,7 @@ const levels: { id: Chart['level']; name: string; hint: string }[] = [
   { id: 'normal', name: '普通', hint: '跟著歌詞，一字一點' },
   { id: 'hard', name: '困難', hint: '鼓點、長按與滑動' },
 ]
-const markOf = (id: string) => RANKS.find(r => r.id === id)?.mark ?? ''
+const markOf = (id: string) => RANKS.find(r => r.id === id)?.name ?? ''
 const clearName = { allPerfect: '全完美', fullCombo: '全連' }
 const esc = (s: string) => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]!))
 
@@ -58,7 +58,8 @@ function detail(song: ListedSong, signal: AbortSignal) {
   el.className = 'song'
   el.innerHTML = `
     <div class="visual"><figure class="jacket"><img src="./${song.dir}/cover.webp" alt="${esc(song.title)} 封面" width="1280" height="720" decoding="async"><i class="jacket-seal">墨</i></figure>
-      <div class="structure" aria-label="歌曲結構"></div></div>
+      <div class="structure" aria-label="歌曲結構"></div>
+      <div class="honor" aria-label="這首歌的紀錄"></div></div>
     <div class="info">
       <p class="kicker">${esc(song.artist)}　作品</p>
       <h2>${esc(song.title)}</h2>
@@ -92,13 +93,25 @@ function detail(song: ListedSong, signal: AbortSignal) {
       b.querySelector<HTMLElement>('.lv-notes i')!.style.setProperty('--w', String(Math.min(1, n / song.duration / 4)))
     })
   }
+  const bests = levels.map(l => ({ l, best: getBest(song.id, l.id) })).filter(x => x.best)
+  const honor = el.querySelector('.honor')!
+  if (!bests.length) {
+    honor.innerHTML = '<p class="honor-empty"><b>尚無紀錄</b><span>完成一次演奏，最佳評級與全連會留在這裡。</span></p>'
+  } else {
+    const top = bests.reduce((a, b) => (b.best!.accuracy > a.best!.accuracy ? b : a))
+    const plays = bests.reduce((n, x) => n + x.best!.plays, 0)
+    const clears = bests.filter(x => x.best!.clear).map(x => `${x.l.name}${clearName[x.best!.clear!]}`)
+    honor.innerHTML = `<div class="honor-seal" data-rank="${top.best!.rank}">${markOf(top.best!.rank)}</div>
+      <div class="honor-text"><small>最高評級（${top.l.name}）</small><b>${percent(top.best!.accuracy)}％</b>
+      <span>${clears.length ? clears.join('、') : '尚未全連'}　累計 ${plays} 次</span></div>`
+  }
   el.querySelector('.tools')!.append(button('看 MV', () => location.hash = '#/mv/' + song.id, 'quiet'))
   return el
 }
 
 /** 選歌：左側（手機上方）是可捲動的歌曲清單，右側（手機下方）是選中歌曲的詳細區，選中即試聽副歌。 */
 export function select(root: HTMLElement, songs: ListedSong[], signal: AbortSignal, backdrop?: Backdrop) {
-  root.innerHTML = `<header><p class="brand">墨律<span>RaRein</span></p><p class="tag">以墨文為舞台的節奏遊戲</p></header>
+  root.innerHTML = `<header><p class="brand">墨律<span>RaRein</span></p><div class="head-tools"></div></header>
     <div class="browser"><ol class="list" aria-label="歌曲清單"></ol><div class="detail"></div></div>`
   const list = root.querySelector<HTMLOListElement>('.list')!
   const pane = root.querySelector<HTMLElement>('.detail')!
@@ -136,7 +149,7 @@ export function select(root: HTMLElement, songs: ListedSong[], signal: AbortSign
     b.setAttribute('aria-label', song.title)
     const marks = levels.map(l => {
       const best = getBest(song.id, l.id)
-      return `<i data-level="${l.id}" title="${l.name}">${song.levels?.[l.id] ?? ''}${best ? `<s data-rank="${best.rank}">${markOf(best.rank)}</s>` : ''}</i>`
+      return `<i data-level="${l.id}" title="${l.name}">${song.levels?.[l.id] ?? ''}</i>`
     }).join('')
     b.innerHTML = `<img src="./${song.dir}/cover.webp" alt="" width="128" height="72" loading="lazy" decoding="async">
       <span class="r-title">${esc(song.title)}</span><span class="r-artist">${esc(song.artist)}　${song.bpm} BPM</span><span class="r-lv">${marks}</span>`
@@ -159,10 +172,7 @@ export function select(root: HTMLElement, songs: ListedSong[], signal: AbortSign
   }, { signal })
   choose(0)
 
-  const foot = document.createElement('div')
-  foot.className = 'foot'
   const learn = button(tutorialDone() ? '操作教學' : '新手教學', () => location.hash = '#/tutorial', tutorialDone() ? 'quiet' : 'seal')
-  foot.append(learn, button('練習與設定', () => location.hash = '#/practice', 'quiet'))
-  root.append(foot)
+  root.querySelector('.head-tools')!.append(learn, button('練習與設定', () => location.hash = '#/practice', 'quiet'))
   signal.addEventListener('abort', () => { if (backdrop) backdrop.source = null }, { once: true })
 }

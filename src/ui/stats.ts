@@ -10,16 +10,25 @@ export function liveAchievement(g: Grades) {
   return n ? (g.perfect + g.great * 0.7 + g.good * 0.4) / n : 1
 }
 
-export type Rank = { id: 'ji' | 'you' | 'liang' | 'ke' | 'dan'; mark: string; letter: string; min: number }
-/** 評級以朱印上的一個字表示，旁邊附對照字母。 */
+export type RankId = 'yi' | 'shen' | 'miao' | 'neng' | 'jia' | 'pass' | 'wei'
+export type Rank = { id: RankId; name: string; /** 達成率門檻（百分比） */ min: number }
+/**
+ * 書法品第：全遊戲只在這裡定義名稱與門檻（達成率以百分比計）。
+ * 逸品 100.5 需要超過滿分的額外加分，目前達成率最高 100，逸品要等加分機制加入後才會出現。
+ */
 export const RANKS: Rank[] = [
-  { id: 'ji', mark: '極', letter: 'S', min: 0.97 },
-  { id: 'you', mark: '優', letter: 'A', min: 0.92 },
-  { id: 'liang', mark: '良', letter: 'B', min: 0.85 },
-  { id: 'ke', mark: '可', letter: 'C', min: 0.7 },
-  { id: 'dan', mark: '淡', letter: 'D', min: 0 },
+  { id: 'yi', name: '逸品', min: 100.5 },
+  { id: 'shen', name: '神品', min: 100 },
+  { id: 'miao', name: '妙品', min: 99 },
+  { id: 'neng', name: '能品', min: 97 },
+  { id: 'jia', name: '佳作', min: 94 },
+  { id: 'pass', name: '及格', min: 80 },
+  { id: 'wei', name: '未及', min: -Infinity },
 ]
-export const rankOf = (accuracy: number): Rank => RANKS.find(r => accuracy >= r.min) ?? RANKS[RANKS.length - 1]
+export const rankOf = (accuracy: number): Rank => {
+  const pct = Math.round(accuracy * 1e8) / 1e6
+  return RANKS.find(r => pct >= r.min) ?? RANKS[RANKS.length - 1]
+}
 
 /** 全完美：沒有良好、可、失誤。全連：沒有失誤。 */
 export function clearKind(g: Grades): 'allPerfect' | 'fullCombo' | null {

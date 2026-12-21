@@ -108,7 +108,7 @@ test('HUD 連段、達成率、判定數與結算評級來自 Judge 的真實結
   await expect(page.locator('#hud [data-role=combo]')).toHaveText('0')
   await expect(page.locator('#hud [data-role=score]')).toHaveText('50.00')
   await at(page, 5)
-  await expect(page.locator('dialog.result .r-seal')).toHaveAttribute('data-rank', 'dan')
+  await expect(page.locator('dialog.result .r-seal')).toHaveAttribute('data-rank', 'wei')
   await expect(page.locator('dialog.result [data-acc]')).toHaveText('50.00')
   await expect(page.locator('dialog.result .perfect b')).toHaveText('1')
   await expect(page.locator('dialog.result .miss b')).toHaveText('1')

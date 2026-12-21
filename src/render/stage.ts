@@ -303,16 +303,10 @@ export class Stage {
           this.put(pick(red && i % 3 ? this.set.splatRed : this.set.splatInk, i), { x: p.x + Math.cos(a) * d, y: p.y + Math.sin(a) * d },
             size * 2.4, { alpha: (1 - t) * 0.9, rot: i + start })
         }
-        // 上層：漣漪圈
-        const ring = radius * (0.05 + 0.2 * power) * out
-        this.lines.circle(p.x, p.y, radius * 0.05 + ring).stroke({ color: red ? accent : ink, width: 2.2 * (1 - t) + 0.4, alpha: 0.8 * (1 - t) * power })
       }
-      if (lane === 8) {
-        this.put(this.set.target, p, (centerRadius * 2 / 0.86) * (1 + 0.5 * t), { alpha: (1 - t) * 0.8, rot: start * 9 })
-      }
-      const base = lane === 8 ? { x: cx, y: cy + centerRadius * 2.4 } : mix(p, { x: cx, y: cy }, 0.34)
+      const base = lane === 8 ? { x: cx, y: cy + centerRadius * 2.4 } : mix(p, { x: cx, y: cy }, 0.27)
       // 判定字：0.1 秒內彈到最大再回穩，後半段淡出並微微上浮。
-      const pop = t < 0.17 ? 1 + 0.4 * Math.sin(t / 0.17 * Math.PI * 0.5) : 1.4 - 0.4 * clamp((t - 0.17) / 0.2)
+      const pop = t < 0.17 ? 1 + 0.25 * Math.sin(t / 0.17 * Math.PI * 0.5) : 1.25 - 0.25 * clamp((t - 0.17) / 0.2)
       this.label(lane, labels[grade], colors[grade], { x: base.x, y: base.y - radius * 0.05 * t }, clamp(2.4 * (1 - t)) * clamp(t * 20), pop)
     }
     if (this.line) {
@@ -428,9 +422,10 @@ export class Stage {
     const pulse = this.beat.pulse
     for (let lane = 0; lane < 8; lane++) {
       const p = this.point(lane)
-      const r = radius * 0.05 * (1 + 0.16 * pulse)
-      lines.circle(p.x, p.y, r).stroke({ color: ink, width: 2, alpha: 0.6 + 0.3 * pulse })
-      lines.circle(p.x, p.y, radius * 0.011).fill({ color: ink, alpha: 0.55 })
+      // 角上的頓筆：與環同一筆的濃墨點，細圈疊在上面，位置不動，只有濃淡隨拍。
+      this.put(pick(this.set.dot, lane + 31), p, radius * 0.13, { alpha: 0.5 + 0.2 * pulse, rot: lane * 1.7 })
+      lines.circle(p.x, p.y, radius * 0.045).stroke({ color: this.theme === 'dark' ? 0x14130f : 0xf2efe8, width: 1.6, alpha: 0.85 })
+      lines.circle(p.x, p.y, radius * 0.011).fill({ color: this.theme === 'dark' ? 0x14130f : 0xf2efe8, alpha: 0.8 })
     }
     // 預載接下來要用的歌詞筆勢貼圖
     for (const n of notes) {
@@ -453,9 +448,9 @@ export class Stage {
       if (type === 'hold' && lane === 8) {
         const outer = radius - (radius - centerRadius) * progressOf(age - len, approach)
         const ring = radius - (radius - centerRadius) * progressOf(age, approach)
-        for (let i = 0; i < 3; i++) {
-          const r = ring + (outer - ring) * (i / 2)
-          this.put(pick(this.set.ring, i), { x: cx, y: cy }, r * 2 / 0.86, { alpha: 0.22, rot: i * 2 })
+        for (let i = 0; i < 2; i++) {
+          const r = ring + (outer - ring) * i
+          this.put(pick(this.set.ring, i), { x: cx, y: cy }, r * 2 / 0.86, { alpha: 0.3, rot: i * 2 })
         }
       }
     }
@@ -480,6 +475,7 @@ export class Stage {
     this.effects()
     // 音符
     const next = new Set<number>()
+    let hubDone = false
     for (const note of visible) {
       const { t, lane, type, syl, island } = note
       const age = songTime - t
@@ -491,13 +487,16 @@ export class Stage {
       // 預告：最後 0.3 秒，判定點上的圈向內收攏。
       if (age < 0 && age > -0.3 && !next.has(lane)) {
         next.add(lane)
-        if (lane === 8) this.converge({ x: cx, y: cy }, 1 + age / 0.3, each, centerRadius)
-        else this.converge(this.point(lane), 1 + age / 0.3, each)
+        if (lane !== 8) this.converge(this.point(lane), 1 + age / 0.3, each)
       }
       if (lane === 8) {
+        // 畫面上只留一圈清楚的中央音符圈（最接近判定的那顆），其餘極淡，免得同心圈分不出哪個該按。
+        const lead = !hubDone
+        hubDone = true
         const ring = radius - (radius - centerRadius) * progress
-        this.put(pick(this.set.ring, seed), { x: cx, y: cy }, ring * 2 / 0.86, { alpha: 0.45 + 0.55 * progress, rot: seed })
-        if (each) this.put(this.set.target, { x: cx, y: cy }, ring * 2 / 0.86 * 1.04, { alpha: 0.35 + 0.5 * progress, rot: seed + 1 })
+        const dim = lead ? 1 : 0.18
+        this.put(pick(this.set.ring, seed), { x: cx, y: cy }, ring * 2 / 0.86, { alpha: (0.5 + 0.5 * progress) * dim, rot: seed })
+        if (each && lead) this.put(this.set.target, { x: cx, y: cy }, ring * 2 / 0.86 * 1.04, { alpha: 0.35 + 0.5 * progress, rot: seed + 1 })
         continue
       }
       const glyph = note.kind === 'lyric' && syl ? this.single(syl) : undefined

@@ -7,7 +7,7 @@ export type Slot = string | null
 
 export const ART: {
   /** 評級朱印，正方形、透明底、512 像素。 */
-  rankSeal: Record<'ji' | 'you' | 'liang' | 'ke' | 'dan', Slot>
+  rankSeal: Record<import('./stats').RankId, Slot>
   /** 全連、全完美的蓋章，透明底、橫式 480×200。 */
   clearStamp: Record<'fullCombo' | 'allPerfect', Slot>
   /** 毛筆寫的判定字，透明底、各 256×128。 */
@@ -17,7 +17,7 @@ export const ART: {
   /** 難度等級數字的底（墨團），透明底、256×256。 */
   levelBlot: Slot
 } = {
-  rankSeal: { ji: null, you: null, liang: null, ke: null, dan: null },
+  rankSeal: { yi: null, shen: null, miao: null, neng: null, jia: null, pass: null, wei: null },
   clearStamp: { fullCombo: null, allPerfect: null },
   judgeText: { perfect: null, great: null, good: null, miss: null },
   brushFrame: null,

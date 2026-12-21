@@ -26,12 +26,15 @@ it('即時達成率在全部判定完後等於 Judge 的準確率', () => {
 })
 
 it('評級與全連判斷', () => {
-  expect(rankOf(0.99).mark).toBe('極')
-  expect(rankOf(0.97).mark).toBe('極')
-  expect(rankOf(0.9699).mark).toBe('優')
-  expect(rankOf(0.85).mark).toBe('良')
-  expect(rankOf(0.7).mark).toBe('可')
-  expect(rankOf(0.2).mark).toBe('淡')
+  expect(rankOf(1).name).toBe('神品')
+  expect(rankOf(1.005).name).toBe('逸品')
+  expect(rankOf(0.99).name).toBe('妙品')
+  expect(rankOf(0.9899).name).toBe('能品')
+  expect(rankOf(0.97).name).toBe('能品')
+  expect(rankOf(0.94).name).toBe('佳作')
+  expect(rankOf(0.9399).name).toBe('及格')
+  expect(rankOf(0.8).name).toBe('及格')
+  expect(rankOf(0.7999).name).toBe('未及')
   expect(clearKind({ perfect: 5, great: 0, good: 0, miss: 0 })).toBe('allPerfect')
   expect(clearKind({ perfect: 4, great: 1, good: 0, miss: 0 })).toBe('fullCombo')
   expect(clearKind({ perfect: 4, great: 0, good: 0, miss: 1 })).toBeNull()
@@ -64,7 +67,7 @@ it('結算畫面的數字與評級來自 Judge，並依先前最佳顯示新紀�
   expect(view.querySelector('.score b')!.textContent).toBe(String(score.maxCombo))
   expect(view.querySelector('.r-seal')!.getAttribute('data-rank')).toBe(rankOf(score.accuracy).id)
   expect(view.querySelector('.r-record')).toBeNull()
-  const best = { accuracy: score.accuracy - 0.1, rank: 'dan' as const, maxCombo: 1, clear: null, plays: 3, at: 1 }
+  const best = { accuracy: score.accuracy - 0.1, rank: 'jia' as const, maxCombo: 1, clear: null, plays: 3, at: 1 }
   const withBest = resultView(song, 'hard', score, notes.length, best)
   expect(withBest.querySelector('.r-record')!.getAttribute('data-state')).toBe('new')
   expect(withBest.querySelector('.r-record span')!.textContent).toBe('＋10.00％')

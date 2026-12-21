@@ -22,7 +22,7 @@ export function resultView(song: Song, level: Chart['level'], score: { grades: G
   box.innerHTML = `
     <p class="r-song"><strong>${song.title}</strong><span>${levelName[level]}${lv ? ` Lv ${lv}` : ''}</span></p>
     <div class="r-main">
-      <div class="r-seal" data-rank="${rank.id}">${seal ? `<img src="${seal}" alt="">` : `<b>${rank.mark}</b><small>${rank.letter}</small>`}</div>
+      <div class="r-seal" data-rank="${rank.id}">${seal ? `<img src="${seal}" alt="">` : `<b>${rank.name}</b>`}</div>
       <div class="r-acc"><small>達成率</small><b data-acc="${percent(accuracy)}">0.00</b><i>％</i></div>
       ${diff === null ? '' : diff > 0
         ? `<p class="r-record" data-state="new"><b>新紀錄</b><span>＋${diff.toFixed(2)}％</span><em>先前最佳 ${percent(previous!.accuracy)}％</em></p>`

@@ -9,7 +9,7 @@ it('沒有資料來源時回傳空值', () => {
 })
 
 it('可以注入資料來源', () => {
-  const best = { accuracy: 0.9, rank: 'you' as const, maxCombo: 10, clear: null, plays: 2, at: 1 }
+  const best = { accuracy: 0.9, rank: 'jia' as const, maxCombo: 10, clear: null, plays: 2, at: 1 }
   setRecordSource({ best: (id, level) => id === 'heichao' && level === 'hard' ? best : null, history: () => [] })
   expect(getBest('heichao', 'hard')).toEqual(best)
   expect(getBest('heichao', 'normal')).toBeNull()
