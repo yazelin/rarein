@@ -21,7 +21,19 @@ async function init(canvas: HTMLCanvasElement) {
 }
 
 type Device = keyof Settings['offset']
-type Practice = { down(lane: number, device: Device, time?: number): void; /** 為 true 時不在按下瞬間自動閃「完美」，只顯示真正的判定。 */ silent?: boolean }
+type Practice = {
+  down(lane: number, device: Device, time?: number): void
+  /** 為 true 時不在按下瞬間自動閃「完美」，只顯示真正的判定。 */
+  silent?: boolean
+  /** 音符飛到判定點的秒數，預設 0.9（正式遊戲）。教學放慢用。 */
+  approach?: number
+  /** 為 false 時忽略玩家輸入（示範中）。每次輸入都會重新讀取。 */
+  accepts?: boolean
+  /** 為 true 時不判定也不記失誤，音符照常飛過判定點（畫面校準用）。 */
+  idle?: boolean
+  /** 每一個判定結果（含長按、滑動的起點與結尾）。 */
+  judged?(event: JudgeEvent, via: 'press' | 'release' | 'tick'): void
+}
 
 /** 音符、HUD 與背景共用的畫面時間：歌曲時間扣掉視覺偏移。 */
 export const visualTime = (raw: number, settings: Settings, device: keyof Settings['offset']) => raw - settings.offset[device].visual / 1000
@@ -50,6 +62,7 @@ export function session(app: Application, canvas: HTMLCanvasElement, clock: Song
   }
   function feedback(result: JudgeEvent | null, via: 'press' | 'release' | 'tick' = 'tick') {
     if (!result) return
+    practice?.judged?.(result, via)
     const { note, grade } = result
     if (sound && !practice) {
       // 音效在按下的當下播，不等畫面；練習頁另在按下時播，不經判定。
@@ -93,6 +106,7 @@ export function session(app: Application, canvas: HTMLCanvasElement, clock: Song
   }
   function handlers(source: typeof device) {
     function input(action: 'press' | 'release', lane: number, stamp?: number) {
+      if (practice?.accepts === false) return
       const playing = clock.playing
       if (!playing && !practice) return
       device = source
@@ -101,7 +115,7 @@ export function session(app: Application, canvas: HTMLCanvasElement, clock: Song
         if (!practice.silent) { stage.flash(lane, 'perfect'); sound?.hit(lane, 'perfect') }
         practice.down(lane, source, raw)
       }
-      if (playing) {
+      if (playing && !practice?.idle) {
         if (action === 'press') held.add(lane)
         else held.delete(lane)
         const time = judgeTime(raw)
@@ -125,11 +139,11 @@ export function session(app: Application, canvas: HTMLCanvasElement, clock: Song
     }
     const raw = songTime()
     const now = judgeTime(raw)
-    judge.tick(now).forEach(result => feedback(result))
+    if (!practice?.idle) judge.tick(now).forEach(result => feedback(result))
     const time = visualTime(raw, settings, device)
     if (backdrop) stage.setLive(backdrop.active)
     if (backdrop) stage.setBeat(backdrop.pulseValue, backdrop.chorusValue)
-    stage.render(chart.notes.filter(note => !judge.hasHit(note)), time, 0.9)
+    stage.render(chart.notes.filter(note => !judge.hasHit(note)), time, practice?.approach ?? 0.9)
     onFrame?.(stage, time)
   }
   if (practice) {
@@ -163,5 +177,18 @@ export function session(app: Application, canvas: HTMLCanvasElement, clock: Song
       canvas.style.removeProperty('height')
     }
   }, { once: true })
-  return { stage, pausePlayback, get judge() { return judge } }
+  /** 換譜或重來時重建判定，並丟掉按住中的鍵。 */
+  function reset() {
+    judge = new Judge(chart.notes)
+    loopIndex = clock.sample().loopIndex
+    held.clear()
+    sound?.stopAll()
+  }
+  /** 以指定的譜面時間送一次按下或放開（示範用），不經偏移，結果與真人輸入走同一套回饋。 */
+  function feed(action: 'press' | 'release', lane: number, time: number) {
+    feedback(judge[action](lane, time), action)
+  }
+  /** 手動指定目前使用哪一份偏移（鍵盤或觸控），不必等到下一次輸入。 */
+  function useDevice(next: Device) { device = next }
+  return { stage, pausePlayback, reset, feed, useDevice, get judge() { return judge } }
 }

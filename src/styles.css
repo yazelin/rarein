@@ -191,8 +191,6 @@ body #practice { background: var(--veil) var(--paper-img, none); color: var(--in
 body #practice h2 { letter-spacing: 0.2em; font-size: 24px }
 body #practice button { padding: 8px 12px; margin: 4px; font-size: 15px; letter-spacing: 0.08em; min-height: 44px }
 body #practice input[type="range"] { accent-color: var(--red); min-height: 32px }
-body #spread { border-bottom: 1.5px solid var(--ink) }
-body #spread i { background: var(--red) }
 @media (max-width: 740px) and (orientation: portrait) { body #practice { border-left: 0; border-top: 3px solid var(--ink) } }
 
 @media (prefers-reduced-motion: reduce) { button { transition: none } }
@@ -347,26 +345,57 @@ button.level { grid-template-areas: "num name" "num hint" "best best" "notes not
   button.row[aria-current="true"]::after { left: 50%; top: auto; bottom: -9px; margin-left: -4px }
 }
 
-/* 教學關 */
+/* 教學關：寬螢幕右側一張說明卡，窄螢幕在畫面下方；舞台畫布讓出卡片的位置。 */
+:root { --tw: clamp(270px, 31vw, 400px); --th: min(46vh, 340px) }
 #tutorial {
-  position: fixed; z-index: 5; left: 50%; bottom: max(12px, env(safe-area-inset-bottom)); transform: translateX(-50%);
-  width: min(92vw, 520px); box-sizing: border-box; padding: 16px 20px 14px; text-align: left; isolation: isolate; font-family: var(--serif);
+  position: fixed; z-index: 5; right: 12px; top: 50%; transform: translateY(-50%);
+  width: var(--tw); max-height: calc(100% - 24px); overflow-y: auto; box-sizing: border-box;
+  padding: 16px 18px 14px; text-align: left; isolation: isolate; font-family: var(--serif);
 }
 #tutorial::before {
-  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: color-mix(in srgb, var(--paper) 88%, transparent);
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: color-mix(in srgb, var(--paper) 90%, transparent);
   border: 2.5px solid var(--ink); border-radius: 3px 9px 4px 11px / 10px 3px 9px 4px; filter: url(#ink-rough);
 }
-#tutorial h2 { font-size: 26px; letter-spacing: 0.2em; margin: 2px 0 6px }
-.tut-step { margin: 0; color: var(--red); font-size: 13px; font-weight: 800; letter-spacing: 0.3em }
-.tut-body { margin: 0 0 8px; font: 500 15px/1.7 var(--sans) }
-.tut-result { margin: 0 0 8px; min-height: 1.5em; color: var(--dim); font-weight: 700; letter-spacing: 0.1em }
-.tut-result[data-state="ok"] { color: var(--red) }
-#tutorial .actions { justify-content: flex-start; gap: 10px }
+#tutorial h2 { font-size: 24px; letter-spacing: 0.16em; margin: 2px 0 6px }
+.tut-step { margin: 0; color: var(--red); font-size: 13px; font-weight: 800; letter-spacing: 0.26em }
+.tut-body { margin: 0 0 4px; font: 500 15px/1.7 var(--sans) }
+.tut-look { margin: 0 0 8px; font: 500 13px/1.55 var(--sans); color: var(--dim) }
+.tut-row { display: flex; gap: 12px; align-items: center; margin: 4px 0 10px }
+.tut-pad { flex: 0 0 auto; width: clamp(96px, 11vw, 124px) }
+.tut-meter { flex: 1; min-width: 0 }
+.tut-dots { display: flex; gap: 7px; margin-bottom: 6px; flex-wrap: wrap }
+.tut-dots i { width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--ink); box-sizing: border-box; opacity: 0.55; transition: background 0.2s, opacity 0.2s }
+.tut-dots i.on { background: var(--red); border-color: var(--red); opacity: 1 }
+.tut-result { margin: 0; min-height: 3em; color: var(--dim); font: 700 14px/1.5 var(--serif); letter-spacing: 0.06em }
+.tut-result[data-state="ok"] { color: var(--red); font-size: 18px; letter-spacing: 0.2em }
+#tutorial .actions { justify-content: flex-start; gap: 8px }
 #tutorial .actions button { flex: 0 0 auto; min-height: 40px; padding: 6px 14px; font-size: 14px }
-@media (min-aspect-ratio: 5/4) {
-  #tutorial { left: auto; right: clamp(12px, 3vw, 40px); top: 50%; bottom: auto; transform: translateY(-50%); width: min(28vw, 340px) }
+/* 九鍵示意圖 */
+.pad { display: block; width: 100%; height: auto; overflow: visible }
+.pad .cell path, .pad .cell circle { fill: color-mix(in srgb, var(--ink) 9%, transparent); stroke: var(--ink); stroke-width: 1.4; stroke-opacity: 0.55; transition: fill 0.12s }
+.pad .cell text { font: 800 12px var(--serif); fill: var(--ink); pointer-events: none }
+.pad .cell.lit path, .pad .cell.lit circle { fill: var(--red); stroke: var(--red); stroke-opacity: 1 }
+.pad .cell.lit text { fill: var(--on-red) }
+.pad.touch .cell text { display: none }
+.pad .finger { transition: transform 0.16s ease-out, opacity 0.15s; pointer-events: none }
+.pad .f-ring { fill: none; stroke: var(--on-red); stroke-width: 2; opacity: 0.9 }
+.pad .f-dot { fill: var(--on-red) }
+@media (max-aspect-ratio: 5/4) {
+  #tutorial { left: 50%; right: auto; top: auto; bottom: max(8px, env(safe-area-inset-bottom)); transform: translateX(-50%);
+    width: min(94vw, 560px); max-height: var(--th) }
 }
-@media (max-height: 420px) { #tutorial h2 { font-size: 20px } .tut-body { font-size: 13px; line-height: 1.5 } }
+@media (max-height: 420px) {
+  #tutorial { padding: 8px 12px 8px; max-height: calc(100% - 12px) }
+  #tutorial h2 { font-size: 18px; margin: 0 0 3px; letter-spacing: 0.1em }
+  .tut-step { font-size: 11.5px }
+  .tut-body { font-size: 12.5px; line-height: 1.45 }
+  .tut-look { font-size: 11.5px; line-height: 1.4; margin-bottom: 4px }
+  .tut-row { margin: 2px 0 6px; gap: 8px }
+  .tut-pad { width: 84px }
+  .tut-result { font-size: 12.5px; min-height: 2.4em }
+  #tutorial .actions { gap: 5px }
+  #tutorial .actions button { min-height: 32px; padding: 3px 9px; font-size: 12.5px }
+}
 
 /* 看 MV：滿版，影片等比最大化，操作鈕浮在角落 */
 body:has(.mv) { overflow: hidden }
@@ -412,11 +441,13 @@ body:has(.mv) { overflow: hidden }
 
 body:has(.mv) :is(.yz-cluster, .yz-bubble) { display: none !important }
 @media (max-width: 600px) {
-  #tutorial { padding: 12px 16px 10px }
-  #tutorial h2 { font-size: 21px; margin-bottom: 4px }
-  .tut-body { font-size: 14px; line-height: 1.55; margin-bottom: 4px }
-  .tut-result { margin-bottom: 6px; font-size: 14px }
-  #tutorial .actions button { min-height: 36px; padding: 4px 12px; font-size: 13px }
+  #tutorial { padding: 12px 14px 10px }
+  #tutorial h2 { font-size: 20px; margin-bottom: 3px }
+  .tut-body { font-size: 14px; line-height: 1.55 }
+  .tut-look { font-size: 12.5px; margin-bottom: 4px }
+  .tut-row { margin-bottom: 6px }
+  .tut-result { font-size: 13px; min-height: 2.6em }
+  #tutorial .actions button { min-height: 36px; padding: 4px 11px; font-size: 13px }
 }
 
 .mv-fs { order: 3 }
@@ -597,3 +628,59 @@ dialog.stamped .r-stamp { animation: none }
 /* 推廣件固定在右下角：選歌頁與墨帖底部留白，捲到底時不壓到內容 */
 #app > .browser, .profile { padding-bottom: max(88px, env(safe-area-inset-bottom)) }
 @media (max-width: 820px) { .browser { padding-bottom: 96px } }
+
+/* 第一次進選歌頁的「先玩教學？」提示：排在標題列下方的一條，不蓋住任何按鈕與頁尾。 */
+.tut-ask {
+  position: relative; display: flex; align-items: center; justify-content: space-between; gap: 16px; box-sizing: border-box;
+  width: min(calc(100% - 32px), 760px); margin: 10px auto 12px; padding: 10px 14px 10px 20px; isolation: isolate; font-family: var(--serif);
+  text-align: left; animation: tut-ask-in 0.5s cubic-bezier(.2,.8,.2,1) both;
+}
+.tut-ask::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; background: var(--veil);
+  border: 2px solid var(--red); border-radius: 3px 9px 4px 11px / 10px 3px 9px 4px; filter: url(#ink-rough);
+}
+.tut-ask p { margin: 0; display: grid; gap: 2px; text-align: left }
+.tut-ask b { font-size: 18px; letter-spacing: 0.18em }
+.tut-ask span { font: 500 13px/1.5 var(--sans); color: var(--dim) }
+.tut-ask .actions { flex: 0 0 auto; flex-wrap: nowrap; gap: 8px; justify-content: flex-end }
+.tut-ask .actions button { flex: 0 0 auto; min-height: 38px; padding: 4px 14px; font-size: 14px; white-space: nowrap }
+@keyframes tut-ask-in { from { opacity: 0; transform: translateY(-8px) } }
+@media (max-width: 560px) { .tut-ask { flex-direction: column; align-items: stretch; gap: 8px; padding: 10px 14px } .tut-ask .actions { justify-content: flex-start } }
+@media (prefers-reduced-motion: reduce) { .tut-ask { animation: none } }
+
+/* 練習與設定：校準 */
+#practice .legend { margin: 4px 0 10px; font-size: 13px; line-height: 1.6; color: var(--dim) }
+#practice .seg { display: flex; margin: 6px 0 10px }
+#practice .seg button { flex: 1; margin: 0 4px 0 0; min-height: 40px; font-size: 14px }
+#practice .seg button[aria-pressed="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink) }
+#hit { margin: 6px 0; min-height: 1.6em; font-weight: 700 }
+#summary { margin: 6px 0; font-size: 14px; line-height: 1.6; min-height: 3.2em }
+/* 早晚分布條：中線是準，每一下按鍵畫成一道刻度；色帶是完美、良好、可的範圍。 */
+.cbar { position: relative; height: 46px; overflow: hidden; border: 1.5px solid var(--ink); background: color-mix(in srgb, var(--ink) 6%, transparent) }
+.cbar s { position: absolute; top: 0; bottom: 0; left: 50%; transform: translateX(-50%); text-decoration: none }
+.cbar s[data-grade="good"] { background: color-mix(in srgb, var(--ink) 7%, transparent) }
+.cbar s[data-grade="great"] { background: color-mix(in srgb, var(--ink) 12%, transparent) }
+.cbar s[data-grade="perfect"] { background: color-mix(in srgb, var(--red) 20%, transparent) }
+.cbar::after { content: ""; position: absolute; top: 0; bottom: 0; left: 50%; width: 2px; margin-left: -1px; background: var(--ink); opacity: 0.8 }
+.cbar i { position: absolute; top: 9px; bottom: 9px; width: 3px; margin-left: -1.5px; background: var(--ink); opacity: 0.5; z-index: 1 }
+.cbar i[data-grade="perfect"] { background: var(--red); opacity: 0.75 }
+.cbar i[data-grade="miss"] { background: none; border: 1.5px solid var(--dim) }
+.cbar i.last { top: 3px; bottom: 3px; opacity: 1; width: 4px; margin-left: -2px }
+.cbar .mean { position: absolute; top: -3px; z-index: 2; margin-left: -8px; width: 16px; text-align: center; font: 700 13px/1 system-ui; color: var(--red) }
+.cbar .mean::before { content: "▼" }
+.cbar .mean[hidden] { display: none }
+.cbar-scale { display: flex; justify-content: space-between; font-size: 12px; color: var(--dim); margin: 3px 0 4px }
+#practice output { display: inline-block; min-width: 4.5em; font-size: 14px }
+@media (max-width: 740px) {
+  #practice > h2:nth-of-type(2) { display: none }
+  #practice #target { margin: 2px 0 4px; font-size: 12px; line-height: 1.5 }
+  #practice .seg { margin: 3px 0 6px }
+  #practice .seg button { min-height: 34px; font-size: 13px; padding: 2px 6px }
+  #practice #actions button { min-height: 38px; font-size: 14px; padding: 4px 8px }
+  #practice h2 { font-size: 18px; margin: 4px 0 }
+  #stage-judge, #stage-visual { display: flex; flex-direction: column }
+  #stage-judge[hidden], #stage-visual[hidden] { display: none }
+  #stage-judge .legend { order: 9 }
+  #hit { margin: 2px 0; font-size: 14px }
+  #summary { font-size: 13px; min-height: 2.8em; margin: 4px 0 }
+}

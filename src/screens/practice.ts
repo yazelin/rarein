@@ -1,6 +1,7 @@
 import { SongClock } from '../audio/clock'
 import { drumLoop } from '../audio/metronome'
-import { practiceChart, suggestOffset } from '../core/calibrate'
+import { barPosition, calibrationChart, CALIBRATION_RANGE, offsetStats, rawDelta, SUGGEST_MIN } from '../core/calibrate'
+import { WINDOWS } from '../core/judge'
 import { DEFAULT_KEYS, NUMPAD_KEYS, rebind } from '../input/keymap'
 import { applyPaper } from '../render/ink/paper'
 import { applyArt } from '../ui/art'
@@ -13,15 +14,17 @@ const bpm = 120
 const beat = 60 / bpm
 const bars = 4
 const positions = ['上', '右上', '右', '右下', '下', '左下', '左', '左上', '中央']
+type Device = keyof Settings['offset']
+const deviceName: Record<Device, string> = { keyboard: '鍵盤', touch: '觸控' }
+const signed = (ms: number) => (ms > 0 ? '+' : '') + ms
 
 export async function practice(root: HTMLElement, canvas: HTMLCanvasElement, ctx: AudioContext,
-  settings: Settings, storage: Storage | null, signal: AbortSignal, device: keyof Settings['offset']) {
+  settings: Settings, storage: Storage | null, signal: AbortSignal, device: Device) {
   const app = await rendererFor(canvas)
   if (signal.aborted) return
   const save = () => saveSettings(storage, settings)
   root.innerHTML = `
     <style>
-      #practice .legend { margin: 4px 0 10px; font-size: 13px; line-height: 1.6; opacity: 0.8 }
       canvas.playing { width: calc(100% - 360px) !important; height: 100% !important }
       #practice { position: fixed; right: 0; width: 360px; height: 100%; overflow: auto;
         box-sizing: border-box; padding: 8px 16px 84px; font: 16px/1.6 system-ui }
@@ -33,9 +36,6 @@ export async function practice(root: HTMLElement, canvas: HTMLCanvasElement, ctx
       #sound input[type=range] { width: 40% }
       #keys { display: grid; grid-template-columns: repeat(3, 1fr) }
       #keys button { overflow-wrap: anywhere; padding: 5px 0 }
-      #spread { height: 32px; display: flex; align-items: end; background:
-        linear-gradient(to right, transparent 49.7%, currentColor 50%, transparent 50.3%), #8882 }
-      #spread i { flex: 1; background: #d84933 }
       @media (max-width: 740px) and (orientation: portrait) {
         canvas.playing { width: 100% !important; height: 46% !important }
         #practice { width: 100%; bottom: 0; height: 54% }
@@ -48,49 +48,80 @@ export async function practice(root: HTMLElement, canvas: HTMLCanvasElement, ctx
     <section id="practice">
       <h2>練習與設定</h2>
       <div id="actions"></div>
-      <p id="hit" aria-live="polite">按鍵或點扇形試按</p>
-      <p class="legend">判定點是中央的圓圈與八個角上的小圈，旁邊標出對應的鍵。音符落在小圈的那一瞬間按下就是準拍；下方分布圖偏左代表按早了，偏右代表按晚了。</p>
-      <div id="tempo"></div>
-      <div id="spread" aria-label="早晚分布"></div>
-      <div>早 250 毫秒　　準拍　　晚 250 毫秒</div>
-      <div id="summary"></div>
-      <div id="offsets"></div>
+      <h2>校準</h2>
+      <p id="target" class="legend"></p>
+      <div id="devsel" class="seg" role="group" aria-label="調整哪一份偏移"></div>
+      <div id="tabs" class="seg" role="group" aria-label="校準步驟"></div>
+      <div id="stage-judge">
+        <p class="legend">音符照正常速度飛向判定點（角上的小圈、中央的圓）。聽著鼓聲，在音符碰到小圈的瞬間按下；手機直接點扇形。</p>
+        <p id="hit" aria-live="polite">按鍵或點扇形試按</p>
+        <div id="judgebar" class="cbar" aria-label="早晚分布" data-mean="" data-count="0"></div>
+        <div class="cbar-scale"><span>早 ${CALIBRATION_RANGE} 毫秒</span><span>準</span><span>晚 ${CALIBRATION_RANGE} 毫秒</span></div>
+        <p id="summary" aria-live="polite"></p>
+        <div id="judge-actions"></div>
+        <div id="judge-slider"></div>
+      </div>
+      <div id="stage-visual" hidden>
+        <p class="legend">這一步不用按鍵。看音符碰到判定點的瞬間，和聽到鼓聲是不是同時。不同時就調整，直到對上。</p>
+        <p class="legend">音符比鼓聲晚碰到：往左調，音符提早。音符比鼓聲早碰到：往右調，音符延後。</p>
+        <div id="visual-slider"></div>
+        <p class="legend">也可以按鍵盤的左右鍵微調，按住 Shift 一次調 10 毫秒。</p>
+      </div>
       <div id="sound"><h2>音效與演出</h2></div>
       <div id="bindings" hidden><h2>換鍵</h2><div id="prompt"></div><div id="keys"></div></div>
     </section>`
   const get = (id: string) => root.querySelector<HTMLElement>('#' + id)!
   const clock = new SongClock(ctx, drumLoop(ctx, beat, bars), true)
-  const chart = { song: 'practice', level: 'hard' as const, notes: practiceChart(bpm, bars) }
+  const chart = { song: 'practice', level: 'hard' as const, notes: calibrationChart(bpm, bars) }
   const samples = { keyboard: [] as number[], touch: [] as number[] }
-  const toggle = button('跟拍練習（120 BPM）', () => {
-    if (clock.playing) {
-      pausePlayback()
-    } else {
-      void ctx.resume()
-      clock.play()
-      toggle.textContent = '暫停跟拍'
-    }
-  })
-  function paused() { toggle.textContent = '繼續跟拍' }
-  get('tempo').append(toggle)
+  let mode: 'judge' | 'visual' = 'judge'
+  let notice = ''
   const keyName = (lane: number) => settings.keys[lane].replace(/^Key/, '')
   const sound = new HitSound(ctx, () => settings.hitVolume)
-  const { stage, pausePlayback } = session(app, canvas, clock, chart, settings, signal, device, paused, undefined, {
+  const gradeOf = (ms: number) => {
+    const d = Math.abs(ms) / 1000
+    return d <= WINDOWS.perfect ? 'perfect' : d <= WINDOWS.great ? 'great' : d <= WINDOWS.good ? 'good' : 'miss'
+  }
+  const live = session(app, canvas, clock, chart, settings, signal, device, () => { toggle.textContent = '繼續' }, (stage, time) => {
+    // 畫面偏移：不判定，音符到達判定點的瞬間（畫面時間）閃一下，和鼓聲比對。
+    if (mode === 'visual') {
+      if (time < lastView - 1) flashed = 0
+      while (flashed < chart.notes.length && chart.notes[flashed].t <= time) {
+        const note = chart.notes[flashed++]
+        if (time - note.t < 0.25) stage.flash(note.lane, 'perfect')
+      }
+    } else flashed = chart.notes.filter(n => n.t <= time).length
+    lastView = time
+  }, {
+    silent: true,
+    get idle() { return mode === 'visual' },
     down(lane, source, time) {
-      device = source
+      setDevice(source)
+      sound.hit(lane, 'perfect')
       let text = positions[lane] + '　' + keyName(lane)
-      if (time !== undefined) {
-        // 以原始鼓點為準，套用建議值後再測也不會重複扣除偏移。
-        const delta = Math.round((time - Math.round(time / beat) * beat) * 1000)
-        samples[device].push(delta)
-        text += delta === 0 ? '　準拍' : '　' + (delta > 0 ? '晚' : '早') + Math.abs(delta) + ' 毫秒'
+      if (time !== undefined && mode === 'judge') {
+        const raw = rawDelta(time, beat)
+        samples[device].push(raw)
+        if (samples[device].length > 64) samples[device].shift()
+        const shown = raw - settings.offset[device].judge
+        live.stage.flash(lane, gradeOf(shown))
+        notice = ''
+        text += shown === 0 ? '　準拍' : '　' + (shown > 0 ? '晚' : '早') + Math.abs(shown) + ' 毫秒'
       }
       get('hit').textContent = text
       refresh()
     },
   }, undefined, sound)
+  let flashed = 0, lastView = 0
+  const { stage, pausePlayback } = live
+  const toggle = button('暫停', () => {
+    if (clock.playing) pausePlayback()
+    else { void ctx.resume(); clock.play(); toggle.textContent = '暫停' }
+  })
   stage.setKeyHints(Array.from({ length: 9 }, (_, lane) => keyName(lane)))
   app.start()
+  void ctx.resume()
+  clock.play()
   const theme = button('切換主題', () => {
     settings.theme = settings.theme === 'dark' ? 'light' : 'dark'
     document.documentElement.style.colorScheme = settings.theme
@@ -99,32 +130,76 @@ export async function practice(root: HTMLElement, canvas: HTMLCanvasElement, ctx
     stage.setTheme(settings.theme)
     save()
   })
-  get('actions').append(back(), theme, button('操作教學', () => { location.hash = '#/tutorial' }, 'quiet'))
+  get('actions').append(back(), theme, toggle, button('操作教學', () => { location.hash = '#/tutorial' }, 'quiet'))
 
-  const suggestion = () => Math.max(-200, Math.min(200, suggestOffset(samples[device])))
+  // 調整哪一份偏移：最後一次輸入的方式，也可以手動選。
+  function setDevice(next: Device) {
+    if (next === device) return
+    device = next
+    live.useDevice(next)
+    refresh()
+  }
+  const devButtons = (['keyboard', 'touch'] as const).map(d => {
+    const b = button(deviceName[d], () => setDevice(d), 'quiet')
+    b.dataset.device = d
+    return b
+  })
+  get('devsel').append(...devButtons)
+  const tabs = ([['judge', '① 判定偏移'], ['visual', '② 畫面偏移']] as const).map(([id, name]) => {
+    const b = button(name, () => { mode = id; refresh() }, 'quiet')
+    b.dataset.mode = id
+    return b
+  })
+  get('tabs').append(...tabs)
+
+  const suggestion = () => offsetStats(samples[device], settings.offset[device].judge).suggestion
   const apply = button('套用建議值', () => {
-    settings.offset[device].judge = suggestion()
+    const value = suggestion()
+    if (value === null) return
+    settings.offset[device].judge = value
+    samples[device] = []
+    notice = `已套用 ${signed(value)} 毫秒。再按一輪，刻度回到中線就準了。`
     save()
     refresh()
   })
-  get('offsets').append(apply)
-  const sliders = (['judge', 'visual'] as const).map(field => {
+  const clear = button('清除紀錄', () => { samples[device] = []; notice = ''; refresh() }, 'quiet')
+  get('judge-actions').append(apply, clear)
+  /** 滑桿加減鈕與數字，判定偏移與畫面偏移共用。 */
+  function slider(field: 'judge' | 'visual', host: HTMLElement) {
     const label = document.createElement('label')
     const range = document.createElement('input')
     Object.assign(range, { type: 'range', min: '-200', max: '200', step: '1' })
+    range.setAttribute('aria-label', field === 'judge' ? '判定偏移' : '畫面偏移')
     const output = document.createElement('output')
-    label.append(field === 'judge' ? '判定偏移' : '畫面偏移', range, output)
-    get('offsets').append(label)
-    range.oninput = () => {
-      settings.offset[device][field] = range.valueAsNumber
+    const set = (ms: number) => {
+      settings.offset[device][field] = Math.max(-200, Math.min(200, ms))
       save()
       refresh()
     }
+    range.oninput = () => set(range.valueAsNumber)
+    const less = button('－', () => set(settings.offset[device][field] - 1), 'quiet')
+    const more = button('＋', () => set(settings.offset[device][field] + 1), 'quiet')
+    less.setAttribute('aria-label', field === 'judge' ? '判定偏移減 1 毫秒' : '音符提早 1 毫秒')
+    more.setAttribute('aria-label', field === 'judge' ? '判定偏移加 1 毫秒' : '音符延後 1 毫秒')
+    const zero = button('歸零', () => set(0), 'quiet')
+    label.append(field === 'judge' ? '判定偏移' : '畫面偏移', range, output)
+    host.append(label, less, more, zero)
     return () => {
-      range.value = String(settings.offset[device][field])
-      output.value = range.value + ' 毫秒'
+      const ms = settings.offset[device][field]
+      range.value = String(ms)
+      output.value = field === 'judge' ? signed(ms) + ' 毫秒' : signed(ms) + ' 毫秒' + (ms < 0 ? '（音符提早）' : ms > 0 ? '（音符延後）' : '')
     }
-  })
+  }
+  const sliders = [slider('judge', get('judge-slider')), slider('visual', get('visual-slider'))]
+  window.addEventListener('keydown', e => {
+    if (mode !== 'visual' || (e.code !== 'ArrowLeft' && e.code !== 'ArrowRight')) return
+    if (e.target instanceof HTMLInputElement && e.target.type === 'range') return
+    e.preventDefault()
+    const step = (e.shiftKey ? 10 : 1) * (e.code === 'ArrowLeft' ? -1 : 1)
+    settings.offset[device].visual = Math.max(-200, Math.min(200, settings.offset[device].visual + step))
+    save()
+    refresh()
+  }, { signal })
   // 打擊音效音量與演出開關：記在設定裡，遊玩時共用。
   {
     const label = document.createElement('label')
@@ -145,18 +220,40 @@ export async function practice(root: HTMLElement, canvas: HTMLCanvasElement, ctx
     get('sound').append(label, cinematic)
   }
   function refresh() {
+    get('stage-judge').hidden = mode !== 'judge'
+    get('stage-visual').hidden = mode !== 'visual'
+    tabs.forEach(t => t.setAttribute('aria-pressed', String(t.dataset.mode === mode)))
+    devButtons.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.device === device)))
+    get('target').innerHTML = `目前調的是「<b>${deviceName[device]}</b>」這一份偏移。鍵盤與觸控各一份，按鍵或點畫面會自動切換。`
     const list = samples[device]
-    const bins = Array<number>(51).fill(0)
-    for (const delta of list) bins[Math.round(delta / 10) + 25]++
-    const peak = Math.max(1, ...bins)
-    get('spread').replaceChildren(...bins.map(count => {
-      const bar = document.createElement('i')
-      bar.style.height = count / peak * 100 + '%'
-      return bar
-    }))
-    apply.disabled = list.length < 8
-    get('summary').textContent = (device === 'touch' ? '觸控' : '鍵盤') + '　' + list.length +
-      ' 筆　' + (apply.disabled ? '滿 8 筆後提供建議' : '建議 ' + suggestion() + ' 毫秒')
+    const current = settings.offset[device].judge
+    const { shown, mean, suggestion } = offsetStats(list, current)
+    const bar = get('judgebar')
+    const ticks = shown.map((delta, i) => {
+      const tick = document.createElement('i')
+      tick.style.left = barPosition(delta) + '%'
+      tick.dataset.grade = gradeOf(delta)
+      if (i === shown.length - 1) tick.className = 'last'
+      return tick
+    })
+    const pointer = document.createElement('b')
+    pointer.className = 'mean'
+    pointer.hidden = mean === null
+    if (mean !== null) pointer.style.left = barPosition(mean) + '%'
+    bar.replaceChildren(...(['good', 'great', 'perfect'] as const).map(g => {
+      const band = document.createElement('s')
+      band.dataset.grade = g
+      band.style.width = WINDOWS[g] * 1000 / CALIBRATION_RANGE * 100 + '%'
+      return band
+    }), ...ticks, pointer)
+    bar.dataset.mean = mean === null ? '' : String(mean)
+    bar.dataset.count = String(list.length)
+    apply.disabled = suggestion === null
+    const lead = deviceName[device] + '　' + list.length + ' 筆　'
+    if (notice && !list.length) get('summary').textContent = notice
+    else if (mean === null) get('summary').textContent = lead + '按滿 ' + SUGGEST_MIN + ' 下後提供建議'
+    else get('summary').textContent = lead + (mean === 0 ? '平均準拍' : '平均' + (mean > 0 ? '晚 ' : '早 ') + Math.abs(mean) + ' 毫秒') +
+      (suggestion === null ? '　再按幾下後提供建議' : Math.abs(suggestion - current) <= 5 ? '　目前偏移已經準了' : '　建議 ' + signed(suggestion) + ' 毫秒')
     sliders.forEach(update => update())
   }
   refresh()

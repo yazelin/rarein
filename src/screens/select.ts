@@ -6,7 +6,7 @@ import { createPreview } from '../ui/preview'
 import { coverInk } from '../ui/cover'
 import { sealHtml, stampHtml } from '../ui/seal'
 import { clock, percent, RANKS } from '../ui/stats'
-import { tutorialDone } from '../ui/tutorialState'
+import { markTutorialAsked, tutorialAsked, tutorialDone } from '../ui/tutorialState'
 
 export function button(label: string, action: () => void, kind?: 'seal' | 'quiet') {
   const el = document.createElement('button')
@@ -222,4 +222,15 @@ export function select(root: HTMLElement, songs: ListedSong[], signal: AbortSign
   const learn = button(tutorialDone() ? '操作教學' : '新手教學', () => location.hash = '#/tutorial', tutorialDone() ? 'quiet' : 'seal')
   root.querySelector('.head-tools')!.append(learn, button('練習與設定', () => location.hash = '#/practice', 'quiet'))
   signal.addEventListener('abort', () => { if (backdrop) backdrop.source = null }, { once: true })
+  if (!tutorialAsked()) {
+    markTutorialAsked()
+    const ask = document.createElement('aside')
+    ask.className = 'tut-ask'
+    ask.setAttribute('aria-label', '教學提示')
+    ask.innerHTML = '<p><b>先玩教學？</b><span>約三分鐘，一關教一種操作，隨時能略過。</span></p><div class="actions"></div>'
+    ask.querySelector('.actions')!.append(
+      button('開始教學', () => { location.hash = '#/tutorial' }, 'seal'),
+      button('先不要', () => ask.remove(), 'quiet'))
+    root.querySelector('header')!.after(ask)
+  }
 }

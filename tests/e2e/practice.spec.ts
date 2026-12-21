@@ -48,17 +48,19 @@ test('九鍵回饋、交換、實戰與還原', async ({ page }) => {
 test('跟拍、拖曳與主題保存', async ({ page }) => {
   await start(page)
   await click(page, '練習與設定')
-  await click(page, '跟拍練習（120 BPM）')
+  // 練習頁進入就開始跟拍；等「暫停」鈕出現，代表時鐘已啟動。
+  await expect(page.getByRole('button', { name: '暫停', exact: true })).toBeVisible()
   for (let i = 0; i < 8; i++) {
     await at(page, i * 0.5 + 0.05)
     await page.keyboard.press('s')
   }
-  await click(page, '暫停跟拍')
-  await click(page, '繼續跟拍')
+  await click(page, '暫停')
+  await click(page, '繼續')
   await click(page, '套用建議值')
   const ranges = page.locator('input[type=range]')
   await expect(ranges.first()).toHaveValue('50')
-  for (const range of await ranges.all()) {
+  // 判定偏移（第一步）、畫面偏移（第二步）與音量三條滑桿都能拖。
+  const drag = async (range: ReturnType<typeof page.locator>) => {
     const box = (await range.boundingBox())!
     await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2)
     await page.mouse.down()
@@ -66,10 +68,85 @@ test('跟拍、拖曳與主題保存', async ({ page }) => {
     await page.mouse.up()
     expect(Number(await range.inputValue())).toBeGreaterThan(80)
   }
+  await drag(ranges.first())
+  await click(page, '② 畫面偏移')
+  await drag(ranges.nth(1))
+  await drag(ranges.nth(2))
   await click(page, '切換主題')
   await expect(page.locator('html')).toHaveCSS('color-scheme', 'dark')
   await page.reload()
   await page.locator('#start').click()
   await expect(page.locator('#practice')).toBeVisible()
   await expect(page.locator('html')).toHaveCSS('color-scheme', 'dark')
+})
+
+const readSettings = (page: import('playwright/test').Page) =>
+  page.evaluate(() => JSON.parse(localStorage['rarein.settings.v1']))
+
+test('判定偏移校準：固定晚 60 毫秒，套用建議值後再按一輪，分布條平均回到中線 ±10 毫秒內', async ({ page }) => {
+  await start(page)
+  await click(page, '練習與設定')
+  await expect(page.getByRole('button', { name: '暫停', exact: true })).toBeVisible()
+  await expect(page.locator('#judgebar')).toBeVisible()
+  await expect(page.locator('#target')).toContainText('鍵盤')
+  const round = async () => {
+    for (let i = 2; i < 14; i++) {
+      await at(page, i * 0.5 + 0.06)
+      await page.keyboard.press('s')
+    }
+  }
+  await round()
+  const bar = page.locator('#judgebar')
+  await expect(bar).toHaveAttribute('data-count', '12')
+  await expect(bar.locator('i')).toHaveCount(12)
+  expect(Number(await bar.getAttribute('data-mean'))).toBe(60)
+  await expect(page.locator('#summary')).toContainText('平均晚 60 毫秒')
+  await expect(page.locator('#summary')).toContainText('建議 +60 毫秒')
+  await click(page, '套用建議值')
+  expect((await readSettings(page)).offset.keyboard.judge).toBe(60)
+  await expect(page.locator('#judge-slider output')).toHaveText('+60 毫秒')
+  await expect(page.locator('#summary')).toContainText('已套用 +60')
+  await round()
+  await expect(bar).toHaveAttribute('data-count', '12')
+  expect(Math.abs(Number(await bar.getAttribute('data-mean')))).toBeLessThanOrEqual(10)
+  await expect(page.locator('#summary')).toContainText('目前偏移已經準了')
+  // 觸控是另一份偏移，沒有被動到。
+  await click(page, '觸控')
+  await expect(page.locator('#target')).toContainText('觸控')
+  await expect(page.locator('#judge-slider output')).toHaveText('0 毫秒')
+  await expect(bar).toHaveAttribute('data-count', '0')
+  expect((await readSettings(page)).offset.touch.judge).toBe(0)
+})
+
+test('畫面偏移校準：左右鍵與滑桿即時改變音符的畫面時間，各自記錄在目前這一份偏移', async ({ page }) => {
+  await start(page)
+  await click(page, '練習與設定')
+  await expect(page.getByRole('button', { name: '暫停', exact: true })).toBeVisible()
+  await page.evaluate(async path => {
+    const { Stage } = await import(path)
+    const render = Stage.prototype.render
+    Stage.prototype.render = function (notes: unknown[], songTime: number, approach: number) {
+      ;(window as unknown as { __view: number }).__view = songTime
+      return render.call(this, notes, songTime, approach)
+    }
+  }, '/src/render/stage.ts')
+  await click(page, '② 畫面偏移')
+  await expect(page.locator('#stage-visual')).toBeVisible()
+  await expect(page.locator('#stage-judge')).toBeHidden()
+  const view = () => page.evaluate(() => (window as unknown as { __view: number }).__view)
+  await at(page, 3)
+  await expect.poll(view, { timeout: 20000 }).toBeCloseTo(3, 3)
+  for (let i = 0; i < 20; i++) await page.keyboard.press('ArrowRight')
+  await expect(page.locator('#visual-slider output')).toContainText('+20 毫秒')
+  await at(page, 3.001)
+  await expect.poll(view, { timeout: 20000 }).toBeCloseTo(3.001 - 0.02, 3)
+  await page.keyboard.press('Shift+ArrowLeft')
+  await expect(page.locator('#visual-slider output')).toContainText('+10 毫秒')
+  await click(page, '音符延後 1 毫秒')
+  await expect(page.locator('#visual-slider output')).toContainText('+11 毫秒')
+  await click(page, '歸零')
+  await expect(page.locator('#visual-slider output')).toHaveText('0 毫秒')
+  await page.keyboard.press('ArrowLeft')
+  expect((await readSettings(page)).offset.keyboard.visual).toBe(-1)
+  expect((await readSettings(page)).offset.touch.visual).toBe(0)
 })
