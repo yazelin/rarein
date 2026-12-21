@@ -124,7 +124,9 @@ function detail(song: ListedSong, signal: AbortSignal) {
 
 /** 選歌：左側（手機上方）是可捲動的歌曲清單，右側（手機下方）是選中歌曲的詳細區，選中即試聽副歌。 */
 export function select(root: HTMLElement, songs: ListedSong[], signal: AbortSignal, backdrop?: Backdrop) {
-  root.innerHTML = `<header><p class="brand">墨律<span>RaRein</span></p><div class="head-tools"></div></header>
+  // 標題前的墨律字形（墨＋回音）：暗、亮主題各用對應墨色的透明圖。
+  const mark = document.documentElement.style.colorScheme === 'light' ? 'light' : 'dark'
+  root.innerHTML = `<header><p class="brand"><img class="brand-mark" src="./ui/brand-${mark}.webp" alt="" width="128" height="128" decoding="async">墨律<span>RaRein</span></p><div class="head-tools"></div></header>
     <div class="browser"><div class="side"><div class="sortbar" role="group" aria-label="歌曲排序"></div><ol class="list" aria-label="歌曲清單"></ol></div><div class="detail"></div></div>`
   const list = root.querySelector<HTMLOListElement>('.list')!
   const pane = root.querySelector<HTMLElement>('.detail')!

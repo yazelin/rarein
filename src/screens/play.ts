@@ -2,10 +2,11 @@ import { clearKind } from '../ui/stats'
 import { SongClock } from '../audio/clock'
 import { lyricDisplay, type Chart } from '../core/chart'
 import { phraseGlyphs } from '../core/lexicon'
-import type { Settings } from '../settings'
+import { motionScale, saveSettings, type Settings } from '../settings'
+import { volumeControl } from '../ui/volume'
 import type { Backdrop } from '../render/backdrop'
 import { book, getBest, warn } from '../records'
-import { createHud } from '../ui/hud'
+import { comboMilestone, createHud } from '../ui/hud'
 import { HitSound } from '../audio/hitsound'
 import { playIntro, playOutro } from '../ui/cinema'
 import { resultView } from '../ui/result'
@@ -72,7 +73,11 @@ export async function play(root: HTMLElement, canvas: HTMLCanvasElement, ctx: Au
     if (!canResume) warn(dialog)
     root.replaceChildren(dialog)
   }
-  function paused() { menu('已暫停', true) }
+  // 暫停選單：打擊音效音量（跟練習與設定同一個值），改了立刻生效並存檔。
+  const store = () => { try { return window.localStorage } catch { return null } }
+  function paused() {
+    menu('已暫停', true, volumeControl(settings, () => saveSettings(store(), settings), () => { void ctx.resume(); sound.hit(0, 'perfect') }), 'paused')
+  }
   let opening = settings.cinematic && !document.hidden
   let pauseAfterIntro = false
   window.addEventListener('keydown', e => {
@@ -108,12 +113,20 @@ export async function play(root: HTMLElement, canvas: HTMLCanvasElement, ctx: Au
   if (backdrop) {
     backdrop.source = () => clock.playing ? visualTime(clock.time, settings, device) : null
     backdrop.setStrength(1)
+    backdrop.setMotion(motionScale(settings.motion))
     signal.addEventListener('abort', () => { backdrop.source = null; backdrop.setLyric([]) }, { once: true })
   }
   const sound = new HitSound(ctx, () => settings.hitVolume * larchVolume())
+  let combo = 0
   const { judge, pausePlayback } = session(app, canvas, clock, chart, settings, signal, device, paused, (stage, time) => {
     const sc = judge.score()
     hud.update(time, sc.grades, sc.combo)
+    // 連段到 50、100、200（之後每 100）：墨圈甩一圈墨。律動關時不甩。
+    if (comboMilestone(combo, sc.combo) && settings.motion !== 'off') {
+      stage.milestone()
+      backdrop?.sweep(motionScale(settings.motion))
+    }
+    combo = sc.combo
     if (display === 'text') {
       const current = song.lines.findIndex(l => time >= l.t0 - 0.2 && time < l.t1 + 0.4)
       if (current !== captionLine) {

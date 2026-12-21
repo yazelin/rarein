@@ -5,6 +5,7 @@ import type { Grade } from '../core/judge'
 import { read } from '../songs'
 import { createLiveInk, type InkLook, type LiveInk } from './liveInk'
 import { THEMES, type Theme } from './theme'
+import { beatAt, NO_BEAT, ringSwell, type Beat } from './beat'
 
 export type InkFactory = (host: HTMLElement, onLost: () => void, onRestored: () => void) => LiveInk | null
 
@@ -22,6 +23,7 @@ const rgb = (hex: number): [number, number, number] => [(hex >> 16 & 255) / 255,
 const clamp = (x: number, lo = 0, hi = 1) => Math.max(lo, Math.min(hi, x))
 const ease = (current: number, target: number, dt: number, rate: number) => current + (target - current) * (1 - Math.exp(-rate * dt))
 const voidGlyph: Glyph = { ...blankGlyph(), core: 'void' }
+
 
 async function svgImage(glyph: Glyph, strokeWidth?: number) {
   const svg = renderGlyph(glyph, { ink: '#000000', background: '#ffffff', rotation: 0, size: MASK_PX, terminalSize: 1.1, strokeWidth },
@@ -64,6 +66,8 @@ export class Backdrop {
   private cy = 0.5
   private radius = 100
   private strength = 1
+  private motion = 1
+  private swell = 0
   private lyric: Glyph[] = []
   private maskToken = 0
   private lastTime = -1
@@ -158,6 +162,30 @@ export class Backdrop {
 
   setTheme(theme: Theme) { this.theme = theme }
   setStrength(strength: number) { this.strength = strength }
+  /** 畫面律動倍數（強 1、弱 0.5、關 0）。 */
+  setMotion(motion: number) { this.motion = Math.max(0, motion) }
+
+  /** 某個歌曲時間的拍子；沒有能量資料（還沒載入）時沒有拍子。遊玩畫面用它讓判定點與墨圈同一拍。 */
+  beatAt(time: number | null): Beat {
+    return time === null || !this.energy ? NO_BEAT : beatAt(time, this.energy)
+  }
+
+  /** 連段里程碑：沿墨環甩一圈墨（只在活墨層可用時；律動關時不呼叫）。 */
+  sweep(strength = 1) {
+    if (!this.ink || strength <= 0) return
+    const R = this.radius
+    const n = 16
+    for (let k = 0; k < n; k++) {
+      const a = k / n * Math.PI * 2 - Math.PI / 2
+      const d = R * 1.02
+      const v = 0.55 * strength
+      // 切線方向為主、略朝外，墨沿著環被甩出去。
+      this.deposit(this.cx + Math.cos(a) * d, this.cy + Math.sin(a) * d,
+        (-Math.sin(a) + 0.35 * Math.cos(a)) * v, (Math.cos(a) + 0.35 * Math.sin(a)) * v,
+        0.16 * strength, k % 4 === 0 ? 0.5 * strength : 0, R * 0.09)
+    }
+    this.kick = Math.min(1, this.kick + 0.6 * strength)
+  }
 
   /** 環的圓心與半徑用畫面像素；與 stageGeometry 一致。 */
   layout(w: number, h: number, cx: number, cy: number, radius: number) {
@@ -279,7 +307,8 @@ export class Backdrop {
     }
     const R = this.radius
     const e = this.energy
-    this.pulse = Math.max(0, this.pulse - dt * 5.5)
+    this.pulse = 0
+    this.swell = 0
     this.bar = Math.max(0, this.bar - dt * 3)
     this.kick = Math.max(0, this.kick - dt * 3.2)
     if (time === null || !e) {
@@ -303,12 +332,14 @@ export class Backdrop {
     this.chorus = ease(this.chorus, kind === 'chorus' ? 1 : clamp((this.level - 0.7) * 1.5, 0, 0.45), dt, 1.6)
     if (time < this.lastTime - 0.2) { this.drumIndex = 0; this.beatIndex = -1 }
     this.lastTime = time
-    // 節拍：每拍輕脈動，每小節第一拍較重。
+    // 節拍：由歌曲時間直接算出（跟判定點用同一個公式），每拍放大墨圈，每小節第一拍較重，副歌更強。
+    const now = beatAt(time, e)
+    this.pulse = now.pulse * (now.down ? 1 : 0.6) * this.motion
+    this.swell = ringSwell(now, this.motion)
     const beat = (time - e.offset) * e.bpm / 60
     const index = Math.floor(beat)
     if (index !== this.beatIndex && time >= e.offset) {
       this.beatIndex = index
-      this.pulse = index % 4 === 0 ? 1 : 0.6
       if (index % 4 === 0) {
         this.bar = 1
         if (this.chorus > 0.5) {
@@ -339,7 +370,7 @@ export class Backdrop {
         }
       }
     }
-    ink.setBox(this.box(1 + 0.007 * this.pulse + 0.004 * this.kick + 0.003 * this.at(time, 'low')))
+    ink.setBox(this.box(1 + this.swell + this.motion * (0.004 * this.kick + 0.003 * this.at(time, 'low'))))
     ink.frame(dt, this.look())
   }
 

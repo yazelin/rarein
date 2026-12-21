@@ -8,6 +8,7 @@ import { drawableGlyph, GLYPH_UNITS, pinRing, resetStrokeBudget, unpinRing, ring
 import { paperTexture, vignetteTexture } from './ink/paper'
 import { buildInkSet, type InkSet } from './ink/set'
 import { THEMES, type Theme } from './theme'
+import { NO_BEAT, ringSwell, type Beat } from './beat'
 import { ART } from '../ui/assets'
 
 type Point = { x: number; y: number }
@@ -92,7 +93,11 @@ export class Stage {
   private line?: { glyphs: Glyph[]; start: number }
   /** 背景活墨層接管紙面與大環時為 true：本 Stage 不畫紙與環，畫布透明。 */
   private live = false
-  private beat = { pulse: 0, chorus: 0 }
+  private beat: Beat = NO_BEAT
+  private motion = 1
+  private ringSize = 1
+  /** 連段里程碑的甩墨：開始時間與強度（律動倍數）。 */
+  private sweep?: { start: number; strength: number }
 
   constructor(private app: Application, private theme: Theme) {
     app.stage.removeChildren()
@@ -123,7 +128,8 @@ export class Stage {
     this.paper.setSize(w, h)
     this.vignette.setSize(w, h)
     this.ring.position.set(cx, cy)
-    this.ring.width = this.ring.height = GLYPH_UNITS * radius / VERTEX_UNITS
+    this.ringSize = GLYPH_UNITS * radius / VERTEX_UNITS
+    this.ring.width = this.ring.height = this.ringSize
     const fontSize = Math.max(17, Math.round(radius * 0.095))
     for (const { text } of this.texts.values()) text.style.fontSize = fontSize
     const res = this.app.renderer.resolution
@@ -169,8 +175,13 @@ export class Stage {
     bg.alpha = this.live ? 0 : 1
   }
 
-  /** 節拍脈動（0 到 1）與副歌程度，由背景層每幀傳入。 */
-  setBeat(pulse: number, chorus: number) { this.beat = { pulse, chorus } }
+  /** 這一幀的拍子（由背景層依同一個畫面時間算出）與律動倍數（強 1、弱 0.5、關 0）。 */
+  setBeat(beat: Beat, motion = this.motion) { this.beat = beat; this.motion = motion }
+
+  /** 連段里程碑：墨圈甩一圈墨。律動關時不顯示。 */
+  milestone() {
+    if (this.motion > 0) this.sweep = { start: this.time, strength: this.motion }
+  }
 
   get size() { return this.geometry }
 
@@ -222,6 +233,7 @@ export class Stage {
     this.flashes.clear()
     this.strokes.clear()
     this.line = undefined
+    this.sweep = undefined
     for (const child of [this.paper, this.vignette, this.ring, this.ink, this.lines, this.labelLayer, this.hintLayer]) {
       child.removeFromParent()
       child.destroy({ children: true })
@@ -353,6 +365,14 @@ export class Stage {
       const dir = lane === 8 ? -Math.PI / 2 : bearing(lane)
       const power = grade === 'perfect' ? 1 : grade === 'great' ? 0.72 : grade === 'good' ? 0.5 : 0
       const out = 1 - (1 - t) * (1 - t) * (1 - t)
+      // 判定點本身閃一下（失誤不閃）：前 0.2 秒一圈亮光向外推開。
+      const blink = (this.time - start) / 0.2
+      if (grade !== 'miss' && blink >= 0 && blink < 1) {
+        const color = grade === 'perfect' ? accent : ink
+        const r0 = lane === 8 ? centerRadius : radius * 0.045
+        this.lines.circle(p.x, p.y, r0 * (1.1 + 0.9 * blink)).stroke({ color, width: 2 + 4 * (1 - blink), alpha: (0.55 + 0.4 * power) * (1 - blink) })
+        if (lane !== 8) this.lines.circle(p.x, p.y, r0 * 0.9).fill({ color, alpha: 0.8 * (1 - blink) * (1 - blink) })
+      }
       if (grade !== 'miss' && this.splash.scale > 0) {
         const red = grade === 'perfect'
         // 底層：一團暈開的墨
@@ -373,6 +393,24 @@ export class Stage {
       // 判定字：0.1 秒內彈到最大再回穩，後半段淡出並微微上浮。
       const pop = t < 0.17 ? 1 + 0.25 * Math.sin(t / 0.17 * Math.PI * 0.5) : 1.25 - 0.25 * clamp((t - 0.17) / 0.2)
       this.label(lane, grade, labels[grade], colors[grade], { x: base.x, y: base.y - radius * 0.05 * t }, clamp(2.4 * (1 - t)) * clamp(t * 20), pop)
+    }
+    if (this.sweep) {
+      // 連段里程碑：一圈墨點沿著墨環轉出去再甩開，0.9 秒散盡。
+      const { start, strength } = this.sweep
+      const t = (this.time - start) / 0.9
+      if (t < 0 || t >= 1) this.sweep = undefined
+      else {
+        const out = 1 - (1 - t) * (1 - t)
+        const n = Math.round(12 + 12 * strength)
+        for (let i = 0; i < n; i++) {
+          const a = i / n * Math.PI * 2 - Math.PI / 2 + out * Math.PI * 0.55
+          const d = radius * (1 + (0.08 + 0.3 * hash(i * 2.3)) * strength * out)
+          const size = radius * (0.05 + 0.05 * hash(i * 1.9 + 3)) * (0.6 + 0.4 * strength) * (1 - 0.5 * t)
+          const red = i % 3 === 0
+          this.put(pick(red ? this.set.splatRed : this.set.splatInk, i + 5), { x: cx + Math.cos(a) * d, y: cy + Math.sin(a) * d },
+            size * 2.2, { alpha: clamp(t * 12) * (1 - t) * 0.9, rot: a + i })
+        }
+      }
     }
     if (this.line) {
       const { start, glyphs } = this.line
@@ -478,12 +516,16 @@ export class Stage {
     const grouped = new Set<Note>(groups.flat())
     // 判定圈（中央音符收到這裡）
     this.put(this.set.target, { x: cx, y: cy }, centerRadius * 2 / 0.86, { alpha: 0.5, rot: 0.6 })
-    // 八個判定角：細圈常駐，隨拍脈動；副歌時多一分亮度。
-    const pulse = this.beat.pulse
+    // 沒有活墨層時本 Stage 自畫大環：跟活墨層一樣隨拍放大。
+    if (this.ring.visible) this.ring.width = this.ring.height = this.ringSize * (1 + ringSwell(this.beat, this.motion))
+    // 八個判定角：細圈常駐，拍點上亮一下（外圈＋頓筆加濃），小節第一拍與副歌更亮。
+    const { pulse, down, chorus } = this.beat
+    const glow = Math.min(1, this.motion * pulse * (down ? 1 : 0.7) * (1 + 0.35 * chorus))
     for (let lane = 0; lane < 8; lane++) {
       const p = this.point(lane)
       // 角上的頓筆：與環同一筆的濃墨點，細圈疊在上面，位置不動，只有濃淡隨拍。
-      this.put(pick(this.set.dot, lane + 31), p, radius * 0.13, { alpha: 0.5 + 0.2 * pulse, rot: lane * 1.7 })
+      this.put(pick(this.set.dot, lane + 31), p, radius * 0.13 * (1 + 0.08 * glow), { alpha: 0.5 + 0.4 * glow, rot: lane * 1.7 })
+      if (glow > 0.02) lines.circle(p.x, p.y, radius * (0.075 + 0.02 * glow)).stroke({ color: down ? accent : ink, width: 1.5 + 2 * glow, alpha: 0.75 * glow })
       lines.circle(p.x, p.y, radius * 0.045).stroke({ color: this.theme === 'dark' ? 0x14130f : 0xf2efe8, width: 1.6, alpha: 0.85 })
       lines.circle(p.x, p.y, radius * 0.011).fill({ color: this.theme === 'dark' ? 0x14130f : 0xf2efe8, alpha: 0.8 })
     }

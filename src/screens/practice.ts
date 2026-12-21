@@ -6,7 +6,8 @@ import { DEFAULT_KEYS, NUMPAD_KEYS, rebind } from '../input/keymap'
 import { applyPaper } from '../render/ink/paper'
 import { applyArt } from '../ui/art'
 import { HitSound } from '../audio/hitsound'
-import { saveSettings, type Settings } from '../settings'
+import { volumeControl } from '../ui/volume'
+import { MOTION_NAMES, MOTIONS, saveSettings, type Settings } from '../settings'
 import { back, button } from './select'
 import { rendererFor, session } from './session'
 
@@ -34,6 +35,8 @@ export async function practice(root: HTMLElement, canvas: HTMLCanvasElement, ctx
       #practice input { vertical-align: middle; width: 44% }
       #practice input[type=checkbox] { width: auto; margin-right: 8px }
       #sound input[type=range] { width: 40% }
+      #sound .motion { margin: 8px 0 } #sound .motion span { margin-right: 6px }
+      #sound .motion button[aria-pressed=true]::before { background: color-mix(in srgb, var(--red) 22%, transparent) }
       #keys { display: grid; grid-template-columns: repeat(3, 1fr) }
       #keys button { overflow-wrap: anywhere; padding: 5px 0 }
       @media (max-width: 740px) and (orientation: portrait) {
@@ -197,24 +200,31 @@ export async function practice(root: HTMLElement, canvas: HTMLCanvasElement, ctx
     save()
     refresh()
   }, { signal })
-  // 打擊音效音量與演出開關：記在設定裡，遊玩時共用。
+  // 打擊音效音量、演出開關與畫面律動：記在設定裡，遊玩時共用。
   {
-    const label = document.createElement('label')
-    const range = document.createElement('input')
-    Object.assign(range, { type: 'range', min: '0', max: '100', step: '1', value: String(Math.round(settings.hitVolume * 100)) })
-    range.setAttribute('aria-label', '打擊音效音量')
-    const output = document.createElement('output')
-    const show = () => { output.value = range.value + '％' }
-    show()
-    range.oninput = () => { settings.hitVolume = range.valueAsNumber / 100; show(); save() }
-    range.onchange = () => { void ctx.resume(); sound.hit(0, 'perfect') }
-    label.append('打擊音效音量', range, output)
+    const label = volumeControl(settings, save, () => { void ctx.resume(); sound.hit(0, 'perfect') })
     const cinematic = document.createElement('label')
     const box = document.createElement('input')
     Object.assign(box, { type: 'checkbox', checked: settings.cinematic })
     box.onchange = () => { settings.cinematic = box.checked; save() }
     cinematic.append(box, '開場與結算演出（可隨時按鍵略過）')
-    get('sound').append(label, cinematic)
+    // 畫面律動：拍點上墨圈與判定點的脈動、連段里程碑甩墨。
+    const motion = document.createElement('div')
+    motion.className = 'motion'
+    motion.setAttribute('role', 'group')
+    motion.setAttribute('aria-label', '畫面律動')
+    const choices = MOTIONS.map(m => {
+      const b = button(MOTION_NAMES[m], () => {
+        settings.motion = m
+        save()
+        choices.forEach(c => c.setAttribute('aria-pressed', String(c === b)))
+      }, 'quiet')
+      b.setAttribute('aria-pressed', String(settings.motion === m))
+      b.setAttribute('aria-label', '畫面律動' + MOTION_NAMES[m])
+      return b
+    })
+    motion.append(Object.assign(document.createElement('span'), { textContent: '畫面律動' }), ...choices)
+    get('sound').append(label, cinematic, motion)
   }
   function refresh() {
     get('stage-judge').hidden = mode !== 'judge'

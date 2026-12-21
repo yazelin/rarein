@@ -1,6 +1,6 @@
 import { expect, it } from 'vitest'
 import { DEFAULT_KEYS, NUMPAD_KEYS } from '../src/input/keymap'
-import { loadSettings, saveSettings, type Settings } from '../src/settings'
+import { DEFAULT_HIT_VOLUME, loadSettings, motionScale, saveSettings, volumeLabel, type Settings } from '../src/settings'
 
 const key = 'rarein.settings.v1'
 function fakeStorage(raw: string | null = null): Storage {
@@ -20,8 +20,9 @@ const defaults: Settings = {
   theme: 'dark',
   keys: DEFAULT_KEYS,
   offset: { keyboard: { judge: 0, visual: 0 }, touch: { judge: 0, visual: 0 } },
-  hitVolume: 0.7,
+  hitVolume: 0.35,
   cinematic: true,
+  motion: 'strong',
 }
 
 it('未儲存時依系統配色，預設鍵位各自獨立', () => {
@@ -85,7 +86,34 @@ it('打擊音量夾在 0 到 1，壞值用預設；演出開關只收布林', ()
   expect(read({ hitVolume: 0 }).hitVolume).toBe(0)
   expect(read({ hitVolume: 3 }).hitVolume).toBe(1)
   expect(read({ hitVolume: -1 }).hitVolume).toBe(0)
-  expect(read({ hitVolume: 'loud' }).hitVolume).toBe(0.7)
+  expect(read({ hitVolume: 'loud' }).hitVolume).toBe(0.35)
   expect(read({ cinematic: false }).cinematic).toBe(false)
   expect(read({ cinematic: 'no' }).cinematic).toBe(true)
+})
+
+it('打擊音量預設 0.35；已存的舊值（0.7）照舊保留', () => {
+  expect(DEFAULT_HIT_VOLUME).toBe(0.35)
+  expect(loadSettings(fakeStorage(), true).hitVolume).toBe(0.35)
+  expect(loadSettings(fakeStorage('{"hitVolume":0.7}'), true).hitVolume).toBe(0.7)
+})
+
+it('音量 0 顯示「關」，其餘顯示百分比', () => {
+  expect(volumeLabel(0)).toBe('關')
+  expect(volumeLabel(0.35)).toBe('35％')
+  expect(volumeLabel(1)).toBe('100％')
+  expect(volumeLabel(0.004)).toBe('關')
+})
+
+it('畫面律動三段：強、弱、關；壞值用預設；系統要求減少動態時預設改弱', () => {
+  const read = (saved: object, reduced = false) => loadSettings(fakeStorage(JSON.stringify(saved)), true, reduced)
+  expect(read({}).motion).toBe('strong')
+  expect(read({}, true).motion).toBe('weak')
+  expect(loadSettings(null, true, true).motion).toBe('weak')
+  expect(read({ motion: 'off' }, true).motion).toBe('off')
+  expect(read({ motion: 'strong' }, true).motion).toBe('strong')
+  expect(read({ motion: 'weak' }).motion).toBe('weak')
+  expect(read({ motion: 'wild' }).motion).toBe('strong')
+  expect(motionScale('strong')).toBe(1)
+  expect(motionScale('weak')).toBe(0.5)
+  expect(motionScale('off')).toBe(0)
 })

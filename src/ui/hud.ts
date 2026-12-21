@@ -7,6 +7,14 @@ const kindName: Record<string, string> = {
 }
 const levelName = { normal: '普通', hard: '困難' }
 
+/** 連段從 prev 變成 current 時跨過的里程碑（50、100、200，之後每 100）；沒有就回傳 null。一幀跳過好幾段也算。 */
+export function comboMilestone(prev: number, current: number): number | null {
+  if (current <= prev) return null
+  const hundred = Math.floor(current / 100) * 100
+  if (hundred >= 100 && hundred > prev) return hundred
+  return prev < 50 && current >= 50 ? 50 : null
+}
+
 /** 遊玩中的資訊層：四個角落與底邊，不遮住八角舞台，也不接收觸控。 */
 export function createHud(song: Song, level: Chart['level'], energy?: Energy) {
   const el = document.createElement('div')
@@ -51,7 +59,7 @@ export function createHud(song: Song, level: Chart['level'], energy?: Energy) {
         combo.textContent = String(current)
         if (current > lastCombo) {
           combo.animate?.([{ transform: 'scale(1.32)' }, { transform: 'scale(1)' }], { duration: 160, easing: 'cubic-bezier(.2,.8,.3,1)' })
-          if (current % 50 === 0) el.querySelector('.hud-combo')!.animate?.([{ filter: 'brightness(1)' }, { filter: 'brightness(1.7)' }, { filter: 'brightness(1)' }], { duration: 500 })
+          if (comboMilestone(lastCombo, current)) el.querySelector('.hud-combo')!.animate?.([{ filter: 'brightness(1)' }, { filter: 'brightness(1.7)' }, { filter: 'brightness(1)' }], { duration: 500 })
         }
         lastCombo = current
       }

@@ -36,17 +36,20 @@ it('背景用的時間與音符繪製時間相同，兩者都扣掉視覺偏移'
   stage.renders.length = 0
   const settings = loadSettings(null, false)
   settings.offset.keyboard.visual = 150
-  const run = runSession({ active: true, pulseValue: 0, chorusValue: 0, layout() {}, hit() {} }, settings)
+  const beats: number[] = []
+  const run = runSession({ active: true, layout() {}, hit() {}, beatAt: (t: number) => { beats.push(t); return { pulse: 0, down: false, chorus: 0 } } }, settings)
   run.frame()
   const forBackdrop = visualTime(run.clock.time, settings, 'keyboard')
   expect(stage.renders.at(-1)).toBeCloseTo(9.85, 9)
   expect(stage.renders.at(-1)).toBe(forBackdrop)
+  // 判定點的拍子也用同一個畫面時間算（音樂時鐘扣掉畫面偏移）。
+  expect(beats.at(-1)).toBe(forBackdrop)
   run.controller.abort()
 })
 
 it('活墨層丟失時 Stage 退回自畫紙面與八角環，恢復後再切回', () => {
   stage.live.length = 0
-  const backdrop = { active: true, pulseValue: 0, chorusValue: 0, layout() {}, hit() {} }
+  const backdrop = { active: true, layout() {}, hit() {}, beatAt: () => ({ pulse: 0, down: false, chorus: 0 }) }
   const run = runSession(backdrop)
   run.frame()
   backdrop.active = false

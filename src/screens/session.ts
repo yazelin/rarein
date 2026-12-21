@@ -8,7 +8,7 @@ import { stageGeometry } from '../render/geometry'
 import type { Backdrop } from '../render/backdrop'
 import type { HitSound } from '../audio/hitsound'
 import { Stage } from '../render/stage'
-import type { Settings } from '../settings'
+import { motionScale, type Settings } from '../settings'
 
 let renderer: Promise<Application> | undefined
 export function rendererFor(canvas: HTMLCanvasElement) { return renderer ??= init(canvas) }
@@ -143,7 +143,8 @@ export function session(app: Application, canvas: HTMLCanvasElement, clock: Song
     if (!practice?.idle) judge.tick(now).forEach(result => feedback(result))
     const time = visualTime(raw, settings, device)
     if (backdrop) stage.setLive(backdrop.active)
-    if (backdrop) stage.setBeat(backdrop.pulseValue, backdrop.chorusValue)
+    // 拍子用這一幀的畫面時間（音樂時鐘扣掉畫面偏移）算，跟音符同一個時間。
+    if (backdrop) stage.setBeat(backdrop.beatAt(time), motionScale(settings.motion))
     stage.render(chart.notes.filter(note => !judge.hasHit(note)), time, practice?.approach ?? 0.9)
     onFrame?.(stage, time)
   }

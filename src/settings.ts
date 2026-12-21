@@ -11,9 +11,28 @@ export type Settings = {
   hitVolume: number
   /** 開場與結算演出；關閉時選難度後直接開始。 */
   cinematic: boolean
+  /** 畫面律動：拍點上墨圈與判定點的脈動、連段里程碑甩墨。關掉時判定字與打中墨點照舊。 */
+  motion: Motion
 }
 
-export const DEFAULT_HIT_VOLUME = 0.7
+export type Motion = 'strong' | 'weak' | 'off'
+export const MOTIONS: Motion[] = ['strong', 'weak', 'off']
+export const MOTION_NAMES: Record<Motion, string> = { strong: '強', weak: '弱', off: '關' }
+/** 律動強度倍數：弱約為強的一半，關為零。 */
+export const motionScale = (motion: Motion) => motion === 'strong' ? 1 : motion === 'weak' ? 0.5 : 0
+
+export const DEFAULT_HIT_VOLUME = 0.35
+
+/** 音量旁的文字：0 顯示「關」，其餘顯示百分比。 */
+export function volumeLabel(volume: number) {
+  const percent = Math.round(Math.max(0, Math.min(1, volume)) * 100)
+  return percent === 0 ? '關' : percent + '％'
+}
+
+/** 系統是否要求減少動態（讀不到時當作沒有）。 */
+export function prefersReducedMotion() {
+  try { return typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches } catch { return false }
+}
 
 function validKeys(keys: unknown): keys is KeyMap {
   return Array.isArray(keys) && keys.length === 9
@@ -31,7 +50,8 @@ function readOffset(offset?: Partial<Offset>): Offset {
   return { judge: milliseconds(offset?.judge), visual: milliseconds(offset?.visual) }
 }
 
-export function loadSettings(storage: Storage | null, prefersDark: boolean): Settings {
+/** reducedMotion：系統要求減少動態時，畫面律動預設改「弱」（玩家存過的值照舊）。 */
+export function loadSettings(storage: Storage | null, prefersDark: boolean, reducedMotion = false): Settings {
   let saved: Partial<Settings> = {}
   try {
     const raw = storage?.getItem(STORAGE_KEY)
@@ -40,7 +60,7 @@ export function loadSettings(storage: Storage | null, prefersDark: boolean): Set
     // 儲存空間受限或資料損壞時沿用預設值。
   }
 
-  const { theme, keys, offset, hitVolume, cinematic } = saved
+  const { theme, keys, offset, hitVolume, cinematic, motion } = saved
   return {
     theme: theme === 'dark' || theme === 'light' ? theme : (prefersDark ? 'dark' : 'light'),
     keys: validKeys(keys) ? keys : [...DEFAULT_KEYS],
@@ -50,6 +70,7 @@ export function loadSettings(storage: Storage | null, prefersDark: boolean): Set
     },
     hitVolume: typeof hitVolume === 'number' && Number.isFinite(hitVolume) ? Math.max(0, Math.min(1, hitVolume)) : DEFAULT_HIT_VOLUME,
     cinematic: typeof cinematic === 'boolean' ? cinematic : true,
+    motion: MOTIONS.includes(motion as Motion) ? motion as Motion : reducedMotion ? 'weak' : 'strong',
   }
 }
 
@@ -81,7 +102,7 @@ export function adoptSettings(storage: Storage | null, value: unknown, at: numbe
   if (typeof value !== 'object' || value === null || Array.isArray(value)) return false
   const text = JSON.stringify(value)
   const carrier = { getItem: () => text } as unknown as Storage
-  const next = loadSettings(carrier, typeof matchMedia === 'function' && matchMedia('(prefers-color-scheme: dark)').matches)
+  const next = loadSettings(carrier, typeof matchMedia === 'function' && matchMedia('(prefers-color-scheme: dark)').matches, prefersReducedMotion())
   try {
     storage?.setItem(STORAGE_KEY, JSON.stringify(next))
     storage?.setItem(STAMP_KEY, String(at))

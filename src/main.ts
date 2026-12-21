@@ -2,7 +2,7 @@ import { profile } from './screens/profile'
 import { practice } from './screens/practice'
 import { inLarch } from './embed'
 import { listSongs } from './songs'
-import { loadSettings, type Settings } from './settings'
+import { loadSettings, motionScale, prefersReducedMotion, type Settings } from './settings'
 import { select, back } from './screens/select'
 import { mv } from './screens/mv'
 import { songList } from './screens/songs'
@@ -52,9 +52,10 @@ start.onclick = async () => {
       session = new AbortController()
       const { signal } = session
       root.replaceChildren()
-      const settings = loadSettings(storage(), matchMedia('(prefers-color-scheme: dark)').matches)
+      const settings = loadSettings(storage(), matchMedia('(prefers-color-scheme: dark)').matches, prefersReducedMotion())
       document.documentElement.style.colorScheme = settings.theme
       backdrop?.setTheme(settings.theme)
+      backdrop?.setMotion(motionScale(settings.motion))
       const [, route0] = location.hash.split('/')
       backdrop?.setVisible(route0 !== 'practice' && route0 !== 'mv' && route0 !== 'tutorial')
       bloom()
