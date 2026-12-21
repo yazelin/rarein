@@ -81,7 +81,7 @@ export function adoptSettings(storage: Storage | null, value: unknown, at: numbe
   if (typeof value !== 'object' || value === null || Array.isArray(value)) return false
   const text = JSON.stringify(value)
   const carrier = { getItem: () => text } as unknown as Storage
-  const next = loadSettings(carrier, true)
+  const next = loadSettings(carrier, typeof matchMedia === 'function' && matchMedia('(prefers-color-scheme: dark)').matches)
   try {
     storage?.setItem(STORAGE_KEY, JSON.stringify(next))
     storage?.setItem(STAMP_KEY, String(at))

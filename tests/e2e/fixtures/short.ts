@@ -15,7 +15,7 @@ export const at = (page: Page, t: number) => page.evaluate(time => {
   Object.defineProperty(AudioContext.prototype, 'currentTime', { configurable: true, value: time })
 }, t)
 
-export async function start(page: Page, { cinema = false, ask = false } = {}) {
+export async function start(page: Page, { cinema = false, ask = false, youtube = '<!doctype html>' } = {}) {
   await page.addInitScript(([cinema, ask]) => {
     // 「先玩教學？」提示只在專門測它的測試出現，免得擋住其他測試的按鈕。
     try { if (!ask && !localStorage.getItem('rarein.tutorial')) localStorage.setItem('rarein.tutorial', 'asked') } catch { /* 儲存空間被擋 */ }
@@ -32,6 +32,8 @@ export async function start(page: Page, { cinema = false, ask = false } = {}) {
       return this.createBuffer(1, this.sampleRate * 5, this.sampleRate)
     }
   }, [cinema, ask] as const)
+  // 選歌頁封面位置是 YouTube 嵌入；e2e 一律不連外。
+  await page.route(/youtube(-nocookie)?\.com/, route => route.fulfill({ contentType: 'text/html', body: youtube }))
   await page.route('**/heichao/song.mp3', route => route.fulfill({ body: '' }))
   for (const [level, notes] of Object.entries({ normal, hard })) {
     await page.route('**/heichao/' + level + '.json', route => route.fulfill({

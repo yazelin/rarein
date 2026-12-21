@@ -171,12 +171,36 @@ describe('connectLarch', () => {
     expect(f.calls.length).toBeGreaterThanOrEqual(1)
     expect((f.calls.at(-1) as { records: RecordData }).records.bests[0].accuracy).toBeCloseTo(0.7)
   })
-  it('getProgress 失敗仍可用，且不覆蓋遠端', async () => {
-    const f = fakeLarch(null)
-    f.api.getProgress.mockRejectedValue(new Error('not-available'))
+  it('getProgress 失敗時不寫，之後讀取成功並合併後才寫，且含遠端最佳', async () => {
+    const remote = { v: 1, records: data([entry('y', 'normal', 0.99)], [], 9) }
+    const f = fakeLarch(remote)
+    let fail = true
+    f.api.getProgress.mockImplementation(async () => { if (fail) throw new Error('busy'); return remote })
     const book = createBook(memory())
     expect(await connectLarch({ win: { Larch: f.api } as unknown as Window, book, storage: memory() })).not.toBeNull()
     expect(f.api.setProgress).not.toHaveBeenCalled()
+    book.save('x', 'hard', 0.6, 5, null, 10)
+    await flush()
+    expect(f.api.setProgress).not.toHaveBeenCalled()
+    fail = false
+    book.save('x', 'hard', 0.7, 5, null, 10)
+    await flush()
+    const sent = f.calls.at(-1) as { records: RecordData }
+    expect(sent.records.bests.find(e => e.songId === 'y')?.accuracy).toBe(0.99)
+    expect(sent.records.bests.find(e => e.songId === 'x')?.accuracy).toBeCloseTo(0.7)
+  })
+  it('getProgress 或 setProgress 永不回應時，連線仍在逾時內完成', async () => {
+    const f = fakeLarch(null)
+    f.api.getProgress.mockImplementation(() => new Promise(() => {}))
+    const t0 = Date.now()
+    expect(await connectLarch({ win: { Larch: f.api } as unknown as Window, book: createBook(memory()), storage: memory(), timeoutMs: 30 })).not.toBeNull()
+    expect(Date.now() - t0).toBeLessThan(1000)
+    expect(f.api.setProgress).not.toHaveBeenCalled()
+    const g = fakeLarch(null)
+    g.api.setProgress.mockImplementation(() => new Promise(() => {}))
+    const t1 = Date.now()
+    expect(await connectLarch({ win: { Larch: g.api } as unknown as Window, book: createBook(memory()), storage: memory(), timeoutMs: 30 })).not.toBeNull()
+    expect(Date.now() - t1).toBeLessThan(1000)
   })
   it('pause 事件呼叫暫停處理；沒有處理者時不做事', async () => {
     const f = fakeLarch(null)

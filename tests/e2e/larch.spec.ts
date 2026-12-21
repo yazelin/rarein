@@ -7,8 +7,7 @@ const playingPage = '<!doctype html><body style="margin:0;height:100vh;backgroun
 test.describe('選歌頁 MV 預覽', () => {
   test('有 youtube 時封面位置放靜音自動播放的嵌入，影片開始後蓋過封面', async ({ page }) => {
     const hits: string[] = []
-    await page.route(yt, route => { hits.push(route.request().url()); return route.fulfill({ contentType: 'text/html', body: playingPage }) })
-    await start(page)
+    await start(page, { youtube: playingPage })
     const frame = page.locator('.jacket iframe')
     await expect(frame).toHaveCount(1)
     const src = (await frame.getAttribute('src'))!
@@ -19,7 +18,6 @@ test.describe('選歌頁 MV 預覽', () => {
     await page.screenshot({ path: '.superpowers/sdd/plan/shots/taskL-select-mv.png' })
   })
   test('影片尚未播放前不蓋住封面', async ({ page }) => {
-    await page.route(yt, route => route.fulfill({ contentType: 'text/html', body: '<!doctype html>' }))
     await start(page)
     await expect(page.locator('.jacket iframe')).toHaveCount(1)
     await expect(page.locator('.jacket')).not.toHaveClass(/mv-live/)
@@ -38,8 +36,7 @@ test.describe('選歌頁 MV 預覽', () => {
     await expect(page.getByRole('button', { name: '看 MV', exact: true })).toHaveCount(0)
   })
   test('離開選歌頁後 iframe 不存在，回來又出現', async ({ page }) => {
-    await page.route(yt, route => route.fulfill({ contentType: 'text/html', body: playingPage }))
-    await start(page)
+    await start(page, { youtube: playingPage })
     await expect(page.locator('iframe')).toHaveCount(1)
     await click(page, '普通')
     await page.locator('#pause').waitFor()
@@ -53,8 +50,7 @@ test.describe('選歌頁 MV 預覽', () => {
   for (const theme of ['dark', 'light'] as const) {
     test('截圖 ' + theme, async ({ page }) => {
       await page.emulateMedia({ colorScheme: theme })
-      await page.route(yt, route => route.fulfill({ contentType: 'text/html', body: playingPage }))
-      await start(page)
+      await start(page, { youtube: playingPage })
       await page.waitForTimeout(800)
       await page.screenshot({ path: `.superpowers/sdd/plan/shots/taskL-select-${theme}.png` })
     })
@@ -64,8 +60,7 @@ test.describe('選歌頁 MV 預覽', () => {
 test.describe('手機直式', () => {
   test.use({ ...(({ defaultBrowserType, ...o }) => o)(devices['Pixel 7']) })
   test('選歌頁 MV 預覽', async ({ page }) => {
-    await page.route(yt, route => route.fulfill({ contentType: 'text/html', body: playingPage }))
-    await start(page)
+    await start(page, { youtube: playingPage })
     await expect(page.locator('.jacket iframe')).toHaveCount(1)
     const box = (await page.locator('.jacket').boundingBox())!
     expect(box.width).toBeGreaterThan(100)

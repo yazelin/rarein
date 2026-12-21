@@ -53,3 +53,17 @@ for field in ['work','author']:
         raise ValueError(field)
 `])
 })
+
+test('歌單索引會帶出選填的 mvOffset', () => {
+  const out = execFileSync('python3', ['-c', `
+import json, shutil, tempfile, pathlib, sys
+sys.path.insert(0, 'tools')
+import catalog
+d = pathlib.Path(tempfile.mkdtemp())/'heichao'
+shutil.copytree('songs/heichao', d)
+s = json.loads((d/'song.json').read_text()); s['mvOffset'] = 3.5
+(d/'song.json').write_text(json.dumps(s))
+print(catalog.check(d, batch=True)['mvOffset'])
+`]).toString().trim()
+  expect(out).toBe('3.5')
+}, 30000)

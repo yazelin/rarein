@@ -40,7 +40,7 @@ const flag = (key: string) => { try { return localStorage.getItem(key) === 'done
 export function buildProgress(book: Book, storage: Storage | null, limit = PROGRESS_SOFT_LIMIT, memory?: { settings: Settings; at: number }): Progress {
   const records = book.snapshot()
   const stored = storedSettings(storage)
-  const at = settingsStamp(storage)
+  const at = settingsStamp(storage) || (stored ? 1 : 0) // 舊版沒有時間戳的設定視為最舊
   const progress: Progress = { v: 1, records }
   if (stored && at > 0) { progress.settings = stored; progress.settingsAt = at }
   else if (memory) { progress.settings = memory.settings; progress.settingsAt = memory.at }
@@ -65,23 +65,37 @@ export function mergeProgress(book: Book, storage: Storage | null, remote: unkno
 
 export type LarchLink = { push(): Promise<void> }
 
+const TIMEOUT = Symbol('timeout')
+/** 逾時或失敗都回 TIMEOUT；Larch 的呼叫不回應時不能卡住遊戲。 */
+function within<T>(promise: Promise<T>, ms: number): Promise<T | typeof TIMEOUT> {
+  let timer: ReturnType<typeof setTimeout> | undefined
+  return Promise.race([
+    promise.then((v): T | typeof TIMEOUT => v, (): typeof TIMEOUT => TIMEOUT),
+    new Promise<typeof TIMEOUT>(resolve => { timer = setTimeout(() => resolve(TIMEOUT), ms) }),
+  ]).finally(() => clearTimeout(timer))
+}
+
 export async function connectLarch(opts: { win?: Window; book: Book; storage: Storage | null; timeoutMs?: number }): Promise<LarchLink | null> {
   const api = (opts.win ?? window as Window & { Larch?: LarchApi }) as Window & { Larch?: LarchApi }
   const larch = api.Larch
   if (!larch || typeof larch.ready?.then !== 'function') return null
-  let timer: ReturnType<typeof setTimeout> | undefined
-  try {
-    const ok = await Promise.race([
-      larch.ready.then(() => true, () => false),
-      new Promise<boolean>(resolve => { timer = setTimeout(() => resolve(false), opts.timeoutMs ?? 3000) }),
-    ])
-    if (!ok) return null
-  } finally { clearTimeout(timer) }
+  const ms = opts.timeoutMs ?? 3000
+  if ((await within(larch.ready.then(() => true), ms)) !== true) return null
 
   const { book, storage } = opts
   let memory: { settings: Settings; at: number } | undefined
   let busy = false
   let again = false
+  // 讀到過遠端進度（或確認遠端沒有）之前不寫，免得用只含本機的紀錄蓋掉 Larch 的進度。
+  let synced = false
+  async function sync() {
+    if (synced) return true
+    const remote = await within(larch!.getProgress(), ms)
+    if (remote === TIMEOUT) return false
+    mergeProgress(book, storage, remote)
+    synced = true
+    return true
+  }
   async function push() {
     if (book.warning) return
     if (busy) { again = true; return }
@@ -89,17 +103,15 @@ export async function connectLarch(opts: { win?: Window; book: Book; storage: St
     try {
       do {
         again = false
-        try { await larch!.setProgress(buildProgress(book, storage, PROGRESS_SOFT_LIMIT, memory)) } catch { /* not-available、busy：下次寫入再試 */ }
+        if (!(await sync())) break
+        const progress = buildProgress(book, storage, PROGRESS_SOFT_LIMIT, memory)
+        // 縮到最小仍超過上限就不送（Larch 會回 too-large）。
+        if (JSON.stringify(progress).length > PROGRESS_SOFT_LIMIT) break
+        await within(larch!.setProgress(progress), ms) // not-available、busy、逾時：下次寫入再試
       } while (again)
     } finally { busy = false }
   }
-  let remote: unknown = null
-  let readable = true
-  try { remote = await larch.getProgress() } catch { readable = false }
-  if (readable) {
-    mergeProgress(book, storage, remote)
-    if (!book.warning) await push()
-  }
+  await push()
   book.subscribe(() => { void push() })
   onSettingsSaved((settings, at) => { memory = { settings, at }; void push() })
   try { larch.on?.('pause', () => { try { pauseHandler?.() } catch { /* 暫停失敗不影響 Larch */ } }) } catch { /* 無事件介面 */ }

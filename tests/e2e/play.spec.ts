@@ -50,8 +50,10 @@ test('開始、看 MV 與返回', async ({ page }) => {
   await expect(page.locator('iframe')).toHaveAttribute('src', 'https://www.youtube-nocookie.com/embed/K3iyoi9aNKs')
   await click(page, '回選歌')
   await expect(page.locator('article')).toBeVisible()
-  // 選歌頁封面位置有靜音 MV 預覽，MV 頁的影片已移除。
-  await expect(page.locator('.mv iframe')).toHaveCount(0)
+  // MV 頁已移除；選歌頁只剩封面位置的靜音預覽那一個 iframe。
+  await expect(page.locator('.mv')).toHaveCount(0)
+  await expect(page.locator('iframe')).toHaveCount(1)
+  await expect(page.locator('.jacket iframe')).toHaveCount(1)
 })
 
 test('嵌入模式與停用儲存空間，背景暫停', async ({ page }) => {
