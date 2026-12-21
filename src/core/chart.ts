@@ -1,0 +1,111 @@
+import { laneOf } from './lexicon'
+
+export type Note = {
+  t: number
+  lane: number
+  type: 'tap' | 'hold' | 'slide'
+  len?: number
+  path?: number[]
+  kind: 'lyric' | 'ha' | 'drum' | 'inst'
+  syl?: string
+  island?: boolean
+  group?: string
+  line?: number
+  phrase?: number
+}
+
+export type Song = {
+  id: string
+  title: string
+  artist: string
+  bpm: number
+  offset: number
+  audio: string
+  youtube?: string
+  duration: number
+  lines: { t0: number; t1: number; text: string; say: string }[]
+  sections: { from: number; to: number; kind: 'verse' | 'chorus' | 'bridge' | 'other' }[]
+}
+
+export type Chart = { song: string; level: 'normal' | 'hard'; notes: Note[] }
+
+function validLane(lane: number) {
+  return Number.isInteger(lane) && lane >= 0 && lane <= 8
+}
+
+function adjacent(a: number, b: number) {
+  const diff = Math.abs(a - b)
+  return a === 8 || b === 8 || diff === 1 || diff === 7
+}
+
+function simultaneous(a: number, b: number) {
+  return Math.max(a, b) < Math.min(a, b) + 0.01
+}
+
+export function validateChart({ level, notes }: Chart, song: Song): string[] {
+  const errors: string[] = []
+  const groups = new Map<string, number[]>()
+  function report(index: number, message: string) {
+    errors.push(`音符 ${index}：${message}。`)
+  }
+
+  notes.forEach(({ t, lane, type, len = 0, path, kind, syl, group }, i) => {
+    const prev = notes[i - 1]
+    if (!Number.isFinite(t) || t < 0) report(i, '起始時間須為非負有限數')
+    if (prev && t < prev.t) report(i, '時間早於前一個音符')
+    if (!Number.isFinite(len) || len < 0) report(i, '時長須為非負有限數')
+    if (t + len > song.duration) report(i, '結束時間超過曲長')
+    if (!validLane(lane)) report(i, '方位須為 0 到 8 的整數')
+    if (kind === 'lyric') {
+      try {
+        if (laneOf(syl ?? '') !== lane) report(i, '歌詞方位與音節不符')
+      } catch {
+        report(i, '無法辨識歌詞音節')
+      }
+    }
+    if ((kind === 'ha' || kind === 'drum') && lane !== 8) report(i, '太鼓與 ha 須在中央')
+
+    if (type === 'slide') {
+      if (!path || path.length < 2 || !path.every(validLane)) {
+        report(i, '滑動路線須有至少兩個有效方位')
+      } else if (path.some((b, j) => j > 0 && !adjacent(path[j - 1], b))) {
+        report(i, '滑動須經過相鄰的角或中央')
+      }
+    }
+
+    const together = prev && simultaneous(prev.t, t)
+    if (level === 'normal') {
+      if (type === 'hold') report(i, '普通譜不可長按')
+      if (type === 'slide') report(i, '普通譜不可滑動')
+      if (together) report(i, '普通譜不可同時按')
+      return
+    }
+    if (together && (group === undefined || group !== prev.group)) {
+      report(i, '同時按的音符須標為同一組')
+    }
+    if (group !== undefined) {
+      const indices = groups.get(group) ?? []
+      if (indices.length && !simultaneous(notes[indices[0]].t, t)) {
+        report(i, '同組音符的時間差須小於 10 毫秒')
+      }
+      indices.push(i)
+      groups.set(group, indices)
+    }
+  })
+
+  for (const indices of groups.values()) {
+    if (indices.length < 2) continue
+    const first = indices[0]
+    const t = notes[first].t
+    const chorus = song.sections.some(s => s.kind === 'chorus' && s.from <= t && t <= s.to)
+    const limit = chorus ? 4 : 2
+    if (indices.length > limit) report(first, `同時按最多 ${limit} 鍵`)
+    const members = indices.map(i => notes[i])
+    if (!members.some(n => n.kind === 'drum')) report(first, '同時按須包含太鼓')
+    if (members.filter(n => n.kind === 'lyric').length > 1) report(first, '歌詞須依序出現')
+    if (new Set(members.map(n => n.lane)).size !== members.length) {
+      report(first, '同組音符不可重複使用同一方位')
+    }
+  }
+  return errors
+}
