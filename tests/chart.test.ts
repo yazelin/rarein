@@ -28,7 +28,7 @@ test.each<[string, Note[], RegExp]>([
 
 test.each<[string, Note[], RegExp]>([
   ['歌詞方位', [{ ...lyric, lane: 1 }], /音符 0.*方位/],
-  ['未知音節', [{ ...lyric, syl: 'kaa' }], /音節/],
+  ['歌詞誤用 ha', [{ ...lyric, syl: 'ha', lane: 8 }], /音符 0.*ha 須使用/],
   ['ha 方位', [{ ...tap, kind: 'ha' }], /中央/],
   ['時間倒退', [{ ...tap, t: 2 }, tap], /音符 1.*時間/],
   ['負時間', [{ ...tap, t: -1 }], /時間/],
@@ -53,4 +53,13 @@ test('滑動可經中央', () => expect(check([slide])).toEqual([]))
 test('困難譜可同時按、長按和跨接縫滑動', () => {
   expect(check([chord(2)[0], { ...lyric, t: 1.009, group: 'a' },
     { ...hold, t: 3 }, { ...slide, t: 9, path: [0, 7, 6] }])).toEqual([])
+})
+
+test.each<[string, Note]>([
+  ['未知', { ...lyric, lane: 8, syl: 'zzz' }],
+  ['缺漏', { ...tap, kind: 'lyric', lane: 8 }],
+])('中央歌詞音符的音節%s時回報辨識錯誤', (_, note) => {
+  const errors = check([note]).join()
+  expect(errors).toMatch(/音符 0.*無法辨識歌詞音節/)
+  expect(errors).not.toContain('歌詞方位與音節不符')
 })

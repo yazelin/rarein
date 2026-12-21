@@ -58,7 +58,8 @@ export function validateChart({ level, notes }: Chart, song: Song): string[] {
     if (!validLane(lane)) report(i, '方位須為 0 到 8 的整數')
     if (kind === 'lyric') {
       try {
-        if (laneOf(syl ?? '') !== lane) report(i, '歌詞方位與音節不符')
+        if (syl === 'ha') report(i, '音節 ha 須使用「ha」類別')
+        else if (laneOf(syl ?? '') !== lane) report(i, '歌詞方位與音節不符')
       } catch {
         report(i, '無法辨識歌詞音節')
       }
