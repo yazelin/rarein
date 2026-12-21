@@ -1,20 +1,96 @@
 # 墨律 RaRein
 
-《墨律》是一款以墨文為題的網頁音樂遊戲。玩家跟著節拍，按下墨文八個角或中央對應的按鍵。目前已完成墨文字形繪製測試，遊戲仍在開發中。
+點一下開始，選〈黑潮之刃〉的「普通」或「困難」。音符到達墨環的角時，按下對應的鍵。手機直接點該方向的扇形，太鼓點中央。「看 MV」可開啟影片，按「回選歌」就能回來。
+
+普通譜只需依序點按。困難譜遇到長按時，按住到尾端再放開。遇到滑動時，依序按過沿途的鍵，或用手指沿路線滑過扇形。同拍的太鼓和另一顆音符要一起按。
+
+早晚相差在 45 毫秒內算完美，90 毫秒內算良好，135 毫秒內算可，超過就算失誤。按「暫停」或 Esc 可休息。切到其他分頁也會暫停，回來後按「繼續」。
+
+## 按鍵
+
+從正上方順時針排列。遊戲依鍵盤上的實體位置判斷，切換輸入法也能用。
+
+| 位置 | 方位編號 | 鍵盤 | 數字鍵盤 |
+| --- | --- | --- | --- |
+| 上 | 0 | W | 8 |
+| 右上 | 1 | E | 9 |
+| 右 | 2 | D | 6 |
+| 右下 | 3 | C | 3 |
+| 下 | 4 | X | 2 |
+| 左下 | 5 | Z | 1 |
+| 左 | 6 | A | 4 |
+| 左上 | 7 | Q | 7 |
+| 中央 | 8 | S | 5 |
+
+## 練習與設定
+
+先試按九個位置。要換鍵，點選方位再按新鍵，已用過的鍵會和原鍵互換。按 Esc 取消，按「回復預設」還原。觸控裝置會隱藏換鍵區。
+
+開啟「跟拍練習」，跟著鼓聲按至少八次，看早晚分布，再按「套用建議值」。也可以分別拖曳判定偏移與畫面偏移。鍵盤、觸控各記一份。初次開啟時主題跟隨系統，可按「切換主題」改變明暗。瀏覽器無法儲存設定時仍可用預設值遊玩。
 
 ## 本機開發
 
-使用 Node.js 24，在專案根目錄執行以下指令，再用瀏覽器開啟終端機顯示的網址。
+使用 Node.js 24。在專案根目錄執行下列指令，開啟終端機顯示的網址。
 
 ```sh
 npm ci
 npm run dev
 ```
 
-依序檢查型別、執行測試並建置網站。建置結果放在 `dist/`。
+另開終端機執行檢查。瀏覽器測試使用已安裝的 Playwright Chromium，建置結果放在 `dist/`。
 
 ```sh
-npm run typecheck
 npm test
+npm run typecheck
 npm run build
+npm run test:e2e
 ```
+
+## 加入新歌
+
+目前分析與製譜工具固定使用每分鐘 156 拍。其他拍速須先調整 `tools/drums.py` 的拍長和 `tools/chart_gen.py` 的拍速檢查。
+
+### 做譜工具需要的環境
+
+準備 Python 3、uv、FFmpeg（含 ffprobe）。以下用 CPU 版 PyTorch 建立 Demucs 分軌環境，並安裝 NumPy。
+
+```sh
+uv venv --system-site-packages ~/.cache/rarein-tools
+source ~/.cache/rarein-tools/bin/activate
+uv pip install torch==2.7.1 torchaudio==2.7.1 --index-url https://download.pytorch.org/whl/cpu
+uv pip install numpy demucs
+```
+
+### 放入歌曲與製譜
+
+以 `new-song` 為例，將原始錄音放在本機的 `new-song.wav`。仿照 `songs/heichao/song.json` 建立歌曲資料，填入識別碼、曲名、歌手、拍速、音檔名、逐行起訖秒數、歌詞、墨文讀音與段落。在 `songs/index.json` 陣列加入 `{"id":"new-song","dir":"songs/new-song"}`。
+
+```sh
+song=songs/new-song
+mkdir -p "$song"
+ffmpeg -i new-song.wav -ac 2 -b:a 128k "$song/song.mp3"
+ffprobe -v error -show_entries format=duration "$song/song.mp3"
+python -m demucs -d cpu -n htdemucs --two-stems vocals -o .stems new-song.wav
+stem=.stems/htdemucs/new-song
+python tools/drums.py "$stem/no_vocals.wav" /tmp/drums.json
+```
+
+把曲長填入 `duration`，第一拍秒數填入 `offset`。兩條分軌都要保留開頭靜音。執行音節對齊後，先聽過 `syllables.json` 中標為 `heard: false` 的位置，修正時間，再執行製譜。被吞掉的音節仍要保留。
+
+```sh
+python tools/align.py new-song.wav "$song/song.json" "$song/syllables.json" --vocals "$stem/vocals.wav"
+python tools/chart_gen.py "$song" --backing "$stem/no_vocals.wav"
+npx tsx tools/validate.ts "$song"
+```
+
+在開發站開啟 `/editor/?song=new-song&level=normal`，按「播放」聽拍點，拖動音符對齊半拍，按住 Shift 可對齊四分之一拍。按「存檔」後把網址的 `normal` 改成 `hard` 再修一次。回選歌頁試玩兩種難度。重跑對齊或製譜會覆寫手調結果，請先備份。另見[製譜範例](tools/README.md)。
+
+## 授權
+
+[MIT 授權條款](LICENSE)
+
+Copyright (c) 2026 林亞澤 (Yaze Lin)
+
+---
+
+[GitHub 原始碼](https://github.com/yazelin/rarein)｜[Facebook](https://www.facebook.com/yaze.lin.gm)｜[請亞澤喝杯咖啡](https://buymeacoffee.com/yazelin)｜[亞澤的部落格](https://yazelin.github.io/)

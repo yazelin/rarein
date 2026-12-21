@@ -7,7 +7,7 @@ import { loadSettings } from '../src/settings'
 
 vi.mock('pixi.js', () => ({}))
 vi.mock('../src/render/stage', () => ({
-  Stage: class { layout() {} flash() {} writeStroke() {} },
+  Stage: class { destroy() {} layout() {} flash() {} writeStroke() {} },
 }))
 
 it('背景暫停立即結束長按，繼續後須重新按鍵', () => {

@@ -151,3 +151,6 @@ body #spread i { background: var(--red) }
 @media (max-width: 740px) and (orientation: portrait) { body #practice { border-left: 0; border-top: 3px solid var(--ink) } }
 
 @media (prefers-reduced-motion: reduce) { button { transition: none } }
+
+canvas.playing + #app { pointer-events: none }
+canvas.playing + #app > * { pointer-events: auto }
