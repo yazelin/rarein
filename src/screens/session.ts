@@ -1,0 +1,120 @@
+import { Application } from 'pixi.js'
+import { autoPauseOnHidden, SongClock } from '../audio/clock'
+import type { Chart } from '../core/chart'
+import { Judge, type JudgeEvent } from '../core/judge'
+import { attachKeyboard } from '../input/keyboard'
+import { attachTouch, laneAt } from '../input/touch'
+import { stageGeometry } from '../render/geometry'
+import { Stage } from '../render/stage'
+import type { Settings } from '../settings'
+
+let renderer: Promise<Application> | undefined
+export function rendererFor(canvas: HTMLCanvasElement) { return renderer ??= init(canvas) }
+
+async function init(canvas: HTMLCanvasElement) {
+  const app = new Application()
+  await app.init({ canvas, antialias: true, autoDensity: true,
+    resolution: Math.min(devicePixelRatio, 2), autoStart: false })
+  return app
+}
+
+type Device = keyof Settings['offset']
+type Practice = { down(lane: number, device: Device, time?: number): void }
+
+export function session(app: Application, canvas: HTMLCanvasElement, clock: SongClock,
+  chart: Chart, settings: Settings, signal: AbortSignal, device: Device,
+  paused: () => void, onFrame?: (stage: Stage, time: number) => void, practice?: Practice) {
+  let judge = new Judge(chart.notes)
+  const stage = new Stage(app, settings.theme)
+  function resize() {
+    const w = practice ? canvas.clientWidth : innerWidth
+    const h = practice ? canvas.clientHeight : innerHeight
+    app.renderer.resize(w, h)
+    stage.layout(w, h)
+  }
+  canvas.classList.add('playing')
+  resize()
+  window.addEventListener('resize', resize, { signal })
+
+  function geometry() {
+    const { left, top, width, height } = canvas.getBoundingClientRect()
+    const g = stageGeometry(width, height)
+    return { ...g, cx: left + g.cx, cy: top + g.cy }
+  }
+  function feedback(result: JudgeEvent | null) {
+    if (!result) return
+    const { note, grade } = result
+    stage.flash(note.lane, grade)
+    stage.writeStroke(note, grade === 'miss')
+  }
+  let lastTime = 0
+  function songTime() {
+    const time = clock.time
+    if (practice && time < lastTime) judge = new Judge(chart.notes)
+    lastTime = time
+    return time
+  }
+  function judgeTime() { return songTime() - settings.offset[device].judge / 1000 }
+  function handlers(source: typeof device) {
+    function input(action: 'press' | 'release', lane: number) {
+      const playing = clock.playing
+      if (!playing && !practice) return
+      device = source
+      if (practice && action === 'press') {
+        stage.flash(lane, 'perfect')
+        practice.down(lane, source, playing ? clock.time : undefined)
+      }
+      if (playing) {
+        const time = judgeTime()
+        feedback(judge[action](lane, time))
+      }
+    }
+    return { down: (lane: number) => input('press', lane), up: (lane: number) => input('release', lane) }
+  }
+  const detach = [
+    attachKeyboard(window, () => settings.keys, handlers('keyboard')),
+    attachTouch(canvas, geometry, handlers('touch')),
+    autoPauseOnHidden(document, clock, paused),
+  ]
+  function frame() {
+    if (!clock.playing) {
+      if (practice) stage.render([], performance.now() / 1000, 0.9)
+      return
+    }
+    const now = judgeTime()
+    judge.tick(now).forEach(feedback)
+    const time = clock.time - settings.offset[device].visual / 1000
+    stage.render(chart.notes, time, 0.9)
+    onFrame?.(stage, time)
+  }
+  if (practice) {
+    const mouse = handlers('keyboard')
+    let lane: number | undefined
+    canvas.addEventListener('pointerdown', e => {
+      if (e.pointerType !== 'mouse' || e.button !== 0) return
+      const { cx, cy, centerRadius } = geometry()
+      lane = laneAt(e.clientX, e.clientY, cx, cy, centerRadius)
+      canvas.setPointerCapture(e.pointerId)
+      mouse.down(lane)
+    }, { signal })
+    canvas.addEventListener('lostpointercapture', () => {
+      if (lane !== undefined) mouse.up(lane)
+      lane = undefined
+    }, { signal })
+  }
+  app.ticker.add(frame)
+  signal.addEventListener('abort', () => {
+    clock.onEnded = undefined
+    clock.pause()
+    app.stop()
+    app.ticker.remove(frame)
+    detach.forEach(fn => fn())
+    app.stage.removeChildren().forEach(child => child.destroy({ children: true }))
+    canvas.classList.remove('playing')
+    if (practice) {
+      canvas.style.removeProperty('width')
+      canvas.style.removeProperty('height')
+    }
+  }, { once: true })
+  return { stage, get judge() { return judge } }
+}

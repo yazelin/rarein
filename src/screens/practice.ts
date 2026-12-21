@@ -1,0 +1,176 @@
+import { SongClock } from '../audio/clock'
+import { practiceChart, suggestOffset } from '../core/calibrate'
+import { DEFAULT_KEYS, NUMPAD_KEYS, rebind } from '../input/keymap'
+import { saveSettings, type Settings } from '../settings'
+import { back, button } from './select'
+import { rendererFor, session } from './session'
+
+const bpm = 120
+const beat = 60 / bpm
+const bars = 4
+const positions = ['上', '右上', '右', '右下', '下', '左下', '左', '左上', '中央']
+
+function drumLoop(ctx: AudioContext) {
+  const rate = ctx.sampleRate
+  const buffer = ctx.createBuffer(1, rate * beat * bars * 4, rate)
+  const data = buffer.getChannelData(0)
+  for (let i = 0; i < data.length; i++) {
+    const t = (i / rate) % beat
+    if (t < 0.1) data[i] = Math.sin(2 * Math.PI * 110 * t) * Math.exp(-65 * t)
+  }
+  return buffer
+}
+
+export async function practice(root: HTMLElement, canvas: HTMLCanvasElement, ctx: AudioContext,
+  settings: Settings, storage: Storage | null, signal: AbortSignal, device: keyof Settings['offset']) {
+  const app = await rendererFor(canvas)
+  if (signal.aborted) return
+  const save = () => saveSettings(storage, settings)
+  root.innerHTML = `
+    <style>
+      canvas.playing { width: calc(100% - 360px) !important; height: 100% !important }
+      #practice { position: fixed; right: 0; width: 360px; height: 100%; overflow: auto;
+        box-sizing: border-box; padding: 8px 16px 84px; font: 16px/1.6 system-ui }
+      #practice button { padding: 6px 9px; margin: 2px; font: inherit }
+      #practice h2 { margin: 8px 0; font-size: 20px }
+      #practice label { display: block; margin: 8px 0 }
+      #practice input { vertical-align: middle; width: 44% }
+      #keys { display: grid; grid-template-columns: repeat(3, 1fr) }
+      #keys button { overflow-wrap: anywhere; padding: 5px 0 }
+      #spread { height: 32px; display: flex; align-items: end; background:
+        linear-gradient(to right, transparent 49.7%, currentColor 50%, transparent 50.3%), #8882 }
+      #spread i { flex: 1; background: #d84933 }
+      @media (max-width: 740px) and (orientation: portrait) {
+        canvas.playing { width: 100% !important; height: 46% !important }
+        #practice { width: 100%; bottom: 0; height: 54% }
+      }
+      @media (max-width: 740px) and (orientation: landscape) {
+        canvas.playing { width: 50% !important }
+        #practice { width: 50% }
+      }
+    </style>
+    <section id="practice">
+      <h2>練習與設定</h2>
+      <div id="actions"></div>
+      <p id="hit" aria-live="polite">按鍵或點扇形試按</p>
+      <div id="tempo"></div>
+      <div id="spread" aria-label="早晚分布"></div>
+      <div>早 250 毫秒　　準拍　　晚 250 毫秒</div>
+      <div id="summary"></div>
+      <div id="offsets"></div>
+      <div id="bindings" hidden><h2>換鍵</h2><div id="prompt"></div><div id="keys"></div></div>
+    </section>`
+  const get = (id: string) => root.querySelector<HTMLElement>('#' + id)!
+  const clock = new SongClock(ctx, drumLoop(ctx), true)
+  const chart = { song: 'practice', level: 'hard' as const, notes: practiceChart(bpm, bars) }
+  const samples = { keyboard: [] as number[], touch: [] as number[] }
+  const toggle = button('跟拍練習（120 BPM）', () => {
+    if (clock.playing) {
+      clock.pause()
+      paused()
+    } else {
+      void ctx.resume()
+      clock.play()
+      toggle.textContent = '暫停跟拍'
+    }
+  })
+  function paused() { toggle.textContent = '繼續跟拍' }
+  get('tempo').append(toggle)
+  const keyName = (lane: number) => settings.keys[lane].replace(/^Key/, '')
+  const { stage } = session(app, canvas, clock, chart, settings, signal, device, paused, undefined, {
+    down(lane, source, time) {
+      device = source
+      let text = positions[lane] + '　' + keyName(lane)
+      if (time !== undefined) {
+        // 以原始鼓點為準，套用建議值後再測也不會重複扣除偏移。
+        const delta = Math.round((time - Math.round(time / beat) * beat) * 1000)
+        samples[device].push(delta)
+        text += delta === 0 ? '　準拍' : '　' + (delta > 0 ? '晚' : '早') + Math.abs(delta) + ' 毫秒'
+      }
+      get('hit').textContent = text
+      refresh()
+    },
+  })
+  app.start()
+  const theme = button('切換主題', () => {
+    settings.theme = settings.theme === 'dark' ? 'light' : 'dark'
+    document.documentElement.style.colorScheme = settings.theme
+    stage.setTheme(settings.theme)
+    save()
+  })
+  get('actions').append(back(), theme)
+
+  const suggestion = () => Math.max(-200, Math.min(200, suggestOffset(samples[device])))
+  const apply = button('套用建議值', () => {
+    settings.offset[device].judge = suggestion()
+    save()
+    refresh()
+  })
+  get('offsets').append(apply)
+  const sliders = (['judge', 'visual'] as const).map(field => {
+    const label = document.createElement('label')
+    const range = document.createElement('input')
+    Object.assign(range, { type: 'range', min: '-200', max: '200', step: '1' })
+    const output = document.createElement('output')
+    label.append(field === 'judge' ? '判定偏移' : '畫面偏移', range, output)
+    get('offsets').append(label)
+    range.oninput = () => {
+      settings.offset[device][field] = range.valueAsNumber
+      save()
+      refresh()
+    }
+    return () => {
+      range.value = String(settings.offset[device][field])
+      output.value = range.value + ' 毫秒'
+    }
+  })
+  function refresh() {
+    const list = samples[device]
+    const bins = Array<number>(51).fill(0)
+    for (const delta of list) bins[Math.round(delta / 10) + 25]++
+    const peak = Math.max(1, ...bins)
+    get('spread').replaceChildren(...bins.map(count => {
+      const bar = document.createElement('i')
+      bar.style.height = count / peak * 100 + '%'
+      return bar
+    }))
+    apply.disabled = list.length < 8
+    get('summary').textContent = (device === 'touch' ? '觸控' : '鍵盤') + '　' + list.length +
+      ' 筆　' + (apply.disabled ? '滿 8 筆後提供建議' : '建議 ' + suggestion() + ' 毫秒')
+    sliders.forEach(update => update())
+  }
+  refresh()
+
+  if (navigator.maxTouchPoints || matchMedia('(pointer: coarse)').matches) return
+  const bindings = get('bindings')
+  bindings.hidden = false
+  let pending: number | undefined
+  function showKeys() {
+    get('prompt').textContent = pending === undefined ? '點選位置後按新鍵' :
+      positions[pending] + '　請按新鍵（按 Esc 取消）'
+    get('keys').replaceChildren(...[7, 0, 1, 6, 8, 2, 5, 4, 3].map(lane =>
+      button(positions[lane] + '　' + keyName(lane), () => {
+        pending = lane
+        showKeys()
+      })))
+  }
+  function setKeys(keys: string[]) {
+    settings.keys = [...keys]
+    pending = undefined
+    save()
+    showKeys()
+  }
+  bindings.append(button('鍵盤預設', () => setKeys(DEFAULT_KEYS)),
+    button('數字鍵盤', () => setKeys(NUMPAD_KEYS)), button('回復預設', () => setKeys(DEFAULT_KEYS)))
+  showKeys()
+  window.addEventListener('keydown', e => {
+    if (pending === undefined) return
+    e.preventDefault()
+    e.stopImmediatePropagation()
+    if (e.repeat || !e.code || e.ctrlKey || e.metaKey || e.altKey) return
+    if (e.code === 'Escape') {
+      pending = undefined
+      showKeys()
+    } else setKeys(rebind(settings.keys, pending, e.code))
+  }, { capture: true, signal })
+}

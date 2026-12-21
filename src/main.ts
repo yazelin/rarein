@@ -1,3 +1,4 @@
+import { practice } from './screens/practice'
 import { inLarch } from './embed'
 import { listSongs } from './songs'
 import { loadSettings, type Settings } from './settings'
@@ -37,7 +38,7 @@ start.onclick = async () => {
       document.documentElement.style.colorScheme = settings.theme
       const [, page, id, level] = location.hash.split('/')
       const song = songs.find(s => s.id === id)
-      if (page === 'practice') root.append('練習與設定（製作中）', back())
+      if (page === 'practice') await practice(root, canvas, ctx, settings, storage(), signal, device)
       else if (page === 'mv' && song?.youtube) mv(root, song)
       else if (page === 'play' && song && (level === 'normal' || level === 'hard')) {
         root.textContent = '載入中'
