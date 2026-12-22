@@ -45,6 +45,8 @@ for (const level of ['普通', '困難']) for (const delay of [0, 0.2]) {
 }
 
 test('開始、看 MV 與返回', async ({ page }) => {
+  // 開場故事當作看過，直接到選歌頁。
+  await page.addInitScript(() => localStorage.setItem('rarein.story', 'done'))
   await page.route('https://www.youtube-nocookie.com/**', route => route.fulfill({ body: '' }))
   await page.goto('/')
   await expect(page.locator('#start')).toBeEnabled()
@@ -69,6 +71,8 @@ test('嵌入模式與停用儲存空間，背景暫停', async ({ page }) => {
   }))
   await page.goto('/?larch=1')
   await page.locator('#start').click()
+  // 儲存空間被擋時記不住看過故事，每次都會播，按略過到選歌頁。
+  await click(page, '略過故事')
   await expect(page.locator('article')).toBeVisible()
   await expect(page.locator('header:visible, footer:visible, .yz-cluster:visible, .yz-bubble:visible')).toHaveCount(0)
   await click(page, '普通')
@@ -187,6 +191,8 @@ test('重玩 5 次後流體畫布與 WebGL context 數量不增加', async ({ pa
 })
 
 test('MV 全螢幕被拒絕不丟錯，離開時閒置計時器清掉', async ({ page }) => {
+  // 開場故事當作看過，直接到選歌頁。
+  await page.addInitScript(() => localStorage.setItem('rarein.story', 'done'))
   const errors: string[] = []
   page.on('pageerror', e => errors.push(e.message))
   await page.route('https://www.youtube-nocookie.com/**', route => route.fulfill({ body: '' }))

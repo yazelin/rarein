@@ -39,7 +39,7 @@ test.describe('作者署名與收錄曲目頁', () => {
     const rows = page.locator('.credits-list > li')
     await expect(rows).toHaveCount(index.length)
     expect(index.length).toBeGreaterThanOrEqual(5)
-    await expect(page.locator('.songs-page .p-sub')).toContainText('感謝')
+    await expect(page.locator('.songs-page .p-sub').first()).toContainText('感謝')
     for (const song of index) {
       const row = page.locator(`.credits-list > li[data-song="${song.id}"]`)
       await expect(row.locator('strong')).toHaveText(song.title)
