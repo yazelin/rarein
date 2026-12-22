@@ -330,9 +330,9 @@ button.row .thumb { grid-area: img; position: relative; width: 72px; aspect-rati
 button.row .thumb img, .thumb .cover-ink { position: absolute; inset: 0; width: 100%; height: 100% }
 button.row .thumb img { object-fit: cover }
 .r-title { grid-area: title; font: 900 17px/1.3 var(--serif); letter-spacing: 0.08em; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; align-self: end }
-.r-artist { grid-area: artist; align-self: center; display: flex; gap: 0.8em; font: 500 12px var(--sans); color: var(--dim); letter-spacing: 0.06em; white-space: nowrap; min-width: 0 }
-.r-who { flex: none; max-width: 8em; overflow: hidden; text-overflow: ellipsis }
-.r-bpm { min-width: 0; overflow: hidden; text-overflow: ellipsis }
+.r-artist { grid-area: artist; align-self: center; display: flex; gap: 0.6em; font: 500 12px var(--sans); color: var(--dim); letter-spacing: 0.03em; white-space: nowrap; min-width: 0 }
+.r-who { flex: 0 1 auto; min-width: 0; max-width: 8em; overflow: hidden; text-overflow: ellipsis }
+.r-bpm { flex: none; font-size: 0.92em; letter-spacing: 0 }
 /* 每張歌牌一樣高：曲名一行獨佔整寬，第二行左邊作者與 BPM、右邊三個難度。 */
 button.row { height: 72px; min-height: 72px; align-content: center; row-gap: 4px }
 button.row .r-lv { align-self: center; align-items: center; gap: 2px }
