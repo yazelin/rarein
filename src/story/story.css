@@ -1,0 +1,86 @@
+/* 開場故事：整片蓋在遊戲上面的一層（#story），所有樣式都收在這一層裡，不影響遊戲其他畫面。 */
+#story { --paper: #eeece8; --ink: #141414; --accent: #b83522;
+  --reisho: "InkReisho", "Noto Serif TC", "Noto Serif CJK TC", serif; --hand: "Iansui", "Noto Serif TC", serif;
+  --serif: "Noto Serif TC", "Source Han Serif TC", "Songti TC", "Noto Serif CJK TC", serif;
+  position: fixed; inset: 0; z-index: 50; overflow: hidden; touch-action: none; user-select: none; -webkit-user-select: none;
+  background: var(--paper); color: var(--ink); font-family: var(--serif); text-align: left;
+  transition: background-color 7s ease, color 7s ease }
+#story.leaving { transition: opacity 1.2s ease; opacity: 0; pointer-events: none }
+#story.leaving.fast { transition-duration: .6s }
+#story.deep { background-color: #12161c; color: #e6e2da }
+#story .st-stage { position: absolute; inset: 0 }
+/* 遊戲的 index.html 預設把所有 canvas 設成透明、等演奏才顯示；故事的畫布要蓋掉這條 */
+#story .st-stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 1; z-index: auto; pointer-events: none }
+#story .st-grain { position: absolute; inset: 0; pointer-events: none; opacity: .35; background: radial-gradient(ellipse at center, transparent 55%, rgba(60,50,40,.18)) }
+#story .st-line { position: absolute; left: 50%; top: 85%; transform: translate(-50%, -50%); white-space: nowrap; text-align: center; font-size: clamp(24px, 3.8vw, 42px);
+  font-family: var(--hand); letter-spacing: .14em; font-weight: 400; opacity: 0; transition: opacity .9s ease; padding: 0; margin: 0; z-index: 2 }
+#story .st-line.on { opacity: 1 }
+#story.still *, #story.still *::before { transition: none !important }
+/* 略過：一筆乾筆墨痕，紙色隸書字壓在墨上；滑過時墨痕往右拖長 */
+#story .st-skip { position: absolute; top: max(14px, env(safe-area-inset-top)); right: max(72px, calc(env(safe-area-inset-right) + 72px)); z-index: 4;
+  width: 128px; height: 52px; padding: 0; margin: 0; border: 0; background: none; cursor: pointer; color: var(--paper); min-height: 0; box-shadow: none;
+  font: 400 22px var(--reisho); letter-spacing: .32em; opacity: .82; transition: opacity .3s, color 1.2s }
+#story .st-skip svg, #story .st-again svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible }
+#story .st-skip .stroke { transform-origin: 8% 50%; transform: scaleX(.86); transition: transform .45s cubic-bezier(.2,.8,.2,1) }
+#story .st-skip span { position: relative; padding-left: .32em; display: inline-flex; align-items: center; gap: .1em }
+#story .st-skip span::after { content: ""; width: 7px; height: 7px; border: solid currentColor; border-width: 2px 2px 0 0; transform: rotate(45deg); margin-left: .1em; opacity: .9 }
+#story .st-skip:hover, #story .st-skip:focus-visible { opacity: 1 }
+#story .st-skip:hover .stroke, #story .st-skip:focus-visible .stroke { transform: scaleX(1.02) }
+#story .st-skip:focus-visible, #story .st-again:focus-visible { outline: 2px solid var(--accent); outline-offset: 6px }
+#story .st-skip.gone { opacity: 0; pointer-events: none }
+#story .ink, #story .ink2 { transition: fill 1.2s, stroke 1.2s }
+#story .st-skip .ink { fill: #141414 } #story .st-skip .ink2 { stroke: #141414 }
+#story.deep .st-skip { color: #12161c }
+#story.deep .st-skip .ink { fill: #d9d4ca } #story.deep .st-skip .ink2 { stroke: #d9d4ca }
+/* 互動提示：一行小字，淡淡地呼吸；深海時換成紙色 */
+#story .st-hint { position: absolute; left: 50%; bottom: max(5.5vh, calc(env(safe-area-inset-bottom) + 18px)); transform: translateX(-50%); margin: 0; z-index: 3; pointer-events: none;
+  font: 400 clamp(14px, 1.5vw, 19px) var(--hand); letter-spacing: .18em; color: rgba(20,20,20,.66); text-shadow: 0 0 10px rgba(242,236,222,.95), 0 0 3px rgba(242,236,222,.9); white-space: nowrap; opacity: 0; transition: opacity .7s ease }
+#story .st-hint.on { opacity: 1; animation: st-breathe 2.4s ease-in-out infinite }
+@keyframes st-breathe { 0%, 100% { opacity: .55 } 50% { opacity: .95 } }
+#story.deep .st-hint, #story .st-hint.dark { color: rgba(230,226,218,.74); text-shadow: 0 0 10px rgba(14,17,22,.9) }
+/* 判定字：遊戲的判定圖（白色遮罩）上朱紅，跟遊戲同一套字 */
+#story .st-judge { position: absolute; transform: translate(-50%, -50%) scale(.82); z-index: 3; pointer-events: none; background: #b83522;
+  -webkit-mask: center / contain no-repeat; mask: center / contain no-repeat; animation: st-judge 1.3s ease-out forwards }
+#story .st-judge.perfect { -webkit-mask-image: var(--judge-perfect); mask-image: var(--judge-perfect) }
+#story .st-judge.great { -webkit-mask-image: var(--judge-great); mask-image: var(--judge-great); transform: translate(-50%, -50%) scale(.68) }
+@keyframes st-judge { 0% { opacity: 0; filter: blur(3px) } 12% { opacity: 1; filter: blur(0) } 70% { opacity: 1 } 100% { opacity: 0 } }
+@media (orientation: portrait) { #story .st-line { white-space: normal; width: 84vw; font-size: 21px; line-height: 1.6 } #story .st-hint { white-space: normal; width: 86vw; text-align: center } }
+/* 結束（只有獨立預覽頁）：「再看一次」跟「略過」同一套 */
+#story .st-end { position: absolute; left: 50%; bottom: max(9vh, calc(env(safe-area-inset-bottom) + 40px)); transform: translateX(-50%); display: none; z-index: 4; opacity: 0 }
+#story .st-end.on { display: block; animation: st-endIn 1.4s ease forwards }
+@keyframes st-endIn { from { opacity: 0 } to { opacity: 1 } }
+#story .st-again { position: relative; width: 196px; height: 66px; padding: 0; margin: 0; border: 0; background: none; cursor: pointer; color: var(--paper); min-height: 0; box-shadow: none;
+  font: 400 24px var(--reisho); letter-spacing: .36em; opacity: .9; transition: opacity .3s }
+#story .st-again .stroke { transform-origin: 8% 50%; transform: scaleX(.9); transition: transform .45s cubic-bezier(.2,.8,.2,1) }
+#story .st-again span { position: relative; padding-left: .36em }
+#story .st-again:hover, #story .st-again:focus-visible { opacity: 1 }
+#story .st-again:hover .stroke, #story .st-again:focus-visible .stroke { transform: scaleX(1.03) }
+#story .st-again .ink { fill: #141414 } #story .st-again .ink2 { stroke: #141414 }
+#story.deep .st-again { color: #12161c } #story.deep .st-again .ink { fill: #d9d4ca } #story.deep .st-again .ink2 { stroke: #d9d4ca }
+
+/* 準備中：一滴墨在紙上呼吸、墨暈一圈圈往外滲，底下一筆乾筆隨進度往右寫。
+   呼吸與滲開只用 transform／opacity（由合成器執行），主執行緒在烘場景時照樣會動。 */
+#story .st-gate { position: absolute; inset: 0; display: grid; place-items: center; background: var(--paper); z-index: 5; transition: opacity .6s ease }
+#story .st-gate.off { opacity: 0; pointer-events: none }
+#story .st-gate.ready { cursor: pointer }
+#story .st-gate .g-box { display: grid; justify-items: center; gap: 18px; transform: translateY(-4vh) }
+#story .st-gate .g-drop { position: relative; width: 120px; height: 120px }
+#story .st-gate .g-drop svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible }
+#story .st-gate .g-core { animation: st-g-breathe 2.6s ease-in-out infinite; transform-origin: 50% 50%; will-change: transform, opacity }
+#story .st-gate .g-halo { animation: st-g-bleed 3.9s cubic-bezier(.2,.6,.3,1) infinite; transform-origin: 50% 50%; will-change: transform, opacity; opacity: 0 }
+#story .st-gate .g-halo.b { animation-delay: 1.3s } #story .st-gate .g-halo.c { animation-delay: 2.6s }
+@keyframes st-g-breathe { 0%, 100% { transform: scale(.9); opacity: .82 } 50% { transform: scale(1.04); opacity: 1 } }
+@keyframes st-g-bleed { 0% { transform: scale(.35); opacity: .5 } 70% { opacity: .12 } 100% { transform: scale(1.25); opacity: 0 } }
+#story .st-gate .g-line { position: relative; width: min(340px, 64vw); height: 26px }
+#story .st-gate .g-line svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible }
+#story .st-gate .g-line .g-fill { clip-path: inset(0 100% 0 0); transition: clip-path .35s ease-out }
+#story .st-gate .g-line .g-track { opacity: .1 }
+#story .st-gate p { font: 26px var(--reisho); letter-spacing: .5em; margin: 0; padding-left: .5em; min-height: 1.3em }
+#story .st-gate small { display: block; margin-top: -4px; font: 13px var(--hand); letter-spacing: .2em; opacity: .6; text-align: center; min-height: 1.4em }
+#story .st-gate.ready .g-core { animation-duration: 1.8s }
+@media (prefers-reduced-motion: reduce) { #story .st-gate .g-halo { animation: none; opacity: .15 } #story .st-gate .g-core { animation: none } }
+/* 遊戲的按鈕外框（::before 墨框）不套在故事的按鈕上 */
+#story button::before { content: none; display: none }
+#story button { min-width: 0; transition: opacity .3s, color 1.2s }
+/* 遊戲內：準備中也看得到略過 */
+#story.game .st-skip { z-index: 6 }

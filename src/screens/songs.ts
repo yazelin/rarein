@@ -4,6 +4,7 @@ import { coverInk } from '../ui/cover'
 import { creditText, languageOf, linkButtons, openExternal } from '../ui/credits'
 import { genreName, loadLarchMeta, type LarchMeta } from '../ui/larchMeta'
 import { back, button } from './select'
+import { STORY_CODE, STORY_OWN, STORY_SOUNDS, type StoryCredit } from '../story/credits'
 
 const esc = (s: string) => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]!))
 
@@ -89,6 +90,23 @@ function card(song: ListedSong, meta: LarchMeta | null) {
   return li
 }
 
+/** 開場故事的出處：筆刷引擎、每個音效（作者、授權、來源連結），以及墨律自己做的聲音怎麼來的。 */
+function storyCredits() {
+  const sec = document.createElement('section')
+  sec.className = 'story-credits'
+  sec.setAttribute('aria-label', '故事')
+  sec.innerHTML = '<h2>故事</h2><p class="p-sub">開場故事用到的程式與聲音。</p><ul class="sc-list"></ul><ul class="sc-own"></ul>'
+  const row = (c: StoryCredit) => {
+    const li = document.createElement('li')
+    li.innerHTML = `<b>${esc(c.what)}</b><span class="sc-title"></span><span class="sc-who">${esc(c.author)}・${esc(c.license)}${c.note ? `・${esc(c.note)}` : ''}</span>`
+    li.querySelector('.sc-title')!.append(inlineLink(c.title, c.url, 'source'))
+    return li
+  }
+  sec.querySelector('.sc-list')!.append(row(STORY_CODE), ...STORY_SOUNDS.map(row))
+  sec.querySelector('.sc-own')!.append(...STORY_OWN.map(t => Object.assign(document.createElement('li'), { textContent: t })))
+  return sec
+}
+
 /** 收錄曲目：每首歌一張卡片。有 larch.json 的歌用作品封面當底、加作者頭像與標籤；沒有的照舊顯示手寫資料。 */
 export function songList(root: HTMLElement, songs: ListedSong[], signal?: AbortSignal) {
   root.innerHTML = `<section class="profile songs-page">
@@ -96,6 +114,7 @@ export function songList(root: HTMLElement, songs: ListedSong[], signal?: AbortS
     <ol class="credits-list" aria-label="收錄曲目"></ol>
     <div class="p-foot"></div></section>`
   const list = root.querySelector('.credits-list')!
+  list.after(storyCredits())
   root.querySelector('.p-foot')!.append(back(), button('墨帖', () => { location.hash = '#/profile' }, 'quiet'))
   // larch.json 是本地小檔，一起讀完再排卡片，免得卡片載入後跳動。
   return Promise.all(songs.map(s => loadLarchMeta(s, signal))).then(metas => {

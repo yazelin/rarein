@@ -20,6 +20,8 @@ export type Progress = {
   settings?: unknown
   settingsAt?: number
   tutorial?: boolean
+  /** 看過開場故事（看完或略過）。 */
+  story?: boolean
 }
 
 /** 每張遊戲卡的進度上限是 100,000 字元，超過這個數字先截短最近遊玩。 */
@@ -45,13 +47,14 @@ export function buildProgress(book: Book, storage: Storage | null, limit = PROGR
   if (stored && at > 0) { progress.settings = stored; progress.settingsAt = at }
   else if (memory) { progress.settings = memory.settings; progress.settingsAt = memory.at }
   if (flag('rarein.tutorial')) progress.tutorial = true
+  if (flag('rarein.story')) progress.story = true
   while (JSON.stringify(progress).length > limit && progress.records.history.length) {
     progress.records.history = progress.records.history.slice(0, Math.floor(progress.records.history.length / 2))
   }
   return progress
 }
 
-/** 把 Larch 進度併進本機：紀錄合併、設定以較新者為準、教學旗標取聯集。壞資料一律忽略。 */
+/** 把 Larch 進度併進本機：紀錄合併、設定以較新者為準、教學與故事旗標取聯集。壞資料一律忽略。 */
 export function mergeProgress(book: Book, storage: Storage | null, remote: unknown): void {
   if (typeof remote !== 'object' || remote === null || Array.isArray(remote)) return
   const r = remote as Partial<Progress>
@@ -61,6 +64,7 @@ export function mergeProgress(book: Book, storage: Storage | null, remote: unkno
     if (r.settings && remoteAt > settingsStamp(storage)) adoptSettings(storage, r.settings, remoteAt)
   } catch { /* 忽略 */ }
   if (r.tutorial === true) { try { if (localStorage.getItem('rarein.tutorial') !== 'done') localStorage.setItem('rarein.tutorial', 'done') } catch { /* 沒有儲存空間 */ } }
+  if (r.story === true) { try { if (localStorage.getItem('rarein.story') !== 'done') localStorage.setItem('rarein.story', 'done') } catch { /* 沒有儲存空間 */ } }
 }
 
 export type LarchLink = { push(): Promise<void> }

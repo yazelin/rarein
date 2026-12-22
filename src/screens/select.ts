@@ -210,6 +210,12 @@ export function select(root: HTMLElement, songs: ListedSong[], signal: AbortSign
     const tools = root.querySelector(".head-tools")!
     root.querySelector(".browser")!.before(tools)
   }
+  // 左上角墨律字樣旁：重看開場故事。Larch 裡標題列是隱藏的，改放在工具列最前面。
+  const story = button('故事', () => location.hash = '#/story', 'quiet')
+  story.classList.add('story-again')
+  story.setAttribute('aria-label', '重看開場故事')
+  if (document.body.classList.contains('embedded')) root.querySelector('.head-tools')!.prepend(story)
+  else root.querySelector('.brand')!.after(story)
   root.querySelector('.head-tools')!.append(button('墨帖',()=>location.hash='#/profile','quiet'),
     button('收錄曲目',()=>location.hash='#/songs','quiet'))
   songs.forEach((song, i) => {
