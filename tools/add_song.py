@@ -17,10 +17,7 @@ import words
 from catalog import read, write, check, build
 
 
-def suggest(notes, seconds):
-    chords = len(notes) - len({n['t'] for n in notes})
-    weight = len(notes) + chords + sum({'hold': 1, 'slide': 3}.get(n['type'], 0) for n in notes)
-    return max(1, round(2 + 2 * weight / seconds))
+suggest = chart_gen.suggest
 
 
 def run(args, tmp):
@@ -80,8 +77,9 @@ def run(args, tmp):
     write(folder/'syllables.json',rows)
     chart_gen.generate(folder,backing)
     energy.main(folder,stems)
-    for level in ('normal','hard'):
-        info = song['charts'][level]
+    for level in ('easy','normal','hard'):
+        # 簡單譜由工具從普通譜抽稀，meta.yaml 沒寫譜師時沿用普通譜的。
+        info = song['charts'].setdefault(level, {'author': song['charts']['normal']['author']})
         info['file'] = level+'.json'
         value = suggest(read(folder/info['file'])['notes'],song['duration'])
         info.setdefault('level',value)

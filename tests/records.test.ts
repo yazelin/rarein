@@ -103,7 +103,7 @@ it('拒絕超長、超量與不合法的欄位，保留原紀錄', () => {
     ...[
       { songId: 'a_b' },
       { songId: 'x'.repeat(65) },
-      { level: 'easy' },
+      { level: 'expert' },
       { plays: 1.2 },
       { accuracy: 1.02 },
       { maxCombo: '1' },
@@ -176,4 +176,17 @@ it('連開五次只寫一份備份', () => {
   })
   expect(writes).toBe(1)
   expect(map.size).toBe(2)
+})
+
+it('簡單譜的紀錄可以存、匯出再匯入，和普通、困難分開算', () => {
+  const data = new Map<string, string>()
+  const storage = { getItem: (k: string) => data.get(k) ?? null, setItem: (k: string, v: string) => { data.set(k, v) } }
+  const b = createBook(storage)
+  b.save('x', 'easy', 1.01, 30, 'allPerfect', 60)
+  b.save('x', 'normal', 0.5, 3, null, 60)
+  const copy = createBook({ getItem: () => null, setItem() {} })
+  copy.restore(b.export())
+  expect(copy.best('x', 'easy')).toMatchObject({ accuracy: 1.01, clear: 'allPerfect', plays: 1 })
+  expect(copy.best('x', 'normal')).toMatchObject({ accuracy: 0.5, plays: 1 })
+  expect(copy.history().map(h => h.level)).toEqual(['normal', 'easy'])
 })

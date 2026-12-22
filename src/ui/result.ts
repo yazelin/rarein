@@ -1,11 +1,11 @@
-import type { Chart, Song } from '../core/chart'
+import { LEVEL_NAMES, type Chart, type Song } from '../core/chart'
 import type { Best } from '../records'
 import { sealHtml } from './seal'
 import { creditHtml } from './credits'
 import { ART } from './assets'
 import { clearKind, percent, rankOf, type Grades } from './stats'
 
-const levelName = { normal: '普通', hard: '困難' }
+const levelName = LEVEL_NAMES
 
 /** 結算畫面內容：朱印評級、達成率、全連蓋章、各判定數與最大連段。數字全部來自 Judge.score()。 */
 export function resultView(song: Song, level: Chart['level'], score: { grades: Grades; maxCombo: number; accuracy: number }, total: number, previous: Best | null = null) {

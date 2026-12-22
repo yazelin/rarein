@@ -274,6 +274,11 @@
   },
   "version": 1,
   "charts": {
+    "easy": {
+      "level": 3,
+      "file": "easy.json",
+      "author": "未標示"
+    },
     "normal": {
       "level": 4,
       "file": "normal.json",

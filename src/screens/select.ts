@@ -23,6 +23,7 @@ export function back() {
 }
 
 const levels: { id: Chart['level']; name: string; hint: string }[] = [
+  { id: 'easy', name: '簡單', hint: '五個鍵，一拍最多一點' },
   { id: 'normal', name: '普通', hint: '跟著歌詞，一字一點' },
   { id: 'hard', name: '困難', hint: '鼓點、長按與滑動' },
 ]
@@ -174,7 +175,7 @@ export function select(root: HTMLElement, songs: ListedSong[], signal: AbortSign
     pairs.sort(({song:a},{song:b})=>{
       switch(mode){
         case 1: return a.title.localeCompare(b.title,'zh-TW')
-        case 2: return a.charts.hard.level - b.charts.hard.level || a.charts.normal.level - b.charts.normal.level
+        case 2: return a.charts.hard.level - b.charts.hard.level || a.charts.normal.level - b.charts.normal.level || (a.charts.easy?.level ?? 0) - (b.charts.easy?.level ?? 0)
         case 3: return best(b)-best(a)
         case 4: return Number(best(a)>=0)-Number(best(b)>=0)
         default: return original.indexOf(a)-original.indexOf(b)

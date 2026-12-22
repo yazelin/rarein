@@ -13,7 +13,7 @@ export function handleSaveChart(
   body: unknown,
 ) {
   const { song, level } = query instanceof URLSearchParams ? Object.fromEntries(query) : query
-  if (!song || !/^[a-z0-9-]+$/.test(song) || (level !== 'normal' && level !== 'hard'))
+  if (!song || !/^[a-z0-9-]+$/.test(song) || (level !== 'easy' && level !== 'normal' && level !== 'hard'))
     return bad('曲目或難度錯誤。')
   const dir = join(root, 'songs', song)
   const file = join(dir, level + '.json')

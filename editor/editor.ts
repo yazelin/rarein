@@ -10,11 +10,11 @@ const id = query.get('song') ?? 'heichao'
 const level = query.get('level') ?? 'normal'
 
 async function start() {
-  if (!/^[a-z0-9-]+$/.test(id) || !['normal', 'hard'].includes(level)) throw Error('曲目或難度錯誤。')
+  if (!/^[a-z0-9-]+$/.test(id) || !['easy', 'normal', 'hard'].includes(level)) throw Error('曲目或難度錯誤。')
   const base = '/songs/' + id + '/'
   const song: Song = await (await fetch(base + 'song.json')).json()
   const chart: Chart = await (await fetch(base + level + '.json')).json()
-  get('strong').textContent = song.title + (level === 'normal' ? '・普通' : '・困難')
+  get('strong').textContent = song.title + ({ easy: '・簡單', normal: '・普通', hard: '・困難' }[level] ?? '')
   const audio = new AudioContext()
   const buffer = await audio.decodeAudioData(await (await fetch(base + song.audio)).arrayBuffer())
   const rate = 800

@@ -74,7 +74,7 @@ function entries(value: unknown, limit: number): HistoryEntry[] {
     if (
       typeof songId !== 'string' ||
       !/^[a-z0-9-]{1,64}$/.test(songId) ||
-      (level !== 'normal' && level !== 'hard') ||
+      (level !== 'easy' && level !== 'normal' && level !== 'hard') ||
       typeof accuracy !== 'number' ||
       !(accuracy >= 0 && accuracy <= 1.01) ||
       (clear !== null && clear !== 'fullCombo' && clear !== 'allPerfect') ||

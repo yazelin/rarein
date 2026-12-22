@@ -1,11 +1,11 @@
-import type { Chart, Song } from '../core/chart'
+import { LEVEL_NAMES, type Chart, type Song } from '../core/chart'
 import type { Energy } from '../render/backdrop'
 import { liveAchievement, percent, type Grades } from './stats'
 
 const kindName: Record<string, string> = {
   intro: '前奏', verse: '主歌', chorus: '副歌', bridge: '橋段', interlude: '間奏', outro: '尾聲', other: '間奏',
 }
-const levelName = { normal: '普通', hard: '困難' }
+const levelName = LEVEL_NAMES
 
 /** 連段從 prev 變成 current 時跨過的里程碑（50、100、200，之後每 100）；沒有就回傳 null。一幀跳過好幾段也算。 */
 export function comboMilestone(prev: number, current: number): number | null {

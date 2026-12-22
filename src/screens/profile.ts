@@ -1,3 +1,4 @@
+import { LEVEL_NAMES, LEVELS, type Level } from '../core/chart'
 import { book, getBest, ink, listHistory, warn } from '../records'
 import type { ListedSong } from '../songs'
 import { RANKS, clock, inkTier, percent, type RankId } from '../ui/stats'
@@ -5,7 +6,7 @@ import { sealHtml, stampHtml } from '../ui/seal'
 import { back, button } from './select'
 
 const esc = (s: string) => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]!))
-const levelName = { normal: '普通', hard: '困難' }
+const levelName = LEVEL_NAMES
 const date = (at: number) => {
   const d = new Date(at)
   return `${d.getMonth() + 1}月${d.getDate()}日`
@@ -13,7 +14,7 @@ const date = (at: number) => {
 
 /** 墨帖：玩家的累積。墨階、品第分布、印譜成就牆、最近演奏，備份收在最下面。 */
 export function profile(root: HTMLElement, songs: ListedSong[], backupOpen = false) {
-  const scores = songs.flatMap(s => (['normal', 'hard'] as const).flatMap(level => {
+  const scores = songs.flatMap(s => LEVELS.flatMap(level => {
     const b = getBest(s.id, level)
     return b ? [{ ...b, id: s.id, level, points: ink(s.levels?.[level] ?? 1, b.accuracy) }] : []
   }))
@@ -36,7 +37,7 @@ export function profile(root: HTMLElement, songs: ListedSong[], backupOpen = fal
   ]
   const earned = stamps.filter(s => s.on).length
   const titleOf = (id: string) => songs.find(s => s.id === id)?.title ?? id
-  const lvOf = (id: string, level: 'normal' | 'hard') => songs.find(s => s.id === id)?.levels?.[level]
+  const lvOf = (id: string, level: Level) => songs.find(s => s.id === id)?.levels?.[level]
   const recent = listHistory().slice(0, 10)
 
   root.innerHTML = `<section class="profile">

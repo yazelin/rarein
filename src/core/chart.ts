@@ -32,7 +32,7 @@ export type Song = {
   videoPortrait?: string
   duration: number
   /** 選歌畫面顯示的難度等級數字，由作者依譜面密度訂定。 */
-  levels?: Partial<Record<'normal' | 'hard', number>>
+  levels?: Partial<Record<Level, number>>
   /** 歌詞語言：墨文（預設）、中文、法文。非墨文歌的音符不畫墨文字形。 */
   language?: Language
   /** 歌詞是否校對過；false 時遊戲裡不顯示歌詞文字（譜面照常）。 */
@@ -46,7 +46,19 @@ export type Song = {
 export type Language = 'ink' | 'zh' | 'fr'
 export type Credits = { author: string; authorRole?: string; work?: string; workUrl?: string; videoUrl?: string; translator?: string }
 
-export type Chart = { song: string; level: 'normal' | 'hard'; notes: Note[]; language?: Language }
+/** 難度：簡單（五個鍵）、普通（九個鍵，一字一點）、困難（加鼓點、長按、滑動）。 */
+export type Level = 'easy' | 'normal' | 'hard'
+export const LEVELS: Level[] = ['easy', 'normal', 'hard']
+export const LEVEL_NAMES: Record<Level, string> = { easy: '簡單', normal: '普通', hard: '困難' }
+
+export type Chart = { song: string; level: Level; notes: Note[]; language?: Language }
+
+/** 簡單譜只用上、右、下、左四個角與中央（W、D、X、A、S）。 */
+export const EASY_LANES = [0, 2, 4, 6, 8]
+/** 簡單譜八個角兩兩合併：W+E→W、D+C→D、X+Z→X、A+Q→A。 */
+export const easyLane = (lane: number) => lane === 8 ? 8 : 2 * Math.floor(lane / 2)
+/** 簡單譜任兩顆音符的最短間隔（秒）。 */
+export const EASY_MIN_GAP = 0.25
 
 /** 這首歌的歌詞音符有沒有墨文字形可畫（只有墨文歌有）。 */
 export function inkGlyphs(source: { language?: Language }) {
@@ -105,8 +117,9 @@ export function validateChart({ level, notes, language: chartLanguage }: Chart, 
       report(i, '只有墨文歌有 ha')
     } else if (kind === 'lyric') {
       try {
+        const expected = laneOf(syl ?? '')
         if (syl === 'ha') report(i, '音節 ha 須使用「ha」類別')
-        else if (laneOf(syl ?? '') !== lane) report(i, '歌詞方位與音節不符')
+        else if ((level === 'easy' ? easyLane(expected) : expected) !== lane) report(i, '歌詞方位與音節不符')
       } catch {
         report(i, '無法辨識歌詞音節')
       }
@@ -124,6 +137,14 @@ export function validateChart({ level, notes, language: chartLanguage }: Chart, 
     }
 
     const together = prev && simultaneous(prev.t, t)
+    if (level === 'easy') {
+      if (!EASY_LANES.includes(lane)) report(i, '簡單譜只能用上、右、下、左與中央')
+      if (type === 'hold') report(i, '簡單譜不可長按')
+      if (type === 'slide') report(i, '簡單譜不可滑動')
+      if (together || group !== undefined) report(i, '簡單譜不可同時按')
+      else if (prev && t - prev.t < EASY_MIN_GAP - 1e-6) report(i, `簡單譜音符至少相隔 ${EASY_MIN_GAP} 秒`)
+      return
+    }
     if (level === 'normal') {
       if (type === 'hold') report(i, '普通譜不可長按')
       if (type === 'slide') report(i, '普通譜不可滑動')

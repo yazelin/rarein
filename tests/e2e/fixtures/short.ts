@@ -6,6 +6,11 @@ export const normal: Note[] = [
   { t: 1, lane: 0, type: 'tap', kind: 'inst' },
   { t: 2, lane: 1, type: 'tap', kind: 'inst' },
 ]
+export const easy: Note[] = [
+  { t: 1, lane: 0, type: 'tap', kind: 'inst' },
+  { t: 2, lane: 8, type: 'tap', kind: 'drum' },
+  { t: 3, lane: 4, type: 'tap', kind: 'inst' },
+]
 export const hard: Note[] = [
   { t: 1, lane: 0, type: 'hold', len: 1, group: 'a', kind: 'inst' },
   { t: 1, lane: 8, type: 'tap', group: 'a', kind: 'drum' },
@@ -37,7 +42,7 @@ export async function start(page: Page, { cinema = false, ask = false, youtube =
   await page.route(/youtube(-nocookie)?\.com/, route => route.fulfill({ contentType: 'text/html', body: youtube }))
   await noVideo(page, video, edit)
   await page.route('**/heichao/song.mp3', route => route.fulfill({ body: '' }))
-  for (const [level, notes] of Object.entries({ normal, hard })) {
+  for (const [level, notes] of Object.entries({ easy, normal, hard })) {
     await page.route('**/heichao/' + level + '.json', route => route.fulfill({
       json: { song: 'heichao', level, notes },
     }))

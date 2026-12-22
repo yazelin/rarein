@@ -9,9 +9,10 @@ for (const folder of process.argv.slice(2)) {
   }
 
   const song = read<Song>('song')
-  for (const level of ['normal', 'hard']) {
+  const charts = (song as Song & { charts?: Record<string, { file: string }> }).charts
+  for (const level of charts ? Object.keys(charts) : ['normal', 'hard']) {
     const chart = read<Chart>(
-      (song as Song & { charts?: Record<string, { file: string }> }).charts?.[level]?.file ?? level + '.json',
+      charts?.[level]?.file ?? level + '.json',
     )
     const errors = validateChart(chart, song)
     if (errors.length) {

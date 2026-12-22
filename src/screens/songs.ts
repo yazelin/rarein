@@ -18,7 +18,7 @@ export function songList(root: HTMLElement, songs: ListedSong[]) {
     li.innerHTML = `<span class="thumb">${coverInk(song.title)}<img src="./${song.dir}/thumb.webp" alt="" width="128" height="72" loading="lazy" decoding="async"></span>
       <div class="c-main"><strong>${esc(song.title)}</strong>
         <span class="c-credit">${esc(creditText(song))}</span>
-        <span class="c-meta"><em>${languageOf(song)}</em><em>普通 Lv ${song.charts.normal.level}</em><em>困難 Lv ${song.charts.hard.level}</em></span></div>
+        <span class="c-meta"><em>${languageOf(song)}</em>${song.charts.easy ? `<em>簡單 Lv ${song.charts.easy.level}</em>` : ''}<em>普通 Lv ${song.charts.normal.level}</em><em>困難 Lv ${song.charts.hard.level}</em></span></div>
       <div class="c-links"></div>`
     li.querySelector('img')!.onerror = () => li.querySelector('img')!.remove()
     li.querySelector('.c-links')!.append(...linkButtons(song))

@@ -85,10 +85,33 @@
     "charts": {
       "type": "object",
       "required": [
+        "easy",
         "normal",
         "hard"
       ],
       "properties": {
+        "easy": {
+          "type": "object",
+          "required": [
+            "level",
+            "file",
+            "author"
+          ],
+          "properties": {
+            "level": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "file": {
+              "type": "string",
+              "pattern": "^[\\w-]+\\.json$"
+            },
+            "author": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
         "normal": {
           "type": "object",
           "required": [

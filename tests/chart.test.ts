@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'vitest'
-import { inkGlyphs, lyricDisplay, moveLane, validateChart, type Chart, type Note, type Song } from '../src/core/chart'
+import { EASY_LANES, easyLane, inkGlyphs, lyricDisplay, moveLane, validateChart, type Chart, type Note, type Song } from '../src/core/chart'
 
 const song: Song = {
   id: 'a', title: '', artist: '', audio: '', bpm: 156, offset: 0, duration: 10,
@@ -120,4 +120,37 @@ describe('中文、法文歌的歌詞音符（作者 12-21 定「聲母對墨文
 
 test('同一個角相隔 0.09 秒以上可以', () => {
   expect(check([tap, { ...tap, t: 1.1 }])).toEqual([])
+})
+
+describe('簡單譜', () => {
+  const easy = (notes: Note[]) => check(notes, 'easy')
+  test('五個鍵、依序點按、間隔夠的譜通過；墨文歌詞落在合併後的角', () => {
+    expect(easyLane(1)).toBe(0)
+    expect(easyLane(3)).toBe(2)
+    expect(easyLane(5)).toBe(4)
+    expect(easyLane(7)).toBe(6)
+    expect(easyLane(8)).toBe(8)
+    expect(EASY_LANES).toEqual([0, 2, 4, 6, 8])
+    // ten 原本落在右上（1），簡單譜併到上（0）。
+    expect(easy([
+      { ...tap, t: 1, lane: 0 }, { ...tap, t: 1.25, lane: 2 }, { ...tap, t: 1.5, lane: 8, kind: 'drum' },
+      { ...lyric, t: 2, syl: 'ten', lane: 0 },
+    ])).toEqual([])
+  })
+  test.each<[string, Note[], RegExp]>([
+    ['斜角', [{ ...tap, lane: 1 }], /上、右、下、左與中央/],
+    ['長按', [hold], /簡單譜不可長按/],
+    ['滑動', [{ ...slide, path: [0, 8, 4] }], /簡單譜不可滑動/],
+    ['同時按', [{ ...tap, lane: 8, kind: 'drum', group: 'a' }, { ...tap, lane: 0, group: 'a' }], /簡單譜不可同時按/],
+    ['間隔不到 0.25 秒', [tap, { ...tap, t: 1.2, lane: 2 }], /至少相隔 0.25 秒/],
+    ['墨文歌詞沒照合併後的角', [{ ...lyric, syl: 'ten', lane: 1 }], /方位/],
+  ])('檢出%s', (_, notes, message) => {
+    expect(easy(notes).join()).toMatch(message)
+  })
+  test('非墨文歌：同一個子音合併後仍落在同一個角', () => {
+    const zh = (notes: Note[]) => validateChart({ song: song.id, notes, level: 'easy', language: 'zh' }, song)
+    const say = (t: number, onset: string, lane: number): Note => ({ t, lane, type: 'tap', kind: 'lyric', syl: '字', onset })
+    expect(zh([say(1, 'g', 0), say(2, 'd', 0), say(3, 'g', 0)])).toEqual([])
+    expect(zh([say(1, 'g', 0), say(2, 'g', 2)]).join()).toMatch(/同一個角/)
+  })
 })

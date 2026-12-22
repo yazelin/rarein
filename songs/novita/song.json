@@ -59,6 +59,11 @@
     }
   ],
   "charts": {
+    "easy": {
+      "level": 3,
+      "file": "easy.json",
+      "author": "未標示"
+    },
     "normal": {
       "author": "未標示",
       "file": "normal.json",

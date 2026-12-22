@@ -1,4 +1,4 @@
-import type { Chart } from '../core/chart'
+import { LEVEL_NAMES, type Chart } from '../core/chart'
 import type { Best } from '../records'
 import { stageGeometry } from '../render/geometry'
 import { sealHtml, stampHtml } from './seal'
@@ -8,7 +8,7 @@ import { percent } from './stats'
  * 開場與收尾演出。兩段都能按任意鍵或點一下略過；偏好減少動態時只留淡入淡出。
  * 只做畫面，不碰判定、時鐘與成績寫入。
  */
-const levelName = { normal: '普通', hard: '困難' }
+const levelName = LEVEL_NAMES
 const esc = (s: string) => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]!))
 let registered = false
 function registerHole() {

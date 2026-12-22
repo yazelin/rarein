@@ -1,4 +1,4 @@
-"""由已對齊的歌詞及伴奏分軌建立兩種難度。"""
+"""由已對齊的歌詞及伴奏分軌建立三種難度（簡單、普通、困難）。"""
 import argparse
 import json
 import subprocess
@@ -101,15 +101,103 @@ def hard_chart(song, normal, drums, inst):
     return sorted(notes, key=lambda n: n['t'])
 
 
-def generate(folder, backing):
+def suggest(notes, seconds):
+    """建議等級：依音符密度、同時按、長按與滑動估算。"""
+    chords = len(notes) - len({n['t'] for n in notes})
+    weight = len(notes) + chords + sum({'hold': 1, 'slide': 3}.get(n['type'], 0) for n in notes)
+    return max(1, round(2 + 2 * weight / seconds))
+
+
+EASY_LANES = (0, 2, 4, 6, 8)
+EASY_MAX_LEVEL = 3
+
+
+def easy_lane(lane):
+    """八個角兩兩合併成上右下左：W+E→W、D+C→D、X+Z→X、A+Q→A。"""
+    return lane if lane == 8 else 2 * (lane // 2)
+
+
+def easy_chart(song, normal, drums, max_level=EASY_MAX_LEVEL):
+    """簡單譜：只用 W、D、X、A 與中央 S，從普通譜抽稀到每拍最多一顆。
+
+    優先留每行第一個音節與拉長的音節；同一個角至少相隔一拍。
+    中央 S 只放在歌詞空檔兩拍以上的重拍，兩顆 S 至少相隔兩拍。
+    算出來的建議等級超過 max_level 時，先把 S 拉開，再把最短間隔拉長重抽。
+    """
+    beat = 60 / song['bpm']
+    lyric = [n for n in normal if n['kind'] == 'lyric']
+    first = set()
+    seen = set()
+    for n in lyric:
+        if n['line'] not in seen:
+            seen.add(n['line'])
+            first.add(id(n))
+
+    def build(gap, drum_gap):
+        spacing = gap * beat - .01
+        kept = []
+
+        def fits(t):
+            return all(abs(t - k['t']) >= spacing for k in kept)
+
+        ranked = sorted(lyric, key=lambda n: (0 if id(n) in first else 1 if n.get('_sustain') else 2, n['t']))
+        for n in ranked:
+            if fits(n['t']):
+                note = {k: v for k, v in n.items() if k not in ('island', '_sustain', 'type')}
+                note['type'] = 'tap'
+                note['lane'] = easy_lane(n['lane'])
+                kept.append(note)
+        times = sorted(n['t'] for n in normal if n['kind'] in ('lyric', 'ha'))
+        last_s = None
+        for t in sorted(drums):
+            if not 0 <= t <= song['duration']:
+                continue
+            phase = (t - song['offset']) / beat
+            if abs(phase - round(phase)) >= .25:
+                continue
+            before = max((x for x in times if x <= t), default=None)
+            after = min((x for x in times if x > t), default=None)
+            if before is not None and after is not None and after - before < 2 * beat - .01:
+                continue
+            if drum_gap is None:
+                break
+            if last_s is not None and t - last_s < drum_gap * beat - .01:
+                continue
+            if fits(t):
+                kept.append(dict(t=t, lane=8, type='tap', kind='drum'))
+                last_s = t
+        return sorted(kept, key=lambda n: n['t'])
+
+    # 先保住歌詞的密度：等級超過時先把 S 拉開（2、4、8、16 拍，最後才不放），還是太高才拉長歌詞的間隔。
+    # 全曲都沒有 S 時，寧可歌詞再抽稀半拍，也要讓中央出現；真的放不下才不放。
+    fallback = None
+    for gap in (1, 1.5, 2, 2.5, 3, 4, 5, 6, 8):
+        for drum_gap in (2, 4, 8, 16, None):
+            notes = build(gap, drum_gap)
+            if suggest(notes, song['duration']) > max_level:
+                continue
+            if any(n['lane'] == 8 for n in notes) or gap >= 1.5:
+                return notes if fallback is None or any(n['lane'] == 8 for n in notes) else fallback
+            fallback = fallback or notes
+            break
+    return fallback or notes
+
+
+def generate(folder, backing, levels=('easy', 'normal', 'hard')):
     song = json.loads((folder/'song.json').read_text())
     offset, drums, inst = detect(backing, song["bpm"])
     if song['offset'] != offset:
         raise ValueError(f'請確認歌曲拍速及第一拍時間（{offset} 秒），再重新對齊')
     language = song.get('language', 'ink')
     normal = lyrics(json.loads((folder/'syllables.json').read_text()), language)
-    hard = hard_chart(song, normal, drums, inst)
-    for level, notes in [('normal', normal), ('hard', hard)]:
+    charts = {}
+    if 'easy' in levels:
+        charts['easy'] = easy_chart(song, normal, drums)
+    if 'normal' in levels:
+        charts['normal'] = normal
+    if 'hard' in levels:
+        charts['hard'] = hard_chart(song, normal, drums, inst)
+    for level, notes in charts.items():
         notes = [{k: v for k, v in n.items() if not k.startswith('_')} for n in notes]
         data = dict(song=song['id'], level=level, notes=notes)
         if language != 'ink':
@@ -124,5 +212,7 @@ if __name__ == '__main__':
     parser.add_argument('folder', type=Path)
     parser.add_argument('--backing', type=Path,
                         default=Path('.stems/htdemucs/finale_A_suno_rec1/no_vocals.wav'))
+    parser.add_argument('--only', choices=['easy', 'normal', 'hard'], action='append',
+                        help='只重寫指定難度（可重複）；手調過的譜面用它避免被覆寫')
     args = parser.parse_args()
-    generate(args.folder, args.backing)
+    generate(args.folder, args.backing, tuple(args.only or ('easy', 'normal', 'hard')))
