@@ -80,7 +80,8 @@ export class Backdrop {
   private level = 0.4
   private idleClock = 0
   private quality = 1
-  private slow = 0
+  /** 最近 60 幀的間隔（秒），用來判斷是否守不住 60fps。 */
+  private recent: number[] = []
   private disposed = false
   private seed = 7
   private raf = 0
@@ -298,12 +299,16 @@ export class Backdrop {
   frame(dt: number, time: number | null) {
     const ink = this.ink
     if (!ink || this.disposed) return
-    // 掉幀時降低墨層解析度（降到 0.5 倍為止），不再回升。
-    this.slow = dt > 0.026 ? this.slow + 1 : Math.max(0, this.slow - 1)
-    if (this.slow > 24 && this.quality > 0.55) {
-      this.quality = Math.max(0.5, this.quality - 0.2)
-      this.slow = 0
-      ink.resize(this.w, this.h, this.quality)
+    // 音遊要守住 60fps：最近 60 幀有四分之一慢於 50fps，就降低墨層解析度（降到 0.5 倍為止，不再回升）。
+    // 0.1 秒以上的單次卡頓（切分頁、載入）不算。
+    if (dt < 0.1) {
+      this.recent.push(dt)
+      if (this.recent.length > 60) this.recent.shift()
+      if (this.recent.length === 60 && this.quality > 0.55 && this.recent.filter(d => d > 1 / 50).length >= 15) {
+        this.quality = Math.max(0.5, this.quality - 0.2)
+        this.recent.length = 0
+        ink.resize(this.w, this.h, this.quality)
+      }
     }
     const R = this.radius
     const e = this.energy
