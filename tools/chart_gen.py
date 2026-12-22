@@ -44,7 +44,10 @@ def hard_chart(song, normal, drums, inst):
     for section in song['sections']:
         if section['kind'] == 'chorus':
             t = snap(section['to'] - BEAT, song['offset'])
-            if any(abs(t-n['t']) < .01 for n in normal):
+            # 起點避開歌詞音符：同時或同一個角相隔不到四分之一拍都往後挪半拍。
+            for _ in range(4):
+                if not any(abs(t-n['t']) < .01 or (n['lane'] == 0 and abs(t-n['t']) < QUARTER) for n in normal):
+                    break
                 t = snap(t+HALF, song['offset'])
             slide(t, list(range(8)), 4)
 

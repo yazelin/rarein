@@ -38,6 +38,8 @@ test.each<[string, Note[], RegExp]>([
   ['缺太鼓', chord(3).slice(1), /太鼓/],
   ['同組相差十毫秒', [chord(2)[0], { ...chord(2)[1], t: 1.01 }], /同組/],
   ['同拍分組', [chord(2)[0], { ...chord(2)[1], group: 'b' }], /同時按/],
+  ['同角點擊後接滑動起點', [tap, { ...slide, t: 1.049, len: 0.5 }], /音符 1.*相隔太近/],
+  ['滑動經過同角', [{ ...slide, len: 0.5, path: [1, 0] }, { ...tap, t: 1.55 }], /音符 1.*相隔太近/],
   ['同拍兩個歌詞', [chord(2, 6)[0], ...['kin', 'ten'].map((syl, lane) =>
     ({ ...lyric, syl, lane, t: 6, group: 'a' }))], /歌詞/],
   ['滑動跳角', [{ ...slide, path: [0, 3] }], /相鄰/],
@@ -114,4 +116,8 @@ describe('中文、法文歌的歌詞音符（作者 12-21 定「聲母對墨文
     expect(inkGlyphs({ language: 'fr' })).toBe(false)
     expect(inkGlyphs({})).toBe(true)
   })
+})
+
+test('同一個角相隔 0.09 秒以上可以', () => {
+  expect(check([tap, { ...tap, t: 1.1 }])).toEqual([])
 })

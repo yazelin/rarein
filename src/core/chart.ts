@@ -75,6 +75,9 @@ function simultaneous(a: number, b: number) {
   return Math.max(a, b) < Math.min(a, b) + 0.01
 }
 
+/** 同一個角兩次按下的最短間隔（秒）。 */
+export const MIN_SAME_LANE = 0.09
+
 export function validateChart({ level, notes, language: chartLanguage }: Chart, song: Song): string[] {
   const errors: string[] = []
   const groups = new Map<string, number[]>()
@@ -152,6 +155,23 @@ export function validateChart({ level, notes, language: chartLanguage }: Chart, 
       groups.set(group, indices)
     }
   })
+
+  // 同一個角兩次按下（點擊、長按、滑動起點與經過的角）至少相隔 MIN_SAME_LANE 秒，手指來得及放開再按；
+  // 同一時刻（滑動經過的角剛好接長按）算同一次按下。
+  const presses: Array<{ t: number; lane: number; i: number }> = []
+  notes.forEach((n, i) => {
+    if (n.type === 'slide' && n.path && n.path.length >= 2) {
+      const step = (n.len ?? 0) / (n.path.length - 1)
+      n.path.forEach((corner, k) => presses.push({ t: n.t + step * k, lane: corner, i }))
+    } else presses.push({ t: n.t, lane: n.lane, i })
+  })
+  presses.sort((a, b) => a.t - b.t)
+  const lastPress = new Map<number, { t: number; i: number }>()
+  for (const p of presses) {
+    const last = lastPress.get(p.lane)
+    if (last && last.i !== p.i && !simultaneous(last.t, p.t) && p.t - last.t < MIN_SAME_LANE) report(p.i, '同一方位與前一個音符相隔太近')
+    lastPress.set(p.lane, p)
+  }
 
   for (const indices of groups.values()) {
     if (indices.length < 2) continue

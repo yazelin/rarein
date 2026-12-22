@@ -3,82 +3,687 @@
   "level": "hard",
   "notes": [
     {
-      "t": 12.3749,
-      "lane": 8,
+      "t": 6.39,
+      "lane": 7,
       "type": "tap",
-      "kind": "drum"
+      "kind": "lyric",
+      "syl": "\u5566",
+      "line": 0,
+      "phrase": 0,
+      "onset": "l"
     },
     {
-      "t": 13.0726,
-      "lane": 8,
+      "t": 6.75,
+      "lane": 7,
       "type": "tap",
-      "kind": "drum"
+      "kind": "lyric",
+      "syl": "\u5566",
+      "line": 0,
+      "phrase": 0,
+      "onset": "l"
     },
     {
-      "t": 13.7703,
-      "lane": 8,
+      "t": 7.02,
+      "lane": 7,
       "type": "tap",
-      "kind": "drum"
+      "kind": "lyric",
+      "syl": "\u5566",
+      "line": 0,
+      "phrase": 0,
+      "onset": "l"
     },
     {
-      "t": 15.1659,
-      "lane": 8,
+      "t": 7.44,
+      "lane": 7,
       "type": "tap",
-      "kind": "drum"
+      "kind": "lyric",
+      "syl": "\u5566",
+      "line": 0,
+      "phrase": 0,
+      "onset": "l"
     },
     {
-      "t": 15.8634,
-      "lane": 8,
+      "t": 7.74,
+      "lane": 7,
       "type": "tap",
-      "kind": "drum"
+      "kind": "lyric",
+      "syl": "\u5566",
+      "line": 0,
+      "phrase": 0,
+      "onset": "l"
     },
     {
-      "t": 17.9565,
-      "lane": 8,
-      "type": "tap",
-      "kind": "drum"
+      "t": 8.1889,
+      "lane": 1,
+      "type": "slide",
+      "kind": "inst",
+      "path": [
+        1,
+        2,
+        3
+      ],
+      "len": 1.39535
     },
     {
-      "t": 18.6546,
-      "lane": 8,
+      "t": 9.933,
+      "lane": 1,
       "type": "tap",
-      "kind": "drum"
+      "kind": "inst"
     },
     {
-      "t": 20.7486,
-      "lane": 8,
+      "t": 10.2819,
+      "lane": 7,
       "type": "tap",
-      "kind": "drum"
+      "kind": "inst"
     },
     {
-      "t": 21.4469,
-      "lane": 8,
+      "t": 10.6307,
+      "lane": 1,
       "type": "tap",
-      "kind": "drum"
+      "kind": "inst"
     },
     {
-      "t": 24.2374,
-      "lane": 8,
+      "t": 10.9796,
+      "lane": 7,
       "type": "tap",
-      "kind": "drum"
+      "kind": "inst"
     },
     {
-      "t": 24.933,
-      "lane": 8,
+      "t": 11.3284,
+      "lane": 1,
       "type": "tap",
-      "kind": "drum"
+      "kind": "inst"
     },
     {
-      "t": 26.3307,
-      "lane": 8,
+      "t": 11.6772,
+      "lane": 7,
       "type": "tap",
-      "kind": "drum"
+      "kind": "inst"
     },
     {
-      "t": 27.0261,
+      "t": 12.01,
+      "lane": 4,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "\u7562",
+      "line": 1,
+      "phrase": 0,
+      "onset": "b"
+    },
+    {
+      "t": 12.333,
+      "lane": 7,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "\u696d",
+      "line": 1,
+      "phrase": 0,
+      "onset": "y",
+      "group": "d0"
+    },
+    {
+      "t": 12.333,
       "lane": 8,
       "type": "tap",
-      "kind": "drum"
+      "kind": "drum",
+      "group": "d0"
+    },
+    {
+      "t": 12.71,
+      "lane": 1,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "\u7684",
+      "line": 1,
+      "phrase": 0,
+      "onset": "d"
+    },
+    {
+      "t": 13.01,
+      "lane": 3,
+      "type": "hold",
+      "kind": "lyric",
+      "syl": "\u9418",
+      "line": 1,
+      "phrase": 0,
+      "onset": "zh",
+      "len": 0.4455813953488382,
+      "group": "d1"
+    },
+    {
+      "t": 13.01,
+      "lane": 8,
+      "type": "tap",
+      "kind": "drum",
+      "group": "d1"
+    },
+    {
+      "t": 13.63,
+      "lane": 3,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "\u8072",
+      "line": 1,
+      "phrase": 0,
+      "onset": "sh",
+      "group": "d2"
+    },
+    {
+      "t": 13.63,
+      "lane": 8,
+      "type": "tap",
+      "kind": "drum",
+      "group": "d2"
+    },
+    {
+      "t": 14.02,
+      "lane": 6,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "\u6572",
+      "line": 1,
+      "phrase": 0,
+      "onset": "q"
+    },
+    {
+      "t": 14.442,
+      "lane": 4,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "\u5b8c",
+      "line": 1,
+      "phrase": 0,
+      "onset": "w"
+    },
+    {
+      "t": 14.82,
+      "lane": 2,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "\u6700",
+      "line": 1,
+      "phrase": 0,
+      "onset": "z"
+    },
+    {
+      "t": 15.17,
+      "lane": 0,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "\u5f8c",
+      "line": 1,
+      "phrase": 0,
+      "onset": "h",
+      "group": "d3"
+    },
+    {
+      "t": 15.17,
+      "lane": 8,
+      "type": "tap",
+      "kind": "drum",
+      "group": "d3"
+    },
+    {
+      "t": 15.36,
+      "lane": 7,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "\u4e00",
+      "line": 1,
+      "phrase": 0,
+      "onset": "y"
+    },
+    {
+      "t": 15.74,
+      "lane": 6,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "\u4e0b",
+      "line": 1,
+      "phrase": 0,
+      "onset": "x",
+      "group": "d4"
+    },
+    {
+      "t": 15.74,
+      "lane": 8,
+      "type": "tap",
+      "kind": "drum",
+      "group": "d4"
+    },
+    {
+      "t": 16.2123,
+      "lane": 1,
+      "type": "tap",
+      "kind": "inst"
+    },
+    {
+      "t": 16.5611,
+      "lane": 7,
+      "type": "tap",
+      "kind": "inst"
+    },
+    {
+      "t": 16.9099,
+      "lane": 1,
+      "type": "tap",
+      "kind": "inst"
+    },
+    {
+      "t": 17.22,
+      "lane": 5,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "\u9b54",
+      "line": 2,
+      "phrase": 0,
+      "onset": "m"
+    },
+    {
+      "t": 17.57,
+      "lane": 3,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "\u6756",
+      "line": 2,
+      "phrase": 0,
+      "onset": "zh"
+    },
+    {
+      "t": 17.98,
+      "lane": 3,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "\u6536",
+      "line": 2,
+      "phrase": 0,
+      "onset": "sh",
+      "group": "d5"
+    },
+    {
+      "t": 17.98,
+      "lane": 8,
+      "type": "tap",
+      "kind": "drum",
+      "group": "d5"
+    },
+    {
+      "t": 18.25,
+      "lane": 6,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "\u9032",
+      "line": 2,
+      "phrase": 0,
+      "onset": "j"
+    },
+    {
+      "t": 18.53,
+      "lane": 4,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "\u80cc",
+      "line": 2,
+      "phrase": 0,
+      "onset": "b",
+      "group": "d6"
+    },
+    {
+      "t": 18.53,
+      "lane": 8,
+      "type": "tap",
+      "kind": "drum",
+      "group": "d6"
+    },
+    {
+      "t": 18.98,
+      "lane": 4,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "\u5305",
+      "line": 2,
+      "phrase": 0,
+      "onset": "b"
+    },
+    {
+      "t": 19.32,
+      "lane": 5,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "\u5e3d",
+      "line": 2,
+      "phrase": 0,
+      "onset": "m"
+    },
+    {
+      "t": 19.65,
+      "lane": 2,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "\u5b50",
+      "line": 2,
+      "phrase": 0,
+      "onset": "z"
+    },
+    {
+      "t": 20.022,
+      "lane": 0,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "\u9084",
+      "line": 2,
+      "phrase": 0,
+      "onset": "h"
+    },
+    {
+      "t": 20.384,
+      "lane": 7,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "\u6709",
+      "line": 2,
+      "phrase": 0,
+      "onset": "y"
+    },
+    {
+      "t": 20.72,
+      "lane": 1,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "\u9ede",
+      "line": 2,
+      "phrase": 0,
+      "onset": "d",
+      "group": "d7"
+    },
+    {
+      "t": 20.72,
+      "lane": 8,
+      "type": "tap",
+      "kind": "drum",
+      "group": "d7"
+    },
+    {
+      "t": 20.966,
+      "lane": 4,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "\u6b6a",
+      "line": 2,
+      "phrase": 0,
+      "onset": "w"
+    },
+    {
+      "t": 21.367,
+      "lane": 7,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "\u554a",
+      "line": 2,
+      "phrase": 0,
+      "onset": "",
+      "group": "d8"
+    },
+    {
+      "t": 21.367,
+      "lane": 8,
+      "type": "tap",
+      "kind": "drum",
+      "group": "d8"
+    },
+    {
+      "t": 22.16,
+      "lane": 6,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "\u5b78",
+      "line": 3,
+      "phrase": 0,
+      "onset": "x"
+    },
+    {
+      "t": 22.493,
+      "lane": 7,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "\u9662",
+      "line": 3,
+      "phrase": 0,
+      "onset": "y"
+    },
+    {
+      "t": 22.86,
+      "lane": 3,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "\u9577",
+      "line": 3,
+      "phrase": 0,
+      "onset": "zh"
+    },
+    {
+      "t": 23.13,
+      "lane": 3,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "\u9577",
+      "line": 3,
+      "phrase": 0,
+      "onset": "zh"
+    },
+    {
+      "t": 23.516,
+      "lane": 1,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "\u7684",
+      "line": 3,
+      "phrase": 0,
+      "onset": "d"
+    },
+    {
+      "t": 23.69,
+      "lane": 2,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "\u8d70",
+      "line": 3,
+      "phrase": 0,
+      "onset": "z"
+    },
+    {
+      "t": 24.078,
+      "lane": 7,
+      "type": "hold",
+      "kind": "lyric",
+      "syl": "\u5eca",
+      "line": 3,
+      "phrase": 0,
+      "onset": "l",
+      "len": 0.6875813953488391,
+      "group": "d9"
+    },
+    {
+      "t": 24.078,
+      "lane": 8,
+      "type": "tap",
+      "kind": "drum",
+      "group": "d9"
+    },
+    {
+      "t": 24.94,
+      "lane": 6,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "\u7b11",
+      "line": 3,
+      "phrase": 0,
+      "onset": "x",
+      "group": "d10"
+    },
+    {
+      "t": 24.94,
+      "lane": 8,
+      "type": "tap",
+      "kind": "drum",
+      "group": "d10"
+    },
+    {
+      "t": 25.3,
+      "lane": 3,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "\u8457",
+      "line": 3,
+      "phrase": 0,
+      "onset": "zh"
+    },
+    {
+      "t": 25.64,
+      "lane": 3,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "\u8aaa",
+      "line": 3,
+      "phrase": 0,
+      "onset": "sh"
+    },
+    {
+      "t": 25.99,
+      "lane": 3,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "\u8072",
+      "line": 3,
+      "phrase": 0,
+      "onset": "sh"
+    },
+    {
+      "t": 26.33,
+      "lane": 2,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "\u518d",
+      "line": 3,
+      "phrase": 0,
+      "onset": "z",
+      "group": "d11"
+    },
+    {
+      "t": 26.33,
+      "lane": 8,
+      "type": "tap",
+      "kind": "drum",
+      "group": "d11"
+    },
+    {
+      "t": 26.51,
+      "lane": 6,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "\u898b",
+      "line": 3,
+      "phrase": 0,
+      "onset": "j"
+    },
+    {
+      "t": 26.867,
+      "lane": 7,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "\u5566",
+      "line": 3,
+      "phrase": 0,
+      "onset": "l",
+      "group": "d12"
+    },
+    {
+      "t": 26.867,
+      "lane": 8,
+      "type": "tap",
+      "kind": "drum",
+      "group": "d12"
+    },
+    {
+      "t": 27.58,
+      "lane": 4,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "\u628a",
+      "line": 4,
+      "phrase": 0,
+      "onset": "b"
+    },
+    {
+      "t": 27.69,
+      "lane": 3,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "\u5492",
+      "line": 4,
+      "phrase": 0,
+      "onset": "zh"
+    },
+    {
+      "t": 28.07,
+      "lane": 7,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "\u8a9e",
+      "line": 4,
+      "phrase": 0,
+      "onset": "y"
+    },
+    {
+      "t": 28.38,
+      "lane": 3,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "\u6298",
+      "line": 4,
+      "phrase": 0,
+      "onset": "zh"
+    },
+    {
+      "t": 28.71,
+      "lane": 3,
+      "type": "hold",
+      "kind": "lyric",
+      "syl": "\u6210",
+      "line": 4,
+      "phrase": 0,
+      "onset": "ch",
+      "len": 0.25558139534883695
+    },
+    {
+      "t": 29.14,
+      "lane": 3,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "\u7d19",
+      "line": 4,
+      "phrase": 0,
+      "onset": "zh"
+    },
+    {
+      "t": 29.34,
+      "lane": 4,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "\u98db",
+      "line": 4,
+      "phrase": 0,
+      "onset": "f"
+    },
+    {
+      "t": 29.64,
+      "lane": 6,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "\u6a5f",
+      "line": 4,
+      "phrase": 0,
+      "onset": "j"
     },
     {
       "t": 29.8168,
@@ -87,12 +692,12 @@
       "kind": "drum"
     },
     {
-      "t": 30.133,
+      "t": 30.14,
       "lane": 3,
       "type": "tap",
       "kind": "lyric",
       "syl": "\u8b93",
-      "line": 0,
+      "line": 4,
       "phrase": 0,
       "onset": "r"
     },
@@ -102,7 +707,7 @@
       "type": "tap",
       "kind": "lyric",
       "syl": "\u5b83",
-      "line": 0,
+      "line": 4,
       "phrase": 0,
       "onset": "t"
     },
@@ -112,7 +717,7 @@
       "type": "tap",
       "kind": "lyric",
       "syl": "\u5148",
-      "line": 0,
+      "line": 4,
       "phrase": 0,
       "onset": "x"
     },
@@ -122,7 +727,7 @@
       "type": "tap",
       "kind": "lyric",
       "syl": "\u98db",
-      "line": 0,
+      "line": 4,
       "phrase": 0,
       "onset": "f"
     },
@@ -132,7 +737,7 @@
       "type": "tap",
       "kind": "lyric",
       "syl": "\u56de",
-      "line": 0,
+      "line": 4,
       "phrase": 0,
       "onset": "h",
       "group": "d14"
@@ -150,7 +755,7 @@
       "type": "tap",
       "kind": "lyric",
       "syl": "\u5bb6",
-      "line": 0,
+      "line": 4,
       "phrase": 0,
       "onset": "j"
     },
@@ -159,8 +764,8 @@
       "lane": 1,
       "type": "tap",
       "kind": "lyric",
-      "syl": "\u5927",
-      "line": 1,
+      "syl": "\u642d",
+      "line": 5,
       "phrase": 0,
       "onset": "d"
     },
@@ -169,24 +774,24 @@
       "lane": 3,
       "type": "tap",
       "kind": "lyric",
-      "syl": "\u50b7",
-      "line": 1,
+      "syl": "\u4e0a",
+      "line": 5,
       "phrase": 0,
       "onset": "sh"
     },
     {
-      "t": 33.979,
+      "t": 33.975,
       "lane": 5,
       "type": "tap",
       "kind": "lyric",
       "syl": "\u6162",
-      "line": 1,
+      "line": 5,
       "phrase": 0,
       "onset": "m",
       "group": "d15"
     },
     {
-      "t": 33.979,
+      "t": 33.975,
       "lane": 8,
       "type": "tap",
       "kind": "drum",
@@ -198,7 +803,7 @@
       "type": "tap",
       "kind": "lyric",
       "syl": "\u6162",
-      "line": 1,
+      "line": 5,
       "phrase": 0,
       "onset": "m"
     },
@@ -208,7 +813,7 @@
       "type": "tap",
       "kind": "lyric",
       "syl": "\u7684",
-      "line": 1,
+      "line": 5,
       "phrase": 0,
       "onset": "d"
     },
@@ -218,7 +823,7 @@
       "type": "tap",
       "kind": "lyric",
       "syl": "\u706b",
-      "line": 1,
+      "line": 5,
       "phrase": 0,
       "onset": "h"
     },
@@ -228,28 +833,27 @@
       "type": "tap",
       "kind": "lyric",
       "syl": "\u8eca",
-      "line": 1,
+      "line": 5,
       "phrase": 0,
       "onset": "ch"
     },
     {
-      "t": 36.0,
+      "t": 36.11,
       "lane": 3,
-      "type": "hold",
+      "type": "tap",
       "kind": "lyric",
       "syl": "\u7a97",
-      "line": 2,
+      "line": 5,
       "phrase": 0,
-      "onset": "ch",
-      "len": 0.2635813953488396
+      "onset": "ch"
     },
     {
-      "t": 36.438,
+      "t": 36.443,
       "lane": 4,
       "type": "tap",
       "kind": "lyric",
       "syl": "\u5916",
-      "line": 2,
+      "line": 5,
       "phrase": 0,
       "onset": "w"
     },
@@ -259,7 +863,7 @@
       "type": "tap",
       "kind": "lyric",
       "syl": "\u63db",
-      "line": 2,
+      "line": 5,
       "phrase": 0,
       "onset": "h"
     },
@@ -269,17 +873,17 @@
       "type": "tap",
       "kind": "lyric",
       "syl": "\u6210",
-      "line": 2,
+      "line": 5,
       "phrase": 0,
       "onset": "ch"
     },
     {
-      "t": 37.483,
+      "t": 37.486,
       "lane": 7,
       "type": "tap",
       "kind": "lyric",
       "syl": "\u4e86",
-      "line": 2,
+      "line": 5,
       "phrase": 0,
       "onset": "l"
     },
@@ -288,38 +892,39 @@
       "lane": 1,
       "type": "tap",
       "kind": "lyric",
-      "syl": "\u5929",
-      "line": 2,
+      "syl": "\u7530",
+      "line": 5,
       "phrase": 0,
       "onset": "t"
     },
     {
-      "t": 38.047,
+      "t": 38.048,
       "lane": 7,
       "type": "tap",
       "kind": "lyric",
-      "syl": "\u6db2",
-      "line": 2,
+      "syl": "\u91ce",
+      "line": 5,
       "phrase": 0,
       "onset": "y",
       "group": "d16"
     },
     {
-      "t": 38.047,
+      "t": 38.048,
       "lane": 8,
       "type": "tap",
       "kind": "drum",
       "group": "d16"
     },
     {
-      "t": 38.89,
+      "t": 38.78,
       "lane": 4,
-      "type": "tap",
+      "type": "hold",
       "kind": "lyric",
       "syl": "\u98a8",
-      "line": 3,
+      "line": 6,
       "phrase": 0,
-      "onset": "f"
+      "onset": "f",
+      "len": 0.2955813953488361
     },
     {
       "t": 39.25,
@@ -327,7 +932,7 @@
       "type": "tap",
       "kind": "lyric",
       "syl": "\u628a",
-      "line": 3,
+      "line": 6,
       "phrase": 0,
       "onset": "b"
     },
@@ -337,7 +942,7 @@
       "type": "tap",
       "kind": "lyric",
       "syl": "\u5929",
-      "line": 3,
+      "line": 6,
       "phrase": 0,
       "onset": "t",
       "group": "d17"
@@ -355,27 +960,27 @@
       "type": "tap",
       "kind": "lyric",
       "syl": "\u4e0a",
-      "line": 3,
+      "line": 6,
       "phrase": 0,
       "onset": "sh"
     },
     {
-      "t": 40.264,
+      "t": 40.277,
       "lane": 1,
       "type": "tap",
       "kind": "lyric",
       "syl": "\u7684",
-      "line": 3,
+      "line": 6,
       "phrase": 0,
       "onset": "d"
     },
     {
-      "t": 40.627,
+      "t": 40.618,
       "lane": 7,
       "type": "tap",
       "kind": "lyric",
       "syl": "\u96f2",
-      "line": 3,
+      "line": 6,
       "phrase": 0,
       "onset": "y"
     },
@@ -385,7 +990,7 @@
       "type": "tap",
       "kind": "lyric",
       "syl": "\u5439",
-      "line": 4,
+      "line": 6,
       "phrase": 0,
       "onset": "ch",
       "group": "d18"
@@ -400,21 +1005,20 @@
     {
       "t": 41.27,
       "lane": 3,
-      "type": "hold",
+      "type": "tap",
       "kind": "lyric",
       "syl": "\u6210",
-      "line": 4,
+      "line": 6,
       "phrase": 0,
-      "onset": "ch",
-      "len": 0.25158139534883206
+      "onset": "ch"
     },
     {
-      "t": 41.696,
+      "t": 41.682,
       "lane": 7,
       "type": "tap",
       "kind": "lyric",
       "syl": "\u4e00",
-      "line": 4,
+      "line": 6,
       "phrase": 0,
       "onset": "y"
     },
@@ -424,7 +1028,7 @@
       "type": "hold",
       "kind": "lyric",
       "syl": "\u5718",
-      "line": 4,
+      "line": 6,
       "phrase": 0,
       "onset": "t",
       "len": 0.26558139534883496
@@ -435,21 +1039,21 @@
       "type": "hold",
       "kind": "lyric",
       "syl": "\u5718",
-      "line": 4,
+      "line": 6,
       "phrase": 0,
       "onset": "t",
-      "len": 0.6595813953488404
+      "len": 0.6615813953488429
     },
     {
-      "t": 43.244,
+      "t": 43.246,
       "lane": 5,
       "type": "hold",
       "kind": "lyric",
       "syl": "\u68c9",
-      "line": 4,
+      "line": 6,
       "phrase": 0,
       "onset": "m",
-      "len": 0.3515813953488406
+      "len": 0.34958139534883814
     },
     {
       "t": 43.77,
@@ -457,7 +1061,7 @@
       "type": "tap",
       "kind": "lyric",
       "syl": "\u82b1",
-      "line": 4,
+      "line": 6,
       "phrase": 0,
       "onset": "h"
     },
@@ -467,7 +1071,7 @@
       "type": "tap",
       "kind": "lyric",
       "syl": "\u642c",
-      "line": 5,
+      "line": 7,
       "phrase": 0,
       "onset": "b",
       "group": "d19"
@@ -485,7 +1089,7 @@
       "type": "tap",
       "kind": "lyric",
       "syl": "\u5bb6",
-      "line": 5,
+      "line": 7,
       "phrase": 0,
       "onset": "j"
     },
@@ -495,7 +1099,7 @@
       "type": "tap",
       "kind": "lyric",
       "syl": "\u642c",
-      "line": 5,
+      "line": 7,
       "phrase": 0,
       "onset": "b"
     },
@@ -505,7 +1109,7 @@
       "type": "tap",
       "kind": "lyric",
       "syl": "\u5bb6",
-      "line": 5,
+      "line": 7,
       "phrase": 0,
       "onset": "j"
     },
@@ -515,7 +1119,7 @@
       "type": "tap",
       "kind": "lyric",
       "syl": "\u642c",
-      "line": 5,
+      "line": 7,
       "phrase": 0,
       "onset": "b"
     },
@@ -525,7 +1129,7 @@
       "type": "tap",
       "kind": "lyric",
       "syl": "\u5230",
-      "line": 5,
+      "line": 7,
       "phrase": 0,
       "onset": "d"
     },
@@ -535,7 +1139,7 @@
       "type": "tap",
       "kind": "lyric",
       "syl": "\u6709",
-      "line": 5,
+      "line": 7,
       "phrase": 0,
       "onset": "y"
     },
@@ -545,7 +1149,7 @@
       "type": "tap",
       "kind": "lyric",
       "syl": "\u98a8",
-      "line": 5,
+      "line": 7,
       "phrase": 0,
       "onset": "f"
     },
@@ -555,7 +1159,7 @@
       "type": "tap",
       "kind": "lyric",
       "syl": "\u7684",
-      "line": 5,
+      "line": 7,
       "phrase": 0,
       "onset": "d"
     },
@@ -571,7 +1175,7 @@
       "type": "tap",
       "kind": "lyric",
       "syl": "\u5730",
-      "line": 5,
+      "line": 7,
       "phrase": 0,
       "onset": "d"
     },
@@ -581,7 +1185,7 @@
       "type": "tap",
       "kind": "lyric",
       "syl": "\u65b9",
-      "line": 5,
+      "line": 7,
       "phrase": 0,
       "onset": "f"
     },
@@ -590,8 +1194,8 @@
       "lane": 3,
       "type": "tap",
       "kind": "lyric",
-      "syl": "\u53ea",
-      "line": 6,
+      "syl": "\u7d19",
+      "line": 8,
       "phrase": 0,
       "onset": "zh"
     },
@@ -600,18 +1204,18 @@
       "lane": 6,
       "type": "tap",
       "kind": "lyric",
-      "syl": "\u60f3",
-      "line": 6,
+      "syl": "\u7bb1",
+      "line": 8,
       "phrase": 0,
       "onset": "x"
     },
     {
-      "t": 50.399,
+      "t": 50.395,
       "lane": 7,
       "type": "tap",
       "kind": "lyric",
       "syl": "\u88e1",
-      "line": 6,
+      "line": 8,
       "phrase": 0,
       "onset": "l"
     },
@@ -621,7 +1225,7 @@
       "type": "hold",
       "kind": "lyric",
       "syl": "\u88dd",
-      "line": 6,
+      "line": 8,
       "phrase": 0,
       "onset": "zh",
       "len": 0.25558139534883695
@@ -632,23 +1236,23 @@
       "type": "tap",
       "kind": "lyric",
       "syl": "\u8457",
-      "line": 6,
+      "line": 8,
       "phrase": 0,
       "onset": "zh"
     },
     {
-      "t": 51.405,
+      "t": 51.398,
       "lane": 7,
       "type": "tap",
       "kind": "lyric",
       "syl": "\u967d",
-      "line": 6,
+      "line": 8,
       "phrase": 0,
       "onset": "y",
       "group": "d21"
     },
     {
-      "t": 51.405,
+      "t": 51.398,
       "lane": 8,
       "type": "tap",
       "kind": "drum",
@@ -660,27 +1264,27 @@
       "type": "tap",
       "kind": "lyric",
       "syl": "\u5149",
-      "line": 6,
+      "line": 8,
       "phrase": 0,
       "onset": "g"
     },
     {
-      "t": 51.953,
+      "t": 51.96,
       "lane": 0,
       "type": "tap",
       "kind": "lyric",
       "syl": "\u9084",
-      "line": 7,
+      "line": 8,
       "phrase": 0,
       "onset": "h"
     },
     {
-      "t": 52.456,
+      "t": 52.462,
       "lane": 7,
       "type": "tap",
       "kind": "lyric",
       "syl": "\u6709",
-      "line": 7,
+      "line": 8,
       "phrase": 0,
       "onset": "y"
     },
@@ -690,7 +1294,7 @@
       "type": "tap",
       "kind": "lyric",
       "syl": "\u4e00",
-      "line": 7,
+      "line": 8,
       "phrase": 0,
       "onset": "y"
     },
@@ -700,17 +1304,17 @@
       "type": "tap",
       "kind": "lyric",
       "syl": "\u58fa",
-      "line": 7,
+      "line": 8,
       "phrase": 0,
       "onset": "h"
     },
     {
-      "t": 53.503,
+      "t": 53.526,
       "lane": 3,
       "type": "tap",
       "kind": "lyric",
       "syl": "\u71b1",
-      "line": 7,
+      "line": 8,
       "phrase": 0,
       "onset": "r"
     },
@@ -737,7 +1341,7 @@
       "type": "tap",
       "kind": "lyric",
       "syl": "\u8336",
-      "line": 7,
+      "line": 8,
       "phrase": 0,
       "onset": "ch"
     },
@@ -747,17 +1351,17 @@
       "type": "tap",
       "kind": "lyric",
       "syl": "\u4e0d",
-      "line": 8,
+      "line": 9,
       "phrase": 0,
       "onset": "b"
     },
     {
-      "t": 55.599,
+      "t": 55.595,
       "lane": 7,
       "type": "tap",
       "kind": "lyric",
       "syl": "\u7528",
-      "line": 8,
+      "line": 9,
       "phrase": 0,
       "onset": "y"
     },
@@ -767,7 +1371,7 @@
       "type": "tap",
       "kind": "lyric",
       "syl": "\u518d",
-      "line": 8,
+      "line": 9,
       "phrase": 0,
       "onset": "z"
     },
@@ -777,7 +1381,7 @@
       "type": "tap",
       "kind": "lyric",
       "syl": "\u8d95",
-      "line": 8,
+      "line": 9,
       "phrase": 0,
       "onset": "g"
     },
@@ -787,7 +1391,7 @@
       "type": "tap",
       "kind": "lyric",
       "syl": "\u8457",
-      "line": 8,
+      "line": 9,
       "phrase": 0,
       "onset": "zh"
     },
@@ -796,8 +1400,8 @@
       "lane": 0,
       "type": "tap",
       "kind": "lyric",
-      "syl": "\u9760",
-      "line": 8,
+      "syl": "\u8003",
+      "line": 9,
       "phrase": 0,
       "onset": "k",
       "group": "d22"
@@ -814,8 +1418,8 @@
       "lane": 3,
       "type": "tap",
       "kind": "lyric",
-      "syl": "\u6642",
-      "line": 8,
+      "syl": "\u8a66",
+      "line": 9,
       "phrase": 0,
       "onset": "sh"
     },
@@ -838,7 +1442,7 @@
       "group": "d23"
     },
     {
-      "t": 58.055,
+      "t": 58.062,
       "lane": 7,
       "type": "tap",
       "kind": "lyric",
@@ -862,13 +1466,13 @@
       "lane": 1,
       "type": "tap",
       "kind": "lyric",
-      "syl": "\u7684",
+      "syl": "\u5f97",
       "line": 9,
       "phrase": 0,
       "onset": "d"
     },
     {
-      "t": 59.1,
+      "t": 59.105,
       "lane": 5,
       "type": "tap",
       "kind": "lyric",
@@ -878,7 +1482,7 @@
       "onset": "n"
     },
     {
-      "t": 59.784,
+      "t": 59.787,
       "lane": 5,
       "type": "tap",
       "kind": "lyric",
@@ -889,7 +1493,7 @@
       "group": "d24"
     },
     {
-      "t": 59.784,
+      "t": 59.787,
       "lane": 8,
       "type": "tap",
       "kind": "drum",
@@ -916,7 +1520,7 @@
       "onset": "m"
     },
     {
-      "t": 61.199,
+      "t": 61.174,
       "lane": 5,
       "type": "tap",
       "kind": "lyric",
@@ -930,13 +1534,13 @@
       "lane": 1,
       "type": "tap",
       "kind": "lyric",
-      "syl": "\u7684",
+      "syl": "\u5730",
       "line": 10,
       "phrase": 0,
       "onset": "d"
     },
     {
-      "t": 61.9,
+      "t": 61.86,
       "lane": 0,
       "type": "tap",
       "kind": "lyric",
@@ -946,60 +1550,58 @@
       "onset": "g"
     },
     {
-      "t": 62.273,
+      "t": 62.278,
       "lane": 4,
       "type": "tap",
       "kind": "lyric",
       "syl": "\u6211",
-      "line": 11,
+      "line": 10,
       "phrase": 0,
       "onset": "w"
     },
     {
-      "t": 62.61,
+      "t": 62.418,
       "lane": 6,
       "type": "tap",
       "kind": "lyric",
       "syl": "\u60f3",
-      "line": 11,
+      "line": 10,
       "phrase": 0,
-      "onset": "x",
-      "group": "d25"
+      "onset": "x"
     },
     {
-      "t": 62.61,
+      "t": 62.6075,
       "lane": 8,
       "type": "tap",
-      "kind": "drum",
-      "group": "d25"
+      "kind": "drum"
     },
     {
-      "t": 62.836,
+      "t": 62.84,
       "lane": 7,
       "type": "tap",
       "kind": "lyric",
       "syl": "\u8981",
-      "line": 11,
+      "line": 10,
       "phrase": 0,
       "onset": "y"
     },
     {
-      "t": 63.158,
+      "t": 63.161,
       "lane": 1,
       "type": "tap",
       "kind": "lyric",
       "syl": "\u7684",
-      "line": 11,
+      "line": 10,
       "phrase": 0,
       "onset": "d"
     },
     {
-      "t": 63.319,
+      "t": 63.322,
       "lane": 7,
       "type": "tap",
       "kind": "lyric",
-      "syl": "\u53c8",
-      "line": 11,
+      "syl": "\u60a0",
+      "line": 10,
       "phrase": 0,
       "onset": "y"
     },
@@ -1008,8 +1610,8 @@
       "lane": 2,
       "type": "tap",
       "kind": "lyric",
-      "syl": "\u5728",
-      "line": 11,
+      "syl": "\u54c9",
+      "line": 10,
       "phrase": 0,
       "onset": "z"
     },
@@ -1019,7 +1621,7 @@
       "type": "tap",
       "kind": "lyric",
       "syl": "\u751f",
-      "line": 11,
+      "line": 10,
       "phrase": 0,
       "onset": "sh"
     },
@@ -1029,7 +1631,7 @@
       "type": "tap",
       "kind": "lyric",
       "syl": "\u6d3b",
-      "line": 11,
+      "line": 10,
       "phrase": 0,
       "onset": "h"
     },
@@ -1039,7 +1641,7 @@
       "type": "tap",
       "kind": "lyric",
       "syl": "\u5427",
-      "line": 11,
+      "line": 10,
       "phrase": 0,
       "onset": "b",
       "group": "d26"
@@ -1065,13 +1667,13 @@
     },
     {
       "t": 66.7935,
-      "lane": 1,
+      "lane": 7,
       "type": "tap",
       "kind": "inst"
     },
     {
       "t": 67.1423,
-      "lane": 7,
+      "lane": 1,
       "type": "tap",
       "kind": "inst"
     },
@@ -1087,7 +1689,7 @@
       "type": "tap",
       "kind": "lyric",
       "syl": "\u65b0",
-      "line": 12,
+      "line": 11,
       "phrase": 0,
       "onset": "x"
     },
@@ -1097,7 +1699,7 @@
       "type": "tap",
       "kind": "lyric",
       "syl": "\u5bb6",
-      "line": 12,
+      "line": 11,
       "phrase": 0,
       "onset": "j"
     },
@@ -1107,7 +1709,7 @@
       "type": "tap",
       "kind": "lyric",
       "syl": "\u6709",
-      "line": 12,
+      "line": 11,
       "phrase": 0,
       "onset": "y"
     },
@@ -1117,7 +1719,7 @@
       "type": "tap",
       "kind": "lyric",
       "syl": "\u4e00",
-      "line": 12,
+      "line": 11,
       "phrase": 0,
       "onset": "y",
       "group": "d28"
@@ -1135,7 +1737,7 @@
       "type": "tap",
       "kind": "lyric",
       "syl": "\u6247",
-      "line": 12,
+      "line": 11,
       "phrase": 0,
       "onset": "sh"
     },
@@ -1145,17 +1747,17 @@
       "type": "tap",
       "kind": "lyric",
       "syl": "\u7a97",
-      "line": 12,
+      "line": 11,
       "phrase": 0,
       "onset": "ch"
     },
     {
-      "t": 69.794,
+      "t": 69.801,
       "lane": 4,
       "type": "tap",
       "kind": "lyric",
       "syl": "\u671b",
-      "line": 13,
+      "line": 11,
       "phrase": 0,
       "onset": "w"
     },
@@ -1165,7 +1767,7 @@
       "type": "tap",
       "kind": "lyric",
       "syl": "\u51fa",
-      "line": 13,
+      "line": 11,
       "phrase": 0,
       "onset": "ch"
     },
@@ -1175,7 +1777,7 @@
       "type": "tap",
       "kind": "lyric",
       "syl": "\u53bb",
-      "line": 13,
+      "line": 11,
       "phrase": 0,
       "onset": "q"
     },
@@ -1185,17 +1787,17 @@
       "type": "tap",
       "kind": "lyric",
       "syl": "\u662f",
-      "line": 13,
+      "line": 11,
       "phrase": 0,
       "onset": "sh"
     },
     {
-      "t": 70.942,
+      "t": 70.946,
       "lane": 7,
       "type": "tap",
       "kind": "lyric",
-      "syl": "\u6709",
-      "line": 13,
+      "syl": "\u6cb9",
+      "line": 11,
       "phrase": 0,
       "onset": "y"
     },
@@ -1204,8 +1806,8 @@
       "lane": 2,
       "type": "tap",
       "kind": "lyric",
-      "syl": "\u624d",
-      "line": 13,
+      "syl": "\u83dc",
+      "line": 11,
       "phrase": 0,
       "onset": "c"
     },
@@ -1214,8 +1816,8 @@
       "lane": 0,
       "type": "tap",
       "kind": "lyric",
-      "syl": "\u83ef",
-      "line": 13,
+      "syl": "\u82b1",
+      "line": 11,
       "phrase": 0,
       "onset": "h",
       "group": "d29"
@@ -1233,7 +1835,7 @@
       "type": "tap",
       "kind": "lyric",
       "syl": "\u5c0f",
-      "line": 14,
+      "line": 12,
       "phrase": 0,
       "onset": "x",
       "group": "d30"
@@ -1246,12 +1848,12 @@
       "group": "d30"
     },
     {
-      "t": 72.698,
+      "t": 72.694,
       "lane": 5,
       "type": "tap",
       "kind": "lyric",
-      "syl": "\u6bdb",
-      "line": 14,
+      "syl": "\u8c93",
+      "line": 12,
       "phrase": 0,
       "onset": "m"
     },
@@ -1260,8 +1862,8 @@
       "lane": 6,
       "type": "tap",
       "kind": "lyric",
-      "syl": "\u7dda",
-      "line": 14,
+      "syl": "\u5148",
+      "line": 12,
       "phrase": 0,
       "onset": "x"
     },
@@ -1271,7 +1873,7 @@
       "type": "tap",
       "kind": "lyric",
       "syl": "\u8df3",
-      "line": 14,
+      "line": 12,
       "phrase": 0,
       "onset": "t"
     },
@@ -1281,7 +1883,7 @@
       "type": "tap",
       "kind": "lyric",
       "syl": "\u9032",
-      "line": 14,
+      "line": 12,
       "phrase": 0,
       "onset": "j"
     },
@@ -1290,20 +1892,21 @@
       "lane": 3,
       "type": "tap",
       "kind": "lyric",
-      "syl": "\u9019",
-      "line": 14,
+      "syl": "\u7d19",
+      "line": 12,
       "phrase": 0,
       "onset": "zh"
     },
     {
       "t": 74.35,
       "lane": 6,
-      "type": "tap",
+      "type": "hold",
       "kind": "lyric",
       "syl": "\u7bb1",
-      "line": 14,
+      "line": 12,
       "phrase": 0,
       "onset": "x",
+      "len": 0.2955813953488361,
       "group": "d31"
     },
     {
@@ -1319,7 +1922,7 @@
       "type": "tap",
       "kind": "lyric",
       "syl": "\u8aaa",
-      "line": 15,
+      "line": 12,
       "phrase": 0,
       "onset": "sh"
     },
@@ -1329,33 +1932,33 @@
       "type": "tap",
       "kind": "lyric",
       "syl": "\u9019",
-      "line": 15,
+      "line": 12,
       "phrase": 0,
       "onset": "zh"
     },
     {
-      "t": 75.658,
+      "t": 75.523,
       "lane": 7,
       "type": "tap",
       "kind": "lyric",
       "syl": "\u88e1",
-      "line": 15,
+      "line": 12,
       "phrase": 0,
       "onset": "l"
     },
     {
-      "t": 75.819,
+      "t": 75.824,
       "lane": 7,
       "type": "tap",
       "kind": "lyric",
       "syl": "\u4e5f",
-      "line": 15,
+      "line": 12,
       "phrase": 0,
       "onset": "y",
       "group": "d32"
     },
     {
-      "t": 75.819,
+      "t": 75.824,
       "lane": 8,
       "type": "tap",
       "kind": "drum",
@@ -1367,7 +1970,7 @@
       "type": "tap",
       "kind": "lyric",
       "syl": "\u662f",
-      "line": 15,
+      "line": 12,
       "phrase": 0,
       "onset": "sh"
     },
@@ -1376,8 +1979,8 @@
       "lane": 1,
       "type": "tap",
       "kind": "lyric",
-      "syl": "\u4ed6",
-      "line": 15,
+      "syl": "\u5b83",
+      "line": 12,
       "phrase": 0,
       "onset": "t"
     },
@@ -1387,7 +1990,7 @@
       "type": "tap",
       "kind": "lyric",
       "syl": "\u7684",
-      "line": 15,
+      "line": 12,
       "phrase": 0,
       "onset": "d"
     },
@@ -1397,7 +2000,7 @@
       "type": "tap",
       "kind": "lyric",
       "syl": "\u5bb6",
-      "line": 15,
+      "line": 12,
       "phrase": 0,
       "onset": "j"
     },
@@ -1413,7 +2016,7 @@
       "type": "tap",
       "kind": "lyric",
       "syl": "\u53e3",
-      "line": 16,
+      "line": 13,
       "phrase": 0,
       "onset": "k"
     },
@@ -1423,7 +2026,7 @@
       "type": "tap",
       "kind": "lyric",
       "syl": "\u888b",
-      "line": 16,
+      "line": 13,
       "phrase": 0,
       "onset": "d"
     },
@@ -1433,7 +2036,7 @@
       "type": "tap",
       "kind": "lyric",
       "syl": "\u53ea",
-      "line": 16,
+      "line": 13,
       "phrase": 0,
       "onset": "zh"
     },
@@ -1443,7 +2046,7 @@
       "type": "tap",
       "kind": "lyric",
       "syl": "\u5269",
-      "line": 16,
+      "line": 13,
       "phrase": 0,
       "onset": "sh"
     },
@@ -1453,7 +2056,7 @@
       "type": "tap",
       "kind": "lyric",
       "syl": "\u5e7e",
-      "line": 16,
+      "line": 13,
       "phrase": 0,
       "onset": "j"
     },
@@ -1463,7 +2066,7 @@
       "type": "tap",
       "kind": "lyric",
       "syl": "\u500b",
-      "line": 16,
+      "line": 13,
       "phrase": 0,
       "onset": "g"
     },
@@ -1472,8 +2075,8 @@
       "lane": 1,
       "type": "tap",
       "kind": "lyric",
-      "syl": "\u901a",
-      "line": 16,
+      "syl": "\u9285",
+      "line": 13,
       "phrase": 0,
       "onset": "t",
       "group": "d34"
@@ -1486,22 +2089,22 @@
       "group": "d34"
     },
     {
-      "t": 79.585,
+      "t": 79.578,
       "lane": 4,
       "type": "tap",
       "kind": "lyric",
-      "syl": "\u767d",
-      "line": 16,
+      "syl": "\u677f",
+      "line": 13,
       "phrase": 0,
       "onset": "b"
     },
     {
-      "t": 79.706,
+      "t": 79.699,
       "lane": 5,
       "type": "tap",
       "kind": "lyric",
-      "syl": "\u6728",
-      "line": 16,
+      "syl": "\u9b54",
+      "line": 13,
       "phrase": 0,
       "onset": "m"
     },
@@ -1510,24 +2113,24 @@
       "lane": 4,
       "type": "tap",
       "kind": "lyric",
-      "syl": "\u767c",
-      "line": 16,
+      "syl": "\u6cd5",
+      "line": 13,
       "phrase": 0,
       "onset": "f"
     },
     {
-      "t": 80.052,
+      "t": 80.06,
       "lane": 7,
       "type": "tap",
       "kind": "lyric",
       "syl": "\u4e5f",
-      "line": 17,
+      "line": 13,
       "phrase": 0,
       "onset": "y",
       "group": "d35"
     },
     {
-      "t": 80.052,
+      "t": 80.06,
       "lane": 8,
       "type": "tap",
       "kind": "drum",
@@ -1539,7 +2142,7 @@
       "type": "tap",
       "kind": "lyric",
       "syl": "\u4ed8",
-      "line": 17,
+      "line": 13,
       "phrase": 0,
       "onset": "f"
     },
@@ -1549,7 +2152,7 @@
       "type": "tap",
       "kind": "lyric",
       "syl": "\u4e0d",
-      "line": 17,
+      "line": 13,
       "phrase": 0,
       "onset": "b",
       "group": "d36"
@@ -1562,12 +2165,12 @@
       "group": "d36"
     },
     {
-      "t": 81.078,
+      "t": 81.083,
       "lane": 7,
       "type": "tap",
       "kind": "lyric",
       "syl": "\u4e86",
-      "line": 17,
+      "line": 13,
       "phrase": 0,
       "onset": "l"
     },
@@ -1577,7 +2180,7 @@
       "type": "hold",
       "kind": "lyric",
       "syl": "\u623f",
-      "line": 17,
+      "line": 13,
       "phrase": 0,
       "onset": "f",
       "len": 0.7555813953488298
@@ -1588,17 +2191,17 @@
       "type": "tap",
       "kind": "lyric",
       "syl": "\u79df",
-      "line": 17,
+      "line": 13,
       "phrase": 0,
       "onset": "z"
     },
     {
-      "t": 82.687,
+      "t": 82.688,
       "lane": 7,
       "type": "tap",
       "kind": "lyric",
-      "syl": "\u9d28",
-      "line": 17,
+      "syl": "\u5440",
+      "line": 13,
       "phrase": 0,
       "onset": "y"
     },
@@ -1608,7 +2211,7 @@
       "type": "hold",
       "kind": "lyric",
       "syl": "\u770b",
-      "line": 18,
+      "line": 14,
       "phrase": 0,
       "onset": "k",
       "len": 0.25558139534884405
@@ -1619,19 +2222,19 @@
       "type": "tap",
       "kind": "lyric",
       "syl": "\u898b",
-      "line": 18,
+      "line": 14,
       "phrase": 0,
       "onset": "j"
     },
     {
-      "t": 84.22,
+      "t": 84.215,
       "lane": 7,
       "type": "tap",
       "kind": "lyric",
-      "syl": "L",
-      "line": 18,
+      "syl": "La",
+      "line": 14,
       "phrase": 0,
-      "onset": ""
+      "onset": "l"
     },
     {
       "t": 84.59,
@@ -1639,7 +2242,7 @@
       "type": "tap",
       "kind": "lyric",
       "syl": "\u5728",
-      "line": 18,
+      "line": 14,
       "phrase": 0,
       "onset": "z"
     },
@@ -1649,17 +2252,17 @@
       "type": "tap",
       "kind": "lyric",
       "syl": "\u627e",
-      "line": 18,
+      "line": 14,
       "phrase": 0,
       "onset": "zh"
     },
     {
-      "t": 85.2,
+      "t": 85.13,
       "lane": 0,
       "type": "tap",
       "kind": "lyric",
       "syl": "\u5ba2",
-      "line": 18,
+      "line": 14,
       "phrase": 0,
       "onset": "k"
     },
@@ -1669,17 +2272,17 @@
       "type": "tap",
       "kind": "lyric",
       "syl": "\u670d",
-      "line": 18,
+      "line": 14,
       "phrase": 0,
       "onset": "f"
     },
     {
-      "t": 85.956,
+      "t": 85.981,
       "lane": 4,
       "type": "tap",
       "kind": "lyric",
       "syl": "\u6211",
-      "line": 19,
+      "line": 14,
       "phrase": 0,
       "onset": "w"
     },
@@ -1689,7 +2292,7 @@
       "type": "tap",
       "kind": "lyric",
       "syl": "\u8209",
-      "line": 19,
+      "line": 14,
       "phrase": 0,
       "onset": "j",
       "group": "d37"
@@ -1707,7 +2310,7 @@
       "type": "tap",
       "kind": "lyric",
       "syl": "\u624b",
-      "line": 19,
+      "line": 14,
       "phrase": 0,
       "onset": "sh"
     },
@@ -1717,7 +2320,7 @@
       "type": "tap",
       "kind": "lyric",
       "syl": "\u8aaa",
-      "line": 19,
+      "line": 14,
       "phrase": 0,
       "onset": "sh",
       "group": "d38"
@@ -1730,30 +2333,30 @@
       "group": "d38"
     },
     {
-      "t": 87.65,
+      "t": 87.72,
       "lane": 4,
       "type": "tap",
       "kind": "lyric",
       "syl": "\u6211",
-      "line": 20,
+      "line": 14,
       "phrase": 0,
       "onset": "w",
       "group": "d39"
     },
     {
-      "t": 87.65,
+      "t": 87.72,
       "lane": 8,
       "type": "tap",
       "kind": "drum",
       "group": "d39"
     },
     {
-      "t": 87.921,
+      "t": 87.927,
       "lane": 7,
       "type": "tap",
       "kind": "lyric",
       "syl": "\u4f86",
-      "line": 20,
+      "line": 14,
       "phrase": 0,
       "onset": "l"
     },
@@ -1763,7 +2366,7 @@
       "type": "tap",
       "kind": "lyric",
       "syl": "\u5427",
-      "line": 20,
+      "line": 14,
       "phrase": 0,
       "onset": "b",
       "group": "d40"
@@ -1780,8 +2383,8 @@
       "lane": 1,
       "type": "tap",
       "kind": "lyric",
-      "syl": "\u5e36",
-      "line": 21,
+      "syl": "\u6234",
+      "line": 15,
       "phrase": 0,
       "onset": "d",
       "group": "d41"
@@ -1799,17 +2402,17 @@
       "type": "tap",
       "kind": "lyric",
       "syl": "\u4e0a",
-      "line": 21,
+      "line": 15,
       "phrase": 0,
       "onset": "sh"
     },
     {
-      "t": 89.819,
+      "t": 89.815,
       "lane": 4,
       "type": "tap",
       "kind": "lyric",
       "syl": "\u6211",
-      "line": 21,
+      "line": 15,
       "phrase": 0,
       "onset": "w"
     },
@@ -1819,7 +2422,7 @@
       "type": "tap",
       "kind": "lyric",
       "syl": "\u7684",
-      "line": 21,
+      "line": 15,
       "phrase": 0,
       "onset": "d"
     },
@@ -1829,27 +2432,27 @@
       "type": "tap",
       "kind": "lyric",
       "syl": "\u9b54",
-      "line": 21,
+      "line": 15,
       "phrase": 0,
       "onset": "m"
     },
     {
-      "t": 90.724,
+      "t": 90.738,
       "lane": 5,
       "type": "tap",
       "kind": "lyric",
       "syl": "\u5973",
-      "line": 21,
+      "line": 15,
       "phrase": 0,
       "onset": "n"
     },
     {
-      "t": 91.026,
+      "t": 91.019,
       "lane": 5,
       "type": "tap",
       "kind": "lyric",
       "syl": "\u5e3d",
-      "line": 21,
+      "line": 15,
       "phrase": 0,
       "onset": "m"
     },
@@ -1865,7 +2468,7 @@
       "type": "tap",
       "kind": "lyric",
       "syl": "\u63a8",
-      "line": 22,
+      "line": 15,
       "phrase": 0,
       "onset": "t"
     },
@@ -1875,7 +2478,7 @@
       "type": "tap",
       "kind": "lyric",
       "syl": "\u958b",
-      "line": 22,
+      "line": 15,
       "phrase": 0,
       "onset": "k"
     },
@@ -1885,7 +2488,7 @@
       "type": "tap",
       "kind": "lyric",
       "syl": "\u8336",
-      "line": 22,
+      "line": 15,
       "phrase": 0,
       "onset": "ch"
     },
@@ -1895,17 +2498,17 @@
       "type": "tap",
       "kind": "lyric",
       "syl": "\u9928",
-      "line": 22,
+      "line": 15,
       "phrase": 0,
       "onset": "g"
     },
     {
-      "t": 93.304,
+      "t": 93.307,
       "lane": 1,
       "type": "tap",
       "kind": "lyric",
       "syl": "\u7684",
-      "line": 22,
+      "line": 15,
       "phrase": 0,
       "onset": "d"
     },
@@ -1915,7 +2518,7 @@
       "type": "tap",
       "kind": "lyric",
       "syl": "\u5c0f",
-      "line": 22,
+      "line": 15,
       "phrase": 0,
       "onset": "x"
     },
@@ -1925,7 +2528,7 @@
       "type": "hold",
       "kind": "lyric",
       "syl": "\u7a97",
-      "line": 22,
+      "line": 15,
       "phrase": 0,
       "onset": "ch",
       "len": 0.29000000000000625
@@ -1942,7 +2545,7 @@
       "type": "tap",
       "kind": "lyric",
       "syl": "\u8ab0",
-      "line": 23,
+      "line": 16,
       "phrase": 0,
       "onset": "sh"
     },
@@ -1952,7 +2555,7 @@
       "type": "tap",
       "kind": "lyric",
       "syl": "\u5728",
-      "line": 23,
+      "line": 16,
       "phrase": 0,
       "onset": "z"
     },
@@ -1962,7 +2565,7 @@
       "type": "tap",
       "kind": "lyric",
       "syl": "\u8def",
-      "line": 23,
+      "line": 16,
       "phrase": 0,
       "onset": "l",
       "group": "d44"
@@ -1980,7 +2583,7 @@
       "type": "tap",
       "kind": "lyric",
       "syl": "\u4e0a",
-      "line": 23,
+      "line": 16,
       "phrase": 0,
       "onset": "sh"
     },
@@ -1990,7 +2593,7 @@
       "type": "tap",
       "kind": "lyric",
       "syl": "\u8ff7",
-      "line": 23,
+      "line": 16,
       "phrase": 0,
       "onset": "m",
       "group": "d45"
@@ -2008,7 +2611,7 @@
       "type": "tap",
       "kind": "lyric",
       "syl": "\u8def",
-      "line": 23,
+      "line": 16,
       "phrase": 0,
       "onset": "l"
     },
@@ -2018,7 +2621,7 @@
       "type": "tap",
       "kind": "lyric",
       "syl": "\u4e86",
-      "line": 23,
+      "line": 16,
       "phrase": 0,
       "onset": "l"
     },
@@ -2028,7 +2631,7 @@
       "type": "tap",
       "kind": "lyric",
       "syl": "\u6211",
-      "line": 23,
+      "line": 16,
       "phrase": 0,
       "onset": "w",
       "group": "d46"
@@ -2046,7 +2649,7 @@
       "type": "tap",
       "kind": "lyric",
       "syl": "\u5c31",
-      "line": 23,
+      "line": 16,
       "phrase": 0,
       "onset": "j"
     },
@@ -2056,7 +2659,7 @@
       "type": "tap",
       "kind": "lyric",
       "syl": "\u8f15",
-      "line": 23,
+      "line": 16,
       "phrase": 0,
       "onset": "q"
     },
@@ -2066,7 +2669,7 @@
       "type": "hold",
       "kind": "lyric",
       "syl": "\u8f15",
-      "line": 23,
+      "line": 16,
       "phrase": 0,
       "onset": "q",
       "len": 0.25558139534882984
@@ -2077,7 +2680,7 @@
       "type": "tap",
       "kind": "lyric",
       "syl": "\u56de",
-      "line": 23,
+      "line": 16,
       "phrase": 0,
       "onset": "h",
       "group": "d47"
@@ -2095,7 +2698,7 @@
       "type": "tap",
       "kind": "lyric",
       "syl": "\u4e00",
-      "line": 23,
+      "line": 16,
       "phrase": 0,
       "onset": "y"
     },
@@ -2105,7 +2708,7 @@
       "type": "tap",
       "kind": "lyric",
       "syl": "\u53e5",
-      "line": 23,
+      "line": 16,
       "phrase": 0,
       "onset": "j",
       "group": "d48"
@@ -2123,7 +2726,7 @@
       "type": "tap",
       "kind": "lyric",
       "syl": "\u8a71",
-      "line": 23,
+      "line": 16,
       "phrase": 0,
       "onset": "h",
       "group": "d49"
@@ -2137,19 +2740,19 @@
     },
     {
       "t": 99.9341,
-      "lane": 1,
-      "type": "tap",
-      "kind": "inst"
-    },
-    {
-      "t": 100.2826,
       "lane": 7,
       "type": "tap",
       "kind": "inst"
     },
     {
-      "t": 100.6314,
+      "t": 100.2826,
       "lane": 1,
+      "type": "tap",
+      "kind": "inst"
+    },
+    {
+      "t": 100.6314,
+      "lane": 7,
       "type": "tap",
       "kind": "inst"
     },
@@ -2159,7 +2762,7 @@
       "type": "tap",
       "kind": "lyric",
       "syl": "\u642c",
-      "line": 24,
+      "line": 17,
       "phrase": 0,
       "onset": "b",
       "group": "d50"
@@ -2177,7 +2780,7 @@
       "type": "tap",
       "kind": "lyric",
       "syl": "\u5bb6",
-      "line": 24,
+      "line": 17,
       "phrase": 0,
       "onset": "j"
     },
@@ -2187,7 +2790,7 @@
       "type": "tap",
       "kind": "lyric",
       "syl": "\u642c",
-      "line": 24,
+      "line": 17,
       "phrase": 0,
       "onset": "b",
       "group": "d51"
@@ -2205,7 +2808,7 @@
       "type": "tap",
       "kind": "lyric",
       "syl": "\u5bb6",
-      "line": 24,
+      "line": 17,
       "phrase": 0,
       "onset": "j"
     },
@@ -2215,7 +2818,7 @@
       "type": "tap",
       "kind": "lyric",
       "syl": "\u642c",
-      "line": 24,
+      "line": 17,
       "phrase": 0,
       "onset": "b",
       "group": "d52"
@@ -2233,27 +2836,27 @@
       "type": "tap",
       "kind": "lyric",
       "syl": "\u9032",
-      "line": 24,
+      "line": 17,
       "phrase": 0,
       "onset": "j"
     },
     {
-      "t": 103.043,
+      "t": 103.04,
       "lane": 3,
       "type": "tap",
       "kind": "lyric",
       "syl": "\u71b1",
-      "line": 24,
+      "line": 17,
       "phrase": 0,
       "onset": "r"
     },
     {
-      "t": 103.405,
+      "t": 103.402,
       "lane": 5,
       "type": "tap",
       "kind": "lyric",
       "syl": "\u9b27",
-      "line": 24,
+      "line": 17,
       "phrase": 0,
       "onset": "n"
     },
@@ -2263,7 +2866,7 @@
       "type": "tap",
       "kind": "lyric",
       "syl": "\u7684",
-      "line": 24,
+      "line": 17,
       "phrase": 0,
       "onset": "d"
     },
@@ -2273,27 +2876,28 @@
       "type": "tap",
       "kind": "lyric",
       "syl": "\u8336",
-      "line": 24,
+      "line": 17,
       "phrase": 0,
       "onset": "ch"
     },
     {
       "t": 104.39,
-      "lane": 3,
-      "type": "tap",
+      "lane": 0,
+      "type": "hold",
       "kind": "lyric",
-      "syl": "\u8f49",
-      "line": 25,
+      "syl": "\u9928",
+      "line": 17,
       "phrase": 0,
-      "onset": "zh"
+      "onset": "g",
+      "len": 0.5435813953488408
     },
     {
-      "t": 104.741,
+      "t": 105.108,
       "lane": 7,
       "type": "tap",
       "kind": "lyric",
       "syl": "\u554a",
-      "line": 25,
+      "line": 17,
       "phrase": 0,
       "onset": ""
     },
@@ -2303,7 +2907,7 @@
       "type": "tap",
       "kind": "lyric",
       "syl": "\u8ab0",
-      "line": 26,
+      "line": 18,
       "phrase": 0,
       "onset": "sh"
     },
@@ -2313,7 +2917,7 @@
       "type": "tap",
       "kind": "lyric",
       "syl": "\u5361",
-      "line": 26,
+      "line": 18,
       "phrase": 0,
       "onset": "k"
     },
@@ -2323,17 +2927,17 @@
       "type": "tap",
       "kind": "lyric",
       "syl": "\u4f4f",
-      "line": 26,
+      "line": 18,
       "phrase": 0,
       "onset": "zh"
     },
     {
-      "t": 106.54,
+      "t": 106.535,
       "lane": 7,
       "type": "tap",
       "kind": "lyric",
       "syl": "\u4e86",
-      "line": 26,
+      "line": 18,
       "phrase": 0,
       "onset": "l"
     },
@@ -2343,7 +2947,7 @@
       "type": "tap",
       "kind": "lyric",
       "syl": "\u5c31",
-      "line": 26,
+      "line": 18,
       "phrase": 0,
       "onset": "j"
     },
@@ -2353,29 +2957,30 @@
       "type": "tap",
       "kind": "lyric",
       "syl": "\u558a",
-      "line": 26,
+      "line": 18,
       "phrase": 0,
       "onset": "h"
     },
     {
-      "t": 107.485,
+      "t": 107.498,
       "lane": 7,
       "type": "tap",
       "kind": "lyric",
       "syl": "\u4e00",
-      "line": 26,
+      "line": 18,
       "phrase": 0,
       "onset": "y"
     },
     {
       "t": 107.84,
       "lane": 3,
-      "type": "tap",
+      "type": "hold",
       "kind": "lyric",
       "syl": "\u8072",
-      "line": 26,
+      "line": 18,
       "phrase": 0,
       "onset": "sh",
+      "len": 0.26658139534883973,
       "group": "d53"
     },
     {
@@ -2386,12 +2991,12 @@
       "group": "d53"
     },
     {
-      "t": 108.294,
+      "t": 108.281,
       "lane": 4,
       "type": "tap",
       "kind": "lyric",
       "syl": "\u6211",
-      "line": 27,
+      "line": 18,
       "phrase": 0,
       "onset": "w"
     },
@@ -2401,7 +3006,7 @@
       "type": "tap",
       "kind": "lyric",
       "syl": "\u6367",
-      "line": 27,
+      "line": 18,
       "phrase": 0,
       "onset": "p",
       "group": "d54"
@@ -2419,7 +3024,7 @@
       "type": "tap",
       "kind": "lyric",
       "syl": "\u8457",
-      "line": 27,
+      "line": 18,
       "phrase": 0,
       "onset": "zh"
     },
@@ -2429,7 +3034,7 @@
       "type": "tap",
       "kind": "lyric",
       "syl": "\u8336",
-      "line": 27,
+      "line": 18,
       "phrase": 0,
       "onset": "ch"
     },
@@ -2439,7 +3044,7 @@
       "type": "tap",
       "kind": "lyric",
       "syl": "\u676f",
-      "line": 27,
+      "line": 18,
       "phrase": 0,
       "onset": "b"
     },
@@ -2449,12 +3054,30 @@
       "type": "tap",
       "kind": "lyric",
       "syl": "\u904e",
-      "line": 27,
+      "line": 18,
       "phrase": 0,
-      "onset": "g"
+      "onset": "g",
+      "group": "d55"
     },
     {
-      "t": 110.0493,
+      "t": 110.0,
+      "lane": 8,
+      "type": "tap",
+      "kind": "drum",
+      "group": "d55"
+    },
+    {
+      "t": 110.267,
+      "lane": 7,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "\u4f86",
+      "line": 18,
+      "phrase": 0,
+      "onset": "l"
+    },
+    {
+      "t": 110.3982,
       "lane": 0,
       "type": "slide",
       "kind": "inst",
@@ -2468,39 +3091,21 @@
         6,
         7
       ],
-      "len": 2.7907,
-      "group": "d55"
+      "len": 2.7907
     },
     {
-      "t": 110.0493,
-      "lane": 8,
-      "type": "tap",
-      "kind": "drum",
-      "group": "d55"
-    },
-    {
-      "t": 110.265,
-      "lane": 7,
-      "type": "tap",
-      "kind": "lyric",
-      "syl": "\u4f86",
-      "line": 27,
-      "phrase": 0,
-      "onset": "l"
-    },
-    {
-      "t": 110.587,
+      "t": 110.588,
       "lane": 7,
       "type": "tap",
       "kind": "lyric",
       "syl": "\u5566",
-      "line": 27,
+      "line": 18,
       "phrase": 0,
       "onset": "l",
       "group": "d56"
     },
     {
-      "t": 110.587,
+      "t": 110.588,
       "lane": 8,
       "type": "tap",
       "kind": "drum",
@@ -2512,7 +3117,7 @@
       "type": "tap",
       "kind": "lyric",
       "syl": "\u4e0d",
-      "line": 28,
+      "line": 19,
       "phrase": 0,
       "onset": "b"
     },
@@ -2522,7 +3127,7 @@
       "type": "tap",
       "kind": "lyric",
       "syl": "\u7528",
-      "line": 28,
+      "line": 19,
       "phrase": 0,
       "onset": "y"
     },
@@ -2532,7 +3137,7 @@
       "type": "tap",
       "kind": "lyric",
       "syl": "\u591a",
-      "line": 28,
+      "line": 19,
       "phrase": 0,
       "onset": "d"
     },
@@ -2542,7 +3147,7 @@
       "type": "tap",
       "kind": "lyric",
       "syl": "\u53b2",
-      "line": 28,
+      "line": 19,
       "phrase": 0,
       "onset": "l"
     },
@@ -2552,7 +3157,7 @@
       "type": "tap",
       "kind": "lyric",
       "syl": "\u5bb3",
-      "line": 28,
+      "line": 19,
       "phrase": 0,
       "onset": "h"
     },
@@ -2562,7 +3167,7 @@
       "type": "tap",
       "kind": "lyric",
       "syl": "\u7684",
-      "line": 28,
+      "line": 19,
       "phrase": 0,
       "onset": "d"
     },
@@ -2572,7 +3177,7 @@
       "type": "tap",
       "kind": "lyric",
       "syl": "\u9b54",
-      "line": 28,
+      "line": 19,
       "phrase": 0,
       "onset": "m"
     },
@@ -2588,7 +3193,7 @@
       "type": "tap",
       "kind": "lyric",
       "syl": "\u6cd5",
-      "line": 28,
+      "line": 19,
       "phrase": 0,
       "onset": "f"
     },
@@ -2598,7 +3203,7 @@
       "type": "tap",
       "kind": "lyric",
       "syl": "\u4e00",
-      "line": 28,
+      "line": 19,
       "phrase": 0,
       "onset": "y"
     },
@@ -2608,7 +3213,7 @@
       "type": "tap",
       "kind": "lyric",
       "syl": "\u53e5",
-      "line": 28,
+      "line": 19,
       "phrase": 0,
       "onset": "j"
     },
@@ -2618,7 +3223,7 @@
       "type": "tap",
       "kind": "lyric",
       "syl": "\u4ea4",
-      "line": 28,
+      "line": 19,
       "phrase": 0,
       "onset": "j"
     },
@@ -2628,7 +3233,7 @@
       "type": "tap",
       "kind": "lyric",
       "syl": "\u7d66",
-      "line": 28,
+      "line": 19,
       "phrase": 0,
       "onset": "g"
     },
@@ -2638,7 +3243,7 @@
       "type": "tap",
       "kind": "lyric",
       "syl": "\u6211",
-      "line": 28,
+      "line": 19,
       "phrase": 0,
       "onset": "w"
     },
@@ -2648,7 +3253,7 @@
       "type": "tap",
       "kind": "lyric",
       "syl": "\u5427",
-      "line": 28,
+      "line": 19,
       "phrase": 0,
       "onset": "b",
       "group": "d58"
@@ -2666,7 +3271,7 @@
       "type": "tap",
       "kind": "lyric",
       "syl": "\u6162",
-      "line": 29,
+      "line": 20,
       "phrase": 0,
       "onset": "m"
     },
@@ -2676,7 +3281,7 @@
       "type": "tap",
       "kind": "lyric",
       "syl": "\u6162",
-      "line": 29,
+      "line": 20,
       "phrase": 0,
       "onset": "m",
       "group": "d59"
@@ -2693,8 +3298,8 @@
       "lane": 1,
       "type": "tap",
       "kind": "lyric",
-      "syl": "\u7684",
-      "line": 29,
+      "syl": "\u5730",
+      "line": 20,
       "phrase": 0,
       "onset": "d"
     },
@@ -2704,7 +3309,7 @@
       "type": "tap",
       "kind": "lyric",
       "syl": "\u966a",
-      "line": 29,
+      "line": 20,
       "phrase": 0,
       "onset": "p"
     },
@@ -2714,7 +3319,7 @@
       "type": "tap",
       "kind": "lyric",
       "syl": "\u4f60",
-      "line": 29,
+      "line": 20,
       "phrase": 0,
       "onset": "n"
     },
@@ -2724,7 +3329,7 @@
       "type": "tap",
       "kind": "lyric",
       "syl": "\u628a",
-      "line": 29,
+      "line": 20,
       "phrase": 0,
       "onset": "b",
       "group": "d60"
@@ -2742,7 +3347,7 @@
       "type": "tap",
       "kind": "lyric",
       "syl": "\u6545",
-      "line": 29,
+      "line": 20,
       "phrase": 0,
       "onset": "g"
     },
@@ -2752,7 +3357,7 @@
       "type": "tap",
       "kind": "lyric",
       "syl": "\u4e8b",
-      "line": 29,
+      "line": 20,
       "phrase": 0,
       "onset": "sh"
     },
@@ -2762,7 +3367,7 @@
       "type": "tap",
       "kind": "lyric",
       "syl": "\u756b",
-      "line": 29,
+      "line": 20,
       "phrase": 0,
       "onset": "h",
       "group": "d61"
@@ -2780,7 +3385,7 @@
       "type": "hold",
       "kind": "lyric",
       "syl": "\u6210",
-      "line": 29,
+      "line": 20,
       "phrase": 0,
       "onset": "ch",
       "len": 0.2855813953488452
@@ -2791,7 +3396,7 @@
       "type": "tap",
       "kind": "lyric",
       "syl": "\u4e00",
-      "line": 29,
+      "line": 20,
       "phrase": 0,
       "onset": "y"
     },
@@ -2801,7 +3406,7 @@
       "type": "tap",
       "kind": "lyric",
       "syl": "\u5e45",
-      "line": 29,
+      "line": 20,
       "phrase": 0,
       "onset": "f"
     },
@@ -2811,31 +3416,31 @@
       "type": "tap",
       "kind": "lyric",
       "syl": "\u756b",
-      "line": 29,
+      "line": 20,
       "phrase": 0,
       "onset": "h"
     },
     {
       "t": 120.8633,
-      "lane": 7,
+      "lane": 1,
       "type": "tap",
       "kind": "inst"
     },
     {
       "t": 121.2121,
-      "lane": 1,
-      "type": "tap",
-      "kind": "inst"
-    },
-    {
-      "t": 121.5609,
       "lane": 7,
       "type": "tap",
       "kind": "inst"
     },
     {
-      "t": 121.9098,
+      "t": 121.5609,
       "lane": 1,
+      "type": "tap",
+      "kind": "inst"
+    },
+    {
+      "t": 121.9098,
+      "lane": 7,
       "type": "tap",
       "kind": "inst"
     },
@@ -2845,7 +3450,7 @@
       "type": "tap",
       "kind": "lyric",
       "syl": "\u6709",
-      "line": 30,
+      "line": 21,
       "phrase": 0,
       "onset": "y"
     },
@@ -2855,7 +3460,7 @@
       "type": "tap",
       "kind": "lyric",
       "syl": "\u6642",
-      "line": 30,
+      "line": 21,
       "phrase": 0,
       "onset": "sh"
     },
@@ -2865,7 +3470,7 @@
       "type": "tap",
       "kind": "lyric",
       "syl": "\u5019",
-      "line": 30,
+      "line": 21,
       "phrase": 0,
       "onset": "h"
     },
@@ -2875,7 +3480,7 @@
       "type": "hold",
       "kind": "lyric",
       "syl": "\u60f3",
-      "line": 30,
+      "line": 21,
       "phrase": 0,
       "onset": "x",
       "len": 0.48558139534884803
@@ -2886,7 +3491,7 @@
       "type": "hold",
       "kind": "lyric",
       "syl": "\u5ff5",
-      "line": 30,
+      "line": 21,
       "phrase": 0,
       "onset": "n",
       "len": 0.555581395348827
@@ -2896,8 +3501,8 @@
       "lane": 6,
       "type": "tap",
       "kind": "lyric",
-      "syl": "\u96ea",
-      "line": 30,
+      "syl": "\u5b78",
+      "line": 21,
       "phrase": 0,
       "onset": "x"
     },
@@ -2906,8 +3511,8 @@
       "lane": 7,
       "type": "tap",
       "kind": "lyric",
-      "syl": "\u5dd6",
-      "line": 30,
+      "syl": "\u9662",
+      "line": 21,
       "phrase": 0,
       "onset": "y"
     },
@@ -2917,7 +3522,7 @@
       "type": "tap",
       "kind": "lyric",
       "syl": "\u7684",
-      "line": 30,
+      "line": 21,
       "phrase": 0,
       "onset": "d"
     },
@@ -2927,7 +3532,7 @@
       "type": "tap",
       "kind": "lyric",
       "syl": "\u661f",
-      "line": 30,
+      "line": 21,
       "phrase": 0,
       "onset": "x"
     },
@@ -2937,32 +3542,32 @@
       "type": "hold",
       "kind": "lyric",
       "syl": "\u7a7a",
-      "line": 30,
+      "line": 21,
       "phrase": 0,
       "onset": "k",
       "len": 0.269999999999996
     },
     {
       "t": 126.4447,
-      "lane": 7,
+      "lane": 1,
       "type": "tap",
       "kind": "inst"
     },
     {
       "t": 126.7935,
-      "lane": 1,
-      "type": "tap",
-      "kind": "inst"
-    },
-    {
-      "t": 127.1423,
       "lane": 7,
       "type": "tap",
       "kind": "inst"
     },
     {
-      "t": 127.4912,
+      "t": 127.1423,
       "lane": 1,
+      "type": "tap",
+      "kind": "inst"
+    },
+    {
+      "t": 127.4912,
+      "lane": 7,
       "type": "tap",
       "kind": "inst"
     },
@@ -2972,7 +3577,7 @@
       "type": "tap",
       "kind": "lyric",
       "syl": "\u6709",
-      "line": 31,
+      "line": 22,
       "phrase": 0,
       "onset": "y"
     },
@@ -2982,7 +3587,7 @@
       "type": "tap",
       "kind": "lyric",
       "syl": "\u6642",
-      "line": 31,
+      "line": 22,
       "phrase": 0,
       "onset": "sh"
     },
@@ -2992,7 +3597,7 @@
       "type": "tap",
       "kind": "lyric",
       "syl": "\u5019",
-      "line": 31,
+      "line": 22,
       "phrase": 0,
       "onset": "h"
     },
@@ -3002,7 +3607,7 @@
       "type": "tap",
       "kind": "lyric",
       "syl": "\u4e5f",
-      "line": 31,
+      "line": 22,
       "phrase": 0,
       "onset": "y",
       "group": "d62"
@@ -3020,7 +3625,7 @@
       "type": "tap",
       "kind": "lyric",
       "syl": "\u6703",
-      "line": 31,
+      "line": 22,
       "phrase": 0,
       "onset": "h"
     },
@@ -3030,7 +3635,7 @@
       "type": "tap",
       "kind": "lyric",
       "syl": "\u6253",
-      "line": 31,
+      "line": 22,
       "phrase": 0,
       "onset": "d"
     },
@@ -3040,7 +3645,7 @@
       "type": "tap",
       "kind": "lyric",
       "syl": "\u932f",
-      "line": 31,
+      "line": 22,
       "phrase": 0,
       "onset": "c"
     },
@@ -3050,7 +3655,7 @@
       "type": "tap",
       "kind": "lyric",
       "syl": "\u4e00",
-      "line": 31,
+      "line": 22,
       "phrase": 0,
       "onset": "y"
     },
@@ -3060,7 +3665,7 @@
       "type": "tap",
       "kind": "lyric",
       "syl": "\u500b",
-      "line": 31,
+      "line": 22,
       "phrase": 0,
       "onset": "g"
     },
@@ -3070,31 +3675,31 @@
       "type": "tap",
       "kind": "lyric",
       "syl": "\u5b57",
-      "line": 31,
+      "line": 22,
       "phrase": 0,
       "onset": "z"
     },
     {
       "t": 132.0261,
-      "lane": 7,
+      "lane": 1,
       "type": "tap",
       "kind": "inst"
     },
     {
       "t": 132.3749,
-      "lane": 1,
-      "type": "tap",
-      "kind": "inst"
-    },
-    {
-      "t": 132.7237,
       "lane": 7,
       "type": "tap",
       "kind": "inst"
     },
     {
-      "t": 133.0726,
+      "t": 132.7237,
       "lane": 1,
+      "type": "tap",
+      "kind": "inst"
+    },
+    {
+      "t": 133.0726,
+      "lane": 7,
       "type": "tap",
       "kind": "inst"
     },
@@ -3104,7 +3709,7 @@
       "type": "tap",
       "kind": "lyric",
       "syl": "\u53ef",
-      "line": 32,
+      "line": 23,
       "phrase": 0,
       "onset": "k"
     },
@@ -3114,7 +3719,7 @@
       "type": "tap",
       "kind": "lyric",
       "syl": "\u662f",
-      "line": 32,
+      "line": 23,
       "phrase": 0,
       "onset": "sh"
     },
@@ -3123,10 +3728,10 @@
       "lane": 3,
       "type": "hold",
       "kind": "lyric",
-      "syl": "\u72c0",
-      "line": 32,
+      "syl": "\u7a97",
+      "line": 23,
       "phrase": 0,
-      "onset": "zh",
+      "onset": "ch",
       "len": 0.26558139534883496
     },
     {
@@ -3134,8 +3739,8 @@
       "lane": 1,
       "type": "tap",
       "kind": "lyric",
-      "syl": "\u614b",
-      "line": 32,
+      "syl": "\u53f0",
+      "line": 23,
       "phrase": 0,
       "onset": "t",
       "group": "d63"
@@ -3153,17 +3758,17 @@
       "type": "tap",
       "kind": "lyric",
       "syl": "\u4e0a",
-      "line": 32,
+      "line": 23,
       "phrase": 0,
       "onset": "sh"
     },
     {
-      "t": 135.043,
+      "t": 135.037,
       "lane": 1,
       "type": "tap",
       "kind": "lyric",
       "syl": "\u7684",
-      "line": 32,
+      "line": 23,
       "phrase": 0,
       "onset": "d"
     },
@@ -3173,7 +3778,7 @@
       "type": "tap",
       "kind": "lyric",
       "syl": "\u5c0f",
-      "line": 32,
+      "line": 23,
       "phrase": 0,
       "onset": "x",
       "group": "d64"
@@ -3191,7 +3796,7 @@
       "type": "tap",
       "kind": "lyric",
       "syl": "\u76c6",
-      "line": 32,
+      "line": 23,
       "phrase": 0,
       "onset": "p"
     },
@@ -3201,7 +3806,7 @@
       "type": "tap",
       "kind": "lyric",
       "syl": "\u683d",
-      "line": 32,
+      "line": 23,
       "phrase": 0,
       "onset": "z",
       "group": "d65"
@@ -3219,7 +3824,7 @@
       "type": "tap",
       "kind": "lyric",
       "syl": "\u6bcf",
-      "line": 33,
+      "line": 23,
       "phrase": 0,
       "onset": "m",
       "group": "d66"
@@ -3237,7 +3842,7 @@
       "type": "tap",
       "kind": "lyric",
       "syl": "\u5929",
-      "line": 33,
+      "line": 23,
       "phrase": 0,
       "onset": "t"
     },
@@ -3247,7 +3852,7 @@
       "type": "tap",
       "kind": "lyric",
       "syl": "\u90fd",
-      "line": 33,
+      "line": 23,
       "phrase": 0,
       "onset": "d"
     },
@@ -3257,7 +3862,7 @@
       "type": "tap",
       "kind": "lyric",
       "syl": "\u5728",
-      "line": 33,
+      "line": 23,
       "phrase": 0,
       "onset": "z",
       "group": "d67"
@@ -3275,7 +3880,7 @@
       "type": "tap",
       "kind": "lyric",
       "syl": "\u9577",
-      "line": 33,
+      "line": 23,
       "phrase": 0,
       "onset": "zh"
     },
@@ -3285,7 +3890,7 @@
       "type": "tap",
       "kind": "lyric",
       "syl": "\u5927",
-      "line": 33,
+      "line": 23,
       "phrase": 0,
       "onset": "d",
       "group": "d68"
@@ -3303,7 +3908,7 @@
       "type": "tap",
       "kind": "lyric",
       "syl": "\u539f",
-      "line": 34,
+      "line": 24,
       "phrase": 0,
       "onset": "y",
       "group": "d69"
@@ -3321,7 +3926,7 @@
       "type": "tap",
       "kind": "lyric",
       "syl": "\u4f86",
-      "line": 34,
+      "line": 24,
       "phrase": 0,
       "onset": "l"
     },
@@ -3331,7 +3936,7 @@
       "type": "tap",
       "kind": "lyric",
       "syl": "\u65b0",
-      "line": 34,
+      "line": 24,
       "phrase": 0,
       "onset": "x",
       "group": "d70"
@@ -3349,7 +3954,7 @@
       "type": "tap",
       "kind": "lyric",
       "syl": "\u7684",
-      "line": 34,
+      "line": 24,
       "phrase": 0,
       "onset": "d"
     },
@@ -3359,7 +3964,7 @@
       "type": "tap",
       "kind": "lyric",
       "syl": "\u751f",
-      "line": 34,
+      "line": 24,
       "phrase": 0,
       "onset": "sh",
       "group": "d71"
@@ -3377,7 +3982,7 @@
       "type": "tap",
       "kind": "lyric",
       "syl": "\u6d3b",
-      "line": 34,
+      "line": 24,
       "phrase": 0,
       "onset": "h"
     },
@@ -3387,7 +3992,7 @@
       "type": "tap",
       "kind": "lyric",
       "syl": "\u5c31",
-      "line": 34,
+      "line": 24,
       "phrase": 0,
       "onset": "j",
       "group": "d72"
@@ -3405,7 +4010,7 @@
       "type": "tap",
       "kind": "lyric",
       "syl": "\u662f",
-      "line": 34,
+      "line": 24,
       "phrase": 0,
       "onset": "sh"
     },
@@ -3415,7 +4020,7 @@
       "type": "tap",
       "kind": "lyric",
       "syl": "\u9019",
-      "line": 34,
+      "line": 24,
       "phrase": 0,
       "onset": "zh",
       "group": "d73"
@@ -3433,7 +4038,7 @@
       "type": "tap",
       "kind": "lyric",
       "syl": "\u6a23",
-      "line": 34,
+      "line": 24,
       "phrase": 0,
       "onset": "y"
     },
@@ -3443,7 +4048,7 @@
       "type": "tap",
       "kind": "lyric",
       "syl": "\u6084",
-      "line": 34,
+      "line": 24,
       "phrase": 0,
       "onset": "q",
       "group": "d74"
@@ -3461,7 +4066,7 @@
       "type": "tap",
       "kind": "lyric",
       "syl": "\u6084",
-      "line": 34,
+      "line": 24,
       "phrase": 0,
       "onset": "q"
     },
@@ -3471,7 +4076,7 @@
       "type": "tap",
       "kind": "lyric",
       "syl": "\u767c",
-      "line": 34,
+      "line": 24,
       "phrase": 0,
       "onset": "f"
     },
@@ -3481,25 +4086,25 @@
       "type": "tap",
       "kind": "lyric",
       "syl": "\u82bd",
-      "line": 34,
+      "line": 24,
       "phrase": 0,
       "onset": "y"
     },
     {
       "t": 144.5841,
-      "lane": 7,
-      "type": "tap",
-      "kind": "inst"
-    },
-    {
-      "t": 144.9326,
       "lane": 1,
       "type": "tap",
       "kind": "inst"
     },
     {
-      "t": 145.2814,
+      "t": 144.9326,
       "lane": 7,
+      "type": "tap",
+      "kind": "inst"
+    },
+    {
+      "t": 145.2814,
+      "lane": 1,
       "type": "tap",
       "kind": "inst"
     },
@@ -3509,7 +4114,7 @@
       "type": "tap",
       "kind": "lyric",
       "syl": "\u642c",
-      "line": 35,
+      "line": 25,
       "phrase": 0,
       "onset": "b",
       "group": "d75"
@@ -3527,7 +4132,7 @@
       "type": "tap",
       "kind": "lyric",
       "syl": "\u5bb6",
-      "line": 35,
+      "line": 25,
       "phrase": 0,
       "onset": "j"
     },
@@ -3537,7 +4142,7 @@
       "type": "tap",
       "kind": "lyric",
       "syl": "\u642c",
-      "line": 35,
+      "line": 25,
       "phrase": 0,
       "onset": "b"
     },
@@ -3547,7 +4152,7 @@
       "type": "tap",
       "kind": "lyric",
       "syl": "\u5bb6",
-      "line": 35,
+      "line": 25,
       "phrase": 0,
       "onset": "j"
     },
@@ -3557,7 +4162,7 @@
       "type": "tap",
       "kind": "lyric",
       "syl": "\u642c",
-      "line": 35,
+      "line": 25,
       "phrase": 0,
       "onset": "b",
       "group": "d76"
@@ -3575,7 +4180,7 @@
       "type": "tap",
       "kind": "lyric",
       "syl": "\u5230",
-      "line": 35,
+      "line": 25,
       "phrase": 0,
       "onset": "d"
     },
@@ -3585,7 +4190,7 @@
       "type": "tap",
       "kind": "lyric",
       "syl": "\u6709",
-      "line": 35,
+      "line": 25,
       "phrase": 0,
       "onset": "y"
     },
@@ -3595,7 +4200,7 @@
       "type": "tap",
       "kind": "lyric",
       "syl": "\u98a8",
-      "line": 35,
+      "line": 25,
       "phrase": 0,
       "onset": "f"
     },
@@ -3605,7 +4210,7 @@
       "type": "tap",
       "kind": "lyric",
       "syl": "\u7684",
-      "line": 35,
+      "line": 25,
       "phrase": 0,
       "onset": "d",
       "group": "d77"
@@ -3623,7 +4228,7 @@
       "type": "tap",
       "kind": "lyric",
       "syl": "\u5730",
-      "line": 35,
+      "line": 25,
       "phrase": 0,
       "onset": "d"
     },
@@ -3633,7 +4238,7 @@
       "type": "tap",
       "kind": "lyric",
       "syl": "\u65b9",
-      "line": 35,
+      "line": 25,
       "phrase": 0,
       "onset": "f",
       "group": "d78"
@@ -3650,8 +4255,8 @@
       "lane": 3,
       "type": "tap",
       "kind": "lyric",
-      "syl": "\u9019",
-      "line": 36,
+      "syl": "\u7d19",
+      "line": 26,
       "phrase": 0,
       "onset": "zh"
     },
@@ -3661,7 +4266,7 @@
       "type": "tap",
       "kind": "lyric",
       "syl": "\u7bb1",
-      "line": 36,
+      "line": 26,
       "phrase": 0,
       "onset": "x"
     },
@@ -3671,7 +4276,7 @@
       "type": "tap",
       "kind": "lyric",
       "syl": "\u88e1",
-      "line": 36,
+      "line": 26,
       "phrase": 0,
       "onset": "l",
       "group": "d79"
@@ -3689,7 +4294,7 @@
       "type": "hold",
       "kind": "lyric",
       "syl": "\u88dd",
-      "line": 36,
+      "line": 26,
       "phrase": 0,
       "onset": "zh",
       "len": 0.2655813953488634,
@@ -3708,7 +4313,7 @@
       "type": "tap",
       "kind": "lyric",
       "syl": "\u8457",
-      "line": 36,
+      "line": 26,
       "phrase": 0,
       "onset": "zh"
     },
@@ -3718,7 +4323,7 @@
       "type": "tap",
       "kind": "lyric",
       "syl": "\u967d",
-      "line": 36,
+      "line": 26,
       "phrase": 0,
       "onset": "y"
     },
@@ -3728,7 +4333,7 @@
       "type": "tap",
       "kind": "lyric",
       "syl": "\u5149",
-      "line": 36,
+      "line": 26,
       "phrase": 0,
       "onset": "g"
     },
@@ -3738,7 +4343,7 @@
       "type": "tap",
       "kind": "lyric",
       "syl": "\u9084",
-      "line": 36,
+      "line": 26,
       "phrase": 0,
       "onset": "h",
       "group": "d81"
@@ -3756,7 +4361,7 @@
       "type": "tap",
       "kind": "lyric",
       "syl": "\u6709",
-      "line": 36,
+      "line": 26,
       "phrase": 0,
       "onset": "y"
     },
@@ -3766,7 +4371,7 @@
       "type": "tap",
       "kind": "lyric",
       "syl": "\u4e00",
-      "line": 36,
+      "line": 26,
       "phrase": 0,
       "onset": "y"
     },
@@ -3776,7 +4381,7 @@
       "type": "tap",
       "kind": "lyric",
       "syl": "\u58fa",
-      "line": 36,
+      "line": 26,
       "phrase": 0,
       "onset": "h"
     },
@@ -3786,7 +4391,7 @@
       "type": "tap",
       "kind": "lyric",
       "syl": "\u71b1",
-      "line": 36,
+      "line": 26,
       "phrase": 0,
       "onset": "r",
       "group": "d82"
@@ -3804,7 +4409,7 @@
       "type": "tap",
       "kind": "lyric",
       "syl": "\u8336",
-      "line": 36,
+      "line": 26,
       "phrase": 0,
       "onset": "ch"
     },
@@ -3826,7 +4431,7 @@
       "type": "tap",
       "kind": "lyric",
       "syl": "\u5982",
-      "line": 37,
+      "line": 27,
       "phrase": 0,
       "onset": "r"
     },
@@ -3836,7 +4441,7 @@
       "type": "tap",
       "kind": "lyric",
       "syl": "\u679c",
-      "line": 37,
+      "line": 27,
       "phrase": 0,
       "onset": "g",
       "group": "d85"
@@ -3854,7 +4459,7 @@
       "type": "tap",
       "kind": "lyric",
       "syl": "\u4f60",
-      "line": 37,
+      "line": 27,
       "phrase": 0,
       "onset": "n",
       "group": "d86"
@@ -3872,7 +4477,7 @@
       "type": "tap",
       "kind": "lyric",
       "syl": "\u4e5f",
-      "line": 37,
+      "line": 27,
       "phrase": 0,
       "onset": "y",
       "group": "d87"
@@ -3890,7 +4495,7 @@
       "type": "tap",
       "kind": "lyric",
       "syl": "\u8981",
-      "line": 37,
+      "line": 27,
       "phrase": 0,
       "onset": "y"
     },
@@ -3900,7 +4505,7 @@
       "type": "tap",
       "kind": "lyric",
       "syl": "\u51fa",
-      "line": 37,
+      "line": 27,
       "phrase": 0,
       "onset": "ch"
     },
@@ -3910,7 +4515,7 @@
       "type": "tap",
       "kind": "lyric",
       "syl": "\u767c",
-      "line": 37,
+      "line": 27,
       "phrase": 0,
       "onset": "f"
     },
@@ -3920,7 +4525,7 @@
       "type": "tap",
       "kind": "lyric",
       "syl": "\u5e36",
-      "line": 37,
+      "line": 27,
       "phrase": 0,
       "onset": "d"
     },
@@ -3930,7 +4535,7 @@
       "type": "tap",
       "kind": "lyric",
       "syl": "\u4e0a",
-      "line": 37,
+      "line": 27,
       "phrase": 0,
       "onset": "sh"
     },
@@ -3940,7 +4545,7 @@
       "type": "tap",
       "kind": "lyric",
       "syl": "\u4f60",
-      "line": 37,
+      "line": 27,
       "phrase": 0,
       "onset": "n"
     },
@@ -3950,7 +4555,7 @@
       "type": "tap",
       "kind": "lyric",
       "syl": "\u7684",
-      "line": 37,
+      "line": 27,
       "phrase": 0,
       "onset": "d"
     },
@@ -3960,7 +4565,7 @@
       "type": "tap",
       "kind": "lyric",
       "syl": "\u5c0f",
-      "line": 37,
+      "line": 27,
       "phrase": 0,
       "onset": "x"
     },
@@ -3970,7 +4575,7 @@
       "type": "hold",
       "kind": "lyric",
       "syl": "\u884c",
-      "line": 37,
+      "line": 27,
       "phrase": 0,
       "onset": "x",
       "len": 0.29358139534882655
@@ -3981,7 +4586,7 @@
       "type": "tap",
       "kind": "lyric",
       "syl": "\u674e",
-      "line": 37,
+      "line": 27,
       "phrase": 0,
       "onset": "l"
     },
@@ -3997,33 +4602,33 @@
       "type": "tap",
       "kind": "lyric",
       "syl": "\u6211",
-      "line": 38,
+      "line": 28,
       "phrase": 0,
       "onset": "w"
     },
     {
-      "t": 162.04,
+      "t": 161.92,
       "lane": 2,
       "type": "tap",
       "kind": "lyric",
       "syl": "\u5728",
-      "line": 38,
+      "line": 28,
       "phrase": 0,
       "onset": "z"
     },
     {
-      "t": 162.344,
+      "t": 162.316,
       "lane": 7,
       "type": "tap",
       "kind": "lyric",
-      "syl": "\u4f86",
-      "line": 38,
+      "syl": "La",
+      "line": 28,
       "phrase": 0,
       "onset": "l",
       "group": "d89"
     },
     {
-      "t": 162.344,
+      "t": 162.316,
       "lane": 8,
       "type": "tap",
       "kind": "drum",
@@ -4035,17 +4640,17 @@
       "type": "tap",
       "kind": "lyric",
       "syl": "\u7b49",
-      "line": 39,
+      "line": 28,
       "phrase": 0,
       "onset": "d"
     },
     {
-      "t": 163.396,
+      "t": 163.401,
       "lane": 5,
       "type": "tap",
       "kind": "lyric",
       "syl": "\u4f60",
-      "line": 39,
+      "line": 28,
       "phrase": 0,
       "onset": "n"
     },
@@ -4055,7 +4660,7 @@
       "type": "tap",
       "kind": "lyric",
       "syl": "\u4e00",
-      "line": 39,
+      "line": 28,
       "phrase": 0,
       "onset": "y",
       "group": "d90"
@@ -4073,7 +4678,7 @@
       "type": "tap",
       "kind": "lyric",
       "syl": "\u8d77",
-      "line": 39,
+      "line": 28,
       "phrase": 0,
       "onset": "q"
     },
@@ -4083,7 +4688,7 @@
       "type": "tap",
       "kind": "lyric",
       "syl": "\u56de",
-      "line": 39,
+      "line": 28,
       "phrase": 0,
       "onset": "h",
       "group": "d91"
@@ -4101,7 +4706,7 @@
       "type": "tap",
       "kind": "lyric",
       "syl": "\u5bb6",
-      "line": 39,
+      "line": 28,
       "phrase": 0,
       "onset": "j"
     },
@@ -4128,7 +4733,7 @@
       "type": "tap",
       "kind": "lyric",
       "syl": "\u5427",
-      "line": 39,
+      "line": 28,
       "phrase": 0,
       "onset": "b"
     },
@@ -4144,7 +4749,7 @@
       "type": "tap",
       "kind": "lyric",
       "syl": "\u5566",
-      "line": 40,
+      "line": 29,
       "phrase": 0,
       "onset": "l"
     },
@@ -4154,7 +4759,7 @@
       "type": "tap",
       "kind": "lyric",
       "syl": "\u5566",
-      "line": 40,
+      "line": 29,
       "phrase": 0,
       "onset": "l"
     },
@@ -4164,7 +4769,7 @@
       "type": "tap",
       "kind": "lyric",
       "syl": "\u5566",
-      "line": 40,
+      "line": 29,
       "phrase": 0,
       "onset": "l"
     },
@@ -4174,7 +4779,7 @@
       "type": "tap",
       "kind": "lyric",
       "syl": "\u4e00",
-      "line": 40,
+      "line": 29,
       "phrase": 0,
       "onset": "y",
       "group": "d93"
@@ -4192,7 +4797,7 @@
       "type": "tap",
       "kind": "lyric",
       "syl": "\u8d77",
-      "line": 40,
+      "line": 29,
       "phrase": 0,
       "onset": "q"
     },
@@ -4202,7 +4807,7 @@
       "type": "tap",
       "kind": "lyric",
       "syl": "\u56de",
-      "line": 40,
+      "line": 29,
       "phrase": 0,
       "onset": "h"
     },
@@ -4212,7 +4817,7 @@
       "type": "tap",
       "kind": "lyric",
       "syl": "\u5bb6",
-      "line": 40,
+      "line": 29,
       "phrase": 0,
       "onset": "j"
     },
@@ -4222,7 +4827,7 @@
       "type": "tap",
       "kind": "lyric",
       "syl": "\u5427",
-      "line": 40,
+      "line": 29,
       "phrase": 0,
       "onset": "b",
       "group": "d94"
@@ -4266,7 +4871,7 @@
     },
     {
       "t": 173.1907,
-      "lane": 1,
+      "lane": 7,
       "type": "tap",
       "kind": "inst"
     },
@@ -4277,98 +4882,40 @@
       "kind": "drum"
     },
     {
-      "t": 173.88,
-      "lane": 7,
+      "t": 173.8881,
+      "lane": 1,
       "type": "tap",
-      "kind": "lyric",
-      "syl": "\u5566",
-      "line": 41,
-      "phrase": 0,
-      "onset": "l"
+      "kind": "inst"
     },
     {
-      "t": 174.25,
-      "lane": 7,
-      "type": "tap",
-      "kind": "lyric",
-      "syl": "\u5566",
-      "line": 41,
-      "phrase": 0,
-      "onset": "l",
-      "group": "d99"
-    },
-    {
-      "t": 174.25,
+      "t": 174.237,
       "lane": 8,
       "type": "tap",
-      "kind": "drum",
-      "group": "d99"
+      "kind": "drum"
     },
     {
-      "t": 174.455,
+      "t": 174.5855,
       "lane": 7,
       "type": "tap",
-      "kind": "lyric",
-      "syl": "\u5566",
-      "line": 41,
-      "phrase": 0,
-      "onset": "l"
+      "kind": "inst"
     },
     {
-      "t": 174.636,
-      "lane": 7,
-      "type": "tap",
-      "kind": "lyric",
-      "syl": "\u5566",
-      "line": 41,
-      "phrase": 0,
-      "onset": "l"
-    },
-    {
-      "t": 174.93,
-      "lane": 7,
-      "type": "tap",
-      "kind": "lyric",
-      "syl": "\u5566",
-      "line": 41,
-      "phrase": 0,
-      "onset": "l",
-      "group": "d100"
-    },
-    {
-      "t": 174.93,
+      "t": 174.9344,
       "lane": 8,
       "type": "tap",
-      "kind": "drum",
-      "group": "d100"
+      "kind": "drum"
     },
     {
-      "t": 175.178,
-      "lane": 7,
+      "t": 175.2832,
+      "lane": 1,
       "type": "tap",
-      "kind": "lyric",
-      "syl": "\u5566",
-      "line": 41,
-      "phrase": 0,
-      "onset": "l"
+      "kind": "inst"
     },
     {
-      "t": 175.51,
-      "lane": 7,
-      "type": "tap",
-      "kind": "lyric",
-      "syl": "\u5566",
-      "line": 41,
-      "phrase": 0,
-      "onset": "l",
-      "group": "d101"
-    },
-    {
-      "t": 175.51,
+      "t": 175.6319,
       "lane": 8,
       "type": "tap",
-      "kind": "drum",
-      "group": "d101"
+      "kind": "drum"
     },
     {
       "t": 175.87,
@@ -4376,7 +4923,7 @@
       "type": "tap",
       "kind": "lyric",
       "syl": "\u5566",
-      "line": 41,
+      "line": 30,
       "phrase": 0,
       "onset": "l"
     },
@@ -4392,7 +4939,7 @@
       "type": "tap",
       "kind": "lyric",
       "syl": "\u5566",
-      "line": 41,
+      "line": 30,
       "phrase": 0,
       "onset": "l"
     },
@@ -4402,7 +4949,7 @@
       "type": "tap",
       "kind": "lyric",
       "syl": "\u5566",
-      "line": 41,
+      "line": 30,
       "phrase": 0,
       "onset": "l",
       "group": "d103"
@@ -4420,7 +4967,17 @@
       "type": "tap",
       "kind": "lyric",
       "syl": "\u5566",
-      "line": 41,
+      "line": 30,
+      "phrase": 0,
+      "onset": "l"
+    },
+    {
+      "t": 177.446,
+      "lane": 7,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "\u5566",
+      "line": 30,
       "phrase": 0,
       "onset": "l"
     },

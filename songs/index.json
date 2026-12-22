@@ -157,7 +157,6 @@
     "lyricist": "未標示",
     "composer": "未標示",
     "language": "zh",
-    "lyricsVerified": false,
     "credits": {
       "author": "Yapi",
       "work": "Mana 的搬家日",
@@ -172,7 +171,7 @@
     },
     "sections": [
       {
-        "from": 30.0,
+        "from": 11.9,
         "to": 44.0,
         "kind": "verse"
       },
@@ -221,12 +220,13 @@
       "hard": {
         "author": "未標示",
         "file": "hard.json",
-        "level": 8
+        "level": 9
       }
     },
+    "lyricsVerified": true,
     "id": "mana",
     "audio": "song.mp3",
-    "duration": 184.992,
+    "duration": 184.999184,
     "offset": 0.514437,
     "dir": "songs/mana"
   },
