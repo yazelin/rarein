@@ -149,9 +149,9 @@ for bad in [dict(base, language='en'), dict(base, lyricsVerified='yes')]:
 `])
 })
 
-describe('四首新歌（Task S）', () => {
+describe('Task S 起新收的歌', () => {
   const index = JSON.parse(readFileSync('songs/index.json', 'utf8')) as Array<Song & { charts: Record<string, { level: number }> }>
-  const ids = ['glitch4kb', 'mana', 'novita', 'jinxi']
+  const ids = ['glitch4kb', 'mana', 'novita', 'jinxi', 'rocknmove']
   test('收進曲庫、標了語言與作者，歌詞都已校對（mana 換成 Yapi 給的正式歌詞）', () => {
     expect(index.map(s => s.id)).toEqual(['heichao', ...ids])
     for (const id of ids) {

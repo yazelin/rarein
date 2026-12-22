@@ -411,5 +411,65 @@
     "duration": 191.608163,
     "offset": 0.0084,
     "dir": "songs/jinxi"
+  },
+  {
+    "title": "自己的東西自己搬",
+    "language": "zh",
+    "work": "搖滾搬家公司",
+    "artist": "Lee Yueh",
+    "lyricist": "未標示",
+    "composer": "未標示",
+    "bpm": 160,
+    "version": 1,
+    "cover": "cover.webp",
+    "preview": {
+      "from": 38.7,
+      "to": 50.7
+    },
+    "lyricsVerified": true,
+    "credits": {
+      "author": "Lee Yueh",
+      "work": "搖滾搬家公司",
+      "workUrl": "https://larch.ink/play/market/1c8cf52b-9ef9-4b15-963f-dd434825b497"
+    },
+    "sections": [
+      {
+        "from": 14.9,
+        "to": 38.7,
+        "kind": "verse"
+      },
+      {
+        "from": 38.7,
+        "to": 61.3,
+        "kind": "chorus"
+      },
+      {
+        "from": 61.3,
+        "to": 78.2,
+        "kind": "chorus"
+      }
+    ],
+    "charts": {
+      "easy": {
+        "author": "未標示",
+        "file": "easy.json",
+        "level": 3
+      },
+      "normal": {
+        "author": "未標示",
+        "file": "normal.json",
+        "level": 5
+      },
+      "hard": {
+        "author": "未標示",
+        "file": "hard.json",
+        "level": 10
+      }
+    },
+    "id": "rocknmove",
+    "audio": "song.mp3",
+    "duration": 88.752,
+    "offset": 0.265043,
+    "dir": "songs/rocknmove"
   }
 ]
