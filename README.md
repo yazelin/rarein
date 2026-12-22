@@ -16,6 +16,8 @@
 | Novita | 憂律（中文翻譯：憂律） | [《諾維塔人工島》](https://larch.ink/play/market/ffb293cb-8e33-4814-b2e2-1facdaacba4d) | 法文 |
 | 禁戲斷魂 | 拾舊 | [《整宅》](https://larch.ink/play/market/46635738-dbb0-4626-9d2a-de2630ade82a) 主題曲 | 中文 |
 | 自己的東西自己搬 | Lee Yueh | [《搖滾搬家公司》](https://larch.ink/play/market/1c8cf52b-9ef9-4b15-963f-dd434825b497) | 中文 |
+| Credo in Tenebris | 茶葉飲料 | [《最後的聖戰》](https://larch.ink/play/market/teawithoutsugar/zuihoudeshengzhan) | 英文、拉丁文 |
+| Little Fox, Little Cat | 茶葉飲料 | [《男孩與貓》](https://larch.ink/play/market/teawithoutsugar/nan-hai-yu-mao) 片尾曲 | 英文 |
 
 歌曲版權屬於各自的作者，收錄已取得同意。選歌頁頂列與墨帖都能進「收錄曲目」頁，看每首歌的作者、作品與連結。
 
@@ -114,7 +116,7 @@ uv pip install numpy demucs pyyaml jsonschema pypinyin opencc-python-reimplement
 
 ```yaml
 title: 新曲
-language: ink          # ink（墨文）｜zh｜fr
+language: ink          # ink（墨文）｜zh｜fr｜en
 work: 作品名稱
 artist: 演唱者
 lyricist: 作詞者
@@ -135,22 +137,22 @@ tools/add_song.py new-song --audio new-song.wav --lyrics lyrics.json --meta meta
 
 工具會分軌、估算第一拍、對齊音節、分析鼓點、製譜、計算能量、轉換封面並檢查曲庫。全部通過才會更新索引。已有分軌可加 `--stems` 指定含有 `vocals.wav` 和 `no_vocals.wav` 的資料夾。請聽過標為「待聽」的音節，確認被吞掉的音節也有保留。
 
-### 中文、法文歌
+### 中文、法文、英文歌
 
 墨文以外的歌，音符照「聲母對墨文子音」落角（作者 12-21 定）：每個唱出的音節照開頭的子音落在墨文對應的角，同一個音永遠同一個角。
 
-| 角 | 墨文 | 中文拼音聲母 | 法文開頭子音 |
-| --- | --- | --- | --- |
-| 0 時間（W） | k | g k h | k g r（小舌音） |
-| 1 空間（E） | t | d t | t d |
-| 2 主體（D） | s | z c s | s z |
-| 3 客體（C） | r | zh ch sh r | ch j（ʃ ʒ） |
-| 4 行為（X） | v | b p f w | p b f v，oi、ou、ui 開頭的 w |
-| 5 狀態（Z） | m | m n | m n |
-| 6 因果（A） | d | j q x | gn（ɲ） |
-| 7 意識（Q） | l | l、y、沒有聲母 | l、y（j）、沒有子音 |
+| 角 | 墨文 | 中文拼音聲母 | 法文開頭子音 | 英文開頭子音 |
+| --- | --- | --- | --- | --- |
+| 0 時間（W） | k | g k h | k g r（小舌音） | k g h |
+| 1 空間（E） | t | d t | t d | t d th |
+| 2 主體（D） | s | z c s | s z | s z |
+| 3 客體（C） | r | zh ch sh r | ch j（ʃ ʒ） | sh ch j r |
+| 4 行為（X） | v | b p f w | p b f v，oi、ou、ui 開頭的 w | p b f v w |
+| 5 狀態（Z） | m | m n | m n | m n |
+| 6 因果（A） | d | j q x | gn（ɲ） | （沒有） |
+| 7 意識（Q） | l | l、y、沒有聲母 | l、y（j）、沒有子音 | l、y、沒有子音 |
 
-法文的 r 是小舌擦音，發音部位和中文 h（舌根擦音）最接近，所以歸「時間」。太鼓重拍一樣打中央；ha 只屬墨文歌。對照表寫在 `tools/lang/`（`zh.py`、`fr.py`，墨文是 `ink.py`）。中文、法文歌的音符不畫墨文字形；歌詞校對過的歌在畫面下方顯示歌詞，有逐行翻譯時譯文顯示在下一行。
+法文的 r 是小舌擦音，發音部位和中文 h（舌根擦音）最接近，所以歸「時間」。英文的 r 是捲舌近音，跟中文 r 一樣歸「客體」；h 照中文歌裡英文字的做法歸「時間」；th 照法文模組歸「空間」。英文歌裡夾的拉丁文（〈Credo in Tenebris〉）用同一個模組，照教會拉丁文唸，拼寫規則切不對的字寫在 `tools/lang/en.py` 的例外表。太鼓重拍一樣打中央；ha 只屬墨文歌。對照表寫在 `tools/lang/`（`zh.py`、`fr.py`、`en.py`，墨文是 `ink.py`）。中文、法文、英文歌的音符不畫墨文字形；歌詞校對過的歌在畫面下方顯示歌詞，有逐行翻譯時譯文顯示在下一行。
 
 歌詞的時間用語音辨識取得：先用 whisper 對人聲分軌辨識出逐字時間，再用 `tools/asr_lyrics.py` 整理成 `words.json`，把它當成 `--lyrics` 交給收歌工具。
 
