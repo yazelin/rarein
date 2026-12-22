@@ -1199,6 +1199,114 @@
   {
     "line": 15,
     "phrase": 0,
+    "syl": "再",
+    "onset": "z",
+    "sustain": false,
+    "t": 63.24,
+    "heard": true
+  },
+  {
+    "line": 15,
+    "phrase": 0,
+    "syl": "一",
+    "onset": "y",
+    "sustain": false,
+    "t": 63.6,
+    "heard": true
+  },
+  {
+    "line": 15,
+    "phrase": 0,
+    "syl": "箱",
+    "onset": "x",
+    "sustain": true,
+    "t": 63.942,
+    "heard": false
+  },
+  {
+    "line": 15,
+    "phrase": 0,
+    "syl": "再",
+    "onset": "z",
+    "sustain": false,
+    "t": 64.69,
+    "heard": true
+  },
+  {
+    "line": 15,
+    "phrase": 0,
+    "syl": "一",
+    "onset": "y",
+    "sustain": false,
+    "t": 64.986,
+    "heard": false
+  },
+  {
+    "line": 15,
+    "phrase": 0,
+    "syl": "趟",
+    "onset": "t",
+    "sustain": true,
+    "t": 65.26,
+    "heard": true
+  },
+  {
+    "line": 16,
+    "phrase": 0,
+    "syl": "別",
+    "onset": "b",
+    "sustain": false,
+    "t": 66.2,
+    "heard": true
+  },
+  {
+    "line": 16,
+    "phrase": 0,
+    "syl": "停",
+    "onset": "t",
+    "sustain": true,
+    "t": 66.57,
+    "heard": true
+  },
+  {
+    "line": 16,
+    "phrase": 0,
+    "syl": "下",
+    "onset": "x",
+    "sustain": false,
+    "t": 66.939,
+    "heard": false
+  },
+  {
+    "line": 16,
+    "phrase": 0,
+    "syl": "繼",
+    "onset": "j",
+    "sustain": false,
+    "t": 67.67,
+    "heard": true
+  },
+  {
+    "line": 16,
+    "phrase": 0,
+    "syl": "續",
+    "onset": "x",
+    "sustain": false,
+    "t": 67.905,
+    "heard": false
+  },
+  {
+    "line": 16,
+    "phrase": 0,
+    "syl": "搬",
+    "onset": "b",
+    "sustain": true,
+    "t": 68.28,
+    "heard": true
+  },
+  {
+    "line": 17,
+    "phrase": 0,
     "syl": "自",
     "onset": "z",
     "sustain": false,
@@ -1206,7 +1314,7 @@
     "heard": true
   },
   {
-    "line": 15,
+    "line": 17,
     "phrase": 0,
     "syl": "己",
     "onset": "j",
@@ -1215,7 +1323,7 @@
     "heard": false
   },
   {
-    "line": 15,
+    "line": 17,
     "phrase": 0,
     "syl": "的",
     "onset": "d",
@@ -1224,7 +1332,7 @@
     "heard": true
   },
   {
-    "line": 15,
+    "line": 17,
     "phrase": 0,
     "syl": "東",
     "onset": "d",
@@ -1233,7 +1341,7 @@
     "heard": true
   },
   {
-    "line": 15,
+    "line": 17,
     "phrase": 0,
     "syl": "西",
     "onset": "x",
@@ -1242,7 +1350,7 @@
     "heard": false
   },
   {
-    "line": 15,
+    "line": 17,
     "phrase": 0,
     "syl": "自",
     "onset": "z",
@@ -1251,7 +1359,7 @@
     "heard": true
   },
   {
-    "line": 15,
+    "line": 17,
     "phrase": 0,
     "syl": "己",
     "onset": "j",
@@ -1260,7 +1368,7 @@
     "heard": false
   },
   {
-    "line": 15,
+    "line": 17,
     "phrase": 0,
     "syl": "搬",
     "onset": "b",
