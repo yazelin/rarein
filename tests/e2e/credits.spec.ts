@@ -3,10 +3,11 @@ import { readFileSync } from 'node:fs'
 import { start, at, click } from './fixtures/short'
 
 const strip = ({ defaultBrowserType, ...o }: (typeof devices)[string]) => o
-const shot = (page: Page, name: string) => page.screenshot({ path: `.superpowers/sdd/plan/shots/taskS-${name}.png` })
+const shotDir = process.env.RAREIN_SHOTS ?? '.superpowers/sdd/plan/shots'
+const shot = (page: Page, name: string, fullPage = false) => page.screenshot({ path: `${shotDir}/taskS-${name}.png`, fullPage })
 const index = JSON.parse(readFileSync('songs/index.json', 'utf8')) as {
   id: string; title: string; language?: string; lyricsVerified?: boolean
-  credits?: { author: string; work?: string; workUrl?: string; videoUrl?: string }
+  credits?: { author: string; work?: string; workUrl?: string; videoUrl?: string; larchGameId?: string; larchCreator?: string }
 }[]
 
 /** 攔下 window.open：記錄呼叫參數，不真的開新分頁、不連外。 */
@@ -17,7 +18,17 @@ async function trapOpen(page: Page) {
     window.open = (...args: unknown[]) => { w.__opened.push(args); return null }
   })
 }
+type Larch = { source: string; author: { name: string; url?: string; headline?: string }; work?: { title: string; url: string }; tags: string[]; genres: string[]; images: Record<string, string> }
+const larchOf = (id: string) => JSON.parse(readFileSync(`songs/${id}/larch.json`, 'utf8')) as Larch
 const opened = (page: Page) => page.evaluate(() => (window as unknown as { __opened: unknown[][] }).__opened)
+
+/** 卡片封面是 loading=lazy；整頁截圖前先捲到底再回頂端，等全部載完。 */
+async function loadAllImages(page: Page) {
+  await page.evaluate(async () => {
+    for (const img of document.querySelectorAll<HTMLImageElement>('.credits-list img')) img.loading = 'eager'
+    await Promise.all([...document.querySelectorAll<HTMLImageElement>('.credits-list img')].map(i => i.decode().catch(() => {})))
+  })
+}
 
 test.describe('作者署名與收錄曲目頁', () => {
   test('收錄曲目頁列出全部歌曲，連結按鈕只在有網址時出現，按下開新分頁', async ({ page }) => {
@@ -25,12 +36,12 @@ test.describe('作者署名與收錄曲目頁', () => {
     await start(page)
     await click(page, '收錄曲目')
     await expect(page).toHaveURL(/#\/songs$/)
-    const rows = page.locator('.credits-list li')
+    const rows = page.locator('.credits-list > li')
     await expect(rows).toHaveCount(index.length)
     expect(index.length).toBeGreaterThanOrEqual(5)
     await expect(page.locator('.songs-page .p-sub')).toContainText('感謝')
     for (const song of index) {
-      const row = page.locator(`.credits-list li[data-song="${song.id}"]`)
+      const row = page.locator(`.credits-list > li[data-song="${song.id}"]`)
       await expect(row.locator('strong')).toHaveText(song.title)
       if (song.credits) await expect(row.locator('.c-credit')).toContainText(`作者 ${song.credits.author}`)
       if (song.credits?.work) await expect(row.locator('.c-credit')).toContainText(`作品《${song.credits.work}》`)
@@ -40,9 +51,9 @@ test.describe('作者署名與收錄曲目頁', () => {
       await expect(row.getByRole('button', { name: '影片' })).toHaveCount(song.credits?.videoUrl ? 1 : 0)
     }
     const withWork = index.find(s => s.credits?.workUrl)!
-    await page.locator(`.credits-list li[data-song="${withWork.id}"]`).getByRole('button', { name: '作品頁' }).click()
+    await page.locator(`.credits-list > li[data-song="${withWork.id}"]`).getByRole('button', { name: '作品頁' }).click()
     const withVideo = index.find(s => s.credits?.videoUrl)!
-    await page.locator(`.credits-list li[data-song="${withVideo.id}"]`).getByRole('button', { name: '影片' }).click()
+    await page.locator(`.credits-list > li[data-song="${withVideo.id}"]`).getByRole('button', { name: '影片' }).click()
     expect(await opened(page)).toEqual([
       [withWork.credits!.workUrl, '_blank', 'noopener'],
       [withVideo.credits!.videoUrl, '_blank', 'noopener'],
@@ -51,11 +62,71 @@ test.describe('作者署名與收錄曲目頁', () => {
     await expect(page.locator('article.song')).toBeVisible()
   })
 
+  test('有 larch.json 的歌：作品封面當底、作者頭像、作者與作品連到 Larch、標籤與中文類型；圖都載得到', async ({ page }) => {
+    await trapOpen(page)
+    const failed: string[] = []
+    page.on('requestfailed', r => failed.push(r.url()))
+    page.on('response', r => { if (r.status() >= 400) failed.push(`${r.status()} ${r.url()}`) })
+    await start(page)
+    await click(page, '收錄曲目')
+    await expect(page.locator('.credits-list > li')).toHaveCount(index.length)
+    const withLarch = index.filter(s => s.credits?.larchGameId || s.credits?.larchCreator)
+    expect(withLarch.length).toBe(index.length)
+    for (const song of withLarch) {
+      const meta = larchOf(song.id)
+      const row = page.locator(`.credits-list > li[data-song="${song.id}"]`)
+      await row.scrollIntoViewIfNeeded()
+      await expect(row).toHaveAttribute('data-larch', meta.source)
+      const art = meta.images.cover ?? meta.images.banner
+      await expect(row.locator('.c-bg img')).toHaveAttribute('src', `./songs/${song.id}/${art}`)
+      await expect(row.locator('.c-avatar')).toHaveAttribute('src', `./songs/${song.id}/${meta.images.avatar}`)
+      for (const img of [row.locator('.c-bg img'), row.locator('.c-avatar')])
+        await expect.poll(() => img.evaluate((el: HTMLImageElement) => el.complete && el.naturalWidth)).toBeGreaterThan(0)
+      if (meta.work) await expect(row.locator('[data-link="work-title"]')).toHaveText(song.credits!.work ?? meta.work.title)
+      for (const tag of meta.tags) await expect(row.locator('.c-tags')).toContainText(tag)
+      await expect(row.locator('.c-tags li.genre')).toHaveCount(new Set(meta.genres).size)
+    }
+    // 類型翻成中文
+    await expect(page.locator('li[data-song="heichao"] .c-tags li.genre')).toHaveText(['科幻', '劇情', '愛情'])
+    await expect(page.locator('li[data-song="foxcat"] .c-tags li.genre')).toHaveText(['劇情', '療癒'])
+    // 作者名、作品名連到 Larch
+    const heichao = larchOf('heichao')
+    await page.locator('li[data-song="heichao"] [data-link="author"]').click()
+    await page.locator('li[data-song="heichao"] [data-link="work-title"]').click()
+    // 格莉奇 4KB：沒有 Larch 作品，只有作者（格莉奇）；出處照舊是 YouTube
+    const glitch = page.locator('li[data-song="glitch4kb"]')
+    await expect(glitch.locator('.c-credit')).toHaveText('作者 林亞澤（演唱：格莉奇，AI 合成）・作品《格莉奇》')
+    await expect(glitch.locator('.c-handle')).toContainText('格莉奇 @glitch')
+    await expect(glitch.locator('.c-headline')).toHaveText(larchOf('glitch4kb').author.headline!)
+    await expect(glitch.locator('.c-tags')).toHaveCount(0)
+    await glitch.locator('[data-link="author"]').click()
+    await glitch.getByRole('button', { name: '作品頁' }).click()
+    expect(await opened(page)).toEqual([
+      [heichao.author.url, '_blank', 'noopener'],
+      [heichao.work!.url, '_blank', 'noopener'],
+      ['https://larch.ink/@glitch', '_blank', 'noopener'],
+      [index.find(s => s.id === 'glitch4kb')!.credits!.workUrl, '_blank', 'noopener'],
+    ])
+    expect(failed).toEqual([])
+  })
+
+  test('沒有 larch.json 的歌照舊顯示手寫資料，用歌曲封面當底', async ({ page }) => {
+    await page.route('**/songs/mana/larch.json', r => r.fulfill({ status: 404, body: '' }))
+    await start(page)
+    await click(page, '收錄曲目')
+    const row = page.locator('li[data-song="mana"]')
+    await expect(row).toHaveAttribute('data-larch', 'none')
+    await expect(row.locator('.c-credit')).toHaveText('作者 Yapi・作品《Mana 的搬家日》')
+    await expect(row.locator('.c-avatar, .c-tags, button.inline')).toHaveCount(0)
+    await expect(row.locator('.c-bg img')).toHaveAttribute('src', './songs/mana/cover.webp')
+    await expect(page.locator('li[data-song="heichao"]')).toHaveAttribute('data-larch', 'game')
+  })
+
   test('墨帖也能進收錄曲目頁', async ({ page }) => {
     await start(page)
     await click(page, '墨帖')
     await click(page, '收錄曲目')
-    await expect(page.locator('.credits-list li')).toHaveCount(index.length)
+    await expect(page.locator('.credits-list > li')).toHaveCount(index.length)
   })
 
   test('選歌頁曲名下寫作者與作品，有作品網址才有「作品頁」', async ({ page }) => {
@@ -83,9 +154,10 @@ test.describe('作者署名與收錄曲目頁', () => {
       await page.addInitScript(t => localStorage.setItem('rarein.settings.v1', JSON.stringify({ cinematic: false, theme: t })), theme)
       await start(page)
       await click(page, '收錄曲目')
-      await page.locator('.credits-list img').first().waitFor()
+      await page.locator('.credits-list .c-avatar').first().waitFor()
       await page.waitForTimeout(600)
-      await shot(page, `songs-${theme}`)
+      await loadAllImages(page)
+      await shot(page, `songs-${theme}`, true)
     })
   }
 })
@@ -117,9 +189,11 @@ test.describe('手機直式', () => {
     await page.waitForTimeout(600)
     await shot(page, 'select-mobile')
     await page.getByRole('button', { name: '收錄曲目', exact: true }).tap()
-    await page.locator('.credits-list li').first().waitFor()
+    await page.locator('.credits-list .c-avatar').first().waitFor()
     await page.waitForTimeout(600)
+    await loadAllImages(page)
     await shot(page, 'songs-mobile')
+    await shot(page, 'songs-mobile-full', true)
   })
 })
 

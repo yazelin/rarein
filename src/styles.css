@@ -716,23 +716,32 @@ dialog.stamped .r-stamp { animation: none }
 article.song .credit { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: -6px 0 16px; font: 600 15px var(--serif); letter-spacing: 0.12em; color: var(--ink) }
 article.song .credit button.link { font-size: 13px; padding: 2px 12px; min-height: 32px; margin: 0 }
 .r-credit { margin: 0 0 10px; color: var(--dim); font: 600 14px var(--serif); letter-spacing: 0.12em; text-align: left }
-.credits-list { list-style: none; margin: 18px 0 0; padding: 0; display: grid; gap: 10px }
-.credits-list li { display: grid; grid-template-columns: 128px 1fr auto; gap: 14px; align-items: center; padding: 10px 12px; border: 1px solid color-mix(in srgb, var(--ink) 22%, transparent); background: color-mix(in srgb, var(--paper) 70%, transparent) }
-.credits-list .thumb { position: relative; width: 128px; aspect-ratio: 16 / 9; overflow: hidden; outline: 1px solid color-mix(in srgb, var(--ink) 50%, transparent); color: var(--ink) }
-.credits-list .thumb img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover }
-.c-main { display: flex; flex-direction: column; gap: 4px; min-width: 0 }
-.c-main strong { font-size: 19px; letter-spacing: 0.14em }
-.c-credit { color: var(--ink); font-size: 14px; letter-spacing: 0.08em }
-.c-meta { display: flex; flex-wrap: wrap; gap: 6px 14px; color: var(--dim); font-size: 13px; letter-spacing: 0.1em }
+/* 收錄曲目頁：每首歌一張卡片。上半是作品封面（tools/larch_meta.py 抓的；沒有就用歌曲封面），往下暗化成墨色底，字一律用淺色。 */
+.credits-list { list-style: none; margin: 18px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr)); gap: 14px }
+.credits-list > li { --ink: #eeece8; --dim: #bdb6aa; --red: #f2674f; container-type: inline-size; position: relative; overflow: hidden; display: flex; flex-direction: column; gap: 10px; padding: 0 14px 14px; color: var(--ink); background: #161412; border: 1.5px solid color-mix(in srgb, #141414 70%, transparent); border-radius: 3px 5px 4px 6px; box-shadow: 0 2px 0 color-mix(in srgb, #141414 25%, transparent) }
+.c-bg { position: absolute; left: 0; right: 0; top: 0; aspect-ratio: 16 / 9; color: #eeece8; --paper: #161412 }
+.c-bg img, .c-bg .cover-ink { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover }
+.c-bg::after { content: ''; position: absolute; inset: 0 0 -2px; background: linear-gradient(to bottom, rgba(22, 20, 18, 0) 0%, rgba(22, 20, 18, 0.2) 35%, rgba(22, 20, 18, 0.72) 62%, rgba(22, 20, 18, 0.94) 85%, #161412 100%) }
+.c-head, .c-who, .c-tags, .c-links { position: relative }
+.c-head { display: flex; flex-direction: column; gap: 4px; padding-top: max(84px, calc(56.25cqw - 58px)) }
+.c-head strong { font: 900 clamp(20px, 6.4cqw, 25px)/1.25 var(--serif); letter-spacing: 0.12em; text-shadow: 0 1px 2px #000, 0 0 12px rgba(0, 0, 0, 0.7) }
+.c-meta { display: flex; flex-wrap: wrap; gap: 4px 12px; color: #ddd7cb; font-size: 12px; letter-spacing: 0.1em; text-shadow: 0 1px 2px #000, 0 0 8px #000 }
 .c-meta em { font-style: normal }
-.c-links { display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end }
+.c-who { display: flex; align-items: center; gap: 10px; min-width: 0 }
+.c-avatar { flex: none; width: 48px; height: 48px; border-radius: 50%; object-fit: cover; border: 2px solid var(--ink); background: #2a2622 }
+.c-lines { display: flex; flex-direction: column; gap: 3px; min-width: 0 }
+.c-credit { font: 600 14px/1.5 var(--serif); letter-spacing: 0.06em }
+.c-handle { display: flex; flex-wrap: wrap; gap: 2px 10px; color: var(--dim); font-size: 12px; letter-spacing: 0.04em }
+.c-headline { min-width: 0 }
+.credits-list button.inline { display: inline; min-height: 0; min-width: 0; margin: 0; padding: 0; border: 0; background: none; color: inherit; font: inherit; letter-spacing: inherit; text-decoration: underline 1px color-mix(in srgb, currentColor 55%, transparent); text-underline-offset: 3px; cursor: pointer }
+.credits-list button.inline::before { display: none }
+.credits-list button.inline:hover, .credits-list button.inline:focus-visible { color: var(--red); text-decoration-color: currentColor }
+.c-tags { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px }
+.c-tags li { padding: 1px 8px; font-size: 12px; line-height: 1.6; letter-spacing: 0.06em; color: var(--dim); border: 1px solid color-mix(in srgb, var(--ink) 30%, transparent); border-radius: 2px 4px 3px 5px }
+.c-tags li.genre { color: var(--ink); border-color: var(--red); background: color-mix(in srgb, var(--red) 22%, transparent) }
+.c-links { display: flex; gap: 8px; flex-wrap: wrap; margin-top: auto }
 .c-links button { font-size: 13px; padding: 4px 12px; min-height: 36px; margin: 0 }
 .songs-page .p-foot { display: flex; gap: 10px; margin-top: 26px }
-@media (max-width: 640px) {
-  .credits-list li { grid-template-columns: 96px 1fr; }
-  .credits-list .thumb { width: 96px }
-  .c-links { grid-column: 1 / -1; justify-content: flex-start }
-}
 /* 遊戲中的歌詞（中文、法文歌校對過才顯示）：底邊置中一行。 */
 /* 文字歌詞不壓在墨環的角上：直式放在墨環正下方，橫向寬螢幕放在舞台左側、左方角的上面。 */
 .hud-lyric { position: fixed; left: 50%; top: calc(50% + min(50vw, 50vh) + 4px); transform: translateX(-50%); width: min(92vw, 640px); margin: 0; text-align: center; text-wrap: balance; font: 700 clamp(15px, 2.2vw, 22px)/1.4 var(--serif); letter-spacing: 0.1em; color: var(--ink); text-shadow: 0 0 6px var(--paper), 0 0 14px var(--paper); opacity: 0; transition: opacity .25s; pointer-events: none }

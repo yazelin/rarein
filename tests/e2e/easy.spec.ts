@@ -36,7 +36,7 @@ test('簡單譜：五個鍵依序點按全完美，結算、墨帖與收錄曲�
   await click(page, '墨帖')
   await expect(page.locator('.p-recent li').first()).toContainText('簡單')
   await click(page, '收錄曲目')
-  await expect(page.locator('.credits-list li').first().locator('.c-meta')).toContainText('簡單 Lv')
+  await expect(page.locator('.credits-list > li').first().locator('.c-meta')).toContainText('簡單 Lv')
 })
 
 test('練習與設定：「顯示與聲音」八項都存進設定，重新整理後保留', async ({ page }) => {
