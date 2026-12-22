@@ -190,3 +190,13 @@ it('簡單譜的紀錄可以存、匯出再匯入，和普通、困難分開算'
   expect(copy.best('x', 'normal')).toMatchObject({ accuracy: 0.5, plays: 1 })
   expect(copy.history().map(h => h.level)).toEqual(['normal', 'easy'])
 })
+
+it('演奏前讀的先前最佳，破紀錄存檔後不會跟著變（結算才算得出進步多少）', () => {
+  let raw: string | null = null
+  const b = createBook({ getItem: () => raw, setItem: (_: string, s: string) => { raw = s } })
+  b.save('mana', 'normal', 0.7, 10, null, 60)
+  const before = b.best('mana', 'normal')!
+  b.save('mana', 'normal', 0.7865, 12, null, 60)
+  expect(before.accuracy).toBe(0.7)
+  expect(b.best('mana', 'normal')!.accuracy).toBe(0.7865)
+})

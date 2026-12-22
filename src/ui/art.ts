@@ -17,6 +17,9 @@ const cache = new Map<string, Promise<string>>()
 function load(url: string) {
   return new Promise<HTMLImageElement>((resolve, reject) => {
     const img = new Image()
+    // Larch 的遊戲卡在沙盒框裡跑（來源是 null），素材圖對它來說是別的網域；
+    // 不帶 crossOrigin 讀進畫布會被視為汙染，toBlob 失敗，整套毛筆素材都上不了色。伺服器有回 Access-Control-Allow-Origin: *。
+    img.crossOrigin = 'anonymous'
     img.onload = () => resolve(img)
     img.onerror = () => reject(new Error('素材載入失敗 ' + url))
     img.src = url

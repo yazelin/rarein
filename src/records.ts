@@ -210,7 +210,11 @@ export function createBook(storage?: Pick<Storage, 'getItem' | 'setItem'>) {
     get seconds() {
       return data.seconds
     },
-    best: (id: string, level: Level) => data.bests.find((e) => e.songId === id && e.level === level) ?? null,
+    // 回傳複本：演奏開始時讀的「先前最佳」要留到結算畫面，存新成績時不能跟著被改掉。
+    best: (id: string, level: Level) => {
+      const e = data.bests.find((x) => x.songId === id && x.level === level)
+      return e ? { ...e } : null
+    },
     history: () => data.history.slice(),
     export: () => JSON.stringify(data),
     /** 目前紀錄的副本（給 Larch 進度同步用）。 */
