@@ -128,7 +128,9 @@ export async function practice(root: HTMLElement, canvas: HTMLCanvasElement, ctx
     if (clock.playing) pausePlayback()
     else { void ctx.resume(); clock.play(); toggle.textContent = '暫停' }
   })
-  stage.setKeyHints(Array.from({ length: 9 }, (_, lane) => keyName(lane)))
+  // 角上的按鍵字母照設定：取消勾選、換鍵都當場反映在試按的環上。
+  const applyHints = () => stage.setKeyHints(settings.keyHints ? Array.from({ length: 9 }, (_, lane) => keyName(lane)) : null)
+  applyHints()
   app.start()
   void ctx.resume()
   if (document.hidden) toggle.textContent = '繼續'
@@ -271,7 +273,7 @@ export async function practice(root: HTMLElement, canvas: HTMLCanvasElement, ctx
     rangeField('音符速度', NOTE_SPEED_MIN, NOTE_SPEED_MAX, 1, () => settings.noteSpeed, v => { settings.noteSpeed = v },
       v => `${v}　${approachSeconds(v).toFixed(1)} 秒`),
     choice('音符樣式', NOTE_STYLES, NOTE_STYLE_NAMES, () => settings.noteStyle, v => { settings.noteStyle = v }),
-    toggleBox('角上顯示按鍵字母（觸控時不顯示）', () => settings.keyHints, on => { settings.keyHints = on }),
+    toggleBox('角上顯示按鍵字母（觸控時不顯示）', () => settings.keyHints, on => { settings.keyHints = on; applyHints() }),
     rangeField('背景淡化', 0, 100, 10, () => Math.round(settings.backgroundFade * 100), v => { settings.backgroundFade = v / 100 }, v => v + '％'),
     choice('判定字', JUDGE_TEXTS, JUDGE_TEXT_NAMES, () => settings.judgeText, v => { settings.judgeText = v }),
     toggleBox('顯示歌詞', () => settings.lyrics, on => { settings.lyrics = on }),
@@ -338,6 +340,7 @@ export async function practice(root: HTMLElement, canvas: HTMLCanvasElement, ctx
     pending = undefined
     save()
     showKeys()
+    applyHints()
   }
   bindings.append(button('鍵盤預設', () => setKeys(DEFAULT_KEYS)),
     button('數字鍵盤', () => setKeys(NUMPAD_KEYS)), button('回復預設', () => setKeys(DEFAULT_KEYS)))
