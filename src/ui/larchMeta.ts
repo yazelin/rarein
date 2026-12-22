@@ -1,4 +1,5 @@
 import type { ListedSong } from '../songs'
+import { mediaUrl } from '../media'
 
 /** tools/larch_meta.py 存的 songs/<代號>/larch.json：Larch 上的作者與作品資料，圖已下載成本地檔。 */
 export type LarchMeta = {
@@ -26,7 +27,7 @@ export const genreName = (code: string) => genreNames[code.toLowerCase()] ?? cod
 export async function loadLarchMeta(song: Pick<ListedSong, 'dir' | 'credits'>, signal?: AbortSignal): Promise<LarchMeta | null> {
   if (!song.credits?.larchGameId && !song.credits?.larchCreator) return null
   try {
-    const response = await fetch(`./${song.dir}/larch.json`, { signal })
+    const response = await fetch(mediaUrl(song.dir, 'larch.json'), { signal })
     if (!response.ok) return null
     const meta = await response.json() as LarchMeta
     return meta?.author?.name ? { ...meta, tags: meta.tags ?? [], genres: meta.genres ?? [], images: meta.images ?? {} } : null

@@ -9,9 +9,9 @@ export default defineConfig({
     {
       name: 'copy-songs',
       writeBundle({ dir }) {
-        // Larch 版（設了 VITE_MEDIA_BASE）不放音檔與影片，執行時從 GitHub Pages 讀。
-        const remote = process.env.VITE_MEDIA_BASE ? ['.mp3', '.mp4'] : []
-        cpSync('songs', dir + '/songs', { recursive: true, filter: (path) => !path.endsWith('.bak') && !remote.some(ext => path.endsWith(ext)) })
+        // Larch 版（設了 VITE_MEDIA_BASE）不放 songs/，執行時整個從 GitHub Pages 讀。
+        if (process.env.VITE_MEDIA_BASE) return
+        cpSync('songs', dir + '/songs', { recursive: true, filter: (path) => !path.endsWith('.bak') })
       },
     },
   ],

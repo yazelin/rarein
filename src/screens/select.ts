@@ -1,4 +1,5 @@
 import type { Chart } from '../core/chart'
+import { mediaUrl } from '../media'
 import type { Backdrop } from '../render/backdrop'
 import { getBest, warn } from '../records'
 import { read, type ListedSong } from '../songs'
@@ -62,7 +63,7 @@ function detail(song: ListedSong, signal: AbortSignal) {
   const el = document.createElement('article')
   el.className = 'song'
   el.innerHTML = `
-    <div class="visual"><figure class="jacket">${coverInk(song.title)}<img src="./${song.dir}/${song.cover}" alt="${esc(song.title)} 封面" width="1280" height="720" decoding="async"><i class="jacket-seal">墨</i></figure>
+    <div class="visual"><figure class="jacket">${coverInk(song.title)}<img src="${mediaUrl(song.dir, song.cover)}" alt="${esc(song.title)} 封面" width="1280" height="720" decoding="async"><i class="jacket-seal">墨</i></figure>
       <div class="structure" aria-label="歌曲結構"></div>
       <div class="honor" aria-label="這首歌的紀錄"></div></div>
     <div class="info">
@@ -212,7 +213,7 @@ export function select(root: HTMLElement, songs: ListedSong[], signal: AbortSign
       const best = getBest(song.id, l.id)
       return `<i data-level="${l.id}" title="${l.name}"><b>${song.levels?.[l.id] ?? ''}</b>${best ? `<s title="${markOf(best.rank)}">${sealHtml(best.rank, 'row-seal')}</s>` : ''}</i>`
     }).join('')
-    b.innerHTML = `<span class="thumb">${coverInk(song.title)}<img src="./${song.dir}/thumb.webp" alt="" width="128" height="72" loading="lazy" decoding="async"></span>
+    b.innerHTML = `<span class="thumb">${coverInk(song.title)}<img src="${mediaUrl(song.dir, 'thumb.webp')}" alt="" width="128" height="72" loading="lazy" decoding="async"></span>
       <span class="r-title" title="${esc(song.title)}">${esc(song.title)}</span><span class="r-artist"><span class="r-who">${esc(song.credits?.author ?? song.artist)}</span><span class="r-bpm">${Math.round(song.bpm)} BPM</span></span><span class="r-lv">${marks}</span>`
     b.querySelector("img")!.onerror = () => b.querySelector("img")!.remove()
     b.onclick = () => choose(rows.indexOf(row))
