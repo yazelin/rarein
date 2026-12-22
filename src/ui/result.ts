@@ -1,3 +1,4 @@
+import { loadSettings, NOTE_SPEED_MIN } from '../settings'
 import { LEVEL_NAMES, type Chart, type Song } from '../core/chart'
 import type { Best } from '../records'
 import { sealHtml } from './seal'
@@ -32,6 +33,7 @@ export function resultView(song: Song, level: Chart['level'], score: { grades: G
       ${clear ? `<div class="r-stamp${stamp ? ' art-stamp' : ''}" data-clear="${clear}">${stamp ? `<img src="${stamp}" alt="${clear === 'allPerfect' ? '全完美' : '全連'}">` : clear === 'allPerfect' ? '全完美' : '全連'}</div>` : ''}
     </div>
     <div class="grades">${cell('perfect', '完美', g.perfect, 0)}${cell('great', '良好', g.great, 1)}${cell('good', '可', g.good, 2)}${cell('miss', '失誤', g.miss, 3)}</div>
+    ${total > 0 && g.miss >= total * 0.2 && loadSettings(localStorage, false).noteSpeed > NOTE_SPEED_MIN ? '<p class="r-speed-hint">覺得太快？可以到「練習與設定」把音符速度調慢。</p>' : ''}
     <div class="score"><span>最大連段<br><b>${maxCombo}</b></span><span>音符總數<br><b>${total}</b></span></div>`
   // 達成率從零數上去，末段放慢，像墨一點一點暈開。
   const acc = box.querySelector<HTMLElement>('[data-acc]')!

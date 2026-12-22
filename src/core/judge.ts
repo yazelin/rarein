@@ -2,7 +2,7 @@ import type { Note } from './chart'
 
 export type Grade = 'perfect' | 'great' | 'good' | 'miss'
 export const WINDOWS = { perfect: 0.045, great: 0.09, good: 0.135 }
-export type JudgeEvent = { note: Note; grade: Grade; delta: number }
+export type JudgeEvent = { note: Note; grade: Grade; delta: number; heldStart?: boolean }
 type Active = { start: JudgeEvent; next: number }
 
 // 容許秒數相減時的浮點誤差。
@@ -16,6 +16,8 @@ export function grade(delta: number): Grade {
 }
 
 export class Judge {
+  onStep?: (note: Note, index: number, lane: number) => void
+  private consumed = new Set<number>()
   private hits = new Set<Note>()
   hasHit(note: Note) { return this.hits.has(note) }
   private pending: Set<Note>
@@ -47,13 +49,14 @@ export class Judge {
       if (note.lane !== lane || rating === 'miss') continue
       // 起點優先，已用於音符的按鍵不能再算作滑動經過。
       this.held.delete(lane)
+      this.consumed.add(lane)
       this.pending.delete(note)
       const start = { note, grade: rating, delta }
       if (note.type === 'tap') return this.finish(start)
       this.active.add({ start, next: 1 })
       return start
     }
-    this.held.set(lane, t)
+    if (!this.consumed.has(lane) && !this.held.has(lane)) this.held.set(lane, t)
     for (const active of this.active) {
       const { note } = active.start
       if (note.type !== 'slide' || !note.path!.includes(lane, active.next)) continue
@@ -72,6 +75,7 @@ export class Judge {
       }
     }
     this.held.delete(lane)
+    this.consumed.delete(lane)
     return result
   }
 
@@ -92,6 +96,7 @@ export class Judge {
         // 即使兩幀相隔超過判定窗，仍檢查按住的區間。
         if (since !== undefined && since <= due + WINDOWS.good + epsilon &&
             t >= due - WINDOWS.good - epsilon) {
+          this.onStep?.(note, active.next, path[active.next])
           active.next++
           continue
         }
@@ -106,6 +111,18 @@ export class Judge {
 
   tick(t: number): JudgeEvent[] {
     const events: JudgeEvent[] = []
+    for (const note of this.pending) {
+      if (note.t - WINDOWS.good > t + epsilon) break
+      const lane = note.type === 'slide' ? note.path![0] : note.lane
+      const since = this.held.get(lane)
+      if (note.type === 'tap' || since === undefined || since >= note.t - WINDOWS.good - epsilon) continue
+      this.pending.delete(note)
+      this.held.delete(lane)
+      this.consumed.add(lane)
+      const start: JudgeEvent = { note, grade: 'good', delta: 0 }
+      this.active.add({ start, next: 1 })
+      events.push({ ...start, heldStart: true })
+    }
     for (const active of this.active) {
       const result = this.advance(active, t)
       if (result) events.push(result)

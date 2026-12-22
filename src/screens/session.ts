@@ -67,11 +67,17 @@ export function session(app: Application, canvas: HTMLCanvasElement, clock: Song
     const g = stageGeometry(width, height)
     return { ...g, cx: left + g.cx, cy: top + g.cy }
   }
+  function stepFeedback(_note: JudgeEvent['note'], _index: number, lane: number) {
+    sound?.step(lane)
+    stage.flash(lane, 'perfect')
+  }
+  judge.onStep = stepFeedback
   function feedback(result: JudgeEvent | null, via: 'press' | 'release' | 'tick' = 'tick') {
     if (!result) return
+    if (result.heldStart) via = 'press'
     practice?.judged?.(result, via)
     const { note, grade } = result
-    if (sound && !practice) {
+    if (sound && (!practice || result.heldStart)) {
       // 音效在按下的當下播，不等畫面；練習頁另在按下時播，不經判定。
       if (via === 'press') {
         sound.hit(note.lane, grade)
@@ -93,6 +99,7 @@ export function session(app: Application, canvas: HTMLCanvasElement, clock: Song
     const { time, loopIndex: currentLoop } = clock.sample()
     if (practice && currentLoop !== loopIndex) {
       judge = new Judge(chart.notes)
+      judge.onStep = stepFeedback
       loopIndex = currentLoop
     }
     // 舊版瀏覽器可能使用 Unix 時間，這時沿用目前的歌曲時間。
@@ -190,6 +197,7 @@ export function session(app: Application, canvas: HTMLCanvasElement, clock: Song
   /** 換譜或重來時重建判定，並丟掉按住中的鍵。 */
   function reset() {
     judge = new Judge(chart.notes)
+    judge.onStep = stepFeedback
     loopIndex = clock.sample().loopIndex
     held.clear()
     sound?.stopAll()

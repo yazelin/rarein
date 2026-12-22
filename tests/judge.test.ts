@@ -95,3 +95,42 @@ test('亂序音符依時間判定且保留原陣列順序', () => {
   expect(new Judge(notes).tick(.2)).toMatchObject([{ note: tap, grade: 'miss' }])
   expect(notes).toEqual([later, tap])
 })
+
+
+test('early hold starts good and completes', () => {
+  const j = new Judge([hold])
+  j.press(0, -.3)
+  expect(j.tick(-.135)).toMatchObject([{ grade: 'good', delta: 0, heldStart: true }])
+  j.tick(1)
+  expect(j.score().grades.good).toBe(1)
+})
+test('early slide starts good and reports each step', () => {
+  const j = new Judge([slide])
+  const steps: number[] = []
+  j.onStep = (_note, index) => steps.push(index)
+  j.press(0, -.3)
+  expect(j.tick(-.135)).toMatchObject([{ grade: 'good', delta: 0 }])
+  j.press(1, .3)
+  j.press(2, .6)
+  expect(j.score().grades.good).toBe(1)
+  expect(steps).toEqual([1, 2])
+})
+test('early tap still misses', () => {
+  const j = new Judge([tap])
+  j.press(0, -.3)
+  j.tick(1)
+  expect(j.score().grades.miss).toBe(1)
+})
+test('consumed tap cannot start following hold', () => {
+  const j = new Judge([tap, { ...hold, t: .5 }])
+  j.press(0, 0)
+  j.tick(.5)
+  j.tick(2)
+  expect(j.score().grades.miss).toBe(1)
+})
+test('on time hold preserves perfect', () => {
+  const j = new Judge([hold])
+  expect(j.press(0, 0)?.grade).toBe('perfect')
+  j.tick(1)
+  expect(j.score().grades.perfect).toBe(1)
+})

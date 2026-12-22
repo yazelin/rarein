@@ -486,11 +486,9 @@ export class Stage {
         this.put(pick(this.set.dot, seed + i * 7 + k), q, radius * 0.034, { alpha: 0.5 * reveal, rot: k })
       }
     }
-    // 起點記號：朱紅毛筆圈，和一般音符的墨團明顯不同。
-    const start = points[0]
-    if (age < len) {
-      const throb = 1 + 0.06 * Math.sin(this.time * 8)
-      this.put(this.set.target, start, radius * 0.2 * throb, { rot: seed, alpha: 0.95 * reveal * (age < 0 ? 1 : clamp(1 - age / 0.3)) })
+    if (age >= -approach && age < 0) {
+      const start = this.point(path[0], progressOf(age, approach))
+      this.put(this.set.target, start, radius * 0.19 * this.noteScale, { alpha: 0.9, rot: seed })
     }
     // 下一個要踩的角：收攏的圈告訴玩家何時到。
     if (age >= -0.3 && age < len) {
@@ -527,7 +525,7 @@ export class Stage {
     const { accent, ink } = THEMES[this.theme]
     const visible = notes.filter(n => {
       const age = songTime - n.t
-      const lead = n.type === 'slide' ? 1.7 : approach
+      const lead = n.type === 'slide' ? Math.max(1.7, approach) : approach
       return age >= -lead && age <= (n.len ?? 0) + 0.135
     })
     const groups = this.eachGroups(visible.filter(n => songTime - n.t >= -approach))
@@ -568,13 +566,14 @@ export class Stage {
         const head = this.point(lane, progressOf(age, approach))
         const tail = this.point(lane, progressOf(age - len, approach))
         this.band(head, tail, radius * 0.1, 0.8, seedOf(note))
+        this.put(pick(this.set.dot, seedOf(note)), tail, radius * 0.17, { alpha: 1 })
       }
       if (type === 'hold' && lane === 8) {
         const outer = radius - (radius - centerRadius) * progressOf(age - len, approach)
         const ring = radius - (radius - centerRadius) * progressOf(age, approach)
         for (let i = 0; i < 2; i++) {
           const r = ring + (outer - ring) * i
-          this.put(pick(this.set.ring, i), { x: cx, y: cy }, r * 2 / 0.86, { alpha: 0.3, rot: i * 2 })
+          this.put(pick(this.set.ring, i), { x: cx, y: cy }, r * 2 / 0.86, { alpha: i === 1 ? 0.95 : 0.3, rot: i * 2 })
         }
       }
     }
@@ -605,7 +604,7 @@ export class Stage {
     for (const note of visible) {
       const { t, lane, type, syl, island } = note
       const age = songTime - t
-      if (type === 'slide' && note.path) continue
+      if (type === 'slide' && note.path && age >= 0) continue
       const progress = progressOf(age, approach)
       const p = this.point(lane, progress)
       const seed = seedOf(note)

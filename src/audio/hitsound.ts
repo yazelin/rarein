@@ -106,6 +106,11 @@ export class HitSound {
   }
 
   /** 長按開始：持續一層很輕的墨擦聲。 */
+  step(lane: number) {
+    const level = this.level()
+    if (level > 0) this.tone(this.bus(level), 1000 + lane * 35, 450, 0.04, 0.4, this.ctx.currentTime)
+  }
+
   holdStart(lane: number) {
     const level = this.level()
     if (level <= 0 || this.holds.has(lane)) return
