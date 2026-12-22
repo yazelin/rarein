@@ -4,7 +4,7 @@
 songs/ 與開場故事的素材 story/ 不進遊戲包，遊戲執行時從 GitHub Pages 讀；上傳前確認 Pages 上每個檔都已就緒。
 專案與卡片 id 記在 tools/larch/larch.json；金鑰從 ~/.config/larch/key 讀，只在記憶體。
 流程照官方 larch_web_game_spec：開上傳 → 分段 PUT → finish → 查 job → larch_web_game 改卡。"""
-import hashlib, io, json, os, sys, time, urllib.error, urllib.request, zipfile
+import hashlib, io, json, os, sys, time, urllib.error, urllib.parse, urllib.request, zipfile
 sys.path.insert(0, os.path.dirname(__file__)); import mcp
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 CFG = os.path.join(ROOT, 'tools/larch/larch.json')
@@ -23,7 +23,7 @@ for top in ('songs', 'story'):
             need.append(os.path.relpath(os.path.join(d, f), ROOT).replace(os.sep, '/'))
 def check(rel):
     local = os.path.getsize(os.path.join(ROOT, rel))
-    req = urllib.request.Request(PAGES + rel, method='HEAD', headers={'User-Agent': 'Mozilla/5.0', 'Origin': 'https://larch.ink'})
+    req = urllib.request.Request(PAGES + urllib.parse.quote(rel), method='HEAD', headers={'User-Agent': 'Mozilla/5.0', 'Origin': 'https://larch.ink'})
     try:
         r = urllib.request.urlopen(req, timeout=60)
     except urllib.error.HTTPError as e:
