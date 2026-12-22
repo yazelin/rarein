@@ -40,6 +40,18 @@ print(json.dumps([[s, o, fr.lane(o)] for s, o, *_ in fr.split("Le soleil brille 
   ])
 })
 
+test('英文照音節開頭的子音音素落角，字尾不發音的 e、ed 不算音節，拉丁文照例外表', () => {
+  const out = JSON.parse(py(`
+from lang import en
+print(json.dumps([[s, o, en.lane(o)] for s, o, *_ in en.split("Little fox, I kneel; who smiled? Credo in te, Domine meus, the angels")], ensure_ascii=False))`))
+  expect(out).toEqual([
+    ['Lit', 'l', 7], ['tle', 't', 1], ['fox', 'f', 4], ['I', '', 7], ['kneel', 'n', 5], ['who', 'h', 0],
+    ['smiled', 's', 2], ['Cre', 'k', 0], ['do', 'd', 1], ['in', '', 7], ['te', 't', 1],
+    ['Do', 'd', 1], ['mi', 'm', 5], ['ne', 'n', 5], ['me', 'm', 5], ['us', '', 7],
+    ['the', 'θ', 1], ['an', '', 7], ['gels', 'dʒ', 3],
+  ])
+})
+
 test('正式歌詞配辨識時間：辨識錯字照讀音對到正式歌詞行，重複唱的段落各自對到', () => {
   const out = JSON.parse(py(`
 import asr_lyrics, lang

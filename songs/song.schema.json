@@ -244,11 +244,12 @@
       "enum": [
         "ink",
         "zh",
-        "fr"
+        "fr",
+        "en"
       ]
     },
     "lyricsVerified": {
-      "description": "歌詞校對過沒有；false 時遊戲不顯示歌詞文字。只對 language 為 zh、fr 的歌有效，墨文歌照舊顯示字形。",
+      "description": "歌詞校對過沒有；false 時遊戲不顯示歌詞文字。只對 language 為 zh、fr、en 的歌有效，墨文歌照舊顯示字形。",
       "type": "boolean"
     },
     "credits": {

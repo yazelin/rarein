@@ -140,7 +140,7 @@ for bad in [{'work': 'x'}, {'author': ''}, {'author': 'a', 'workUrl': 'http://x'
     except jsonschema.ValidationError:
         continue
     raise ValueError(bad)
-for bad in [dict(base, language='en'), dict(base, lyricsVerified='yes')]:
+for bad in [dict(base, language='de'), dict(base, lyricsVerified='yes')]:
     try:
         jsonschema.validate(bad, schema)
     except jsonschema.ValidationError:

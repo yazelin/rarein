@@ -225,7 +225,7 @@ def main(argv=None):
     parser.add_argument('source', nargs='+', help='whisper 的 asr.json，可加 @起-訖 只取這段時間'
                         '（例如 a.json@0-28 b.json@57-200）；配 --lrc 時是逐字時間檔')
     parser.add_argument('--out', type=Path, required=True)
-    parser.add_argument('--language', choices=['zh', 'fr'], required=True)
+    parser.add_argument('--language', choices=['zh', 'fr', 'en'], required=True)
     parser.add_argument('--text', type=Path, help='正式歌詞（每行一句，[段落] 行是段落標記）')
     parser.add_argument('--translation', type=Path, help='逐行翻譯（與 --text 的正式歌詞一行對一行）')
     parser.add_argument('--lrc', type=Path)

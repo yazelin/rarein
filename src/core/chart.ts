@@ -8,7 +8,7 @@ export type Note = {
   path?: number[]
   kind: 'lyric' | 'ha' | 'drum' | 'inst'
   syl?: string
-  /** 非墨文歌（中文、法文）歌詞音符的開頭子音：中文是拼音聲母、法文是音素，空字串是沒有子音。 */
+  /** 非墨文歌（中文、法文）歌詞音符的開頭子音：中文是拼音聲母、法文英文是音素，空字串是沒有子音。 */
   onset?: string
   island?: boolean
   group?: string
@@ -33,7 +33,7 @@ export type Song = {
   duration: number
   /** 選歌畫面顯示的難度等級數字，由作者依譜面密度訂定。 */
   levels?: Partial<Record<Level, number>>
-  /** 歌詞語言：墨文（預設）、中文、法文。非墨文歌的音符不畫墨文字形。 */
+  /** 歌詞語言：墨文（預設）、中文、法文、英文。非墨文歌的音符不畫墨文字形。 */
   language?: Language
   /** 歌詞是否校對過；false 時遊戲裡不顯示歌詞文字（譜面照常）。 */
   lyricsVerified?: boolean
@@ -43,7 +43,7 @@ export type Song = {
   sections: { from: number; to: number; kind: 'verse' | 'chorus' | 'bridge' | 'other' }[]
 }
 
-export type Language = 'ink' | 'zh' | 'fr'
+export type Language = 'ink' | 'zh' | 'fr' | 'en'
 export type Credits = { author: string; authorRole?: string; work?: string; workUrl?: string; videoUrl?: string; translator?: string }
 
 /** 難度：簡單（五個鍵）、普通（九個鍵，一字一點）、困難（加鼓點、長按、滑動）。 */

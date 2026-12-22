@@ -20,7 +20,7 @@ export function creditHtml(song: Pick<Song, 'credits' | 'artist'> & { work?: str
   return esc(creditText(song))
 }
 
-const languageName = { ink: '墨文', zh: '中文', fr: '法文' }
+const languageName = { ink: '墨文', zh: '中文', fr: '法文', en: '英文' }
 export function languageOf(song: Pick<Song, 'language'>) {
   return languageName[song.language ?? 'ink']
 }

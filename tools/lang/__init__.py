@@ -5,11 +5,11 @@
 - split(text)：把一段歌詞切成 [(音節文字, 開頭子音, 是否拉長)]，不會唱出來的標點略過。
 - lane(onset)：開頭子音對到的角；墨文的 ha 回 8（中央）。
 
-墨文（ink）保留原本的讀音規則；中文（zh）、法文（fr）照「聲母對墨文子音」（作者 12-21 定）。
+墨文（ink）保留原本的讀音規則；中文（zh）、法文（fr）、英文（en，含夾在裡面的拉丁文）照「聲母對墨文子音」（作者 12-21 定）。
 """
 from importlib import import_module
 
-LANGUAGES = ('ink', 'zh', 'fr')
+LANGUAGES = ('ink', 'zh', 'fr', 'en')
 
 
 def get(language='ink'):
