@@ -9,3 +9,8 @@ export function rebind(map: KeyMap, lane: number, code: string): KeyMap {
   next[lane] = code
   return next
 }
+
+/** 鍵位代碼換成畫面上顯示的短名：KeyW→W、Digit1→1、Numpad8→8。 */
+export function keyLabel(code: string) {
+  return code.replace(/^(Key|Digit|Numpad)/, '') || code
+}

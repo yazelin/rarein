@@ -14,6 +14,7 @@ import { rendererFor, session, visualTime } from './session'
 import { read, type ListedSong } from '../songs'
 import { back, button } from './select'
 import { larchVolume, onLarchVolume, setPauseHandler } from '../larch'
+import { keyLabel } from '../input/keymap'
 
 export async function play(root: HTMLElement, canvas: HTMLCanvasElement, ctx: AudioContext,
   song: ListedSong, level: Chart['level'], settings: Settings, signal: AbortSignal,
@@ -27,7 +28,9 @@ export async function play(root: HTMLElement, canvas: HTMLCanvasElement, ctx: Au
   if (signal.aborted) return
   song = {...song,lines:metadata.lines}
   // 墨文歌寫墨文字形；中文、法文歌校對過才顯示歌詞文字；沒校對過的不顯示歌詞。
-  const display = lyricDisplay({ language: chart.language ?? song.language, lyricsVerified: song.lyricsVerified })
+  // 設定把歌詞關掉時，墨文字形與歌詞字都不顯示（音符照常）。
+  const display = settings.lyrics ? lyricDisplay({ language: chart.language ?? song.language, lyricsVerified: song.lyricsVerified }) : 'none'
+  const fade = settings.backgroundFade
   const out = ctx.createGain()
   out.connect(ctx.destination)
   out.gain.value = larchVolume()
@@ -112,21 +115,30 @@ export async function play(root: HTMLElement, canvas: HTMLCanvasElement, ctx: Au
   let bgOn = false
   if (backdrop) {
     backdrop.source = () => clock.playing ? visualTime(clock.time, settings, device) : null
-    backdrop.setStrength(1)
-    backdrop.setMotion(motionScale(settings.motion))
+    // 背景淡化：活墨層與畫面律動一起壓淡，音符與角不變。
+    backdrop.setStrength(1 - fade)
+    backdrop.setMotion(motionScale(settings.motion) * (1 - fade))
     signal.addEventListener('abort', () => { backdrop.source = null; backdrop.setLyric([]) }, { once: true })
   }
   const sound = new HitSound(ctx, () => settings.hitVolume * larchVolume())
   let combo = 0
-  const { judge, pausePlayback } = session(app, canvas, clock, chart, settings, signal, device, paused, (stage, time) => {
+  let hintsShown: boolean | undefined
+  let live: ReturnType<typeof session> | undefined = undefined
+  live = session(app, canvas, clock, chart, settings, signal, device, paused, (stage, time) => {
     const sc = judge.score()
     hud.update(time, sc.grades, sc.combo)
     // 連段到 50、100、200（之後每 100）：墨圈甩一圈墨。律動關時不甩。
     if (comboMilestone(combo, sc.combo) && settings.motion !== 'off') {
       stage.milestone()
-      backdrop?.sweep(motionScale(settings.motion))
+      backdrop?.sweep(motionScale(settings.motion) * (1 - fade))
     }
     combo = sc.combo
+    // 角上的按鍵字母：照目前按鍵配置，觸控遊玩時收起。
+    const hints = settings.keyHints && live?.device !== 'touch'
+    if (hints !== hintsShown) {
+      hintsShown = hints
+      stage.setKeyHints(hints ? settings.keys.map(keyLabel) : null)
+    }
     if (display === 'text') {
       const current = song.lines.findIndex(l => time >= l.t0 - 0.2 && time < l.t1 + 0.4)
       if (current !== captionLine) {
@@ -156,6 +168,11 @@ export async function play(root: HTMLElement, canvas: HTMLCanvasElement, ctx: Au
       line++
     }
   }, undefined, backdrop, sound)
+  const { judge, pausePlayback, stage } = live!
+  stage.judgeText = settings.judgeText
+  stage.setBackgroundFade(fade)
+  // 簡單譜只用上右下左與中央，沒用到的四個斜角畫淡。
+  if (level === 'easy') stage.setDimLanes([1, 3, 5, 7])
   if (opening) {
     root.replaceChildren()
     await playIntro({ title: song.title, artist: song.artist, level, lv: song.levels?.[level], best: before }, signal)

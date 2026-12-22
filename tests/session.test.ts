@@ -100,3 +100,58 @@ it.each(['keyboard', 'touch'])('%s 延遲 40 毫秒仍依事件時間判定與�
     expect(down).toHaveBeenCalledWith(0, source, 1)
   } finally { now.mockRestore(); controller.abort() }
 })
+
+function playSession(missSound: boolean) {
+  let frame!: () => void
+  const app = {
+    renderer: { resize() {} }, ticker: { add(fn: () => void) { frame = fn }, remove() {} },
+    stop() {}, stage: { removeChildren: () => [] },
+  } as unknown as Application
+  const clock = { playing: true, time: 0, sample() { return { time: this.time, loopIndex: 0 } }, pause() {} }
+  const controller = new AbortController()
+  const sound = { hit: vi.fn(), holdStart: vi.fn(), holdEnd: vi.fn(), stopAll: vi.fn() }
+  const settings = { ...loadSettings(null, false), missSound }
+  const game = session(app, document.createElement('canvas'), clock as unknown as SongClock,
+    { song: 'test', level: 'normal', notes: [
+      { t: 1, lane: 0, type: 'tap', kind: 'inst' },
+      { t: 2, lane: 2, type: 'tap', kind: 'inst' },
+    ] }, settings, controller.signal, 'keyboard', vi.fn(), undefined, undefined, undefined, sound as never)
+  return { game, clock, frame, sound, controller, settings }
+}
+
+it.each([[false, 0], [true, 1]])('漏打音效設為 %s：沒按就滑過的音符出聲 %i 次', (missSound, times) => {
+  const { clock, frame, sound, controller } = playSession(missSound)
+  try {
+    clock.time = 1.5
+    frame()
+    expect(sound.hit.mock.calls.filter(([, grade]) => grade === 'miss')).toHaveLength(times)
+  } finally { controller.abort() }
+})
+
+it('漏打音效關掉時，按到的音符照常出聲', () => {
+  const { game, clock, frame, sound, controller } = playSession(false)
+  try {
+    clock.time = 2
+    window.dispatchEvent(new KeyboardEvent('keydown', { code: 'KeyD' }))
+    expect(sound.hit).toHaveBeenCalledTimes(1)
+    expect(sound.hit.mock.calls[0][0]).toBe(2)
+    expect(sound.hit.mock.calls[0][1]).not.toBe('miss')
+    frame()
+    expect(game.judge.score().grades.miss).toBe(1)
+    expect(sound.hit.mock.calls.some(([, grade]) => grade === 'miss')).toBe(false)
+  } finally { controller.abort() }
+})
+
+it('音符速度照設定換成飛行秒數，練習頁改了下一幀就生效', () => {
+  const { game, frame, controller, settings } = playSession(false)
+  try {
+    frame()
+    expect(game.stage.render).toHaveBeenLastCalledWith(expect.any(Array), 0, 0.9)
+    settings.noteSpeed = 10
+    frame()
+    expect(game.stage.render).toHaveBeenLastCalledWith(expect.any(Array), 0, 0.5)
+    settings.noteSpeed = 1
+    frame()
+    expect(game.stage.render).toHaveBeenLastCalledWith(expect.any(Array), 0, 1.4)
+  } finally { controller.abort() }
+})

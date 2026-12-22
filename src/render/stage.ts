@@ -207,7 +207,7 @@ export class Stage {
       text.text = name
       text.style.fill = THEMES[this.theme].ink
       text.style.fontSize = Math.max(14, Math.round(radius * 0.07))
-      text.alpha = 0.8
+      text.alpha = this.dimmed.has(lane) ? 0.22 : 0.8
       const at = lane === 8 ? { x: cx, y: cy + centerRadius * 1.9 } : this.point(lane, 1.15)
       text.position.set(at.x, at.y)
     })
@@ -244,6 +244,24 @@ export class Stage {
 
   /** 非墨文歌（中文、法文）的音節沒有墨文字形，歌詞音符只畫墨塊。 */
   inkGlyphs = true
+  /** 音符大小倍數（標準 1、大 1.25、特大 1.5）：墨點與角上的判定圈一起放大。 */
+  noteScale = 1
+  /** 高對比音符：每顆音符加一圈朱紅外框。 */
+  highContrast = false
+  /** 判定字：全部、只顯示失誤、關。 */
+  judgeText: 'all' | 'miss' | 'off' = 'all'
+  /** 畫淡的角（簡單譜沒用到的四個斜角）。 */
+  private dimmed = new Set<number>()
+
+  setDimLanes(lanes: number[]) {
+    this.dimmed = new Set(lanes)
+    this.placeHints()
+  }
+
+  /** 背景淡化 0～1：沒有活墨層時自畫的大環跟著變淡（活墨層由 Backdrop 自己淡化）。 */
+  setBackgroundFade(fade: number) {
+    this.ring.alpha = 1 - Math.max(0, Math.min(1, fade))
+  }
 
   private single(syl: string) {
     if (!this.inkGlyphs) return undefined
@@ -390,6 +408,7 @@ export class Stage {
         }
       }
       const base = lane === 8 ? { x: cx, y: cy + centerRadius * 2.4 } : mix(p, { x: cx, y: cy }, 0.27)
+      if (this.judgeText === 'off' || (this.judgeText === 'miss' && grade !== 'miss')) continue
       // 判定字：0.1 秒內彈到最大再回穩，後半段淡出並微微上浮。
       const pop = t < 0.17 ? 1 + 0.25 * Math.sin(t / 0.17 * Math.PI * 0.5) : 1.25 - 0.25 * clamp((t - 0.17) / 0.2)
       this.label(lane, grade, labels[grade], colors[grade], { x: base.x, y: base.y - radius * 0.05 * t }, clamp(2.4 * (1 - t)) * clamp(t * 20), pop)
@@ -490,7 +509,7 @@ export class Stage {
   }
 
   /** 判定點上收攏的預告圈：t 從 0 到 1，1 是正好該按。 */
-  private converge(p: Point, t: number, hot: boolean, base = this.geometry.radius * 0.05) {
+  private converge(p: Point, t: number, hot: boolean, base = this.geometry.radius * 0.05 * this.noteScale) {
     const r = base * (1 + 2.4 * (1 - t) * (1 - t))
     const color = hot ? THEMES[this.theme].accent : THEMES[this.theme].ink
     this.lines.circle(p.x, p.y, r).stroke({ color, width: 1.6 + 1.4 * t, alpha: 0.25 + 0.7 * t })
@@ -521,13 +540,17 @@ export class Stage {
     // 八個判定角：細圈常駐，拍點上亮一下（外圈＋頓筆加濃），小節第一拍與副歌更亮。
     const { pulse, down, chorus } = this.beat
     const glow = Math.min(1, this.motion * pulse * (down ? 1 : 0.7) * (1 + 0.35 * chorus))
+    const scale = this.noteScale
     for (let lane = 0; lane < 8; lane++) {
       const p = this.point(lane)
+      // 簡單譜沒用到的角畫淡，也不隨拍亮。
+      const dim = this.dimmed.has(lane) ? 0.22 : 1
+      const g = this.dimmed.has(lane) ? 0 : glow
       // 角上的頓筆：與環同一筆的濃墨點，細圈疊在上面，位置不動，只有濃淡隨拍。
-      this.put(pick(this.set.dot, lane + 31), p, radius * 0.13 * (1 + 0.08 * glow), { alpha: 0.5 + 0.4 * glow, rot: lane * 1.7 })
-      if (glow > 0.02) lines.circle(p.x, p.y, radius * (0.075 + 0.02 * glow)).stroke({ color: down ? accent : ink, width: 1.5 + 2 * glow, alpha: 0.75 * glow })
-      lines.circle(p.x, p.y, radius * 0.045).stroke({ color: this.theme === 'dark' ? 0x14130f : 0xf2efe8, width: 1.6, alpha: 0.85 })
-      lines.circle(p.x, p.y, radius * 0.011).fill({ color: this.theme === 'dark' ? 0x14130f : 0xf2efe8, alpha: 0.8 })
+      this.put(pick(this.set.dot, lane + 31), p, radius * 0.13 * scale * (1 + 0.08 * g), { alpha: (0.5 + 0.4 * g) * dim, rot: lane * 1.7 })
+      if (g > 0.02) lines.circle(p.x, p.y, radius * (0.075 + 0.02 * g) * scale).stroke({ color: down ? accent : ink, width: 1.5 + 2 * g, alpha: 0.75 * g })
+      lines.circle(p.x, p.y, radius * 0.045 * scale).stroke({ color: this.theme === 'dark' ? 0x14130f : 0xf2efe8, width: 1.6, alpha: 0.85 * dim })
+      lines.circle(p.x, p.y, radius * 0.011 * scale).fill({ color: this.theme === 'dark' ? 0x14130f : 0xf2efe8, alpha: 0.8 * dim })
     }
     // 預載接下來要用的歌詞筆勢貼圖
     for (const n of notes) {
@@ -598,24 +621,31 @@ export class Stage {
         const ring = radius - (radius - centerRadius) * progress
         const dim = lead ? 1 : 0.18
         this.put(pick(this.set.ring, seed), { x: cx, y: cy }, ring * 2 / 0.86, { alpha: (0.5 + 0.5 * progress) * dim, rot: seed })
+        if (this.highContrast && lead) lines.circle(cx, cy, ring * 0.93).stroke({ color: accent, width: 2.5 * scale, alpha: 0.5 + 0.45 * progress })
         if (each && lead) this.put(this.set.target, { x: cx, y: cy }, ring * 2 / 0.86 * 1.04, { alpha: 0.35 + 0.5 * progress, rot: seed + 1 })
         continue
       }
       const glyph = note.kind === 'lyric' && syl ? this.single(syl) : undefined
       const rot = island ? bearing(lane) : seed
-      if (each) this.put(pick(this.set.splatRed, seed), p, radius * 0.34 * (0.5 + 0.5 * progress), { rot, alpha: 0.5 * progress })
+      if (each) this.put(pick(this.set.splatRed, seed), p, radius * 0.34 * scale * (0.5 + 0.5 * progress), { rot, alpha: 0.5 * progress })
+      // 高對比：音符外緣加一圈朱紅框。
+      const lyricBlob = !!glyph || (note.kind === 'lyric' && !this.inkGlyphs)
+      if (this.highContrast) {
+        const r = radius * scale * (lyricBlob ? 0.135 * (0.4 + 0.6 * progress) : 0.085 * (0.45 + 0.55 * progress))
+        lines.circle(p.x, p.y, r).stroke({ color: accent, width: Math.max(2.5, radius * 0.016 * scale), alpha: 0.6 + 0.4 * progress })
+      }
       // 非墨文歌的歌詞音符：一樣是歌詞的大墨塊，只是沒有墨文筆勢。
-      if (glyph || (note.kind === 'lyric' && !this.inkGlyphs)) {
-        const size = radius * 0.46 * (0.4 + 0.6 * progress)
+      if (lyricBlob) {
+        const size = radius * 0.46 * scale * (0.4 + 0.6 * progress)
         const blob = island ? pick(this.set.lyricIsland, seed) : pick(this.set.lyric, seed)
         this.put(blob, p, size, { rot, alpha: 0.3 + 0.7 * progress })
         const texture = glyph && strokeTexture(glyph, lane, this.theme, 'red')
         if (texture) {
           const unit = radius / VERTEX_UNITS / STROKE_PX_PER_UNIT * strokeFit
-          this.put(texture, p, 0, { scale: unit * (0.45 + 0.55 * progress), alpha: clamp((progress - 0.15) / 0.5) })
+          this.put(texture, p, 0, { scale: unit * scale * (0.45 + 0.55 * progress), alpha: clamp((progress - 0.15) / 0.5) })
         }
       } else {
-        const size = radius * 0.25 * (0.45 + 0.55 * progress)
+        const size = radius * 0.25 * scale * (0.45 + 0.55 * progress)
         const dot = each ? pick(this.set.dotRed, seed) : island ? pick(this.set.dotIsland, seed) : pick(this.set.dot, seed)
         this.put(dot, p, size, { rot, alpha: 0.4 + 0.6 * progress })
       }

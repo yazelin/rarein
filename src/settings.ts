@@ -13,7 +13,48 @@ export type Settings = {
   cinematic: boolean
   /** 畫面律動：拍點上墨圈與判定點的脈動、連段里程碑甩墨。關掉時判定字與打中墨點照舊。 */
   motion: Motion
+  /** 漏打音效：音符沒按就滑過判定點時的低沉失誤音（按了但時機太偏照常出聲）。 */
+  missSound: boolean
+  /** 音符大小：墨點與判定圈一起放大。 */
+  noteSize: NoteSize
+  /** 音符速度 1～10 段：飛到角上的時間 1.4 秒到 0.5 秒，線性。 */
+  noteSpeed: number
+  /** 高對比音符：音符加朱紅外框。 */
+  highContrast: boolean
+  /** 角上顯示按鍵字母（照目前按鍵配置，觸控時不顯示）。 */
+  keyHints: boolean
+  /** 背景淡化，0 到 1：背景與畫面律動壓淡，音符與角不變。 */
+  backgroundFade: number
+  /** 判定字：全部、只顯示失誤、關。 */
+  judgeText: JudgeText
+  /** 遊戲中的歌詞（墨文字形、中文法文歌詞字）。 */
+  lyrics: boolean
 }
+
+export type NoteSize = 'standard' | 'large' | 'xlarge'
+export const NOTE_SIZES: NoteSize[] = ['standard', 'large', 'xlarge']
+export const NOTE_SIZE_NAMES: Record<NoteSize, string> = { standard: '標準', large: '大', xlarge: '特大' }
+/** 音符大小倍數：標準 1、大 1.25、特大 1.5。 */
+export const noteScale = (size: NoteSize) => size === 'xlarge' ? 1.5 : size === 'large' ? 1.25 : 1
+
+export const NOTE_SPEED_MIN = 1
+export const NOTE_SPEED_MAX = 10
+/** 預設那一段等於原本固定的 0.9 秒。 */
+export const DEFAULT_NOTE_SPEED = 6
+/** 音符速度段數換成飛到角上的秒數：1 段 1.4 秒、10 段 0.5 秒，每段 0.1 秒。 */
+export function approachSeconds(speed: number) {
+  const step = Math.round(Math.max(NOTE_SPEED_MIN, Math.min(NOTE_SPEED_MAX, Number.isFinite(speed) ? speed : DEFAULT_NOTE_SPEED)))
+  return Math.round((1.4 - (step - 1) * 0.1) * 100) / 100
+}
+
+/** 教學的音符速度：以教學原本的慢速為準，照玩家選的段數與預設段的比例調整。 */
+export function lessonApproach(base: number, speed: number) {
+  return Math.round(base * approachSeconds(speed) / approachSeconds(DEFAULT_NOTE_SPEED) * 100) / 100
+}
+
+export type JudgeText = 'all' | 'miss' | 'off'
+export const JUDGE_TEXTS: JudgeText[] = ['all', 'miss', 'off']
+export const JUDGE_TEXT_NAMES: Record<JudgeText, string> = { all: '全部', miss: '只顯示失誤', off: '關' }
 
 export type Motion = 'strong' | 'weak' | 'off'
 export const MOTIONS: Motion[] = ['strong', 'weak', 'off']
@@ -60,7 +101,8 @@ export function loadSettings(storage: Storage | null, prefersDark: boolean, redu
     // 儲存空間受限或資料損壞時沿用預設值。
   }
 
-  const { theme, keys, offset, hitVolume, cinematic, motion } = saved
+  const { theme, keys, offset, hitVolume, cinematic, motion, missSound, noteSize, noteSpeed, highContrast, keyHints, backgroundFade, judgeText, lyrics } = saved
+  const finite = (v: unknown): v is number => typeof v === 'number' && Number.isFinite(v)
   return {
     theme: theme === 'dark' || theme === 'light' ? theme : (prefersDark ? 'dark' : 'light'),
     keys: validKeys(keys) ? keys : [...DEFAULT_KEYS],
@@ -71,6 +113,14 @@ export function loadSettings(storage: Storage | null, prefersDark: boolean, redu
     hitVolume: typeof hitVolume === 'number' && Number.isFinite(hitVolume) ? Math.max(0, Math.min(1, hitVolume)) : DEFAULT_HIT_VOLUME,
     cinematic: typeof cinematic === 'boolean' ? cinematic : true,
     motion: MOTIONS.includes(motion as Motion) ? motion as Motion : reducedMotion ? 'weak' : 'strong',
+    missSound: typeof missSound === 'boolean' ? missSound : false,
+    noteSize: NOTE_SIZES.includes(noteSize as NoteSize) ? noteSize as NoteSize : 'standard',
+    noteSpeed: finite(noteSpeed) ? Math.round(Math.max(NOTE_SPEED_MIN, Math.min(NOTE_SPEED_MAX, noteSpeed))) : DEFAULT_NOTE_SPEED,
+    highContrast: typeof highContrast === 'boolean' ? highContrast : false,
+    keyHints: typeof keyHints === 'boolean' ? keyHints : false,
+    backgroundFade: finite(backgroundFade) ? Math.max(0, Math.min(1, backgroundFade)) : 0,
+    judgeText: JUDGE_TEXTS.includes(judgeText as JudgeText) ? judgeText as JudgeText : 'all',
+    lyrics: typeof lyrics === 'boolean' ? lyrics : true,
   }
 }
 

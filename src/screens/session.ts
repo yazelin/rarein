@@ -8,7 +8,7 @@ import { stageGeometry } from '../render/geometry'
 import type { Backdrop } from '../render/backdrop'
 import type { HitSound } from '../audio/hitsound'
 import { Stage } from '../render/stage'
-import { motionScale, type Settings } from '../settings'
+import { approachSeconds, motionScale, noteScale, type Settings } from '../settings'
 
 let renderer: Promise<Application> | undefined
 export function rendererFor(canvas: HTMLCanvasElement) { return renderer ??= init(canvas) }
@@ -25,7 +25,7 @@ type Practice = {
   down(lane: number, device: Device, time?: number): void
   /** 為 true 時不在按下瞬間自動閃「完美」，只顯示真正的判定。 */
   silent?: boolean
-  /** 音符飛到判定點的秒數，預設 0.9（正式遊戲）。教學放慢用。 */
+  /** 音符飛到判定點的秒數，預設照設定的音符速度（第 6 段是 0.9 秒）。教學放慢用。 */
   approach?: number
   /** 為 false 時忽略玩家輸入（示範中）。每次輸入都會重新讀取。 */
   accepts?: boolean
@@ -44,6 +44,12 @@ export function session(app: Application, canvas: HTMLCanvasElement, clock: Song
   let judge = new Judge(chart.notes)
   const stage = new Stage(app, settings.theme)
   stage.inkGlyphs = inkGlyphs(chart)
+  /** 音符大小、高對比與速度每幀照設定（練習頁改了馬上看得到）。 */
+  function look() {
+    stage.noteScale = noteScale(settings.noteSize)
+    stage.highContrast = settings.highContrast
+    return practice?.approach ?? approachSeconds(settings.noteSpeed)
+  }
   if (backdrop?.active) stage.setLive(true)
   function resize() {
     const w = practice ? canvas.clientWidth : innerWidth
@@ -73,7 +79,8 @@ export function session(app: Application, canvas: HTMLCanvasElement, clock: Song
       } else if (via === 'release') {
         if (note.type === 'hold') sound.holdEnd(note.lane, grade !== 'miss')
       } else if (via === 'tick') {
-        if (grade === 'miss') sound.hit(note.lane, 'miss')
+        // 漏打（沒按就滑過）：照設定決定要不要出聲；按了但太偏的失誤在 press 分支照常出聲。
+        if (grade === 'miss' && settings.missSound) sound.hit(note.lane, 'miss')
         if (note.type === 'hold') sound.holdEnd(note.lane, grade !== 'miss')
       }
     }
@@ -135,7 +142,7 @@ export function session(app: Application, canvas: HTMLCanvasElement, clock: Song
   ]
   function frame() {
     if (!clock.playing) {
-      if (practice) stage.render([], performance.now() / 1000, 0.9)
+      if (practice) stage.render([], performance.now() / 1000, look())
       return
     }
     const raw = songTime()
@@ -144,8 +151,9 @@ export function session(app: Application, canvas: HTMLCanvasElement, clock: Song
     const time = visualTime(raw, settings, device)
     if (backdrop) stage.setLive(backdrop.active)
     // 拍子用這一幀的畫面時間（音樂時鐘扣掉畫面偏移）算，跟音符同一個時間。
-    if (backdrop) stage.setBeat(backdrop.beatAt(time), motionScale(settings.motion))
-    stage.render(chart.notes.filter(note => !judge.hasHit(note)), time, practice?.approach ?? 0.9)
+    // 背景淡化也壓淡畫面律動（墨圈放大、角上隨拍亮）。
+    if (backdrop) stage.setBeat(backdrop.beatAt(time), motionScale(settings.motion) * (1 - settings.backgroundFade))
+    stage.render(chart.notes.filter(note => !judge.hasHit(note)), time, look())
     onFrame?.(stage, time)
   }
   if (practice) {
@@ -192,5 +200,5 @@ export function session(app: Application, canvas: HTMLCanvasElement, clock: Song
   }
   /** 手動指定目前使用哪一份偏移（鍵盤或觸控），不必等到下一次輸入。 */
   function useDevice(next: Device) { device = next }
-  return { stage, pausePlayback, reset, feed, useDevice, get judge() { return judge } }
+  return { stage, pausePlayback, reset, feed, useDevice, get judge() { return judge }, get device() { return device } }
 }

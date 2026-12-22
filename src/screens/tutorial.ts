@@ -4,7 +4,7 @@ import { drumLoop } from '../audio/metronome'
 import type { Chart } from '../core/chart'
 import type { JudgeEvent } from '../core/judge'
 import { demoEvents, GRADE_NAME, LESSON_APPROACH, LESSON_BARS, LESSON_BEAT, LESSONS, Streak, type Device } from '../core/lesson'
-import type { Settings } from '../settings'
+import { lessonApproach, type Settings } from '../settings'
 import { createPad } from '../ui/pad'
 import { markTutorialDone } from '../ui/tutorialState'
 import { button } from './select'
@@ -196,7 +196,8 @@ export async function tutorial(root: HTMLElement, canvas: HTMLCanvasElement, ctx
       setTimeout(() => { if (mode !== 'demo') pad.light(lane, false) }, 160)
     },
     silent: true,
-    approach: LESSON_APPROACH,
+    // 教學比正式遊戲慢；玩家調了音符速度時照同樣比例加快或放慢。
+    approach: lessonApproach(LESSON_APPROACH, settings.noteSpeed),
     get accepts() { return mode !== 'demo' && !paused && !finished },
     judged(event, via) { onJudged(event, via); onResult(event) },
   }, undefined, sound)

@@ -1,6 +1,6 @@
 import { expect, it } from 'vitest'
 import { DEFAULT_KEYS, NUMPAD_KEYS } from '../src/input/keymap'
-import { DEFAULT_HIT_VOLUME, loadSettings, motionScale, saveSettings, volumeLabel, type Settings } from '../src/settings'
+import { approachSeconds, DEFAULT_HIT_VOLUME, DEFAULT_NOTE_SPEED, lessonApproach, loadSettings, motionScale, noteScale, saveSettings, volumeLabel, type Settings } from '../src/settings'
 
 const key = 'rarein.settings.v1'
 function fakeStorage(raw: string | null = null): Storage {
@@ -23,6 +23,14 @@ const defaults: Settings = {
   hitVolume: 0.35,
   cinematic: true,
   motion: 'strong',
+  missSound: false,
+  noteSize: 'standard',
+  noteSpeed: 6,
+  highContrast: false,
+  keyHints: false,
+  backgroundFade: 0,
+  judgeText: 'all',
+  lyrics: true,
 }
 
 it('未儲存時依系統配色，預設鍵位各自獨立', () => {
@@ -116,4 +124,49 @@ it('畫面律動三段：強、弱、關；壞值用預設；系統要求減少�
   expect(motionScale('strong')).toBe(1)
   expect(motionScale('weak')).toBe(0.5)
   expect(motionScale('off')).toBe(0)
+})
+
+it('顯示與聲音：舊設定沒有這些欄位時用預設值', () => {
+  const old = { theme: 'light', hitVolume: 0.5, cinematic: false, motion: 'weak' }
+  const loaded = loadSettings(fakeStorage(JSON.stringify(old)), true)
+  expect(loaded).toEqual({ ...defaults, ...old })
+  expect(loaded).toMatchObject({ missSound: false, noteSize: 'standard', noteSpeed: 6, highContrast: false,
+    keyHints: false, backgroundFade: 0, judgeText: 'all', lyrics: true })
+})
+
+it('顯示與聲音：存過的值原樣保留，壞值回預設、數值夾在範圍內', () => {
+  const read = (saved: object) => loadSettings(fakeStorage(JSON.stringify(saved)), true)
+  const custom = { missSound: true, noteSize: 'xlarge', noteSpeed: 9, highContrast: true, keyHints: true,
+    backgroundFade: 0.4, judgeText: 'miss', lyrics: false } as const
+  expect(read(custom)).toMatchObject(custom)
+  expect(read({ missSound: 'yes', highContrast: 1, keyHints: null, lyrics: 'off' })).toMatchObject({
+    missSound: false, highContrast: false, keyHints: false, lyrics: true })
+  expect(read({ noteSize: 'huge' }).noteSize).toBe('standard')
+  expect(read({ judgeText: 'none' }).judgeText).toBe('all')
+  expect(read({ noteSpeed: 0 }).noteSpeed).toBe(1)
+  expect(read({ noteSpeed: 99 }).noteSpeed).toBe(10)
+  expect(read({ noteSpeed: 3.4 }).noteSpeed).toBe(3)
+  expect(read({ noteSpeed: '7' }).noteSpeed).toBe(6)
+  expect(read({ noteSpeed: 1e999 }).noteSpeed).toBe(6)
+  expect(read({ backgroundFade: -1 }).backgroundFade).toBe(0)
+  expect(read({ backgroundFade: 2 }).backgroundFade).toBe(1)
+  expect(read({ backgroundFade: 'x' }).backgroundFade).toBe(0)
+})
+
+it('音符速度：1 段 1.4 秒到 10 段 0.5 秒線性，預設那段是原本的 0.9 秒', () => {
+  expect(DEFAULT_NOTE_SPEED).toBe(6)
+  expect(Array.from({ length: 10 }, (_, i) => approachSeconds(i + 1))).toEqual([1.4, 1.3, 1.2, 1.1, 1, 0.9, 0.8, 0.7, 0.6, 0.5])
+  expect(approachSeconds(0)).toBe(1.4)
+  expect(approachSeconds(42)).toBe(0.5)
+  expect(approachSeconds(NaN)).toBe(0.9)
+  // 教學以自己的慢速為準，照同樣比例加快或放慢。
+  expect(lessonApproach(1.4, 6)).toBe(1.4)
+  expect(lessonApproach(1.4, 10)).toBeCloseTo(0.78, 2)
+  expect(lessonApproach(1.4, 1)).toBeCloseTo(2.18, 2)
+})
+
+it('音符大小：標準 1、大 1.25、特大 1.5 倍', () => {
+  expect(noteScale('standard')).toBe(1)
+  expect(noteScale('large')).toBe(1.25)
+  expect(noteScale('xlarge')).toBe(1.5)
 })

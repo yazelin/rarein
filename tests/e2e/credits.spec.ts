@@ -124,8 +124,9 @@ test.describe('手機直式', () => {
 })
 
 test.describe('中文、法文歌的歌詞顯示', () => {
-  async function play(page: Page, id: string, t: number) {
-    await start(page)
+  async function play(page: Page, id: string, t: number, options: Parameters<typeof start>[1] = {}, settings?: object) {
+    if (settings) await page.addInitScript(s => localStorage.setItem('rarein.settings.v1', JSON.stringify({ cinematic: false, ...s })), settings)
+    await start(page, options)
     await page.evaluate(h => { location.hash = h }, `#/play/${id}/normal`)
     await expect(page.locator('#pause')).toBeVisible({ timeout: 15000 })
     await at(page, t)
@@ -145,11 +146,17 @@ test.describe('中文、法文歌的歌詞顯示', () => {
   })
 
   test('歌詞沒校對過（lyricsVerified: false）：遊戲裡不顯示歌詞', async ({ page }) => {
-    expect(index.find(s => s.id === 'mana')!.lyricsVerified).toBe(false)
-    // 第一句「讓它先飛回家」在 30 秒唱。
-    await play(page, 'mana', 30.5)
+    // 目前收錄的歌都校對過了；把格莉奇 4KB 在索引裡改成未校對，驗證未校對的歌不出歌詞。
+    await play(page, 'glitch4kb', 2.5, { edit: s => { if (s.id === 'glitch4kb') s.lyricsVerified = false } })
     await expect(page.locator('.hud-lyric')).toHaveCount(0)
-    await expect(page.locator('body')).not.toContainText('讓它先飛回家')
+    await expect(page.locator('body')).not.toContainText('我是格莉奇')
+  })
+
+  test('設定把歌詞關掉：校對過的歌也不顯示歌詞', async ({ page }) => {
+    await play(page, 'glitch4kb', 2.5, {}, { lyrics: false })
+    await expect(page.locator('#pause')).toBeVisible()
+    await expect(page.locator('.hud-lyric')).toHaveCount(0)
+    await expect(page.locator('body')).not.toContainText('我是格莉奇')
   })
 
   test('墨文歌照舊不出文字歌詞', async ({ page }) => {

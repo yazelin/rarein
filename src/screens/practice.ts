@@ -7,7 +7,7 @@ import { applyPaper } from '../render/ink/paper'
 import { applyArt } from '../ui/art'
 import { HitSound } from '../audio/hitsound'
 import { volumeControl } from '../ui/volume'
-import { MOTION_NAMES, MOTIONS, saveSettings, type Settings } from '../settings'
+import { approachSeconds, JUDGE_TEXT_NAMES, JUDGE_TEXTS, MOTION_NAMES, MOTIONS, NOTE_SIZE_NAMES, NOTE_SIZES, NOTE_SPEED_MAX, NOTE_SPEED_MIN, saveSettings, type Settings } from '../settings'
 import { back, button } from './select'
 import { rendererFor, session } from './session'
 
@@ -35,8 +35,10 @@ export async function practice(root: HTMLElement, canvas: HTMLCanvasElement, ctx
       #practice input { vertical-align: middle; width: 44% }
       #practice input[type=checkbox] { width: auto; margin-right: 8px }
       #sound input[type=range] { width: 40% }
-      #sound .motion { margin: 8px 0 } #sound .motion span { margin-right: 6px }
-      #sound .motion button[aria-pressed=true]::before { background: color-mix(in srgb, var(--red) 22%, transparent) }
+      #practice .choice { margin: 8px 0 } #practice .choice > span { margin-right: 6px }
+      #practice .choice button[aria-pressed=true]::before { background: color-mix(in srgb, var(--red) 22%, transparent) }
+      #display input[type=range] { width: 40% }
+      #display output { margin-left: 6px; font-variant-numeric: tabular-nums }
       #keys { display: grid; grid-template-columns: repeat(3, 1fr) }
       #keys button { overflow-wrap: anywhere; padding: 5px 0 }
       @media (max-width: 740px) and (orientation: portrait) {
@@ -71,6 +73,7 @@ export async function practice(root: HTMLElement, canvas: HTMLCanvasElement, ctx
         <p class="legend">也可以按鍵盤的左右鍵微調，按住 Shift 一次調 10 毫秒。</p>
       </div>
       <div id="sound"><h2>音效與演出</h2></div>
+      <div id="display"><h2>顯示與聲音</h2></div>
       <div id="bindings" hidden><h2>換鍵</h2><div id="prompt"></div><div id="keys"></div></div>
     </section>`
   const get = (id: string) => root.querySelector<HTMLElement>('#' + id)!
@@ -209,23 +212,62 @@ export async function practice(root: HTMLElement, canvas: HTMLCanvasElement, ctx
     box.onchange = () => { settings.cinematic = box.checked; save() }
     cinematic.append(box, '開場與結算演出（可隨時按鍵略過）')
     // 畫面律動：拍點上墨圈與判定點的脈動、連段里程碑甩墨。
-    const motion = document.createElement('div')
-    motion.className = 'motion'
-    motion.setAttribute('role', 'group')
-    motion.setAttribute('aria-label', '畫面律動')
-    const choices = MOTIONS.map(m => {
-      const b = button(MOTION_NAMES[m], () => {
-        settings.motion = m
-        save()
-        choices.forEach(c => c.setAttribute('aria-pressed', String(c === b)))
-      }, 'quiet')
-      b.setAttribute('aria-pressed', String(settings.motion === m))
-      b.setAttribute('aria-label', '畫面律動' + MOTION_NAMES[m])
-      return b
-    })
-    motion.append(Object.assign(document.createElement('span'), { textContent: '畫面律動' }), ...choices)
+    const motion = choice('畫面律動', MOTIONS, MOTION_NAMES, () => settings.motion, m => { settings.motion = m })
+    motion.classList.add('motion')
     get('sound').append(label, cinematic, motion)
   }
+  /** 一排互斥的選項按鈕（畫面律動、音符大小、判定字共用）。 */
+  function choice<T extends string>(name: string, options: T[], names: Record<T, string>, current: () => T, pick: (value: T) => void) {
+    const group = document.createElement('div')
+    group.className = 'choice'
+    group.setAttribute('role', 'group')
+    group.setAttribute('aria-label', name)
+    const buttons = options.map(value => {
+      const b = button(names[value], () => {
+        pick(value)
+        save()
+        buttons.forEach(c => c.setAttribute('aria-pressed', String(c === b)))
+      }, 'quiet')
+      b.setAttribute('aria-pressed', String(current() === value))
+      b.setAttribute('aria-label', name + names[value])
+      return b
+    })
+    group.append(Object.assign(document.createElement('span'), { textContent: name }), ...buttons)
+    return group
+  }
+  /** 開關（核取方塊），改了立刻存檔。 */
+  function toggleBox(text: string, current: () => boolean, pick: (on: boolean) => void) {
+    const label = document.createElement('label')
+    const box = document.createElement('input')
+    Object.assign(box, { type: 'checkbox', checked: current() })
+    box.onchange = () => { pick(box.checked); save() }
+    label.append(box, text)
+    return label
+  }
+  /** 滑桿＋數字，改了立刻存檔。 */
+  function rangeField(text: string, min: number, max: number, step: number, current: () => number, pick: (value: number) => void, show: (value: number) => string) {
+    const label = document.createElement('label')
+    const range = document.createElement('input')
+    Object.assign(range, { type: 'range', min: String(min), max: String(max), step: String(step), value: String(current()) })
+    range.setAttribute('aria-label', text)
+    const output = document.createElement('output')
+    output.value = show(current())
+    range.oninput = () => { pick(range.valueAsNumber); output.value = show(range.valueAsNumber); save() }
+    label.append(text, range, output)
+    return label
+  }
+  // 顯示與聲音：遊玩時套用；音符大小、速度、高對比在這頁的試按畫面就看得到。
+  get('display').append(
+    toggleBox('漏打音效（音符沒按就滑過時的低沉失誤音）', () => settings.missSound, on => { settings.missSound = on }),
+    choice('音符大小', NOTE_SIZES, NOTE_SIZE_NAMES, () => settings.noteSize, v => { settings.noteSize = v }),
+    rangeField('音符速度', NOTE_SPEED_MIN, NOTE_SPEED_MAX, 1, () => settings.noteSpeed, v => { settings.noteSpeed = v },
+      v => `${v}　${approachSeconds(v).toFixed(1)} 秒`),
+    toggleBox('高對比音符（加朱紅外框）', () => settings.highContrast, on => { settings.highContrast = on }),
+    toggleBox('角上顯示按鍵字母（觸控時不顯示）', () => settings.keyHints, on => { settings.keyHints = on }),
+    rangeField('背景淡化', 0, 100, 10, () => Math.round(settings.backgroundFade * 100), v => { settings.backgroundFade = v / 100 }, v => v + '％'),
+    choice('判定字', JUDGE_TEXTS, JUDGE_TEXT_NAMES, () => settings.judgeText, v => { settings.judgeText = v }),
+    toggleBox('顯示歌詞', () => settings.lyrics, on => { settings.lyrics = on }),
+  )
   function refresh() {
     get('stage-judge').hidden = mode !== 'judge'
     get('stage-visual').hidden = mode !== 'visual'
