@@ -81,7 +81,7 @@ export async function play(root: HTMLElement, canvas: HTMLCanvasElement, ctx: Au
   function paused() {
     menu('已暫停', true, volumeControl(settings, () => saveSettings(store(), settings), () => { void ctx.resume(); sound.hit(0, 'perfect') }), 'paused')
   }
-  let opening = settings.cinematic && !document.hidden
+  let opening = settings.cinematic
   let pauseAfterIntro = false
   window.addEventListener('keydown', e => {
     if (e.code !== 'Escape' || e.repeat) return
@@ -175,8 +175,9 @@ export async function play(root: HTMLElement, canvas: HTMLCanvasElement, ctx: Au
   if (level === 'easy') stage.setDimLanes([1, 3, 5, 7])
   if (opening) {
     root.replaceChildren()
-    await playIntro({ title: song.title, artist: song.artist, level, lv: song.levels?.[level], best: before }, signal)
+    const started = await playIntro({ title: song.title, artist: song.artist, level, lv: song.levels?.[level], best: before }, signal)
     if (signal.aborted) return
+    if (!started) pauseAfterIntro = true
   }
   opening = false
   if (document.hidden || pauseAfterIntro) paused()

@@ -3,7 +3,8 @@ import { homedir } from 'node:os'
 import { chromium } from 'playwright'
 import { defineConfig } from 'playwright/test'
 
-const executablePath = existsSync(chromium.executablePath()) ? undefined :
+const chrome = homedir() + '/.cache/ms-playwright/chromium-1228/chrome-linux64/chrome'
+const executablePath = existsSync(chrome) ? chrome : existsSync(chromium.executablePath()) ? undefined :
   globSync(homedir() + '/.cache/ms-playwright/chromium_headless_shell-*/chrome-headless-shell-linux64/chrome-headless-shell').sort().pop()
 const baseURL = 'http://127.0.0.1:5178'
 export default defineConfig({

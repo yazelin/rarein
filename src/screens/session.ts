@@ -44,10 +44,10 @@ export function session(app: Application, canvas: HTMLCanvasElement, clock: Song
   let judge = new Judge(chart.notes)
   const stage = new Stage(app, settings.theme)
   stage.inkGlyphs = inkGlyphs(chart)
-  /** 音符大小、高對比與速度每幀照設定（練習頁改了馬上看得到）。 */
+  /** 音符大小、樣式與速度每幀照設定（練習頁改了馬上看得到）。 */
   function look() {
     stage.noteScale = noteScale(settings.noteSize)
-    stage.highContrast = settings.highContrast
+    stage.noteStyle = settings.noteStyle
     return practice?.approach ?? approachSeconds(settings.noteSpeed)
   }
   if (backdrop?.active) stage.setLive(true)

@@ -5,7 +5,7 @@ import { sealHtml, stampHtml } from './seal'
 import { percent } from './stats'
 
 /**
- * 開場與收尾演出。兩段都能按任意鍵或點一下略過；偏好減少動態時只留淡入淡出。
+ * 開場與收尾演出。開場停在歌名卡等玩家開始，收尾可以略過。偏好減少動態時只留淡入淡出。
  * 只做畫面，不碰判定、時鐘與成績寫入。
  */
 const levelName = LEVEL_NAMES
@@ -39,13 +39,11 @@ function sleeper(skipped: () => boolean) {
 }
 
 /** 任意鍵或點擊略過；剛開始的 300 毫秒不算，免得歌尾還在連按的手把蓋章演出略掉。 */
-function skipper(signal: AbortSignal, intro = false) {
+function skipper(signal: AbortSignal) {
   let skipped = false
   const born = performance.now()
   const stop = (e?: Event) => {
-    const pause = intro && e instanceof KeyboardEvent && e.code === 'Escape'
-    if (pause && e.repeat) return
-    if (e && !pause && performance.now() - born < 300) return
+    if (e && performance.now() - born < 300) return
     skipped = true
   }
   window.addEventListener('keydown', stop, { capture: true, signal })
@@ -58,64 +56,96 @@ function skipper(signal: AbortSignal, intro = false) {
 
 export type IntroInfo = { title: string; artist: string; level: Chart['level']; lv?: number; best: Best | null }
 
-/** 開場：墨暈收攏成舞台 → 歌名卡 → 「起」。總長約 2.4 秒，回傳時就該開始演奏。 */
-export async function playIntro(info: IntroInfo, signal: AbortSignal): Promise<void> {
-  if (signal.aborted) return
+/** 開場：墨暈收攏成舞台 → 歌名卡 → 「起」。入場時按鍵只會跳到歌名卡。 */
+export async function playIntro(info: IntroInfo | null, signal: AbortSignal): Promise<boolean> {
+  if (signal.aborted) return false
   const reduced = reducedMotion()
   const local = new AbortController()
   const done = () => local.abort()
   signal.addEventListener('abort', done, { once: true })
-  const skipped = skipper(local.signal, true)
-  const wait = sleeper(() => skipped() || signal.aborted)
   const el = document.createElement('div')
   el.className = 'intro'
-  el.dataset.level = info.level
-  const best = info.best
+  el.dataset.level = info?.level ?? 'hard'
+  const best = info?.best
   el.innerHTML = `
     <div class="intro-veil"></div>
     <div class="intro-card">
-      <p class="ic-kicker">${esc(info.artist)}　作品</p>
+      ${info ? `<p class="ic-kicker">${esc(info.artist)}　作品</p>
       <h2>${esc(info.title)}</h2>
       <p class="ic-level"><span class="ic-lv" data-level="${info.level}"><small>Lv</small><b>${info.lv ?? '–'}</b></span><span class="ic-name">${levelName[info.level]}</span></p>
       <p class="ic-best">${best
         ? `<span>最佳</span>${sealHtml(best.rank, 'ic-seal')}<b>${percent(best.accuracy)}<i>％</i></b>${best.clear ? stampHtml(best.clear, 'ic-stamp') : ''}`
-        : '<span>初次挑戰</span>'}</p>
-      <p class="ic-skip">按任意鍵略過</p>
+        : '<span>初次挑戰</span>'}</p>` : '<h2>練習與設定</h2>'}
+      <p class="ic-skip" hidden>${matchMedia('(pointer: coarse)').matches ? '點一下開始' : '按任意鍵開始'}</p>
     </div>
     <div class="intro-go" aria-hidden="true">起</div>`
   document.body.append(el)
   const veil = el.querySelector<HTMLElement>('.intro-veil')!
   const card = el.querySelector<HTMLElement>('.intro-card')!
   const go = el.querySelector<HTMLElement>('.intro-go')!
+  const prompt = card.querySelector<HTMLElement>('.ic-skip')!
+  const born = performance.now()
+  let ready = false
+  let cancelled = false
+  let start!: () => void
+  const input = new Promise<void>(resolve => { start = resolve })
+  const cancel = () => { cancelled = true; start() }
+  const press = (e: KeyboardEvent | PointerEvent) => {
+    if (document.hidden) return
+    if (e instanceof KeyboardEvent) {
+      if (e.repeat) return
+      if (e.code === 'Escape') return cancel()
+    }
+    if (performance.now() - born < 300) return
+    if (ready) start()
+    else ready = true
+  }
+  window.addEventListener('keydown', press, { capture: true, signal: local.signal })
+  window.addEventListener('pointerdown', press, { capture: true, signal: local.signal })
+  local.signal.addEventListener('abort', cancel)
+  const enter = sleeper(() => ready || cancelled)
+  const wait = sleeper(() => cancelled)
   try {
     card.style.opacity = '0'
     go.style.opacity = '0'
     if (reduced) {
       veil.style.opacity = '0.9'
-      await wait(100)
-      card.animate?.([{ opacity: 0 }, { opacity: 1 }], { duration: 300, fill: 'forwards' })
       card.style.opacity = '1'
-      await wait(900)
-      card.style.opacity = '0'
-      return
-    }
-    // 1. 墨暈從畫面邊緣收攏到舞台的大小
-    const g = stageGeometry(innerWidth, innerHeight)
-    const far = Math.hypot(innerWidth / 2, innerHeight / 2)
-    const hole = Math.min(95, g.radius * 1.08 / far * 100)
-    if (registerHole() && typeof veil.animate === 'function') {
-      veil.animate([{ ['--hole' as string]: '125%' }, { ['--hole' as string]: hole + '%' }], { duration: 720, easing: 'cubic-bezier(.22,.7,.2,1)', fill: 'forwards' })
+      await enter(300)
     } else {
-      veil.animate?.([{ opacity: 0 }, { opacity: 1 }], { duration: 400, fill: 'forwards' })
+      // 1. 墨暈從畫面邊緣收攏到舞台的大小
+      const g = stageGeometry(innerWidth, innerHeight)
+      const far = Math.hypot(innerWidth / 2, innerHeight / 2)
+      const hole = Math.min(95, g.radius * 1.08 / far * 100)
+      if (registerHole() && typeof veil.animate === 'function') {
+        veil.animate([{ ['--hole' as string]: '125%' }, { ['--hole' as string]: hole + '%' }], { duration: 720, easing: 'cubic-bezier(.22,.7,.2,1)', fill: 'forwards' })
+      } else {
+        veil.animate?.([{ opacity: 0 }, { opacity: 1 }], { duration: 400, fill: 'forwards' })
+      }
+      // 2. 歌名卡入場
+      await enter(430)
+      card.style.opacity = ''
+      card.animate?.([
+        { opacity: 0, transform: 'translateY(16px) scale(0.98)', letterSpacing: '0.5em' },
+        { opacity: 1, transform: 'none', letterSpacing: '0.16em' },
+      ], { duration: 520, easing: 'cubic-bezier(.2,.8,.2,1)', fill: 'forwards' })
+      await enter(520)
     }
-    // 2. 歌名卡入場
-    await wait(430)
-    card.style.opacity = ''
-    card.animate?.([
-      { opacity: 0, transform: 'translateY(16px) scale(0.98)', letterSpacing: '0.5em' },
-      { opacity: 1, transform: 'none', letterSpacing: '0.16em' },
-    ], { duration: 520, easing: 'cubic-bezier(.2,.8,.2,1)', fill: 'forwards' })
-    await wait(1250)
+    if (cancelled) return false
+    for (const animation of el.getAnimations({ subtree: true })) animation.finish()
+    ready = true
+    prompt.hidden = false
+    el.dataset.ready = 'true'
+    if (!reduced) prompt.animate([{ opacity: 1 }, { opacity: 0.45 }, { opacity: 1 }],
+      { duration: 2400, iterations: Infinity, easing: 'ease-in-out' })
+    await input
+    delete el.dataset.ready
+    if (cancelled) return false
+    if (reduced) {
+      card.style.opacity = '0'
+      go.style.opacity = '1'
+      return await wait(300)
+    }
     card.animate?.([{ opacity: 1 }, { opacity: 0, transform: 'scale(1.03)' }], { duration: 200, fill: 'forwards' })
     // 3. 「起」落下，演奏開始
     await wait(160)
@@ -126,11 +156,11 @@ export async function playIntro(info: IntroInfo, signal: AbortSignal): Promise<v
       { opacity: 1, transform: 'scale(1.02) rotate(-3deg)', offset: 0.75 },
       { opacity: 0, transform: 'scale(1.18) rotate(-3deg)' },
     ], { duration: 560, easing: 'ease-out', fill: 'forwards' })
-    await wait(300)
+    return await wait(300)
   } finally {
     // 開始演奏的同時，演出層用 0.35 秒淡去，不擋住第一個音符。
     el.style.pointerEvents = 'none'
-    const out = el.animate?.([{ opacity: 1 }, { opacity: 0 }], { duration: skipped() ? 120 : 350, fill: 'forwards' })
+    const out = el.animate?.([{ opacity: 1 }, { opacity: 0 }], { duration: cancelled ? 120 : 350, fill: 'forwards' })
     local.abort()
     signal.removeEventListener('abort', done)
     if (out) { out.onfinish = () => el.remove(); out.oncancel = () => el.remove() } else el.remove()

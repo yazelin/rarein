@@ -1,5 +1,5 @@
 import { test, expect, type Page } from 'playwright/test'
-import { start, at, click } from './fixtures/short'
+import { start, at, click, beginIntro } from './fixtures/short'
 
 /** 數合成音效建了幾個振盪器（每個完美／良好以上的打擊音會建一個水滴）。 */
 const countOscillators = (page: Page) => page.addInitScript(() => {
@@ -10,7 +10,7 @@ const countOscillators = (page: Page) => page.addInitScript(() => {
 })
 const oscillators = (page: Page) => page.evaluate(() => (window as unknown as { __osc: number }).__osc)
 
-test('開場：歌名卡出現，按任意鍵略過後立刻開始，略過的那一鍵不算音符', async ({ page }) => {
+test('開場：歌名卡出現，按任意鍵開始，這一鍵不算音符', async ({ page }) => {
   await start(page, { cinema: true })
   await click(page, '普通')
   await expect(page.locator('.intro')).toBeVisible()
@@ -18,7 +18,7 @@ test('開場：歌名卡出現，按任意鍵略過後立刻開始，略過的�
   await expect(page.locator('.ic-name')).toHaveText('普通')
   await expect(page.locator('.ic-best')).toContainText('初次挑戰')
   await expect(page.locator('#pause')).toHaveCount(0)
-  await page.keyboard.press('w')
+  await beginIntro(page)
   await expect(page.locator('.intro')).toHaveCount(0)
   await expect(page.locator('#pause')).toBeVisible()
   await at(page, 1)
@@ -30,11 +30,11 @@ test('開場：歌名卡出現，按任意鍵略過後立刻開始，略過的�
   await expect(page.locator('.perfect b')).toHaveText('2')
 })
 
-test('開場：點一下略過；不開演出時直接開始', async ({ page }) => {
+test('開場：點一下開始', async ({ page }) => {
   await start(page, { cinema: true })
   await click(page, '困難')
   await expect(page.locator('.intro')).toBeVisible()
-  await page.locator('.intro').click()
+  await page.locator('.intro[data-ready=true]').click()
   await expect(page.locator('.intro')).toHaveCount(0)
   await expect(page.locator('#pause')).toBeVisible()
 })
@@ -50,7 +50,7 @@ test('結算：全完美先蓋章再出結算框，框內的章不重播', async
   await start(page, { cinema: true })
   await click(page, '普通')
   await expect(page.locator('.intro')).toBeVisible()
-  await page.keyboard.press('x')
+  await beginIntro(page)
   await expect(page.locator('#pause')).toBeVisible()
   await at(page, 1)
   await page.keyboard.press('w')
@@ -68,7 +68,7 @@ test('結算：有失誤時只有墨散，不蓋章', async ({ page }) => {
   await start(page, { cinema: true })
   await click(page, '普通')
   await expect(page.locator('.intro')).toBeVisible()
-  await page.keyboard.press('x')
+  await beginIntro(page)
   await expect(page.locator('#pause')).toBeVisible()
   await at(page, 5)
   await expect(page.locator('dialog.result')).toBeVisible()
@@ -110,7 +110,7 @@ test('練習頁的打擊音效音量與演出開關存進設定', async ({ page 
   await slider.fill('0')
   await expect(page.locator('#sound output')).toHaveText('關')
   await slider.fill('60')
-  await page.getByLabel('開場與結算演出（可隨時按鍵略過）').check()
+  await page.getByLabel('開場與結算演出（按鍵開始演奏）').check()
   const saved = await page.evaluate(() => JSON.parse(localStorage['rarein.settings.v1']))
   expect(saved.hitVolume).toBe(0.6)
   expect(saved.cinematic).toBe(true)
@@ -120,6 +120,7 @@ test('開場淡出時觸控可穿過演出層', async ({ page }) => {
   await start(page, { cinema: true })
   await click(page, '普通')
   const intro = await page.waitForSelector('.intro')
+  await beginIntro(page)
   await page.waitForSelector('#pause')
   expect(await intro.evaluate(el => (el as HTMLElement).style.pointerEvents)).toBe('none')
 })
@@ -133,4 +134,51 @@ test('開場按 Escape 進入暫停選單', async ({ page }) => {
   await expect(page.getByText('已暫停')).toBeVisible()
   await click(page, '繼續')
   await expect(page.locator('#pause')).toBeVisible()
+})
+
+test('入場時按鍵只跳到歌名卡，等四秒時鐘仍為零且沒有判定，再按才開始', async ({ page }) => {
+  await start(page, { cinema: true })
+  await page.evaluate(async ([audio, judge]) => {
+    const { SongClock } = await import(audio)
+    const { Judge } = await import(judge)
+    const playing = Object.getOwnPropertyDescriptor(SongClock.prototype, 'playing')!.get!
+    Object.defineProperty(SongClock.prototype, 'playing', {
+      get() {
+        Object.defineProperty(window, 'songTime', { configurable: true, get: () => this.time })
+        return playing.call(this)
+      },
+    })
+    const tick = Judge.prototype.tick
+    Judge.prototype.tick = function (time: number) {
+      document.body.dataset.tick = String(time)
+      return tick.call(this, time)
+    }
+  }, ['/src/audio/clock.ts', '/src/core/judge.ts'])
+  await click(page, '普通')
+  await page.locator('.intro').waitFor()
+  await page.waitForTimeout(350)
+  await page.keyboard.press('w')
+  await expect(page.locator('.ic-skip')).toHaveText('按任意鍵開始')
+  await at(page, 4)
+  await page.waitForTimeout(4000)
+  await expect(page.locator('.ic-skip')).toBeVisible()
+  expect(await page.evaluate(() => Reflect.get(window, 'songTime'))).toBe(0)
+  expect(await page.locator('body').getAttribute('data-tick')).toBeNull()
+  await beginIntro(page)
+  await page.locator('#pause').waitFor()
+  await at(page, 5)
+  await expect.poll(() => page.evaluate(() => Reflect.get(window, 'songTime'))).toBe(1)
+  await expect(page.locator('body')).toHaveAttribute('data-tick', '1')
+})
+
+test('減少動態時，練習也等玩家開始，按退出鍵回選歌', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await start(page, { cinema: true })
+  await click(page, '練習與設定')
+  await page.locator('.intro[data-ready=true]').waitFor()
+  await page.keyboard.press('Escape')
+  await expect(page.locator('article')).toBeVisible()
+  await click(page, '練習與設定')
+  await beginIntro(page)
+  await expect(page.locator('#practice')).toBeVisible()
 })

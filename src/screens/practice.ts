@@ -1,3 +1,4 @@
+import { playIntro } from '../ui/cinema'
 import { SongClock } from '../audio/clock'
 import { drumLoop } from '../audio/metronome'
 import { barPosition, calibrationChart, CALIBRATION_RANGE, offsetStats, rawDelta, SUGGEST_MIN } from '../core/calibrate'
@@ -7,7 +8,7 @@ import { applyPaper } from '../render/ink/paper'
 import { applyArt } from '../ui/art'
 import { HitSound } from '../audio/hitsound'
 import { volumeControl } from '../ui/volume'
-import { approachSeconds, JUDGE_TEXT_NAMES, JUDGE_TEXTS, MOTION_NAMES, MOTIONS, NOTE_SIZE_NAMES, NOTE_SIZES, NOTE_SPEED_MAX, NOTE_SPEED_MIN, saveSettings, type Settings } from '../settings'
+import { approachSeconds, JUDGE_TEXT_NAMES, JUDGE_TEXTS, MOTION_NAMES, MOTIONS, NOTE_SIZE_NAMES, NOTE_SIZES, NOTE_STYLES, NOTE_STYLE_NAMES, NOTE_SPEED_MAX, NOTE_SPEED_MIN, saveSettings, type Settings } from '../settings'
 import { back, button } from './select'
 import { rendererFor, session } from './session'
 
@@ -23,6 +24,12 @@ export async function practice(root: HTMLElement, canvas: HTMLCanvasElement, ctx
   settings: Settings, storage: Storage | null, signal: AbortSignal, device: Device) {
   const app = await rendererFor(canvas)
   if (signal.aborted) return
+  if (settings.cinematic) {
+    root.replaceChildren()
+    const started = await playIntro(null, signal)
+    if (signal.aborted) return
+    if (!started) { location.hash = '#/'; return }
+  }
   const save = () => saveSettings(storage, settings)
   root.innerHTML = `
     <style>
@@ -124,7 +131,8 @@ export async function practice(root: HTMLElement, canvas: HTMLCanvasElement, ctx
   stage.setKeyHints(Array.from({ length: 9 }, (_, lane) => keyName(lane)))
   app.start()
   void ctx.resume()
-  clock.play()
+  if (document.hidden) toggle.textContent = '繼續'
+  else clock.play()
   const theme = button('切換主題', () => {
     settings.theme = settings.theme === 'dark' ? 'light' : 'dark'
     document.documentElement.style.colorScheme = settings.theme
@@ -210,14 +218,14 @@ export async function practice(root: HTMLElement, canvas: HTMLCanvasElement, ctx
     const box = document.createElement('input')
     Object.assign(box, { type: 'checkbox', checked: settings.cinematic })
     box.onchange = () => { settings.cinematic = box.checked; save() }
-    cinematic.append(box, '開場與結算演出（可隨時按鍵略過）')
+    cinematic.append(box, '開場與結算演出（按鍵開始演奏）')
     // 畫面律動：拍點上墨圈與判定點的脈動、連段里程碑甩墨。
     const motion = choice('畫面律動', MOTIONS, MOTION_NAMES, () => settings.motion, m => { settings.motion = m })
     motion.classList.add('motion')
     get('sound').append(label, cinematic, motion)
   }
   /** 一排互斥的選項按鈕（畫面律動、音符大小、判定字共用）。 */
-  function choice<T extends string>(name: string, options: T[], names: Record<T, string>, current: () => T, pick: (value: T) => void) {
+  function choice<T extends string>(name: string, options: readonly T[], names: Record<T, string>, current: () => T, pick: (value: T) => void) {
     const group = document.createElement('div')
     group.className = 'choice'
     group.setAttribute('role', 'group')
@@ -256,13 +264,13 @@ export async function practice(root: HTMLElement, canvas: HTMLCanvasElement, ctx
     label.append(text, range, output)
     return label
   }
-  // 顯示與聲音：遊玩時套用；音符大小、速度、高對比在這頁的試按畫面就看得到。
+  // 顯示與聲音：遊玩時套用；音符大小、速度、樣式在這頁的試按畫面就看得到。
   get('display').append(
     toggleBox('漏打音效（音符沒按就滑過時的低沉失誤音）', () => settings.missSound, on => { settings.missSound = on }),
     choice('音符大小', NOTE_SIZES, NOTE_SIZE_NAMES, () => settings.noteSize, v => { settings.noteSize = v }),
     rangeField('音符速度', NOTE_SPEED_MIN, NOTE_SPEED_MAX, 1, () => settings.noteSpeed, v => { settings.noteSpeed = v },
       v => `${v}　${approachSeconds(v).toFixed(1)} 秒`),
-    toggleBox('高對比音符（加朱紅外框）', () => settings.highContrast, on => { settings.highContrast = on }),
+    choice('音符樣式', NOTE_STYLES, NOTE_STYLE_NAMES, () => settings.noteStyle, v => { settings.noteStyle = v }),
     toggleBox('角上顯示按鍵字母（觸控時不顯示）', () => settings.keyHints, on => { settings.keyHints = on }),
     rangeField('背景淡化', 0, 100, 10, () => Math.round(settings.backgroundFade * 100), v => { settings.backgroundFade = v / 100 }, v => v + '％'),
     choice('判定字', JUDGE_TEXTS, JUDGE_TEXT_NAMES, () => settings.judgeText, v => { settings.judgeText = v }),

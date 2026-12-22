@@ -19,8 +19,7 @@ export type Settings = {
   noteSize: NoteSize
   /** 音符速度 1～10 段：飛到角上的時間 1.4 秒到 0.5 秒，線性。 */
   noteSpeed: number
-  /** 高對比音符：音符加朱紅外框。 */
-  highContrast: boolean
+  noteStyle: NoteStyle
   /** 角上顯示按鍵字母（照目前按鍵配置，觸控時不顯示）。 */
   keyHints: boolean
   /** 背景淡化，0 到 1：背景與畫面律動壓淡，音符與角不變。 */
@@ -32,6 +31,9 @@ export type Settings = {
 }
 
 export type NoteSize = 'standard' | 'large' | 'xlarge'
+export const NOTE_STYLES = ['ink', 'outline', 'red'] as const
+export type NoteStyle = typeof NOTE_STYLES[number]
+export const NOTE_STYLE_NAMES: Record<NoteStyle, string> = { ink: '墨色', outline: '朱紅外框', red: '朱紅音符' }
 export const NOTE_SIZES: NoteSize[] = ['standard', 'large', 'xlarge']
 export const NOTE_SIZE_NAMES: Record<NoteSize, string> = { standard: '標準', large: '大', xlarge: '特大' }
 /** 音符大小倍數：標準 1、大 1.25、特大 1.5。 */
@@ -93,7 +95,7 @@ function readOffset(offset?: Partial<Offset>): Offset {
 
 /** reducedMotion：系統要求減少動態時，畫面律動預設改「弱」（玩家存過的值照舊）。 */
 export function loadSettings(storage: Storage | null, prefersDark: boolean, reducedMotion = false): Settings {
-  let saved: Partial<Settings> = {}
+  let saved: Partial<Settings> & { highContrast?: unknown } = {}
   try {
     const raw = storage?.getItem(STORAGE_KEY)
     if (raw) saved = JSON.parse(raw) ?? {}
@@ -101,7 +103,7 @@ export function loadSettings(storage: Storage | null, prefersDark: boolean, redu
     // 儲存空間受限或資料損壞時沿用預設值。
   }
 
-  const { theme, keys, offset, hitVolume, cinematic, motion, missSound, noteSize, noteSpeed, highContrast, keyHints, backgroundFade, judgeText, lyrics } = saved
+  const { theme, keys, offset, hitVolume, cinematic, motion, missSound, noteSize, noteSpeed, noteStyle, highContrast, keyHints, backgroundFade, judgeText, lyrics } = saved
   const finite = (v: unknown): v is number => typeof v === 'number' && Number.isFinite(v)
   return {
     theme: theme === 'dark' || theme === 'light' ? theme : (prefersDark ? 'dark' : 'light'),
@@ -116,7 +118,8 @@ export function loadSettings(storage: Storage | null, prefersDark: boolean, redu
     missSound: typeof missSound === 'boolean' ? missSound : false,
     noteSize: NOTE_SIZES.includes(noteSize as NoteSize) ? noteSize as NoteSize : 'standard',
     noteSpeed: finite(noteSpeed) ? Math.round(Math.max(NOTE_SPEED_MIN, Math.min(NOTE_SPEED_MAX, noteSpeed))) : DEFAULT_NOTE_SPEED,
-    highContrast: typeof highContrast === 'boolean' ? highContrast : false,
+    noteStyle: noteStyle === 'outline' || noteStyle === 'red' ? noteStyle
+      : noteStyle === undefined && highContrast === true ? 'outline' : 'ink',
     keyHints: typeof keyHints === 'boolean' ? keyHints : false,
     backgroundFade: finite(backgroundFade) ? Math.max(0, Math.min(1, backgroundFade)) : 0,
     judgeText: JUDGE_TEXTS.includes(judgeText as JudgeText) ? judgeText as JudgeText : 'all',

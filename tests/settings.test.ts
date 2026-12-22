@@ -26,7 +26,7 @@ const defaults: Settings = {
   missSound: false,
   noteSize: 'standard',
   noteSpeed: 6,
-  highContrast: false,
+  noteStyle: 'ink',
   keyHints: false,
   backgroundFade: 0,
   judgeText: 'all',
@@ -130,17 +130,19 @@ it('顯示與聲音：舊設定沒有這些欄位時用預設值', () => {
   const old = { theme: 'light', hitVolume: 0.5, cinematic: false, motion: 'weak' }
   const loaded = loadSettings(fakeStorage(JSON.stringify(old)), true)
   expect(loaded).toEqual({ ...defaults, ...old })
-  expect(loaded).toMatchObject({ missSound: false, noteSize: 'standard', noteSpeed: 6, highContrast: false,
+  expect(loaded).toMatchObject({ missSound: false, noteSize: 'standard', noteSpeed: 6, noteStyle: 'ink',
     keyHints: false, backgroundFade: 0, judgeText: 'all', lyrics: true })
 })
 
 it('顯示與聲音：存過的值原樣保留，壞值回預設、數值夾在範圍內', () => {
   const read = (saved: object) => loadSettings(fakeStorage(JSON.stringify(saved)), true)
-  const custom = { missSound: true, noteSize: 'xlarge', noteSpeed: 9, highContrast: true, keyHints: true,
+  const custom = { missSound: true, noteSize: 'xlarge', noteSpeed: 9, noteStyle: 'red', keyHints: true,
     backgroundFade: 0.4, judgeText: 'miss', lyrics: false } as const
+  expect(read({ highContrast: true }).noteStyle).toBe('outline')
+  expect(read({ highContrast: true, noteStyle: 'bad' }).noteStyle).toBe('ink')
   expect(read(custom)).toMatchObject(custom)
   expect(read({ missSound: 'yes', highContrast: 1, keyHints: null, lyrics: 'off' })).toMatchObject({
-    missSound: false, highContrast: false, keyHints: false, lyrics: true })
+    missSound: false, noteStyle: 'ink', keyHints: false, lyrics: true })
   expect(read({ noteSize: 'huge' }).noteSize).toBe('standard')
   expect(read({ judgeText: 'none' }).judgeText).toBe('all')
   expect(read({ noteSpeed: 0 }).noteSpeed).toBe(1)

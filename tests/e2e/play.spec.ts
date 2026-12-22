@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs'
 import { test, expect } from 'playwright/test'
-import { start, at, click, normal, hard, noVideo } from './fixtures/short'
+import { start, at, click, normal, hard, noVideo, beginIntro } from './fixtures/short'
 
 // e2e 一律不連外：沒經過 start() 的測試也要攔下 YouTube，並把影片檔欄位拿掉走 YouTube 後備路徑。
 test.beforeEach(async ({ page }) => {
@@ -72,6 +72,7 @@ test('嵌入模式與停用儲存空間，背景暫停', async ({ page }) => {
   await expect(page.locator('article')).toBeVisible()
   await expect(page.locator('header:visible, footer:visible, .yz-cluster:visible, .yz-bubble:visible')).toHaveCount(0)
   await click(page, '普通')
+  await beginIntro(page)
   await expect(page.locator('#pause')).toBeVisible()
   for (const value of ['hidden', 'visible']) {
     await page.evaluate(state => {
@@ -83,6 +84,7 @@ test('嵌入模式與停用儲存空間，背景暫停', async ({ page }) => {
   await click(page, '繼續')
   await click(page, '暫停')
   await click(page, '重來')
+  await beginIntro(page)
   await page.locator('#pause').waitFor()
   await page.keyboard.press('Escape')
   await click(page, '回選歌')

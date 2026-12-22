@@ -57,12 +57,12 @@ test('練習與設定：「顯示與聲音」八項都存進設定，重新整�
   await page.getByRole('button', { name: '音符大小特大' }).click()
   await box.getByLabel('音符速度').fill('9')
   await expect(box.locator('output').first()).toHaveText('9　0.6 秒')
-  await box.getByRole('checkbox', { name: /高對比音符/ }).check()
+  await box.getByRole('button', { name: '音符樣式朱紅外框' }).click()
   await box.getByRole('checkbox', { name: /角上顯示按鍵字母/ }).check()
   await box.getByLabel('背景淡化').fill('40')
   await page.getByRole('button', { name: '判定字只顯示失誤' }).click()
   await box.getByRole('checkbox', { name: '顯示歌詞' }).uncheck()
-  expect(await saved(page)).toMatchObject({ missSound: true, noteSize: 'xlarge', noteSpeed: 9, highContrast: true,
+  expect(await saved(page)).toMatchObject({ missSound: true, noteSize: 'xlarge', noteSpeed: 9, noteStyle: 'outline',
     keyHints: true, backgroundFade: 0.4, judgeText: 'miss', lyrics: false })
 
   await page.reload()
@@ -75,3 +75,16 @@ test('練習與設定：「顯示與聲音」八項都存進設定，重新整�
   await expect(page.getByRole('button', { name: '判定字只顯示失誤' })).toHaveAttribute('aria-pressed', 'true')
   await expect(box.getByRole('checkbox', { name: '顯示歌詞' })).not.toBeChecked()
 })
+
+for (const style of ['ink', 'outline', 'red']) {
+  test('遊戲中的音符樣式：' + style, async ({ page }) => {
+    await page.addInitScript(noteStyle => localStorage.setItem('rarein.settings.v1',
+      JSON.stringify({ cinematic: false, noteStyle })), style)
+    await start(page)
+    await click(page, '普通')
+    await page.locator('#pause').waitFor()
+    await at(page, 0.85)
+    await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))))
+    await page.screenshot({ path: 'test-results/noteStyle-' + style + '.png' })
+  })
+}

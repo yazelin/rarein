@@ -1,6 +1,6 @@
 import { test,expect } from 'playwright/test'
 import songs from '../../songs/index.json' with { type: 'json' }
-import { start,click,at, noVideo } from './fixtures/short'
+import { start,click,at, noVideo, beginIntro } from './fixtures/short'
 
 // e2e 一律不連外：沒經過 start() 的測試也要攔下 YouTube，並把影片檔欄位拿掉走 YouTube 後備路徑。
 test.beforeEach(async ({ page }) => {
@@ -13,6 +13,7 @@ for (const song of songs) test('開啟歌曲 '+song.id,async({page})=>{
   await page.locator('#start').click()
   await click(page,song.title)
   await click(page,'普通')
+  await beginIntro(page)
   await expect(page.locator('#pause')).toBeVisible()
 })
 

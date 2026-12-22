@@ -78,3 +78,8 @@ export async function noVideo(page: Page, keep: boolean | 'real' = false, edit?:
   })
 }
 const tiny = readFileSync(new URL('./tiny.webm', import.meta.url))
+
+export async function beginIntro(page: Page) {
+  await page.locator('.intro[data-ready=true]').waitFor()
+  await page.keyboard.press('w')
+}

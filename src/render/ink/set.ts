@@ -6,12 +6,18 @@ import { THEMES, type Theme } from '../theme'
 /** 一個主題用的全套程序墨跡貼圖。換主題時重建。 */
 export interface InkSet {
   lyric: Texture[]
+  lyricRed: Texture[]
   lyricIsland: Texture[]
+  lyricIslandRed: Texture[]
   dot: Texture[]
   dotIsland: Texture[]
+  dotIslandRed: Texture[]
   dotRed: Texture[]
   drop: Texture[]
   ring: Texture[]
+  ringRed: Texture[]
+  /** 朱紅外框樣式：音符外的粗筆朱紅圈。 */
+  noteRing: Texture[]
   target: Texture
   band: Texture[]
   bandRed: Texture[]
@@ -29,12 +35,17 @@ export function buildInkSet(theme: Theme, paper: HTMLCanvasElement, vignette: HT
   const seeds = [11, 23, 37, 41]
   const set: InkSet = {
     lyric: seeds.map(s => tex(inkBlob(c, { seed: s, density: 0.55, splash: 1.1, size: 192 }))),
+    lyricRed: seeds.map(s => tex(inkBlob(red, { seed: s, density: 0.55, splash: 1.1, size: 192 }))),
     lyricIsland: [51, 53].map(s => tex(inkBlob(c, { seed: s, density: 0.55, splash: 0.5, island: true, size: 192 }))),
+    lyricIslandRed: [51, 53].map(s => tex(inkBlob(red, { seed: s, density: 0.55, splash: 0.5, island: true, size: 192 }))),
     dot: [61, 67, 71, 73, 79].map(s => tex(inkDot(c, s))),
     dotIsland: [83, 89].map(s => tex(inkBlob(c, { seed: s, splash: 0.6, island: true, jitter: 0.3, size: 96 }))),
+    dotIslandRed: [83, 89].map(s => tex(inkBlob(red, { seed: s, splash: 0.6, island: true, jitter: 0.3, size: 96 }))),
     dotRed: [141, 143, 147].map(s => tex(inkDot(red, s))),
     drop: [97, 101, 103].map(s => tex(inkBlob(c, { seed: s, density: 1, splash: 1.6, size: 128 }))),
     ring: [5, 9, 14].map(s => tex(brushRing(c, s, 256))),
+    ringRed: [5, 9, 14].map(s => tex(brushRing(red, s, 256))),
+    noteRing: [17, 19, 29].map(s => tex(brushRing(red, s, 160, 2.6))),
     target: tex(brushRing(red, 21, 256)),
     band: [3, 8, 13].map(s => tex(brushBand(c, s))),
     bandRed: [4, 9].map(s => tex(brushBand(red, s))),
@@ -44,7 +55,7 @@ export function buildInkSet(theme: Theme, paper: HTMLCanvasElement, vignette: HT
     vignette: tex(vignette),
     all: [],
   }
-  set.all = [...set.lyric, ...set.lyricIsland, ...set.dot, ...set.dotIsland, ...set.dotRed, ...set.drop, ...set.ring,
+  set.all = [...set.lyric, ...set.lyricRed, ...set.lyricIsland, ...set.lyricIslandRed, ...set.dot, ...set.dotIsland, ...set.dotIslandRed, ...set.dotRed, ...set.drop, ...set.ring, ...set.ringRed, ...set.noteRing,
     set.target, ...set.band, ...set.bandRed, ...set.splatInk, ...set.splatRed, set.paper, set.vignette]
   return set
 }

@@ -147,7 +147,8 @@ export function inkBlob(color: string, o: BlobOptions) {
 }
 
 /** 毛筆畫一圈：粗細起伏、起筆收筆各一端、尾端飛白。 */
-export function brushRing(color: string, seed: number, size = 256) {
+/** weight 調筆畫粗細：1 是大圈用的細筆；縮到音符大小的外框要更粗，筆壓與飛白才看得見。 */
+export function brushRing(color: string, seed: number, size = 256, weight = 1) {
   const { c, g } = canvas(size)
   const rnd = rng(seed)
   const half = size / 2
@@ -157,7 +158,7 @@ export function brushRing(color: string, seed: number, size = 256) {
   const steps = 90
   const width = (t: number) => {
     const taper = Math.min(1, t * 9) * (0.55 + 0.45 * Math.min(1, (1 - t) * 4))
-    return size * 0.034 * taper * (0.85 + 0.3 * Math.sin(t * 9 + seed))
+    return size * 0.034 * weight * taper * (0.85 + 0.3 * Math.sin(t * 9 + seed))
   }
   for (const [layer, alpha, grow] of [[3, 0.08, 2.4], [2, 0.1, 1.7], [1, 0.14, 1.25], [0, 0.88, 1]] as const) {
     void layer

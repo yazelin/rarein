@@ -246,8 +246,7 @@ export class Stage {
   inkGlyphs = true
   /** 音符大小倍數（標準 1、大 1.25、特大 1.5）：墨點與角上的判定圈一起放大。 */
   noteScale = 1
-  /** 高對比音符：每顆音符加一圈朱紅外框。 */
-  highContrast = false
+  noteStyle: import('../settings').NoteStyle = 'ink'
   /** 判定字：全部、只顯示失誤、關。 */
   judgeText: 'all' | 'miss' | 'off' = 'all'
   /** 畫淡的角（簡單譜沒用到的四個斜角）。 */
@@ -600,6 +599,8 @@ export class Stage {
     this.effects()
     // 音符
     const next = new Set<number>()
+    const red = this.noteStyle === 'red'
+    const outline = this.noteStyle === 'outline'
     let hubDone = false
     for (const note of visible) {
       const { t, lane, type, syl, island } = note
@@ -620,33 +621,38 @@ export class Stage {
         hubDone = true
         const ring = radius - (radius - centerRadius) * progress
         const dim = lead ? 1 : 0.18
-        this.put(pick(this.set.ring, seed), { x: cx, y: cy }, ring * 2 / 0.86, { alpha: (0.5 + 0.5 * progress) * dim, rot: seed })
-        if (this.highContrast && lead) lines.circle(cx, cy, ring * 0.93).stroke({ color: accent, width: 2.5 * scale, alpha: 0.5 + 0.45 * progress })
-        if (each && lead) this.put(this.set.target, { x: cx, y: cy }, ring * 2 / 0.86 * 1.04, { alpha: 0.35 + 0.5 * progress, rot: seed + 1 })
+        this.put(pick(red && !each ? this.set.ringRed : this.set.ring, seed), { x: cx, y: cy }, ring * 2 / 0.86, { alpha: (0.5 + 0.5 * progress) * dim, rot: seed })
+        if (outline && lead) this.put(pick(this.set.ringRed, seed), { x: cx, y: cy }, ring * 0.93 * 2 / 0.86, { rot: seed, alpha: 0.5 + 0.45 * progress })
+        if (each && lead) this.put(red ? pick(this.set.ring, seed) : this.set.target, { x: cx, y: cy }, ring * 2 / 0.86 * 1.04, { alpha: 0.35 + 0.5 * progress, rot: seed + 1 })
         continue
       }
       const glyph = note.kind === 'lyric' && syl ? this.single(syl) : undefined
       const rot = island ? bearing(lane) : seed
-      if (each) this.put(pick(this.set.splatRed, seed), p, radius * 0.34 * scale * (0.5 + 0.5 * progress), { rot, alpha: 0.5 * progress })
-      // 高對比：音符外緣加一圈朱紅框。
+      if (each) this.put(pick(red ? this.set.splatInk : this.set.splatRed, seed), p, radius * 0.34 * scale * (0.5 + 0.5 * progress), { rot, alpha: 0.5 * progress })
+      // 外框樣式：音符外緣加一圈朱紅框。
       const lyricBlob = !!glyph || (note.kind === 'lyric' && !this.inkGlyphs)
-      if (this.highContrast) {
+      if (outline) {
         const r = radius * scale * (lyricBlob ? 0.135 * (0.4 + 0.6 * progress) : 0.085 * (0.45 + 0.55 * progress))
-        lines.circle(p.x, p.y, r).stroke({ color: accent, width: Math.max(2.5, radius * 0.016 * scale), alpha: 0.6 + 0.4 * progress })
+        this.put(pick(this.set.noteRing, seed), p, r * 2 / 0.86, { rot, alpha: 0.6 + 0.4 * progress })
       }
       // 非墨文歌的歌詞音符：一樣是歌詞的大墨塊，只是沒有墨文筆勢。
       if (lyricBlob) {
         const size = radius * 0.46 * scale * (0.4 + 0.6 * progress)
-        const blob = island ? pick(this.set.lyricIsland, seed) : pick(this.set.lyric, seed)
+        const blobs = red && !each ? (island ? this.set.lyricIslandRed : this.set.lyricRed)
+          : (island ? this.set.lyricIsland : this.set.lyric)
+        const blob = pick(blobs, seed)
         this.put(blob, p, size, { rot, alpha: 0.3 + 0.7 * progress })
-        const texture = glyph && strokeTexture(glyph, lane, this.theme, 'red')
+        const texture = glyph && strokeTexture(glyph, lane, this.theme, red && !each ? 'ink' : 'red')
         if (texture) {
           const unit = radius / VERTEX_UNITS / STROKE_PX_PER_UNIT * strokeFit
           this.put(texture, p, 0, { scale: unit * scale * (0.45 + 0.55 * progress), alpha: clamp((progress - 0.15) / 0.5) })
         }
       } else {
         const size = radius * 0.25 * scale * (0.45 + 0.55 * progress)
-        const dot = each ? pick(this.set.dotRed, seed) : island ? pick(this.set.dotIsland, seed) : pick(this.set.dot, seed)
+        const dots = each ? (red ? this.set.dot : this.set.dotRed)
+          : island ? (red ? this.set.dotIslandRed : this.set.dotIsland)
+          : red ? this.set.dotRed : this.set.dot
+        const dot = pick(dots, seed)
         this.put(dot, p, size, { rot, alpha: 0.4 + 0.6 * progress })
       }
     }
