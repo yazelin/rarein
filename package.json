@@ -9,6 +9,7 @@
     "test": "vitest run --exclude tests/e2e",
     "test:e2e": "playwright test",
     "build": "python3 tools/catalog.py && vite build",
+    "build:larch": "python3 tools/catalog.py && VITE_MEDIA_BASE=https://yazelin.github.io/rarein/ vite build --outDir dist-larch",
     "preview": "vite preview"
   },
   "dependencies": {

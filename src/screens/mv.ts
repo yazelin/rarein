@@ -1,4 +1,5 @@
 import { inLarch } from '../embed'
+import { mediaUrl } from '../media'
 import type { ListedSong } from '../songs'
 import { button } from './select'
 
@@ -22,7 +23,7 @@ export function mv(root: HTMLElement, song: ListedSong, signal?: AbortSignal) {
     video.playsInline = true
     video.autoplay = true
     video.preload = 'metadata'
-    video.src = `./${song.dir}/${file}`
+    video.src = mediaUrl(song.dir, file)
     video.setAttribute('aria-label', song.title + ' MV')
     media = video
     wrap.classList.add('mv-file')

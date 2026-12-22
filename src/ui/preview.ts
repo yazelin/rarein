@@ -1,4 +1,5 @@
 import type { Song } from '../core/chart'
+import { mediaUrl } from '../media'
 import { larchVolume, onLarchVolume } from '../larch'
 
 const KEY = 'rarein.preview'
@@ -13,7 +14,7 @@ function remember(on: boolean) {
 export function createPreview(song: Song & { dir: string; preview?: {from:number; to:number} }, signal: AbortSignal) {
   const chorus = song.preview ?? song.sections.find(s => s.kind === 'chorus') ?? { from: 0, to: Math.min(30, song.duration) }
   const from = chorus.from, to = chorus.to
-  const audio = new Audio(`./${song.dir}/${song.audio}`)
+  const audio = new Audio(mediaUrl(song.dir, song.audio))
   audio.preload = 'auto'
   audio.volume = 0
   let on = previewEnabled()

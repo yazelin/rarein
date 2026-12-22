@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
-"""把 dist/ 打包成 zip 上傳成 Larch 網頁遊戲，再把作品的遊戲卡指到新的 build。
-用法：npm run build && python3 tools/larch/upload.py [--dry]
+"""把 dist-larch/ 打包成 zip 上傳成 Larch 網頁遊戲，再把作品的遊戲卡指到新的 build。
+用法：npm run build:larch && python3 tools/larch/upload.py [--dry]
+音檔與 MV 不進遊戲包，遊戲執行時從 GitHub Pages 讀；上傳前確認 Pages 上每個大檔都已就緒。
 專案與卡片 id 記在 tools/larch/larch.json；金鑰從 ~/.config/larch/key 讀，只在記憶體。
 流程照官方 larch_web_game_spec：開上傳 → 分段 PUT → finish → 查 job → larch_web_game 改卡。"""
 import hashlib, io, json, os, sys, time, urllib.error, urllib.request, zipfile
@@ -10,11 +11,33 @@ CFG = os.path.join(ROOT, 'tools/larch/larch.json')
 cfg = json.load(open(CFG)); P = cfg['projectId']
 API = 'https://larch.ink/api/agent'
 
+DIST = os.path.join(ROOT, 'dist-larch')
+PAGES = 'https://yazelin.github.io/rarein/'
+if not os.path.isdir(DIST): raise SystemExit('先跑 npm run build:larch')
+# 遊戲包裡每首歌要讀的音檔與影片，Pages 上都要回 200，不然 Larch 版會缺歌。
+index = json.load(open(os.path.join(DIST, 'songs/index.json')))
+need = []
+for song in index:
+    need.append(song['dir'] + '/' + song['audio'])
+    for f in os.listdir(os.path.join(ROOT, song['dir'])):
+        if f.endswith('.mp4'): need.append(song['dir'] + '/' + f)
+for rel in need:
+    local = os.path.getsize(os.path.join(ROOT, rel))
+    req = urllib.request.Request(PAGES + rel, method='HEAD', headers={'User-Agent': 'Mozilla/5.0', 'Origin': 'https://larch.ink'})
+    try:
+        r = urllib.request.urlopen(req, timeout=60)
+    except urllib.error.HTTPError as e:
+        raise SystemExit(f'Pages 還沒有 {rel}（{e.code}），先部署 main 再上傳')
+    size = int(r.headers.get('Content-Length') or -1)
+    if size != local: raise SystemExit(f'Pages 上的 {rel} 跟本機不一樣（{size} ≠ {local}），等 Pages 部署完再上傳')
+    if r.headers.get('Access-Control-Allow-Origin') != '*': raise SystemExit(f'{rel} 沒有跨網域標頭')
+print(f'Pages 上 {len(need)} 個音檔與影片都已就緒')
+
 buf = io.BytesIO(); names = []
 with zipfile.ZipFile(buf, 'w', zipfile.ZIP_DEFLATED) as z:
-    for d, _, fs in os.walk(os.path.join(ROOT, 'dist')):
+    for d, _, fs in os.walk(DIST):
         for f in sorted(fs):
-            full = os.path.join(d, f); rel = os.path.relpath(full, os.path.join(ROOT, 'dist')).replace(os.sep, '/')
+            full = os.path.join(d, f); rel = os.path.relpath(full, DIST).replace(os.sep, '/')
             if not rel.isascii(): raise SystemExit('檔名要英數：' + rel)
             names.append(rel); z.write(full, rel)
 data = buf.getvalue(); sha = hashlib.sha1(data).hexdigest()
