@@ -31,6 +31,8 @@ type Practice = {
   accepts?: boolean
   /** 為 true 時不判定也不記失誤，音符照常飛過判定點（畫面校準用）。 */
   idle?: boolean
+  /** 為 true 時由程式自動演奏（feed）：玩家按鍵只通知 down，不進判定。 */
+  auto?: boolean
   /** 每一個判定結果（含長按、滑動的起點與結尾）。 */
   judged?(event: JudgeEvent, via: 'press' | 'release' | 'tick'): void
 }
@@ -130,7 +132,7 @@ export function session(app: Application, canvas: HTMLCanvasElement, clock: Song
         if (!practice.silent) { stage.flash(lane, 'perfect'); sound?.hit(lane, 'perfect') }
         practice.down(lane, source, raw)
       }
-      if (playing && !practice?.idle) {
+      if (playing && !practice?.idle && !practice?.auto) {
         if (action === 'press') held.add(lane)
         else held.delete(lane)
         const time = judgeTime(raw)
