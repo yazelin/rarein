@@ -6,6 +6,8 @@ import { start,click,at, noVideo, beginIntro } from './fixtures/short'
 test.beforeEach(async ({ page }) => {
   await page.route(/youtube(-nocookie)?\.com/, route => route.fulfill({ contentType: 'text/html', body: '<!doctype html>' }))
   await noVideo(page)
+  // 開場故事當作看過：這些測試直接開首頁，不經 start()。
+  await page.addInitScript(() => { try { if (!localStorage.getItem('rarein.story')) localStorage.setItem('rarein.story', 'done') } catch { /* 儲存空間被擋 */ } })
 })
 
 for (const song of songs) test('開啟歌曲 '+song.id,async({page})=>{

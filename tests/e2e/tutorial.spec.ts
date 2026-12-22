@@ -140,7 +140,7 @@ test('第一次進選歌頁問「先玩教學？」，只問一次，可略過�
 
 test('Larch 內嵌時同樣會問', async ({ page }) => {
   await page.route('**/embed-host', route => route.fulfill({ contentType: 'text/html', body: '<iframe id="g" style="width:1000px;height:700px" src="/?test-chart=short&larch=1"></iframe>' }))
-  await page.addInitScript(() => { if (location.pathname === '/') { localStorage.removeItem('rarein.tutorial'); localStorage.setItem('rarein.settings.v1', '{"cinematic":false}') } })
+  await page.addInitScript(() => { if (location.pathname === '/') { localStorage.removeItem('rarein.tutorial'); localStorage.setItem('rarein.story', 'done'); localStorage.setItem('rarein.settings.v1', '{"cinematic":false}') } })
   await page.goto('/embed-host')
   const frame = page.frameLocator('#g')
   await frame.locator('#start').click()
