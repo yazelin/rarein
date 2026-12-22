@@ -65,6 +65,8 @@
 #story .st-gate.ready { cursor: pointer }
 #story .st-gate .g-box { display: grid; justify-items: center; gap: 18px; transform: translateY(-4vh) }
 #story .st-gate .g-drop { position: relative; width: 120px; height: 120px }
+/* 墨暈與墨心各自撐滿墨點範圍：它們有 will-change: transform，會變成內部 svg 的定位基準，沒撐開就是 0 高、整顆墨點看不見。 */
+#story .st-gate .g-halo, #story .st-gate .g-core { position: absolute; inset: 0 }
 #story .st-gate .g-drop svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible }
 #story .st-gate .g-core { animation: st-g-breathe 2.6s ease-in-out infinite; transform-origin: 50% 50%; will-change: transform, opacity }
 #story .st-gate .g-halo { animation: st-g-bleed 3.9s cubic-bezier(.2,.6,.3,1) infinite; transform-origin: 50% 50%; will-change: transform, opacity; opacity: 0 }
