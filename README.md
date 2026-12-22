@@ -12,9 +12,10 @@
 | --- | --- | --- | --- |
 | 黑潮之刃 | 林亞澤 | [《黑潮之刃》](https://larch.ink/play/market/47b3ce35-19dd-4c62-a71a-386ba4e2f877) | 墨文 |
 | 格莉奇 4KB | 林亞澤（演唱：格莉奇，AI 合成） | 《格莉奇》 | 中文 |
-| Mana 的搬家日（A 版） | Yapi | [《Mana 的搬家日》](https://larch.ink/play/market/e0376988-1214-4496-aa16-94610dbb5701) | 中文（未校對，遊戲中不顯示） |
+| Mana 的搬家日（A 版） | Yapi | [《Mana 的搬家日》](https://larch.ink/play/market/e0376988-1214-4496-aa16-94610dbb5701) | 中文 |
 | Novita | 憂律（中文翻譯：憂律） | [《諾維塔人工島》](https://larch.ink/play/market/ffb293cb-8e33-4814-b2e2-1facdaacba4d) | 法文 |
 | 禁戲斷魂 | 拾舊 | [《整宅》](https://larch.ink/play/market/46635738-dbb0-4626-9d2a-de2630ade82a) 主題曲 | 中文 |
+| 自己的東西自己搬 | Lee Yueh | [《搖滾搬家公司》](https://larch.ink/play/market/1c8cf52b-9ef9-4b15-963f-dd434825b497) | 中文 |
 
 歌曲版權屬於各自的作者，收錄已取得同意。選歌頁頂列與墨帖都能進「收錄曲目」頁，看每首歌的作者、作品與連結。
 
