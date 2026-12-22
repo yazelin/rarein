@@ -1,4 +1,5 @@
 import type { ListedSong } from '../songs'
+import { mediaUrl } from '../media'
 import { coverInk } from '../ui/cover'
 import { creditText, languageOf, linkButtons, openExternal } from '../ui/credits'
 import { genreName, loadLarchMeta, type LarchMeta } from '../ui/larchMeta'
@@ -58,7 +59,7 @@ function card(song: ListedSong, meta: LarchMeta | null) {
   li.dataset.song = song.id
   li.dataset.larch = meta ? meta.source : 'none'
   const art = meta?.images.cover ?? meta?.images.banner
-  const bg = art ? `./${song.dir}/${art}` : `./${song.dir}/${song.cover}`
+  const bg = mediaUrl(song.dir, art || song.cover)
   li.innerHTML = `<span class="c-bg">${coverInk(song.title)}<img src="${esc(bg)}" alt="" loading="lazy" decoding="async"></span>
     <div class="c-head"><span class="c-meta"><em>${languageOf(song)}</em>${song.charts.easy ? `<em>簡單 Lv ${song.charts.easy.level}</em>` : ''}<em>普通 Lv ${song.charts.normal.level}</em><em>困難 Lv ${song.charts.hard.level}</em></span>
       <strong>${esc(song.title)}</strong></div>
@@ -72,7 +73,7 @@ function card(song: ListedSong, meta: LarchMeta | null) {
     if (meta.images.avatar) {
       const avatar = document.createElement('img')
       avatar.className = 'c-avatar'
-      avatar.src = `./${song.dir}/${meta.images.avatar}`
+      avatar.src = mediaUrl(song.dir, meta.images.avatar)
       avatar.alt = meta.author.name
       avatar.width = avatar.height = 48
       avatar.decoding = 'async'

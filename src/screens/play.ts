@@ -1,4 +1,5 @@
 import { clearKind } from '../ui/stats'
+import { mediaUrl } from '../media'
 import { SongClock } from '../audio/clock'
 import { lyricDisplay, type Chart } from '../core/chart'
 import { phraseGlyphs } from '../core/lexicon'
@@ -21,7 +22,7 @@ export async function play(root: HTMLElement, canvas: HTMLCanvasElement, ctx: Au
   restart: () => void, device: keyof Settings['offset'], backdrop?: Backdrop) {
   const [app, buffer, chart, metadata] = await Promise.all([
     rendererFor(canvas),
-    read(song.dir + '/' + song.audio).then(r => r.arrayBuffer()).then(data => ctx.decodeAudioData(data)),
+    fetch(mediaUrl(song.dir, song.audio)).then(r => { if (!r.ok) throw new Error(song.audio); return r.arrayBuffer() }).then(data => ctx.decodeAudioData(data)),
     read(song.dir + '/' + song.charts[level].file).then(r => r.json() as Promise<Chart>),
     read(song.dir + '/song.json').then(r=>r.json()),
   ])

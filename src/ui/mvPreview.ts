@@ -1,4 +1,5 @@
 import { inLarch } from '../embed'
+import { mediaUrl } from '../media'
 import type { ListedSong } from '../songs'
 
 const ORIGIN = 'https://www.youtube-nocookie.com'
@@ -48,7 +49,7 @@ function mountVideoPreview(jacket: HTMLElement, song: ListedSong, signal: AbortS
   video.tabIndex = -1
   video.disablePictureInPicture = true
   video.setAttribute('muted', '')
-  video.src = `./${song.dir}/${file}#t=${from}`
+  video.src = `${mediaUrl(song.dir, file)}#t=${from}`
   wrap.append(video)
   jacket.querySelector('img')?.after(wrap)
   const seek = () => { try { video.currentTime = from } catch { /* 還沒載入 */ } }

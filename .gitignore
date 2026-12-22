@@ -1,6 +1,7 @@
 .superpowers/
 node_modules/
 dist/
+dist-larch/
 .stems/
 shots/
 __pycache__/
