@@ -195,6 +195,16 @@ test.describe('手機直式', () => {
     await shot(page, 'songs-mobile')
     await shot(page, 'songs-mobile-full', true)
   })
+  test('手機收錄頁不顯示右下角浮動按鈕（避免壓到卡片的字），回選歌頁又會出現', async ({ page }) => {
+    await start(page)
+    const cluster = page.locator('.yz-cluster')
+    test.skip(await cluster.count() === 0, '測試環境沒有注入推廣按鈕')
+    await page.getByRole('button', { name: '收錄曲目', exact: true }).tap()
+    await page.locator('.credits-list > li').first().waitFor()
+    await expect(cluster).toBeHidden()
+    await page.getByRole('button', { name: '回選歌', exact: true }).tap()
+    await expect(cluster).toBeVisible()
+  })
 })
 
 test.describe('中文、法文歌的歌詞顯示', () => {

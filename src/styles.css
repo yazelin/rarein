@@ -457,6 +457,8 @@ body:has(.mv) { overflow: hidden }
 @media (min-width: 1000px) { .visual { align-self: start } }
 
 body:has(.mv) :is(.yz-cluster, .yz-bubble) { display: none !important }
+/* 收錄頁在窄螢幕整頁都是卡片，右下角的浮動按鈕會壓到字；其他畫面照常顯示。 */
+@media (max-width: 720px) { body:has(.songs-page) :is(.yz-cluster, .yz-bubble) { display: none !important } }
 @media (max-width: 600px) {
   #tutorial { padding: 12px 14px 10px }
   #tutorial h2 { font-size: 20px; margin-bottom: 3px }
