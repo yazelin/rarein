@@ -94,7 +94,7 @@ uv pip install numpy demucs pyyaml jsonschema pypinyin opencc-python-reimplement
 
 準備錄音、封面與歌詞。歌詞檔 `lyrics.json` 請照 `songs/heichao/song.json` 的 `lines`、`sections` 兩個欄位填寫，時間用秒，每行的 `say` 用空格分隔音節。也可以直接提供已對齊的 `syllables.json`，這時需把上述兩欄寫進歌曲資料。
 
-將以下範例存成 `meta.yaml`，換成實際資料。封面路徑相對於這份檔案。若有 MV，優先附上影片檔：選填欄位 `video`（橫式 16:9）與 `videoPortrait`（直式 9:16，手機直式時使用），路徑相對於 `meta.yaml`。已經是 720p 以內、faststart 的 H.264 mp4 會原樣複製，其他的壓成 720p（直式 720×1280）H.264 CRF 31、AAC 112k、faststart，存成 `mv.mp4`、`mvv.mp4`；影片有聲音時工具會和音檔互相關，時間差超過 0.02 秒就自動填 `mvOffset`。只有直式影片的歌也可以：看 MV 頁任何方向都播直式，選歌頁預覽把直式裁成橫的。選歌頁會在封面位置靜音循環播放試聽區段，「看 MV」頁直接播放。沒有影片檔時才用 `youtube` 欄位（影片代號）：選歌頁嵌入 YouTube 預覽；在 Larch 這類沙盒 iframe 裡 YouTube 無法播放，只顯示封面，MV 頁改成「在 YouTube 觀看」按鈕。MV 與音檔的起點不同時，加選填欄位 `mvOffset`（秒，預設 0），預覽會從試聽起點加上這個值開始播。
+將以下範例存成 `meta.yaml`，換成實際資料。封面路徑相對於這份檔案。若有 MV，優先附上影片檔：選填欄位 `video`（橫式 16:9）與 `videoPortrait`（直式 9:16，手機直式時使用），路徑相對於 `meta.yaml`。已經是 720p 以內、faststart 的 H.264 mp4 會原樣複製，其他的壓成 720p（直式 720×1280）H.264 CRF 31、AAC 112k、faststart，存成 `mv.mp4`、`mvv.mp4`；影片有聲音時工具會和音檔互相關，時間差超過 0.02 秒就自動填 `mvOffset`。只有直式影片的歌也可以：看 MV 頁任何方向都播直式，選歌頁預覽把直式裁成橫的。選歌頁會在封面位置靜音循環播放試聽區段，「看 MV」頁直接播放。沒有影片檔時才用 `youtube` 欄位（影片代號）：選歌頁嵌入 YouTube 預覽；在 Larch 這類沙盒 iframe 裡 YouTube 無法播放，只顯示封面，MV 頁改成「在 YouTube 觀看」按鈕。MV 與音檔的起點不同時，加選填欄位 `mvOffset`（秒，預設 0），預覽會從試聽起點加上這個值開始播。剪過的短版 MV 從歌的中段開始時，`mvOffset` 是負的（影片第 0 秒對到歌的第幾秒，取負值），試聽區段要選在影片涵蓋的範圍內。
 
 ```yaml
 title: 新曲

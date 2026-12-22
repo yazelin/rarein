@@ -14,10 +14,12 @@
   "bpm": 154.7,
   "version": 1,
   "cover": "cover.webp",
+  "video": "mv.mp4",
+  "mvOffset": -122.193,
   "videoPortrait": "mvv.mp4",
   "preview": {
-    "from": 68.9,
-    "to": 86.1
+    "from": 127.94,
+    "to": 145.14
   },
   "sections": [
     {
