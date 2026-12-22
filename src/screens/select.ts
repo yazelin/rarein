@@ -56,6 +56,14 @@ async function structure(song: ListedSong, box: Element, signal: AbortSignal) {
   if (signal.aborted) return
   const blocks = song.sections.map(s => `<i class="${s.kind}" style="left:${s.from / song.duration * 100}%;width:${(s.to - s.from) / song.duration * 100}%"><b>${sectionName[s.kind] ?? ''}</b></i>`).join('')
   box.innerHTML = `${curve}<div class="blocks">${blocks}</div>`
+  // 段落太窄放不下名稱（手機橫放、短段落）就不顯示，免得字被切一半。
+  const fitLabels = () => box.querySelectorAll<HTMLElement>('.blocks b').forEach(b => {
+    b.style.visibility = ''
+    if (b.scrollWidth > b.clientWidth + 1) b.style.visibility = 'hidden'
+  })
+  const ro = new ResizeObserver(fitLabels)
+  ro.observe(box)
+  signal.addEventListener('abort', () => ro.disconnect(), { once: true })
 }
 
 /** 一首歌的詳細區：封面、資料、各難度（等級數字、最佳成績、音符數）。 */

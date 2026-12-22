@@ -788,3 +788,16 @@ article.song .credit button.link { font-size: 13px; padding: 2px 12px; min-heigh
 dialog.paused label.volume { display: flex; align-items: center; gap: 10px; margin: 4px 0 18px; font: 500 15px var(--serif); letter-spacing: 0.08em; text-align: left }
 dialog.paused label.volume input { flex: 1; min-width: 0; accent-color: var(--red) }
 dialog.paused label.volume output { min-width: 3.2em; text-align: right; font-variant-numeric: tabular-nums }
+
+/* 難度卡所在欄太窄（手機橫放）時，最佳成績改放下一行，說明字才有完整寬度。 */
+.levels { container: levels / inline-size }
+@container levels (max-width: 340px) {
+  button.level { grid-template-columns: auto 1fr; grid-template-areas: "num name" "num hint" "best best" "notes notes" }
+  .lv-best { justify-content: flex-start; max-width: none; text-align: left; margin-top: 4px }
+}
+/* 矮螢幕（手機橫放）：右下角的推廣按鈕改直排縮小，頁面右側留空，不蓋住難度卡與按鈕。Larch 內嵌時這組按鈕本來就隱藏。 */
+@media (max-height: 560px) and (orientation: landscape) {
+  .yz-cluster { flex-direction: column; gap: 6px !important; right: 6px !important; bottom: 8px !important }
+  .yz-cluster a { width: 30px !important; height: 30px !important }
+  body:not(.embedded) #app { padding-right: 42px }
+}
