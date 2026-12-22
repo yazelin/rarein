@@ -19,7 +19,7 @@ jobs:
           cache: npm
       - run: npm ci
       - run: sudo apt-get update -q && sudo apt-get install -y -q ffmpeg
-      - run: python3 -m pip install --user jsonschema numpy pyyaml pypinyin opencc-python-reimplemented
+      - run: python3 -m pip install --user jsonschema numpy pyyaml pypinyin opencc-python-reimplemented pillow
       - run: npm run typecheck
       - run: npm test
       - run: npm run build

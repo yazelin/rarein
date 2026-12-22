@@ -19,7 +19,7 @@
 | Credo in Tenebris | 茶葉飲料 | [《最後的聖戰》](https://larch.ink/play/market/teawithoutsugar/zuihoudeshengzhan) | 英文、拉丁文 |
 | Little Fox, Little Cat | 茶葉飲料 | [《男孩與貓》](https://larch.ink/play/market/teawithoutsugar/nan-hai-yu-mao) 片尾曲 | 英文 |
 
-歌曲版權屬於各自的作者，收錄已取得同意。選歌頁頂列與墨帖都能進「收錄曲目」頁，看每首歌的作者、作品與連結。
+歌曲版權屬於各自的作者，收錄已取得同意。選歌頁頂列與墨帖都能進「收錄曲目」頁。每首歌一張卡片，以作品封面為底，列出作者頭像、作者與作品（連到 Larch）、作品的標籤與類型，以及作品頁與影片連結。這些資料每天從 Larch 自動更新，做法見[Larch 作者與作品資料](#larch-作者與作品資料)。
 
 ## 按鍵
 
@@ -79,7 +79,7 @@
 
 ## 本機開發
 
-使用 Node.js 24。測試與建置會用 Python 3 的 jsonschema 套件檢查曲庫，請在 Python 虛擬環境執行 `python3 -m pip install jsonschema`。在專案根目錄執行下列指令，開啟終端機顯示的網址。
+使用 Node.js 24。測試與建置會用 Python 3 的 jsonschema 套件檢查曲庫，Larch 資料工具的測試要 Pillow，請在 Python 虛擬環境執行 `python3 -m pip install jsonschema pillow`。在專案根目錄執行下列指令，開啟終端機顯示的網址。
 
 ```sh
 npm ci
@@ -105,7 +105,7 @@ npm run test:e2e
 uv venv --system-site-packages ~/.cache/rarein-tools
 source ~/.cache/rarein-tools/bin/activate
 uv pip install torch==2.7.1 torchaudio==2.7.1 --index-url https://download.pytorch.org/whl/cpu
-uv pip install numpy demucs pyyaml jsonschema pypinyin opencc-python-reimplemented
+uv pip install numpy demucs pyyaml jsonschema pypinyin opencc-python-reimplemented pillow
 ```
 
 ### 放入歌曲與製譜
@@ -188,6 +188,22 @@ python3 tools/chart_gen.py songs/new-song --backing 分軌資料夾/no_vocals.wa
 工具會依音符密度、同時按、長按與滑動建議等級。可在 `song.json` 修改各難度的 `level`，再執行 `python3 tools/catalog.py --update` 更新索引。
 
 在開發站開啟 `/editor/?song=new-song&level=normal`，按「播放」聽拍點，拖動音符對齊半拍，按住 Shift 可對齊四分之一拍。按「存檔」後把網址的 `normal` 改成 `easy`、`hard` 各修一次。回選歌頁試玩三種難度。重跑對齊或製譜會覆寫手調結果，請先備份。另見[製譜範例](tools/README.md)。
+
+### Larch 作者與作品資料
+
+收錄曲目頁的作者頭像、作品封面、標籤與類型來自 Larch。在 `song.json` 的 `credits` 擇一填寫：
+
+- `larchGameId`：Larch 商店的作品編號，也就是 `larch.ink/play/market/<編號>` 的那一段。用自訂網址（`/play/market/<代稱>/<自訂網址>`）的作品，網址裡沒有編號，要另外查到再填。
+- `larchCreator`：沒有對應的 Larch 作品時，填作者代稱（`larch.ink/@<代稱>`），只抓作者資料，以作者頁橫幅為卡片底圖。〈格莉奇 4KB〉填 `glitch`，出處照舊是 YouTube 頻道。
+
+```sh
+python3 tools/larch_meta.py            # 全部歌曲
+python3 tools/larch_meta.py heichao    # 只更新一首
+```
+
+工具只用 GET 讀公開端點（`/api/marketplace/<編號>`、`/api/creators/<代稱>`），寫出 `songs/<代號>/larch.json`（作者名、代稱、作者頁、作品名、作品頁、標籤、類型、Larch 上的更新時間），並把圖存成 `larch/avatar.webp`（128×128）、`larch/cover.webp` 或 `larch/banner.webp`（寬 800）。Larch 會拒絕帶別站 Origin 的請求，所以遊戲不在玩家的瀏覽器裡即時抓，一律先存進 repo。作者換圖時圖片網址會變，工具比對網址，網址沒變就不重抓；內容沒變就不改檔。抓失敗時保留舊檔並照常結束，不讓建置失敗。沒有 `larch.json` 的歌照舊顯示 `credits` 的手寫資料。
+
+`.github/workflows/larch-meta.yml` 每天台灣時間清晨 5:17 執行這支工具，也可以在 Actions 手動執行。有變動才提交到預設分支，再觸發 GitHub Pages 部署。
 
 ## 授權
 
