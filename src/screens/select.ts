@@ -213,7 +213,7 @@ export function select(root: HTMLElement, songs: ListedSong[], signal: AbortSign
       return `<i data-level="${l.id}" title="${l.name}"><b>${song.levels?.[l.id] ?? ''}</b>${best ? `<s title="${markOf(best.rank)}">${sealHtml(best.rank, 'row-seal')}</s>` : ''}</i>`
     }).join('')
     b.innerHTML = `<span class="thumb">${coverInk(song.title)}<img src="./${song.dir}/thumb.webp" alt="" width="128" height="72" loading="lazy" decoding="async"></span>
-      <span class="r-title">${esc(song.title)}</span><span class="r-artist">${esc(song.credits?.author ?? song.artist)}　${Math.round(song.bpm)} BPM</span><span class="r-lv">${marks}</span>`
+      <span class="r-title" title="${esc(song.title)}">${esc(song.title)}</span><span class="r-artist"><span class="r-who">${esc(song.credits?.author ?? song.artist)}</span><span class="r-bpm">${Math.round(song.bpm)} BPM</span></span><span class="r-lv">${marks}</span>`
     b.querySelector("img")!.onerror = () => b.querySelector("img")!.remove()
     b.onclick = () => choose(rows.indexOf(row))
     row.append(b)
