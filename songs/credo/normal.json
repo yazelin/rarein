@@ -1,0 +1,2767 @@
+{
+  "song": "credo",
+  "level": "normal",
+  "notes": [
+    {
+      "t": 22.195,
+      "lane": 7,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "I",
+      "line": 0,
+      "phrase": 0,
+      "onset": ""
+    },
+    {
+      "t": 22.48,
+      "lane": 2,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "saw",
+      "line": 0,
+      "phrase": 0,
+      "onset": "s"
+    },
+    {
+      "t": 22.91,
+      "lane": 1,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "the",
+      "line": 0,
+      "phrase": 0,
+      "onset": "\u03b8"
+    },
+    {
+      "t": 23.03,
+      "lane": 1,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "truth",
+      "line": 0,
+      "phrase": 0,
+      "onset": "t"
+    },
+    {
+      "t": 24.6,
+      "lane": 4,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "be",
+      "line": 0,
+      "phrase": 0,
+      "onset": "b"
+    },
+    {
+      "t": 25.002,
+      "lane": 0,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "hind",
+      "line": 0,
+      "phrase": 0,
+      "onset": "h"
+    },
+    {
+      "t": 26.345,
+      "lane": 7,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "Your",
+      "line": 0,
+      "phrase": 0,
+      "onset": "j"
+    },
+    {
+      "t": 26.867,
+      "lane": 7,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "eyes",
+      "line": 0,
+      "phrase": 0,
+      "onset": ""
+    },
+    {
+      "t": 29.074,
+      "lane": 7,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "I",
+      "line": 1,
+      "phrase": 0,
+      "onset": ""
+    },
+    {
+      "t": 29.255,
+      "lane": 4,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "watched",
+      "line": 1,
+      "phrase": 0,
+      "onset": "w"
+    },
+    {
+      "t": 29.7,
+      "lane": 7,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "Your",
+      "line": 1,
+      "phrase": 0,
+      "onset": "j"
+    },
+    {
+      "t": 30.137,
+      "lane": 7,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "light",
+      "line": 1,
+      "phrase": 0,
+      "onset": "l"
+    },
+    {
+      "t": 31.41,
+      "lane": 4,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "be",
+      "line": 1,
+      "phrase": 0,
+      "onset": "b"
+    },
+    {
+      "t": 31.86,
+      "lane": 0,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "come",
+      "line": 1,
+      "phrase": 0,
+      "onset": "k"
+    },
+    {
+      "t": 33.126,
+      "lane": 1,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "the",
+      "line": 1,
+      "phrase": 0,
+      "onset": "\u03b8"
+    },
+    {
+      "t": 33.547,
+      "lane": 5,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "night",
+      "line": 1,
+      "phrase": 0,
+      "onset": "n"
+    },
+    {
+      "t": 35.64,
+      "lane": 1,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "The",
+      "line": 2,
+      "phrase": 0,
+      "onset": "\u03b8"
+    },
+    {
+      "t": 35.88,
+      "lane": 4,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "blood",
+      "line": 2,
+      "phrase": 0,
+      "onset": "b"
+    },
+    {
+      "t": 36.462,
+      "lane": 7,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "You",
+      "line": 2,
+      "phrase": 0,
+      "onset": "j"
+    },
+    {
+      "t": 36.99,
+      "lane": 3,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "shed",
+      "line": 2,
+      "phrase": 0,
+      "onset": "\u0283"
+    },
+    {
+      "t": 39.03,
+      "lane": 1,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "the",
+      "line": 2,
+      "phrase": 0,
+      "onset": "\u03b8"
+    },
+    {
+      "t": 39.51,
+      "lane": 2,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "souls",
+      "line": 2,
+      "phrase": 0,
+      "onset": "s"
+    },
+    {
+      "t": 40.008,
+      "lane": 7,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "You",
+      "line": 2,
+      "phrase": 0,
+      "onset": "j"
+    },
+    {
+      "t": 40.23,
+      "lane": 0,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "claimed",
+      "line": 2,
+      "phrase": 0,
+      "onset": "k"
+    },
+    {
+      "t": 42.21,
+      "lane": 7,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "Yet",
+      "line": 3,
+      "phrase": 0,
+      "onset": "j"
+    },
+    {
+      "t": 42.653,
+      "lane": 2,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "still",
+      "line": 3,
+      "phrase": 0,
+      "onset": "s"
+    },
+    {
+      "t": 43.456,
+      "lane": 7,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "I",
+      "line": 3,
+      "phrase": 0,
+      "onset": ""
+    },
+    {
+      "t": 43.616,
+      "lane": 4,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "whis",
+      "line": 3,
+      "phrase": 0,
+      "onset": "w"
+    },
+    {
+      "t": 44.34,
+      "lane": 4,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "per",
+      "line": 3,
+      "phrase": 0,
+      "onset": "p"
+    },
+    {
+      "t": 44.921,
+      "lane": 7,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "Your",
+      "line": 3,
+      "phrase": 0,
+      "onset": "j"
+    },
+    {
+      "t": 45.382,
+      "lane": 0,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "ho",
+      "line": 3,
+      "phrase": 0,
+      "onset": "h"
+    },
+    {
+      "t": 46.285,
+      "lane": 7,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "ly",
+      "line": 3,
+      "phrase": 0,
+      "onset": "l"
+    },
+    {
+      "t": 46.988,
+      "lane": 5,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "name",
+      "line": 3,
+      "phrase": 0,
+      "onset": "n"
+    },
+    {
+      "t": 47.95,
+      "lane": 5,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "No",
+      "line": 4,
+      "phrase": 0,
+      "onset": "n"
+    },
+    {
+      "t": 48.354,
+      "lane": 5,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "more",
+      "line": 4,
+      "phrase": 0,
+      "onset": "m"
+    },
+    {
+      "t": 48.777,
+      "lane": 7,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "lies",
+      "line": 4,
+      "phrase": 0,
+      "onset": "l"
+    },
+    {
+      "t": 49.26,
+      "lane": 5,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "no",
+      "line": 4,
+      "phrase": 0,
+      "onset": "n"
+    },
+    {
+      "t": 49.642,
+      "lane": 5,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "more",
+      "line": 4,
+      "phrase": 0,
+      "onset": "m"
+    },
+    {
+      "t": 50.064,
+      "lane": 1,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "dis",
+      "line": 4,
+      "phrase": 0,
+      "onset": "d"
+    },
+    {
+      "t": 50.487,
+      "lane": 0,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "guise",
+      "line": 4,
+      "phrase": 0,
+      "onset": "g"
+    },
+    {
+      "t": 51.112,
+      "lane": 7,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "I",
+      "line": 5,
+      "phrase": 0,
+      "onset": ""
+    },
+    {
+      "t": 51.38,
+      "lane": 2,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "see",
+      "line": 5,
+      "phrase": 0,
+      "onset": "s"
+    },
+    {
+      "t": 51.77,
+      "lane": 1,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "the",
+      "line": 5,
+      "phrase": 0,
+      "onset": "\u03b8"
+    },
+    {
+      "t": 51.99,
+      "lane": 1,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "dark",
+      "line": 5,
+      "phrase": 0,
+      "onset": "d"
+    },
+    {
+      "t": 52.64,
+      "lane": 5,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "ness",
+      "line": 5,
+      "phrase": 0,
+      "onset": "n"
+    },
+    {
+      "t": 53.143,
+      "lane": 7,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "in",
+      "line": 5,
+      "phrase": 0,
+      "onset": ""
+    },
+    {
+      "t": 53.444,
+      "lane": 7,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "Your",
+      "line": 5,
+      "phrase": 0,
+      "onset": "j"
+    },
+    {
+      "t": 53.867,
+      "lane": 7,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "eyes",
+      "line": 5,
+      "phrase": 0,
+      "onset": ""
+    },
+    {
+      "t": 54.33,
+      "lane": 7,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "Yet",
+      "line": 6,
+      "phrase": 0,
+      "onset": "j"
+    },
+    {
+      "t": 54.89,
+      "lane": 7,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "e",
+      "line": 6,
+      "phrase": 0,
+      "onset": ""
+    },
+    {
+      "t": 55.136,
+      "lane": 4,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "ven",
+      "line": 6,
+      "phrase": 0,
+      "onset": "v"
+    },
+    {
+      "t": 55.58,
+      "lane": 5,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "now",
+      "line": 6,
+      "phrase": 0,
+      "onset": "n"
+    },
+    {
+      "t": 56.262,
+      "lane": 7,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "I",
+      "line": 6,
+      "phrase": 0,
+      "onset": ""
+    },
+    {
+      "t": 56.403,
+      "lane": 5,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "kneel",
+      "line": 6,
+      "phrase": 0,
+      "onset": "n"
+    },
+    {
+      "t": 56.905,
+      "lane": 7,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "and",
+      "line": 6,
+      "phrase": 0,
+      "onset": ""
+    },
+    {
+      "t": 57.27,
+      "lane": 4,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "pray",
+      "line": 6,
+      "phrase": 0,
+      "onset": "p"
+    },
+    {
+      "t": 57.873,
+      "lane": 7,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "I",
+      "line": 7,
+      "phrase": 0,
+      "onset": ""
+    },
+    {
+      "t": 58.053,
+      "lane": 3,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "shall",
+      "line": 7,
+      "phrase": 0,
+      "onset": "\u0283"
+    },
+    {
+      "t": 58.535,
+      "lane": 5,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "not",
+      "line": 7,
+      "phrase": 0,
+      "onset": "n"
+    },
+    {
+      "t": 58.95,
+      "lane": 1,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "turn",
+      "line": 7,
+      "phrase": 0,
+      "onset": "t"
+    },
+    {
+      "t": 59.378,
+      "lane": 5,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "my",
+      "line": 7,
+      "phrase": 0,
+      "onset": "m"
+    },
+    {
+      "t": 59.82,
+      "lane": 0,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "heart",
+      "line": 7,
+      "phrase": 0,
+      "onset": "h"
+    },
+    {
+      "t": 60.603,
+      "lane": 7,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "a",
+      "line": 7,
+      "phrase": 0,
+      "onset": ""
+    },
+    {
+      "t": 60.723,
+      "lane": 4,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "way",
+      "line": 7,
+      "phrase": 0,
+      "onset": "w"
+    },
+    {
+      "t": 64.05,
+      "lane": 0,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "Cre",
+      "line": 8,
+      "phrase": 0,
+      "onset": "k"
+    },
+    {
+      "t": 64.495,
+      "lane": 1,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "do",
+      "line": 8,
+      "phrase": 0,
+      "onset": "d"
+    },
+    {
+      "t": 64.756,
+      "lane": 7,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "in",
+      "line": 8,
+      "phrase": 0,
+      "onset": ""
+    },
+    {
+      "t": 64.92,
+      "lane": 1,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "te",
+      "line": 8,
+      "phrase": 0,
+      "onset": "t"
+    },
+    {
+      "t": 65.72,
+      "lane": 1,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "Do",
+      "line": 8,
+      "phrase": 0,
+      "onset": "d"
+    },
+    {
+      "t": 65.982,
+      "lane": 5,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "mi",
+      "line": 8,
+      "phrase": 0,
+      "onset": "m"
+    },
+    {
+      "t": 66.163,
+      "lane": 5,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "ne",
+      "line": 8,
+      "phrase": 0,
+      "onset": "n"
+    },
+    {
+      "t": 66.6,
+      "lane": 5,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "me",
+      "line": 8,
+      "phrase": 0,
+      "onset": "m"
+    },
+    {
+      "t": 67.067,
+      "lane": 7,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "us",
+      "line": 8,
+      "phrase": 0,
+      "onset": ""
+    },
+    {
+      "t": 67.89,
+      "lane": 5,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "My",
+      "line": 9,
+      "phrase": 0,
+      "onset": "m"
+    },
+    {
+      "t": 68.31,
+      "lane": 7,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "Lord",
+      "line": 9,
+      "phrase": 0,
+      "onset": "l"
+    },
+    {
+      "t": 68.82,
+      "lane": 7,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "I",
+      "line": 9,
+      "phrase": 0,
+      "onset": ""
+    },
+    {
+      "t": 69.18,
+      "lane": 2,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "still",
+      "line": 9,
+      "phrase": 0,
+      "onset": "s"
+    },
+    {
+      "t": 69.35,
+      "lane": 4,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "be",
+      "line": 9,
+      "phrase": 0,
+      "onset": "b"
+    },
+    {
+      "t": 69.564,
+      "lane": 7,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "lieve",
+      "line": 9,
+      "phrase": 0,
+      "onset": "l"
+    },
+    {
+      "t": 69.906,
+      "lane": 7,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "in",
+      "line": 9,
+      "phrase": 0,
+      "onset": ""
+    },
+    {
+      "t": 70.006,
+      "lane": 7,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "You",
+      "line": 9,
+      "phrase": 0,
+      "onset": "j"
+    },
+    {
+      "t": 70.92,
+      "lane": 7,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "E",
+      "line": 10,
+      "phrase": 0,
+      "onset": ""
+    },
+    {
+      "t": 71.415,
+      "lane": 1,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "ti",
+      "line": 10,
+      "phrase": 0,
+      "onset": "t"
+    },
+    {
+      "t": 71.737,
+      "lane": 7,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "am",
+      "line": 10,
+      "phrase": 0,
+      "onset": ""
+    },
+    {
+      "t": 72.13,
+      "lane": 2,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "si",
+      "line": 10,
+      "phrase": 0,
+      "onset": "s"
+    },
+    {
+      "t": 72.502,
+      "lane": 1,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "dae",
+      "line": 10,
+      "phrase": 0,
+      "onset": "d"
+    },
+    {
+      "t": 73.185,
+      "lane": 5,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "mon",
+      "line": 10,
+      "phrase": 0,
+      "onset": "m"
+    },
+    {
+      "t": 73.487,
+      "lane": 7,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "es",
+      "line": 10,
+      "phrase": 0,
+      "onset": ""
+    },
+    {
+      "t": 74.26,
+      "lane": 1,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "Though",
+      "line": 11,
+      "phrase": 0,
+      "onset": "\u03b8"
+    },
+    {
+      "t": 74.896,
+      "lane": 7,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "a",
+      "line": 11,
+      "phrase": 0,
+      "onset": ""
+    },
+    {
+      "t": 75.056,
+      "lane": 1,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "de",
+      "line": 11,
+      "phrase": 0,
+      "onset": "d"
+    },
+    {
+      "t": 75.298,
+      "lane": 5,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "mon",
+      "line": 11,
+      "phrase": 0,
+      "onset": "m"
+    },
+    {
+      "t": 75.579,
+      "lane": 7,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "is",
+      "line": 11,
+      "phrase": 0,
+      "onset": ""
+    },
+    {
+      "t": 75.901,
+      "lane": 4,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "what",
+      "line": 11,
+      "phrase": 0,
+      "onset": "w"
+    },
+    {
+      "t": 76.46,
+      "lane": 7,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "You",
+      "line": 11,
+      "phrase": 0,
+      "onset": "j"
+    },
+    {
+      "t": 76.846,
+      "lane": 7,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "are",
+      "line": 11,
+      "phrase": 0,
+      "onset": ""
+    },
+    {
+      "t": 78.04,
+      "lane": 4,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "Per",
+      "line": 12,
+      "phrase": 0,
+      "onset": "p"
+    },
+    {
+      "t": 78.28,
+      "lane": 2,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "san",
+      "line": 12,
+      "phrase": 0,
+      "onset": "s"
+    },
+    {
+      "t": 78.455,
+      "lane": 0,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "gui",
+      "line": 12,
+      "phrase": 0,
+      "onset": "g"
+    },
+    {
+      "t": 78.897,
+      "lane": 5,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "nem",
+      "line": 12,
+      "phrase": 0,
+      "onset": "n"
+    },
+    {
+      "t": 79.78,
+      "lane": 4,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "per",
+      "line": 12,
+      "phrase": 0,
+      "onset": "p"
+    },
+    {
+      "t": 80.285,
+      "lane": 7,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "ig",
+      "line": 12,
+      "phrase": 0,
+      "onset": ""
+    },
+    {
+      "t": 80.586,
+      "lane": 5,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "nem",
+      "line": 12,
+      "phrase": 0,
+      "onset": "n"
+    },
+    {
+      "t": 81.47,
+      "lane": 1,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "Through",
+      "line": 13,
+      "phrase": 0,
+      "onset": "\u03b8"
+    },
+    {
+      "t": 81.65,
+      "lane": 1,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "the",
+      "line": 13,
+      "phrase": 0,
+      "onset": "\u03b8"
+    },
+    {
+      "t": 81.775,
+      "lane": 4,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "blood",
+      "line": 13,
+      "phrase": 0,
+      "onset": "b"
+    },
+    {
+      "t": 83.002,
+      "lane": 1,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "through",
+      "line": 13,
+      "phrase": 0,
+      "onset": "\u03b8"
+    },
+    {
+      "t": 83.304,
+      "lane": 1,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "the",
+      "line": 13,
+      "phrase": 0,
+      "onset": "\u03b8"
+    },
+    {
+      "t": 83.52,
+      "lane": 4,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "flame",
+      "line": 13,
+      "phrase": 0,
+      "onset": "f"
+    },
+    {
+      "t": 84.153,
+      "lane": 4,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "Fi",
+      "line": 14,
+      "phrase": 0,
+      "onset": "f"
+    },
+    {
+      "t": 84.394,
+      "lane": 1,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "de",
+      "line": 14,
+      "phrase": 0,
+      "onset": "d"
+    },
+    {
+      "t": 84.836,
+      "lane": 7,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "lis",
+      "line": 14,
+      "phrase": 0,
+      "onset": "l"
+    },
+    {
+      "t": 85.379,
+      "lane": 7,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "e",
+      "line": 14,
+      "phrase": 0,
+      "onset": ""
+    },
+    {
+      "t": 85.701,
+      "lane": 3,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "ro",
+      "line": 14,
+      "phrase": 0,
+      "onset": "r"
+    },
+    {
+      "t": 86.143,
+      "lane": 7,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "us",
+      "line": 14,
+      "phrase": 0,
+      "onset": ""
+    },
+    {
+      "t": 86.404,
+      "lane": 0,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "que",
+      "line": 14,
+      "phrase": 0,
+      "onset": "k"
+    },
+    {
+      "t": 86.605,
+      "lane": 7,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "ad",
+      "line": 14,
+      "phrase": 0,
+      "onset": ""
+    },
+    {
+      "t": 86.746,
+      "lane": 4,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "fi",
+      "line": 14,
+      "phrase": 0,
+      "onset": "f"
+    },
+    {
+      "t": 86.987,
+      "lane": 5,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "nem",
+      "line": 14,
+      "phrase": 0,
+      "onset": "n"
+    },
+    {
+      "t": 87.573,
+      "lane": 7,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "I",
+      "line": 15,
+      "phrase": 0,
+      "onset": ""
+    },
+    {
+      "t": 87.774,
+      "lane": 3,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "shall",
+      "line": 15,
+      "phrase": 0,
+      "onset": "\u0283"
+    },
+    {
+      "t": 88.69,
+      "lane": 4,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "be",
+      "line": 15,
+      "phrase": 0,
+      "onset": "b"
+    },
+    {
+      "t": 89.52,
+      "lane": 4,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "faith",
+      "line": 15,
+      "phrase": 0,
+      "onset": "f"
+    },
+    {
+      "t": 89.95,
+      "lane": 4,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "ful",
+      "line": 15,
+      "phrase": 0,
+      "onset": "f"
+    },
+    {
+      "t": 90.28,
+      "lane": 1,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "till",
+      "line": 15,
+      "phrase": 0,
+      "onset": "t"
+    },
+    {
+      "t": 90.806,
+      "lane": 1,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "the",
+      "line": 15,
+      "phrase": 0,
+      "onset": "\u03b8"
+    },
+    {
+      "t": 91.127,
+      "lane": 7,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "end",
+      "line": 15,
+      "phrase": 0,
+      "onset": ""
+    },
+    {
+      "t": 104.054,
+      "lane": 7,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "Let",
+      "line": 16,
+      "phrase": 0,
+      "onset": "l"
+    },
+    {
+      "t": 104.575,
+      "lane": 0,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "Hea",
+      "line": 16,
+      "phrase": 0,
+      "onset": "h"
+    },
+    {
+      "t": 105.117,
+      "lane": 4,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "ven",
+      "line": 16,
+      "phrase": 0,
+      "onset": "v"
+    },
+    {
+      "t": 105.75,
+      "lane": 4,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "fall",
+      "line": 16,
+      "phrase": 0,
+      "onset": "f"
+    },
+    {
+      "t": 107.423,
+      "lane": 7,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "let",
+      "line": 16,
+      "phrase": 0,
+      "onset": "l"
+    },
+    {
+      "t": 107.944,
+      "lane": 7,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "an",
+      "line": 16,
+      "phrase": 0,
+      "onset": ""
+    },
+    {
+      "t": 108.446,
+      "lane": 3,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "gels",
+      "line": 16,
+      "phrase": 0,
+      "onset": "d\u0292"
+    },
+    {
+      "t": 109.03,
+      "lane": 0,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "cry",
+      "line": 16,
+      "phrase": 0,
+      "onset": "k"
+    },
+    {
+      "t": 110.673,
+      "lane": 4,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "For",
+      "line": 17,
+      "phrase": 0,
+      "onset": "f"
+    },
+    {
+      "t": 111.155,
+      "lane": 7,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "You",
+      "line": 17,
+      "phrase": 0,
+      "onset": "j"
+    },
+    {
+      "t": 111.897,
+      "lane": 7,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "a",
+      "line": 17,
+      "phrase": 0,
+      "onset": ""
+    },
+    {
+      "t": 112.378,
+      "lane": 7,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "lone",
+      "line": 17,
+      "phrase": 0,
+      "onset": "l"
+    },
+    {
+      "t": 113.69,
+      "lane": 5,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "my",
+      "line": 17,
+      "phrase": 0,
+      "onset": "m"
+    },
+    {
+      "t": 114.48,
+      "lane": 2,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "sword",
+      "line": 17,
+      "phrase": 0,
+      "onset": "s"
+    },
+    {
+      "t": 115.265,
+      "lane": 3,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "shall",
+      "line": 17,
+      "phrase": 0,
+      "onset": "\u0283"
+    },
+    {
+      "t": 115.727,
+      "lane": 3,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "rise",
+      "line": 17,
+      "phrase": 0,
+      "onset": "r"
+    },
+    {
+      "t": 117.41,
+      "lane": 1,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "Though",
+      "line": 18,
+      "phrase": 0,
+      "onset": "\u03b8"
+    },
+    {
+      "t": 117.955,
+      "lane": 7,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "all",
+      "line": 18,
+      "phrase": 0,
+      "onset": ""
+    },
+    {
+      "t": 118.456,
+      "lane": 1,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "the",
+      "line": 18,
+      "phrase": 0,
+      "onset": "\u03b8"
+    },
+    {
+      "t": 119.038,
+      "lane": 4,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "world",
+      "line": 18,
+      "phrase": 0,
+      "onset": "w"
+    },
+    {
+      "t": 120.302,
+      "lane": 5,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "may",
+      "line": 18,
+      "phrase": 0,
+      "onset": "m"
+    },
+    {
+      "t": 121.13,
+      "lane": 0,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "call",
+      "line": 18,
+      "phrase": 0,
+      "onset": "k"
+    },
+    {
+      "t": 121.786,
+      "lane": 7,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "You",
+      "line": 18,
+      "phrase": 0,
+      "onset": "j"
+    },
+    {
+      "t": 122.38,
+      "lane": 1,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "damned",
+      "line": 18,
+      "phrase": 0,
+      "onset": "d"
+    },
+    {
+      "t": 123.65,
+      "lane": 4,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "For",
+      "line": 19,
+      "phrase": 0,
+      "onset": "f"
+    },
+    {
+      "t": 124.575,
+      "lane": 7,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "e",
+      "line": 19,
+      "phrase": 0,
+      "onset": ""
+    },
+    {
+      "t": 125.337,
+      "lane": 4,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "ver",
+      "line": 19,
+      "phrase": 0,
+      "onset": "v"
+    },
+    {
+      "t": 126.099,
+      "lane": 7,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "Yours",
+      "line": 19,
+      "phrase": 0,
+      "onset": "j"
+    },
+    {
+      "t": 127.503,
+      "lane": 7,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "I",
+      "line": 19,
+      "phrase": 0,
+      "onset": ""
+    },
+    {
+      "t": 127.77,
+      "lane": 1,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "take",
+      "line": 19,
+      "phrase": 0,
+      "onset": "t"
+    },
+    {
+      "t": 128.61,
+      "lane": 5,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "my",
+      "line": 19,
+      "phrase": 0,
+      "onset": "m"
+    },
+    {
+      "t": 129.388,
+      "lane": 2,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "stand",
+      "line": 19,
+      "phrase": 0,
+      "onset": "s"
+    },
+    {
+      "t": 130.42,
+      "lane": 2,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "Sanc",
+      "line": 20,
+      "phrase": 0,
+      "onset": "s"
+    },
+    {
+      "t": 130.81,
+      "lane": 1,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "tus",
+      "line": 20,
+      "phrase": 0,
+      "onset": "t"
+    },
+    {
+      "t": 132.08,
+      "lane": 2,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "Sanc",
+      "line": 20,
+      "phrase": 0,
+      "onset": "s"
+    },
+    {
+      "t": 132.49,
+      "lane": 1,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "tus",
+      "line": 20,
+      "phrase": 0,
+      "onset": "t"
+    },
+    {
+      "t": 133.2,
+      "lane": 0,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "Ho",
+      "line": 21,
+      "phrase": 0,
+      "onset": "h"
+    },
+    {
+      "t": 133.59,
+      "lane": 7,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "ly",
+      "line": 21,
+      "phrase": 0,
+      "onset": "l"
+    },
+    {
+      "t": 133.97,
+      "lane": 0,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "Ho",
+      "line": 21,
+      "phrase": 0,
+      "onset": "h"
+    },
+    {
+      "t": 134.26,
+      "lane": 7,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "ly",
+      "line": 21,
+      "phrase": 0,
+      "onset": "l"
+    },
+    {
+      "t": 134.632,
+      "lane": 1,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "Do",
+      "line": 22,
+      "phrase": 0,
+      "onset": "d"
+    },
+    {
+      "t": 134.873,
+      "lane": 5,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "mi",
+      "line": 22,
+      "phrase": 0,
+      "onset": "m"
+    },
+    {
+      "t": 135.074,
+      "lane": 5,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "nus",
+      "line": 22,
+      "phrase": 0,
+      "onset": "n"
+    },
+    {
+      "t": 135.476,
+      "lane": 1,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "De",
+      "line": 22,
+      "phrase": 0,
+      "onset": "d"
+    },
+    {
+      "t": 136.038,
+      "lane": 7,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "us",
+      "line": 22,
+      "phrase": 0,
+      "onset": ""
+    },
+    {
+      "t": 136.36,
+      "lane": 1,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "te",
+      "line": 22,
+      "phrase": 0,
+      "onset": "t"
+    },
+    {
+      "t": 136.63,
+      "lane": 5,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "ne",
+      "line": 22,
+      "phrase": 0,
+      "onset": "n"
+    },
+    {
+      "t": 137.184,
+      "lane": 4,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "bra",
+      "line": 22,
+      "phrase": 0,
+      "onset": "b"
+    },
+    {
+      "t": 137.666,
+      "lane": 3,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "rum",
+      "line": 22,
+      "phrase": 0,
+      "onset": "r"
+    },
+    {
+      "t": 138.493,
+      "lane": 5,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "My",
+      "line": 23,
+      "phrase": 0,
+      "onset": "m"
+    },
+    {
+      "t": 138.955,
+      "lane": 0,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "God",
+      "line": 23,
+      "phrase": 0,
+      "onset": "g"
+    },
+    {
+      "t": 140.218,
+      "lane": 5,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "my",
+      "line": 23,
+      "phrase": 0,
+      "onset": "m"
+    },
+    {
+      "t": 140.66,
+      "lane": 7,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "Lord",
+      "line": 23,
+      "phrase": 0,
+      "onset": "l"
+    },
+    {
+      "t": 142.024,
+      "lane": 7,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "of",
+      "line": 23,
+      "phrase": 0,
+      "onset": ""
+    },
+    {
+      "t": 142.35,
+      "lane": 7,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "end",
+      "line": 23,
+      "phrase": 0,
+      "onset": ""
+    },
+    {
+      "t": 142.766,
+      "lane": 7,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "less",
+      "line": 23,
+      "phrase": 0,
+      "onset": "l"
+    },
+    {
+      "t": 143.11,
+      "lane": 5,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "night",
+      "line": 23,
+      "phrase": 0,
+      "onset": "n"
+    },
+    {
+      "t": 144.775,
+      "lane": 7,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "I",
+      "line": 24,
+      "phrase": 0,
+      "onset": ""
+    },
+    {
+      "t": 144.875,
+      "lane": 5,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "know",
+      "line": 24,
+      "phrase": 0,
+      "onset": "n"
+    },
+    {
+      "t": 145.23,
+      "lane": 7,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "Your",
+      "line": 24,
+      "phrase": 0,
+      "onset": "j"
+    },
+    {
+      "t": 145.659,
+      "lane": 1,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "truth",
+      "line": 24,
+      "phrase": 0,
+      "onset": "t"
+    },
+    {
+      "t": 146.503,
+      "lane": 7,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "I",
+      "line": 24,
+      "phrase": 0,
+      "onset": ""
+    },
+    {
+      "t": 146.603,
+      "lane": 5,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "know",
+      "line": 24,
+      "phrase": 0,
+      "onset": "n"
+    },
+    {
+      "t": 147.025,
+      "lane": 7,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "Your",
+      "line": 24,
+      "phrase": 0,
+      "onset": "j"
+    },
+    {
+      "t": 147.407,
+      "lane": 2,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "sin",
+      "line": 24,
+      "phrase": 0,
+      "onset": "s"
+    },
+    {
+      "t": 147.872,
+      "lane": 7,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "Yet",
+      "line": 25,
+      "phrase": 0,
+      "onset": "j"
+    },
+    {
+      "t": 148.31,
+      "lane": 2,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "still",
+      "line": 25,
+      "phrase": 0,
+      "onset": "s"
+    },
+    {
+      "t": 148.977,
+      "lane": 7,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "I",
+      "line": 25,
+      "phrase": 0,
+      "onset": ""
+    },
+    {
+      "t": 149.138,
+      "lane": 7,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "let",
+      "line": 25,
+      "phrase": 0,
+      "onset": "l"
+    },
+    {
+      "t": 149.56,
+      "lane": 7,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "Your",
+      "line": 25,
+      "phrase": 0,
+      "onset": "j"
+    },
+    {
+      "t": 149.962,
+      "lane": 1,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "dark",
+      "line": 25,
+      "phrase": 0,
+      "onset": "d"
+    },
+    {
+      "t": 150.444,
+      "lane": 5,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "ness",
+      "line": 25,
+      "phrase": 0,
+      "onset": "n"
+    },
+    {
+      "t": 150.99,
+      "lane": 7,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "in",
+      "line": 25,
+      "phrase": 0,
+      "onset": ""
+    },
+    {
+      "t": 154.153,
+      "lane": 0,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "Cre",
+      "line": 26,
+      "phrase": 0,
+      "onset": "k"
+    },
+    {
+      "t": 154.66,
+      "lane": 1,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "do",
+      "line": 26,
+      "phrase": 0,
+      "onset": "d"
+    },
+    {
+      "t": 154.937,
+      "lane": 7,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "in",
+      "line": 26,
+      "phrase": 0,
+      "onset": ""
+    },
+    {
+      "t": 155.057,
+      "lane": 1,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "te",
+      "line": 26,
+      "phrase": 0,
+      "onset": "t"
+    },
+    {
+      "t": 155.89,
+      "lane": 1,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "Do",
+      "line": 26,
+      "phrase": 0,
+      "onset": "d"
+    },
+    {
+      "t": 156.142,
+      "lane": 5,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "mi",
+      "line": 26,
+      "phrase": 0,
+      "onset": "m"
+    },
+    {
+      "t": 156.33,
+      "lane": 5,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "ne",
+      "line": 26,
+      "phrase": 0,
+      "onset": "n"
+    },
+    {
+      "t": 156.73,
+      "lane": 5,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "me",
+      "line": 26,
+      "phrase": 0,
+      "onset": "m"
+    },
+    {
+      "t": 157.167,
+      "lane": 7,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "us",
+      "line": 26,
+      "phrase": 0,
+      "onset": ""
+    },
+    {
+      "t": 157.995,
+      "lane": 5,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "My",
+      "line": 27,
+      "phrase": 0,
+      "onset": "m"
+    },
+    {
+      "t": 158.417,
+      "lane": 7,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "Lord",
+      "line": 27,
+      "phrase": 0,
+      "onset": "l"
+    },
+    {
+      "t": 159.04,
+      "lane": 7,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "I",
+      "line": 27,
+      "phrase": 0,
+      "onset": ""
+    },
+    {
+      "t": 159.3,
+      "lane": 2,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "still",
+      "line": 27,
+      "phrase": 0,
+      "onset": "s"
+    },
+    {
+      "t": 159.483,
+      "lane": 4,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "be",
+      "line": 27,
+      "phrase": 0,
+      "onset": "b"
+    },
+    {
+      "t": 159.684,
+      "lane": 7,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "lieve",
+      "line": 27,
+      "phrase": 0,
+      "onset": "l"
+    },
+    {
+      "t": 159.93,
+      "lane": 7,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "in",
+      "line": 27,
+      "phrase": 0,
+      "onset": ""
+    },
+    {
+      "t": 160.146,
+      "lane": 7,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "You",
+      "line": 27,
+      "phrase": 0,
+      "onset": "j"
+    },
+    {
+      "t": 160.97,
+      "lane": 7,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "E",
+      "line": 28,
+      "phrase": 0,
+      "onset": ""
+    },
+    {
+      "t": 161.58,
+      "lane": 1,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "ti",
+      "line": 28,
+      "phrase": 0,
+      "onset": "t"
+    },
+    {
+      "t": 161.855,
+      "lane": 7,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "am",
+      "line": 28,
+      "phrase": 0,
+      "onset": ""
+    },
+    {
+      "t": 162.24,
+      "lane": 2,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "si",
+      "line": 28,
+      "phrase": 0,
+      "onset": "s"
+    },
+    {
+      "t": 162.6,
+      "lane": 3,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "cae",
+      "line": 28,
+      "phrase": 0,
+      "onset": "t\u0283"
+    },
+    {
+      "t": 163.082,
+      "lane": 7,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "lum",
+      "line": 28,
+      "phrase": 0,
+      "onset": "l"
+    },
+    {
+      "t": 163.51,
+      "lane": 0,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "ca",
+      "line": 28,
+      "phrase": 0,
+      "onset": "k"
+    },
+    {
+      "t": 163.906,
+      "lane": 1,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "dit",
+      "line": 28,
+      "phrase": 0,
+      "onset": "d"
+    },
+    {
+      "t": 164.74,
+      "lane": 1,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "Though",
+      "line": 29,
+      "phrase": 0,
+      "onset": "\u03b8"
+    },
+    {
+      "t": 165.177,
+      "lane": 0,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "Hea",
+      "line": 29,
+      "phrase": 0,
+      "onset": "h"
+    },
+    {
+      "t": 165.41,
+      "lane": 4,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "ven",
+      "line": 29,
+      "phrase": 0,
+      "onset": "v"
+    },
+    {
+      "t": 165.7,
+      "lane": 7,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "it",
+      "line": 29,
+      "phrase": 0,
+      "onset": ""
+    },
+    {
+      "t": 166.04,
+      "lane": 2,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "self",
+      "line": 29,
+      "phrase": 0,
+      "onset": "s"
+    },
+    {
+      "t": 166.444,
+      "lane": 5,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "may",
+      "line": 29,
+      "phrase": 0,
+      "onset": "m"
+    },
+    {
+      "t": 166.85,
+      "lane": 4,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "fall",
+      "line": 29,
+      "phrase": 0,
+      "onset": "f"
+    },
+    {
+      "t": 167.47,
+      "lane": 4,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "Fi",
+      "line": 30,
+      "phrase": 0,
+      "onset": "f"
+    },
+    {
+      "t": 167.71,
+      "lane": 1,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "de",
+      "line": 30,
+      "phrase": 0,
+      "onset": "d"
+    },
+    {
+      "t": 168.136,
+      "lane": 7,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "lis",
+      "line": 30,
+      "phrase": 0,
+      "onset": "l"
+    },
+    {
+      "t": 168.659,
+      "lane": 7,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "e",
+      "line": 30,
+      "phrase": 0,
+      "onset": ""
+    },
+    {
+      "t": 168.98,
+      "lane": 3,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "ro",
+      "line": 30,
+      "phrase": 0,
+      "onset": "r"
+    },
+    {
+      "t": 169.463,
+      "lane": 7,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "us",
+      "line": 30,
+      "phrase": 0,
+      "onset": ""
+    },
+    {
+      "t": 169.644,
+      "lane": 0,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "que",
+      "line": 30,
+      "phrase": 0,
+      "onset": "k"
+    },
+    {
+      "t": 169.885,
+      "lane": 7,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "ad",
+      "line": 30,
+      "phrase": 0,
+      "onset": ""
+    },
+    {
+      "t": 170.07,
+      "lane": 4,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "fi",
+      "line": 30,
+      "phrase": 0,
+      "onset": "f"
+    },
+    {
+      "t": 170.267,
+      "lane": 5,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "nem",
+      "line": 30,
+      "phrase": 0,
+      "onset": "n"
+    },
+    {
+      "t": 170.672,
+      "lane": 5,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "My",
+      "line": 31,
+      "phrase": 0,
+      "onset": "m"
+    },
+    {
+      "t": 171.11,
+      "lane": 4,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "faith",
+      "line": 31,
+      "phrase": 0,
+      "onset": "f"
+    },
+    {
+      "t": 171.55,
+      "lane": 3,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "shall",
+      "line": 31,
+      "phrase": 0,
+      "onset": "\u0283"
+    },
+    {
+      "t": 171.958,
+      "lane": 5,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "ne",
+      "line": 31,
+      "phrase": 0,
+      "onset": "n"
+    },
+    {
+      "t": 172.19,
+      "lane": 4,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "ver",
+      "line": 31,
+      "phrase": 0,
+      "onset": "v"
+    },
+    {
+      "t": 172.78,
+      "lane": 4,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "fade",
+      "line": 31,
+      "phrase": 0,
+      "onset": "f"
+    },
+    {
+      "t": 173.325,
+      "lane": 7,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "a",
+      "line": 31,
+      "phrase": 0,
+      "onset": ""
+    },
+    {
+      "t": 173.486,
+      "lane": 4,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "way",
+      "line": 31,
+      "phrase": 0,
+      "onset": "w"
+    },
+    {
+      "t": 174.031,
+      "lane": 1,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "Though",
+      "line": 32,
+      "phrase": 0,
+      "onset": "\u03b8"
+    },
+    {
+      "t": 174.554,
+      "lane": 7,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "You",
+      "line": 32,
+      "phrase": 0,
+      "onset": "j"
+    },
+    {
+      "t": 175.016,
+      "lane": 7,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "are",
+      "line": 32,
+      "phrase": 0,
+      "onset": ""
+    },
+    {
+      "t": 175.35,
+      "lane": 1,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "dark",
+      "line": 32,
+      "phrase": 0,
+      "onset": "d"
+    },
+    {
+      "t": 175.8,
+      "lane": 5,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "ness",
+      "line": 32,
+      "phrase": 0,
+      "onset": "n"
+    },
+    {
+      "t": 176.222,
+      "lane": 7,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "You",
+      "line": 32,
+      "phrase": 0,
+      "onset": "j"
+    },
+    {
+      "t": 176.745,
+      "lane": 7,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "are",
+      "line": 32,
+      "phrase": 0,
+      "onset": ""
+    },
+    {
+      "t": 177.066,
+      "lane": 5,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "mine",
+      "line": 32,
+      "phrase": 0,
+      "onset": "m"
+    },
+    {
+      "t": 177.712,
+      "lane": 7,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "Ill",
+      "line": 33,
+      "phrase": 0,
+      "onset": ""
+    },
+    {
+      "t": 177.99,
+      "lane": 2,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "serve",
+      "line": 33,
+      "phrase": 0,
+      "onset": "s"
+    },
+    {
+      "t": 178.495,
+      "lane": 7,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "You",
+      "line": 33,
+      "phrase": 0,
+      "onset": "j"
+    },
+    {
+      "t": 178.86,
+      "lane": 1,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "till",
+      "line": 33,
+      "phrase": 0,
+      "onset": "t"
+    },
+    {
+      "t": 179.28,
+      "lane": 1,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "the",
+      "line": 33,
+      "phrase": 0,
+      "onset": "\u03b8"
+    },
+    {
+      "t": 179.841,
+      "lane": 7,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "end",
+      "line": 33,
+      "phrase": 0,
+      "onset": ""
+    },
+    {
+      "t": 180.704,
+      "lane": 7,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "of",
+      "line": 33,
+      "phrase": 0,
+      "onset": ""
+    },
+    {
+      "t": 181.3,
+      "lane": 1,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "time",
+      "line": 33,
+      "phrase": 0,
+      "onset": "t"
+    },
+    {
+      "t": 186.35,
+      "lane": 7,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "E",
+      "line": 34,
+      "phrase": 0,
+      "onset": ""
+    },
+    {
+      "t": 186.82,
+      "lane": 0,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "go",
+      "line": 34,
+      "phrase": 0,
+      "onset": "g"
+    },
+    {
+      "t": 187.31,
+      "lane": 2,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "sum",
+      "line": 34,
+      "phrase": 0,
+      "onset": "s"
+    },
+    {
+      "t": 188.05,
+      "lane": 1,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "tu",
+      "line": 34,
+      "phrase": 0,
+      "onset": "t"
+    },
+    {
+      "t": 191.826,
+      "lane": 7,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "us",
+      "line": 34,
+      "phrase": 0,
+      "onset": ""
+    },
+    {
+      "t": 193.933,
+      "lane": 7,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "I",
+      "line": 35,
+      "phrase": 0,
+      "onset": ""
+    },
+    {
+      "t": 194.094,
+      "lane": 7,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "am",
+      "line": 35,
+      "phrase": 0,
+      "onset": ""
+    },
+    {
+      "t": 194.737,
+      "lane": 7,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "Yours",
+      "line": 35,
+      "phrase": 0,
+      "onset": "j"
+    },
+    {
+      "t": 200.838,
+      "lane": 7,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "A",
+      "line": 36,
+      "phrase": 0,
+      "onset": ""
+    },
+    {
+      "t": 201.605,
+      "lane": 5,
+      "type": "tap",
+      "kind": "lyric",
+      "syl": "men",
+      "line": 36,
+      "phrase": 0,
+      "onset": "m"
+    }
+  ],
+  "language": "en"
+}

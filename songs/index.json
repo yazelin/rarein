@@ -471,5 +471,156 @@
     "duration": 88.752,
     "offset": 0.265043,
     "dir": "songs/rocknmove"
+  },
+  {
+    "title": "Credo in Tenebris",
+    "language": "en",
+    "work": "最後的聖戰",
+    "artist": "茶葉飲料",
+    "lyricist": "未標示",
+    "composer": "未標示",
+    "bpm": 141.74,
+    "version": 1,
+    "cover": "cover.webp",
+    "preview": {
+      "from": 63.84,
+      "to": 77.3
+    },
+    "lyricsVerified": true,
+    "credits": {
+      "author": "茶葉飲料",
+      "work": "最後的聖戰",
+      "workUrl": "https://larch.ink/play/market/teawithoutsugar/zuihoudeshengzhan"
+    },
+    "sections": [
+      {
+        "from": 20.78,
+        "to": 62.22,
+        "kind": "verse"
+      },
+      {
+        "from": 63.84,
+        "to": 91.54,
+        "kind": "chorus"
+      },
+      {
+        "from": 102.92,
+        "to": 130.0,
+        "kind": "verse"
+      },
+      {
+        "from": 130.32,
+        "to": 151.42,
+        "kind": "bridge"
+      },
+      {
+        "from": 153.84,
+        "to": 181.86,
+        "kind": "chorus"
+      },
+      {
+        "from": 185.66,
+        "to": 201.8,
+        "kind": "other"
+      }
+    ],
+    "charts": {
+      "normal": {
+        "author": "未標示",
+        "file": "normal.json",
+        "level": 5
+      },
+      "hard": {
+        "author": "未標示",
+        "file": "hard.json",
+        "level": 10
+      },
+      "easy": {
+        "author": "未標示",
+        "file": "easy.json",
+        "level": 3
+      }
+    },
+    "id": "credo",
+    "audio": "song.mp3",
+    "duration": 212.832,
+    "offset": 0.14899,
+    "dir": "songs/credo"
+  },
+  {
+    "title": "Little Fox, Little Cat",
+    "language": "en",
+    "work": "男孩與貓",
+    "artist": "茶葉飲料",
+    "lyricist": "未標示",
+    "composer": "未標示",
+    "bpm": 100,
+    "version": 1,
+    "cover": "cover.webp",
+    "preview": {
+      "from": 42.82,
+      "to": 54.48
+    },
+    "lyricsVerified": true,
+    "lyricsNote": "154.6 秒起（\"Goodnight, my friend, it's time for bed.\" 以後）的英文歌詞是 whisper 聽寫，中文是暫譯，待作者確認",
+    "credits": {
+      "author": "茶葉飲料",
+      "work": "男孩與貓",
+      "workUrl": "https://larch.ink/play/market/teawithoutsugar/nan-hai-yu-mao"
+    },
+    "charts": {
+      "normal": {
+        "author": "未標示",
+        "file": "normal.json",
+        "level": 6
+      },
+      "hard": {
+        "author": "未標示",
+        "file": "hard.json",
+        "level": 8
+      },
+      "easy": {
+        "author": "未標示",
+        "file": "easy.json",
+        "level": 3
+      }
+    },
+    "sections": [
+      {
+        "from": 13.62,
+        "to": 42.82,
+        "kind": "verse"
+      },
+      {
+        "from": 42.82,
+        "to": 64.42,
+        "kind": "chorus"
+      },
+      {
+        "from": 72.24,
+        "to": 101.28,
+        "kind": "verse"
+      },
+      {
+        "from": 101.28,
+        "to": 122.2,
+        "kind": "chorus"
+      },
+      {
+        "from": 136.4,
+        "to": 166.3,
+        "kind": "bridge"
+      },
+      {
+        "from": 168.42,
+        "to": 218.28,
+        "kind": "chorus"
+      }
+    ],
+    "id": "foxcat",
+    "audio": "song.mp3",
+    "duration": 227.184,
+    "offset": 0.447859,
+    "dir": "songs/foxcat"
   }
 ]

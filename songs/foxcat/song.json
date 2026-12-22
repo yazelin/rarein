@@ -1,0 +1,469 @@
+{
+  "title": "Little Fox, Little Cat",
+  "language": "en",
+  "work": "男孩與貓",
+  "artist": "茶葉飲料",
+  "lyricist": "未標示",
+  "composer": "未標示",
+  "bpm": 100,
+  "version": 1,
+  "cover": "cover.webp",
+  "preview": {
+    "from": 42.82,
+    "to": 54.48
+  },
+  "lyricsVerified": true,
+  "lyricsNote": "154.6 秒起（\"Goodnight, my friend, it's time for bed.\" 以後）的英文歌詞是 whisper 聽寫，中文是暫譯，待作者確認",
+  "credits": {
+    "author": "茶葉飲料",
+    "work": "男孩與貓",
+    "workUrl": "https://larch.ink/play/market/teawithoutsugar/nan-hai-yu-mao"
+  },
+  "charts": {
+    "normal": {
+      "author": "未標示",
+      "file": "normal.json",
+      "level": 6
+    },
+    "hard": {
+      "author": "未標示",
+      "file": "hard.json",
+      "level": 8
+    },
+    "easy": {
+      "author": "未標示",
+      "file": "easy.json",
+      "level": 3
+    }
+  },
+  "lines": [
+    {
+      "t0": 13.62,
+      "t1": 16.8,
+      "text": "Little fox with a fluffy tail,",
+      "say": "Lit tle fox with a fluf fy tail",
+      "translation": "小狐狸，蓬鬆的尾巴，"
+    },
+    {
+      "t0": 16.8,
+      "t1": 20.46,
+      "text": "Little cat with a ribbon pale,",
+      "say": "Lit tle cat with a rib bon pale",
+      "translation": "小貓咪，繫著淡色的緞帶，"
+    },
+    {
+      "t0": 20.46,
+      "t1": 23.92,
+      "text": "Underneath the old oak tree,",
+      "say": "Un der neath the old oak tree",
+      "translation": "在那棵古老的橡樹下，"
+    },
+    {
+      "t0": 23.92,
+      "t1": 27.4,
+      "text": "You made a promise just to me.",
+      "say": "You made a pro mise just to me",
+      "translation": "你曾對我許下一個約定。"
+    },
+    {
+      "t0": 27.4,
+      "t1": 32.0,
+      "text": "\"One day, one day, we'll sail away,",
+      "say": "One day one day well sail a way",
+      "translation": "「總有一天，總有一天，我們要揚帆遠航，"
+    },
+    {
+      "t0": 32.0,
+      "t1": 35.54,
+      "text": "Beyond the hills where bluebirds play.",
+      "say": "Be yond the hills where blue birds play",
+      "translation": "越過青鳥嬉戲的山丘。"
+    },
+    {
+      "t0": 35.54,
+      "t1": 39.24,
+      "text": "We'll chase the stars and touch the moon,",
+      "say": "Well chase the stars and touch the moon",
+      "translation": "我們要追逐星星，伸手觸碰月亮，"
+    },
+    {
+      "t0": 39.24,
+      "t1": 42.82,
+      "text": "And dance beneath the flowers in bloom.\"",
+      "say": "And dance be neath the flo wers in bloom",
+      "translation": "在盛開的花朵下翩翩起舞。」"
+    },
+    {
+      "t0": 42.82,
+      "t1": 45.46,
+      "text": "Little fox, oh, little fox,",
+      "say": "Lit tle fox oh lit tle fox",
+      "translation": "小狐狸啊，小狐狸，"
+    },
+    {
+      "t0": 45.7,
+      "t1": 47.3,
+      "text": "Where have you gone?",
+      "say": "Where have you gone",
+      "translation": "你究竟去了哪裡？"
+    },
+    {
+      "t0": 47.66,
+      "t1": 49.04,
+      "text": "Little cat, oh, little cat,",
+      "say": "Lit tle cat oh lit tle cat",
+      "translation": "小貓咪啊，小貓咪，"
+    },
+    {
+      "t0": 49.16,
+      "t1": 50.96,
+      "text": "Waits till the dawn.",
+      "say": "Waits till the dawn",
+      "translation": "仍然等待著黎明。"
+    },
+    {
+      "t0": 50.96,
+      "t1": 54.48,
+      "text": "Round and round the seasons fly,",
+      "say": "Round and round the sea sons fly",
+      "translation": "四季輪轉，歲月飛逝，"
+    },
+    {
+      "t0": 54.48,
+      "t1": 58.22,
+      "text": "Leaves fall down and flowers rise.",
+      "say": "Leaves fall down and flo wers rise",
+      "translation": "落葉飄零，花朵又再次盛開。"
+    },
+    {
+      "t0": 58.22,
+      "t1": 61.14,
+      "text": "Though the years have come and gone,",
+      "say": "Though the years have come and gone",
+      "translation": "即使歲月來去，年復一年，"
+    },
+    {
+      "t0": 61.14,
+      "t1": 64.42,
+      "text": "Little cat keeps waiting on.",
+      "say": "Lit tle cat keeps wai ting on",
+      "translation": "小貓咪依然靜靜地等待著。"
+    },
+    {
+      "t0": 72.24,
+      "t1": 76.04,
+      "text": "One fine morning, who came by?",
+      "say": "One fine mor ning who came by",
+      "translation": "某個美好的早晨，是誰來了呢？"
+    },
+    {
+      "t0": 76.04,
+      "t1": 79.66,
+      "text": "A little fox beneath the sky!",
+      "say": "A lit tle fox be neath the sky",
+      "translation": "是一隻小狐狸，出現在天空之下！"
+    },
+    {
+      "t0": 79.66,
+      "t1": 83.12,
+      "text": "\"Hello, dear friend, have we met before?\"",
+      "say": "Hel lo dear friend have we met be fore",
+      "translation": "「你好呀，親愛的朋友，我們以前見過嗎？」"
+    },
+    {
+      "t0": 83.12,
+      "t1": 86.84,
+      "text": "He smiled at her, then smiled once more.",
+      "say": "He smiled at her then smiled once more",
+      "translation": "他對她微笑，接著又露出了一抹笑容。"
+    },
+    {
+      "t0": 86.84,
+      "t1": 90.46,
+      "text": "They chased the butterflies in the sun,",
+      "say": "They chased the but ter flies in the sun",
+      "translation": "他們在陽光下追逐著蝴蝶，"
+    },
+    {
+      "t0": 90.46,
+      "t1": 94.0,
+      "text": "They laughed and played till day was done.",
+      "say": "They laughed and played till day was done",
+      "translation": "嬉戲歡笑，直到一天即將結束。"
+    },
+    {
+      "t0": 94.0,
+      "t1": 97.64,
+      "text": "He picked a flower, she sang a tune,",
+      "say": "He picked a flo wer she sang a tune",
+      "translation": "他摘下一朵花，她輕輕哼著歌，"
+    },
+    {
+      "t0": 97.64,
+      "t1": 101.28,
+      "text": "And watched the sky turn pink at noon.",
+      "say": "And watched the sky turn pink at noon",
+      "translation": "一起看著天空染上粉紅色的光彩。"
+    },
+    {
+      "t0": 101.28,
+      "t1": 103.04,
+      "text": "Little fox, oh, little fox,",
+      "say": "Lit tle fox oh lit tle fox",
+      "translation": "小狐狸啊，小狐狸，"
+    },
+    {
+      "t0": 103.18,
+      "t1": 104.8,
+      "text": "Do you remember me?",
+      "say": "Do you re mem ber me",
+      "translation": "你還記得我嗎？"
+    },
+    {
+      "t0": 105.02,
+      "t1": 106.58,
+      "text": "Little cat, oh, little cat,",
+      "say": "Lit tle cat oh lit tle cat",
+      "translation": "小貓咪啊，小貓咪，"
+    },
+    {
+      "t0": 106.66,
+      "t1": 108.32,
+      "text": "Remembers everything.",
+      "say": "Re mem bers ev ery thing",
+      "translation": "卻仍記得所有的一切。"
+    },
+    {
+      "t0": 108.32,
+      "t1": 112.12,
+      "text": "Round and round the old oak tree,",
+      "say": "Round and round the old oak tree",
+      "translation": "圍繞著那棵古老的橡樹，"
+    },
+    {
+      "t0": 112.12,
+      "t1": 115.72,
+      "text": "One sweet day for you and me.",
+      "say": "One sweet day for you and me",
+      "translation": "我們度過了只屬於彼此的美好一天。"
+    },
+    {
+      "t0": 115.72,
+      "t1": 118.56,
+      "text": "Though tomorrow you'll be gone,",
+      "say": "Though to mor row youll be gone",
+      "translation": "即使明天你就要離去，"
+    },
+    {
+      "t0": 118.99,
+      "t1": 122.2,
+      "text": "I'll keep this day to carry on.",
+      "say": "Ill keep this day to car ry on",
+      "translation": "我也會珍藏這一天，繼續走下去。"
+    },
+    {
+      "t0": 136.4,
+      "t1": 139.94,
+      "text": "\"Do you remember, long ago,",
+      "say": "Do you re mem ber long a go",
+      "translation": "「你還記得嗎？在很久很久以前，"
+    },
+    {
+      "t0": 139.94,
+      "t1": 143.54,
+      "text": "The little seeds we used to sow?",
+      "say": "The lit tle seeds we used to sow",
+      "translation": "我們曾一起種下的小小種子？"
+    },
+    {
+      "t0": 143.54,
+      "t1": 147.2,
+      "text": "The flower crown, the wishing star,",
+      "say": "The flo wer crown the wi shing star",
+      "translation": "那頂花冠，那顆許願的星星，"
+    },
+    {
+      "t0": 147.2,
+      "t1": 150.76,
+      "text": "The promise made beneath the bark?\"",
+      "say": "The pro mise made be neath the bark",
+      "translation": "還有在樹皮下許下的約定？」"
+    },
+    {
+      "t0": 150.76,
+      "t1": 154.62,
+      "text": "The little fox just smiled and said,",
+      "say": "The lit tle fox just smiled and said",
+      "translation": "小狐狸只是微笑著說："
+    },
+    {
+      "t0": 154.62,
+      "t1": 158.26,
+      "text": "\"Goodnight, my friend, it's time for bed.\"",
+      "say": "Good night my friend its time for bed",
+      "translation": "「晚安，我的朋友，該睡覺了。」（暫譯）"
+    },
+    {
+      "t0": 158.26,
+      "t1": 162.16,
+      "text": "The little cat just closed her eyes,",
+      "say": "The lit tle cat just closed her eyes",
+      "translation": "小貓咪只是靜靜閉上了眼睛，（暫譯）"
+    },
+    {
+      "t0": 162.16,
+      "t1": 166.3,
+      "text": "And kept her tears behind her smile.",
+      "say": "And kept her tears be hind her smile",
+      "translation": "把淚水藏在微笑的背後。（暫譯）"
+    },
+    {
+      "t0": 168.42,
+      "t1": 170.58,
+      "text": "Little fox, oh, little fox,",
+      "say": "Lit tle fox oh lit tle fox",
+      "translation": "小狐狸啊，小狐狸，（暫譯）"
+    },
+    {
+      "t0": 170.78,
+      "t1": 172.38,
+      "text": "Now you must go.",
+      "say": "Now you must go",
+      "translation": "現在你該走了。（暫譯）"
+    },
+    {
+      "t0": 172.38,
+      "t1": 174.1,
+      "text": "Little cat, oh, little cat,",
+      "say": "Lit tle cat oh lit tle cat",
+      "translation": "小貓咪啊，小貓咪，（暫譯）"
+    },
+    {
+      "t0": 174.28,
+      "t1": 175.96,
+      "text": "Wave softly slow.",
+      "say": "Wave soft ly slow",
+      "translation": "輕輕地、慢慢地揮手。（暫譯）"
+    },
+    {
+      "t0": 175.96,
+      "t1": 179.5,
+      "text": "Round and round the seasons fly,",
+      "say": "Round and round the sea sons fly",
+      "translation": "四季輪轉，歲月飛逝，（暫譯）"
+    },
+    {
+      "t0": 179.5,
+      "t1": 183.02,
+      "text": "The stars will shine in every sky.",
+      "say": "The stars will shine in ev ery sky",
+      "translation": "星星會在每一片天空閃耀。（暫譯）"
+    },
+    {
+      "t0": 183.02,
+      "t1": 186.02,
+      "text": "You may forget, but that's okay,",
+      "say": "You may for get but thats o kay",
+      "translation": "你也許會忘記，但沒有關係，（暫譯）"
+    },
+    {
+      "t0": 186.02,
+      "t1": 189.46,
+      "text": "I had you here for just one day.",
+      "say": "I had you here for just one day",
+      "translation": "你曾在這裡陪我，就算只有一天。（暫譯）"
+    },
+    {
+      "t0": 189.46,
+      "t1": 193.16,
+      "text": "Little fox, little fox,",
+      "say": "Lit tle fox lit tle fox",
+      "translation": "小狐狸，小狐狸，（暫譯）"
+    },
+    {
+      "t0": 193.16,
+      "t1": 196.84,
+      "text": "Off you go, off you go.",
+      "say": "Off you go off you go",
+      "translation": "去吧，去吧。（暫譯）"
+    },
+    {
+      "t0": 196.84,
+      "t1": 200.26,
+      "text": "Little cat, little cat,",
+      "say": "Lit tle cat lit tle cat",
+      "translation": "小貓咪，小貓咪，（暫譯）"
+    },
+    {
+      "t0": 200.26,
+      "t1": 204.08,
+      "text": "No more waiting by the oak.",
+      "say": "No more wai ting by the oak",
+      "translation": "不用再守在橡樹旁等待。（暫譯）"
+    },
+    {
+      "t0": 204.08,
+      "t1": 208.36,
+      "text": "Sleep now, sleep now,",
+      "say": "Sleep now sleep now",
+      "translation": "睡吧，睡吧，（暫譯）"
+    },
+    {
+      "t0": 208.36,
+      "t1": 211.26,
+      "text": "The stars are shining bright.",
+      "say": "The stars are shi ning bright",
+      "translation": "星星正閃閃發亮。（暫譯）"
+    },
+    {
+      "t0": 211.26,
+      "t1": 215.48,
+      "text": "Once upon a summer day,",
+      "say": "Once u pon a sum mer day",
+      "translation": "在很久以前的一個夏日，（暫譯）"
+    },
+    {
+      "t0": 215.48,
+      "t1": 218.28,
+      "text": "You were mine for just one night.",
+      "say": "You were mine for just one night",
+      "translation": "你只屬於我一個夜晚。（暫譯）"
+    }
+  ],
+  "sections": [
+    {
+      "from": 13.62,
+      "to": 42.82,
+      "kind": "verse"
+    },
+    {
+      "from": 42.82,
+      "to": 64.42,
+      "kind": "chorus"
+    },
+    {
+      "from": 72.24,
+      "to": 101.28,
+      "kind": "verse"
+    },
+    {
+      "from": 101.28,
+      "to": 122.2,
+      "kind": "chorus"
+    },
+    {
+      "from": 136.4,
+      "to": 166.3,
+      "kind": "bridge"
+    },
+    {
+      "from": 168.42,
+      "to": 218.28,
+      "kind": "chorus"
+    }
+  ],
+  "id": "foxcat",
+  "audio": "song.mp3",
+  "duration": 227.184,
+  "offset": 0.447859
+}

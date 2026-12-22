@@ -151,13 +151,13 @@ for bad in [dict(base, language='de'), dict(base, lyricsVerified='yes')]:
 
 describe('Task S 起新收的歌', () => {
   const index = JSON.parse(readFileSync('songs/index.json', 'utf8')) as Array<Song & { charts: Record<string, { level: number }> }>
-  const ids = ['glitch4kb', 'mana', 'novita', 'jinxi', 'rocknmove']
+  const ids = ['glitch4kb', 'mana', 'novita', 'jinxi', 'rocknmove', 'credo', 'foxcat']
   test('收進曲庫、標了語言與作者，歌詞都已校對（mana 換成 Yapi 給的正式歌詞）', () => {
     expect(index.map(s => s.id)).toEqual(['heichao', ...ids])
     for (const id of ids) {
       const song = index.find(s => s.id === id)!
       expect(song.credits?.author).toBeTruthy()
-      expect(['zh', 'fr']).toContain(song.language)
+      expect(['zh', 'fr', 'en']).toContain(song.language)
       expect(song.lyricsVerified).toBe(true)
     }
   })
@@ -194,6 +194,13 @@ print(bad)
     expect(quiet.length).toBeGreaterThan(0)
     const notes = (JSON.parse(readFileSync('songs/jinxi/normal.json', 'utf8')) as Chart).notes
     for (const [, i] of quiet) expect(notes.some(n => n.line === i)).toBe(false)
+  })
+  test('Credo in Tenebris、Little Fox, Little Cat 每行英文都帶中文翻譯', () => {
+    for (const id of ['credo', 'foxcat']) {
+      const song = JSON.parse(readFileSync(`songs/${id}/song.json`, 'utf8')) as Song
+      expect(song.language).toBe('en')
+      expect(song.lines.filter(l => !l.translation).map(l => l.text)).toEqual([])
+    }
   })
   test('Novita 每行法文都帶中文翻譯', () => {
     const song = JSON.parse(readFileSync('songs/novita/song.json', 'utf8')) as Song

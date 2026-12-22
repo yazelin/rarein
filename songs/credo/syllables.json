@@ -1,0 +1,2486 @@
+[
+  {
+    "line": 0,
+    "phrase": 0,
+    "syl": "I",
+    "onset": "",
+    "sustain": false,
+    "t": 22.195,
+    "heard": false
+  },
+  {
+    "line": 0,
+    "phrase": 0,
+    "syl": "saw",
+    "onset": "s",
+    "sustain": false,
+    "t": 22.48,
+    "heard": true
+  },
+  {
+    "line": 0,
+    "phrase": 0,
+    "syl": "the",
+    "onset": "θ",
+    "sustain": false,
+    "t": 22.91,
+    "heard": true
+  },
+  {
+    "line": 0,
+    "phrase": 0,
+    "syl": "truth",
+    "onset": "t",
+    "sustain": false,
+    "t": 23.03,
+    "heard": true
+  },
+  {
+    "line": 0,
+    "phrase": 0,
+    "syl": "be",
+    "onset": "b",
+    "sustain": false,
+    "t": 24.6,
+    "heard": true
+  },
+  {
+    "line": 0,
+    "phrase": 0,
+    "syl": "hind",
+    "onset": "h",
+    "sustain": false,
+    "t": 25.002,
+    "heard": false
+  },
+  {
+    "line": 0,
+    "phrase": 0,
+    "syl": "Your",
+    "onset": "j",
+    "sustain": false,
+    "t": 26.345,
+    "heard": false
+  },
+  {
+    "line": 0,
+    "phrase": 0,
+    "syl": "eyes",
+    "onset": "",
+    "sustain": false,
+    "t": 26.867,
+    "heard": false
+  },
+  {
+    "line": 1,
+    "phrase": 0,
+    "syl": "I",
+    "onset": "",
+    "sustain": false,
+    "t": 29.074,
+    "heard": false
+  },
+  {
+    "line": 1,
+    "phrase": 0,
+    "syl": "watched",
+    "onset": "w",
+    "sustain": false,
+    "t": 29.255,
+    "heard": false
+  },
+  {
+    "line": 1,
+    "phrase": 0,
+    "syl": "Your",
+    "onset": "j",
+    "sustain": false,
+    "t": 29.7,
+    "heard": true
+  },
+  {
+    "line": 1,
+    "phrase": 0,
+    "syl": "light",
+    "onset": "l",
+    "sustain": false,
+    "t": 30.137,
+    "heard": false
+  },
+  {
+    "line": 1,
+    "phrase": 0,
+    "syl": "be",
+    "onset": "b",
+    "sustain": false,
+    "t": 31.41,
+    "heard": true
+  },
+  {
+    "line": 1,
+    "phrase": 0,
+    "syl": "come",
+    "onset": "k",
+    "sustain": false,
+    "t": 31.86,
+    "heard": true
+  },
+  {
+    "line": 1,
+    "phrase": 0,
+    "syl": "the",
+    "onset": "θ",
+    "sustain": false,
+    "t": 33.126,
+    "heard": false
+  },
+  {
+    "line": 1,
+    "phrase": 0,
+    "syl": "night",
+    "onset": "n",
+    "sustain": false,
+    "t": 33.547,
+    "heard": false
+  },
+  {
+    "line": 2,
+    "phrase": 0,
+    "syl": "The",
+    "onset": "θ",
+    "sustain": false,
+    "t": 35.64,
+    "heard": true
+  },
+  {
+    "line": 2,
+    "phrase": 0,
+    "syl": "blood",
+    "onset": "b",
+    "sustain": false,
+    "t": 35.88,
+    "heard": true
+  },
+  {
+    "line": 2,
+    "phrase": 0,
+    "syl": "You",
+    "onset": "j",
+    "sustain": false,
+    "t": 36.462,
+    "heard": false
+  },
+  {
+    "line": 2,
+    "phrase": 0,
+    "syl": "shed",
+    "onset": "ʃ",
+    "sustain": false,
+    "t": 36.99,
+    "heard": true
+  },
+  {
+    "line": 2,
+    "phrase": 0,
+    "syl": "the",
+    "onset": "θ",
+    "sustain": false,
+    "t": 39.03,
+    "heard": true
+  },
+  {
+    "line": 2,
+    "phrase": 0,
+    "syl": "souls",
+    "onset": "s",
+    "sustain": false,
+    "t": 39.51,
+    "heard": true
+  },
+  {
+    "line": 2,
+    "phrase": 0,
+    "syl": "You",
+    "onset": "j",
+    "sustain": false,
+    "t": 40.008,
+    "heard": false
+  },
+  {
+    "line": 2,
+    "phrase": 0,
+    "syl": "claimed",
+    "onset": "k",
+    "sustain": false,
+    "t": 40.23,
+    "heard": true
+  },
+  {
+    "line": 3,
+    "phrase": 0,
+    "syl": "Yet",
+    "onset": "j",
+    "sustain": false,
+    "t": 42.21,
+    "heard": true
+  },
+  {
+    "line": 3,
+    "phrase": 0,
+    "syl": "still",
+    "onset": "s",
+    "sustain": false,
+    "t": 42.653,
+    "heard": false
+  },
+  {
+    "line": 3,
+    "phrase": 0,
+    "syl": "I",
+    "onset": "",
+    "sustain": false,
+    "t": 43.456,
+    "heard": false
+  },
+  {
+    "line": 3,
+    "phrase": 0,
+    "syl": "whis",
+    "onset": "w",
+    "sustain": false,
+    "t": 43.616,
+    "heard": false
+  },
+  {
+    "line": 3,
+    "phrase": 0,
+    "syl": "per",
+    "onset": "p",
+    "sustain": false,
+    "t": 44.34,
+    "heard": true
+  },
+  {
+    "line": 3,
+    "phrase": 0,
+    "syl": "Your",
+    "onset": "j",
+    "sustain": false,
+    "t": 44.921,
+    "heard": false
+  },
+  {
+    "line": 3,
+    "phrase": 0,
+    "syl": "ho",
+    "onset": "h",
+    "sustain": false,
+    "t": 45.382,
+    "heard": false
+  },
+  {
+    "line": 3,
+    "phrase": 0,
+    "syl": "ly",
+    "onset": "l",
+    "sustain": false,
+    "t": 46.285,
+    "heard": false
+  },
+  {
+    "line": 3,
+    "phrase": 0,
+    "syl": "name",
+    "onset": "n",
+    "sustain": false,
+    "t": 46.988,
+    "heard": false
+  },
+  {
+    "line": 4,
+    "phrase": 0,
+    "syl": "No",
+    "onset": "n",
+    "sustain": false,
+    "t": 47.95,
+    "heard": true
+  },
+  {
+    "line": 4,
+    "phrase": 0,
+    "syl": "more",
+    "onset": "m",
+    "sustain": false,
+    "t": 48.354,
+    "heard": false
+  },
+  {
+    "line": 4,
+    "phrase": 0,
+    "syl": "lies",
+    "onset": "l",
+    "sustain": false,
+    "t": 48.777,
+    "heard": false
+  },
+  {
+    "line": 4,
+    "phrase": 0,
+    "syl": "no",
+    "onset": "n",
+    "sustain": false,
+    "t": 49.26,
+    "heard": false
+  },
+  {
+    "line": 4,
+    "phrase": 0,
+    "syl": "more",
+    "onset": "m",
+    "sustain": false,
+    "t": 49.642,
+    "heard": false
+  },
+  {
+    "line": 4,
+    "phrase": 0,
+    "syl": "dis",
+    "onset": "d",
+    "sustain": false,
+    "t": 50.064,
+    "heard": false
+  },
+  {
+    "line": 4,
+    "phrase": 0,
+    "syl": "guise",
+    "onset": "g",
+    "sustain": false,
+    "t": 50.487,
+    "heard": false
+  },
+  {
+    "line": 5,
+    "phrase": 0,
+    "syl": "I",
+    "onset": "",
+    "sustain": false,
+    "t": 51.112,
+    "heard": false
+  },
+  {
+    "line": 5,
+    "phrase": 0,
+    "syl": "see",
+    "onset": "s",
+    "sustain": false,
+    "t": 51.38,
+    "heard": true
+  },
+  {
+    "line": 5,
+    "phrase": 0,
+    "syl": "the",
+    "onset": "θ",
+    "sustain": false,
+    "t": 51.77,
+    "heard": true
+  },
+  {
+    "line": 5,
+    "phrase": 0,
+    "syl": "dark",
+    "onset": "d",
+    "sustain": false,
+    "t": 51.99,
+    "heard": true
+  },
+  {
+    "line": 5,
+    "phrase": 0,
+    "syl": "ness",
+    "onset": "n",
+    "sustain": false,
+    "t": 52.64,
+    "heard": false
+  },
+  {
+    "line": 5,
+    "phrase": 0,
+    "syl": "in",
+    "onset": "",
+    "sustain": true,
+    "t": 53.143,
+    "heard": false
+  },
+  {
+    "line": 5,
+    "phrase": 0,
+    "syl": "Your",
+    "onset": "j",
+    "sustain": false,
+    "t": 53.444,
+    "heard": false
+  },
+  {
+    "line": 5,
+    "phrase": 0,
+    "syl": "eyes",
+    "onset": "",
+    "sustain": false,
+    "t": 53.867,
+    "heard": false
+  },
+  {
+    "line": 6,
+    "phrase": 0,
+    "syl": "Yet",
+    "onset": "j",
+    "sustain": false,
+    "t": 54.33,
+    "heard": true
+  },
+  {
+    "line": 6,
+    "phrase": 0,
+    "syl": "e",
+    "onset": "",
+    "sustain": false,
+    "t": 54.89,
+    "heard": true
+  },
+  {
+    "line": 6,
+    "phrase": 0,
+    "syl": "ven",
+    "onset": "v",
+    "sustain": true,
+    "t": 55.136,
+    "heard": false
+  },
+  {
+    "line": 6,
+    "phrase": 0,
+    "syl": "now",
+    "onset": "n",
+    "sustain": false,
+    "t": 55.58,
+    "heard": true
+  },
+  {
+    "line": 6,
+    "phrase": 0,
+    "syl": "I",
+    "onset": "",
+    "sustain": false,
+    "t": 56.262,
+    "heard": false
+  },
+  {
+    "line": 6,
+    "phrase": 0,
+    "syl": "kneel",
+    "onset": "n",
+    "sustain": false,
+    "t": 56.403,
+    "heard": false
+  },
+  {
+    "line": 6,
+    "phrase": 0,
+    "syl": "and",
+    "onset": "",
+    "sustain": false,
+    "t": 56.905,
+    "heard": false
+  },
+  {
+    "line": 6,
+    "phrase": 0,
+    "syl": "pray",
+    "onset": "p",
+    "sustain": false,
+    "t": 57.27,
+    "heard": true
+  },
+  {
+    "line": 7,
+    "phrase": 0,
+    "syl": "I",
+    "onset": "",
+    "sustain": false,
+    "t": 57.873,
+    "heard": false
+  },
+  {
+    "line": 7,
+    "phrase": 0,
+    "syl": "shall",
+    "onset": "ʃ",
+    "sustain": false,
+    "t": 58.053,
+    "heard": false
+  },
+  {
+    "line": 7,
+    "phrase": 0,
+    "syl": "not",
+    "onset": "n",
+    "sustain": false,
+    "t": 58.535,
+    "heard": false
+  },
+  {
+    "line": 7,
+    "phrase": 0,
+    "syl": "turn",
+    "onset": "t",
+    "sustain": true,
+    "t": 58.95,
+    "heard": true
+  },
+  {
+    "line": 7,
+    "phrase": 0,
+    "syl": "my",
+    "onset": "m",
+    "sustain": false,
+    "t": 59.378,
+    "heard": false
+  },
+  {
+    "line": 7,
+    "phrase": 0,
+    "syl": "heart",
+    "onset": "h",
+    "sustain": false,
+    "t": 59.82,
+    "heard": true
+  },
+  {
+    "line": 7,
+    "phrase": 0,
+    "syl": "a",
+    "onset": "",
+    "sustain": false,
+    "t": 60.603,
+    "heard": false
+  },
+  {
+    "line": 7,
+    "phrase": 0,
+    "syl": "way",
+    "onset": "w",
+    "sustain": false,
+    "t": 60.723,
+    "heard": false
+  },
+  {
+    "line": 8,
+    "phrase": 0,
+    "syl": "Cre",
+    "onset": "k",
+    "sustain": false,
+    "t": 64.05,
+    "heard": true
+  },
+  {
+    "line": 8,
+    "phrase": 0,
+    "syl": "do",
+    "onset": "d",
+    "sustain": false,
+    "t": 64.495,
+    "heard": false
+  },
+  {
+    "line": 8,
+    "phrase": 0,
+    "syl": "in",
+    "onset": "",
+    "sustain": true,
+    "t": 64.756,
+    "heard": false
+  },
+  {
+    "line": 8,
+    "phrase": 0,
+    "syl": "te",
+    "onset": "t",
+    "sustain": false,
+    "t": 64.92,
+    "heard": true
+  },
+  {
+    "line": 8,
+    "phrase": 0,
+    "syl": "Do",
+    "onset": "d",
+    "sustain": false,
+    "t": 65.72,
+    "heard": true
+  },
+  {
+    "line": 8,
+    "phrase": 0,
+    "syl": "mi",
+    "onset": "m",
+    "sustain": false,
+    "t": 65.982,
+    "heard": false
+  },
+  {
+    "line": 8,
+    "phrase": 0,
+    "syl": "ne",
+    "onset": "n",
+    "sustain": false,
+    "t": 66.163,
+    "heard": false
+  },
+  {
+    "line": 8,
+    "phrase": 0,
+    "syl": "me",
+    "onset": "m",
+    "sustain": false,
+    "t": 66.6,
+    "heard": true
+  },
+  {
+    "line": 8,
+    "phrase": 0,
+    "syl": "us",
+    "onset": "",
+    "sustain": false,
+    "t": 67.067,
+    "heard": false
+  },
+  {
+    "line": 9,
+    "phrase": 0,
+    "syl": "My",
+    "onset": "m",
+    "sustain": false,
+    "t": 67.89,
+    "heard": true
+  },
+  {
+    "line": 9,
+    "phrase": 0,
+    "syl": "Lord",
+    "onset": "l",
+    "sustain": false,
+    "t": 68.31,
+    "heard": true
+  },
+  {
+    "line": 9,
+    "phrase": 0,
+    "syl": "I",
+    "onset": "",
+    "sustain": false,
+    "t": 68.82,
+    "heard": false
+  },
+  {
+    "line": 9,
+    "phrase": 0,
+    "syl": "still",
+    "onset": "s",
+    "sustain": false,
+    "t": 69.18,
+    "heard": true
+  },
+  {
+    "line": 9,
+    "phrase": 0,
+    "syl": "be",
+    "onset": "b",
+    "sustain": false,
+    "t": 69.35,
+    "heard": true
+  },
+  {
+    "line": 9,
+    "phrase": 0,
+    "syl": "lieve",
+    "onset": "l",
+    "sustain": false,
+    "t": 69.564,
+    "heard": false
+  },
+  {
+    "line": 9,
+    "phrase": 0,
+    "syl": "in",
+    "onset": "",
+    "sustain": true,
+    "t": 69.906,
+    "heard": false
+  },
+  {
+    "line": 9,
+    "phrase": 0,
+    "syl": "You",
+    "onset": "j",
+    "sustain": false,
+    "t": 70.006,
+    "heard": false
+  },
+  {
+    "line": 10,
+    "phrase": 0,
+    "syl": "E",
+    "onset": "",
+    "sustain": false,
+    "t": 70.92,
+    "heard": true
+  },
+  {
+    "line": 10,
+    "phrase": 0,
+    "syl": "ti",
+    "onset": "t",
+    "sustain": false,
+    "t": 71.415,
+    "heard": false
+  },
+  {
+    "line": 10,
+    "phrase": 0,
+    "syl": "am",
+    "onset": "",
+    "sustain": true,
+    "t": 71.737,
+    "heard": false
+  },
+  {
+    "line": 10,
+    "phrase": 0,
+    "syl": "si",
+    "onset": "s",
+    "sustain": false,
+    "t": 72.13,
+    "heard": true
+  },
+  {
+    "line": 10,
+    "phrase": 0,
+    "syl": "dae",
+    "onset": "d",
+    "sustain": false,
+    "t": 72.502,
+    "heard": false
+  },
+  {
+    "line": 10,
+    "phrase": 0,
+    "syl": "mon",
+    "onset": "m",
+    "sustain": true,
+    "t": 73.185,
+    "heard": false
+  },
+  {
+    "line": 10,
+    "phrase": 0,
+    "syl": "es",
+    "onset": "",
+    "sustain": false,
+    "t": 73.487,
+    "heard": false
+  },
+  {
+    "line": 11,
+    "phrase": 0,
+    "syl": "Though",
+    "onset": "θ",
+    "sustain": false,
+    "t": 74.26,
+    "heard": true
+  },
+  {
+    "line": 11,
+    "phrase": 0,
+    "syl": "a",
+    "onset": "",
+    "sustain": false,
+    "t": 74.896,
+    "heard": false
+  },
+  {
+    "line": 11,
+    "phrase": 0,
+    "syl": "de",
+    "onset": "d",
+    "sustain": false,
+    "t": 75.056,
+    "heard": false
+  },
+  {
+    "line": 11,
+    "phrase": 0,
+    "syl": "mon",
+    "onset": "m",
+    "sustain": true,
+    "t": 75.298,
+    "heard": false
+  },
+  {
+    "line": 11,
+    "phrase": 0,
+    "syl": "is",
+    "onset": "",
+    "sustain": false,
+    "t": 75.579,
+    "heard": false
+  },
+  {
+    "line": 11,
+    "phrase": 0,
+    "syl": "what",
+    "onset": "w",
+    "sustain": false,
+    "t": 75.901,
+    "heard": false
+  },
+  {
+    "line": 11,
+    "phrase": 0,
+    "syl": "You",
+    "onset": "j",
+    "sustain": false,
+    "t": 76.46,
+    "heard": true
+  },
+  {
+    "line": 11,
+    "phrase": 0,
+    "syl": "are",
+    "onset": "",
+    "sustain": false,
+    "t": 76.846,
+    "heard": false
+  },
+  {
+    "line": 12,
+    "phrase": 0,
+    "syl": "Per",
+    "onset": "p",
+    "sustain": false,
+    "t": 78.04,
+    "heard": true
+  },
+  {
+    "line": 12,
+    "phrase": 0,
+    "syl": "san",
+    "onset": "s",
+    "sustain": true,
+    "t": 78.28,
+    "heard": true
+  },
+  {
+    "line": 12,
+    "phrase": 0,
+    "syl": "gui",
+    "onset": "g",
+    "sustain": false,
+    "t": 78.455,
+    "heard": false
+  },
+  {
+    "line": 12,
+    "phrase": 0,
+    "syl": "nem",
+    "onset": "n",
+    "sustain": true,
+    "t": 78.897,
+    "heard": false
+  },
+  {
+    "line": 12,
+    "phrase": 0,
+    "syl": "per",
+    "onset": "p",
+    "sustain": false,
+    "t": 79.78,
+    "heard": true
+  },
+  {
+    "line": 12,
+    "phrase": 0,
+    "syl": "ig",
+    "onset": "",
+    "sustain": false,
+    "t": 80.285,
+    "heard": false
+  },
+  {
+    "line": 12,
+    "phrase": 0,
+    "syl": "nem",
+    "onset": "n",
+    "sustain": true,
+    "t": 80.586,
+    "heard": false
+  },
+  {
+    "line": 13,
+    "phrase": 0,
+    "syl": "Through",
+    "onset": "θ",
+    "sustain": false,
+    "t": 81.47,
+    "heard": true
+  },
+  {
+    "line": 13,
+    "phrase": 0,
+    "syl": "the",
+    "onset": "θ",
+    "sustain": false,
+    "t": 81.65,
+    "heard": true
+  },
+  {
+    "line": 13,
+    "phrase": 0,
+    "syl": "blood",
+    "onset": "b",
+    "sustain": false,
+    "t": 81.775,
+    "heard": false
+  },
+  {
+    "line": 13,
+    "phrase": 0,
+    "syl": "through",
+    "onset": "θ",
+    "sustain": false,
+    "t": 83.002,
+    "heard": false
+  },
+  {
+    "line": 13,
+    "phrase": 0,
+    "syl": "the",
+    "onset": "θ",
+    "sustain": false,
+    "t": 83.304,
+    "heard": false
+  },
+  {
+    "line": 13,
+    "phrase": 0,
+    "syl": "flame",
+    "onset": "f",
+    "sustain": false,
+    "t": 83.52,
+    "heard": true
+  },
+  {
+    "line": 14,
+    "phrase": 0,
+    "syl": "Fi",
+    "onset": "f",
+    "sustain": false,
+    "t": 84.153,
+    "heard": false
+  },
+  {
+    "line": 14,
+    "phrase": 0,
+    "syl": "de",
+    "onset": "d",
+    "sustain": false,
+    "t": 84.394,
+    "heard": false
+  },
+  {
+    "line": 14,
+    "phrase": 0,
+    "syl": "lis",
+    "onset": "l",
+    "sustain": false,
+    "t": 84.836,
+    "heard": false
+  },
+  {
+    "line": 14,
+    "phrase": 0,
+    "syl": "e",
+    "onset": "",
+    "sustain": false,
+    "t": 85.379,
+    "heard": false
+  },
+  {
+    "line": 14,
+    "phrase": 0,
+    "syl": "ro",
+    "onset": "r",
+    "sustain": false,
+    "t": 85.701,
+    "heard": false
+  },
+  {
+    "line": 14,
+    "phrase": 0,
+    "syl": "us",
+    "onset": "",
+    "sustain": false,
+    "t": 86.143,
+    "heard": false
+  },
+  {
+    "line": 14,
+    "phrase": 0,
+    "syl": "que",
+    "onset": "k",
+    "sustain": false,
+    "t": 86.404,
+    "heard": false
+  },
+  {
+    "line": 14,
+    "phrase": 0,
+    "syl": "ad",
+    "onset": "",
+    "sustain": false,
+    "t": 86.605,
+    "heard": false
+  },
+  {
+    "line": 14,
+    "phrase": 0,
+    "syl": "fi",
+    "onset": "f",
+    "sustain": false,
+    "t": 86.746,
+    "heard": false
+  },
+  {
+    "line": 14,
+    "phrase": 0,
+    "syl": "nem",
+    "onset": "n",
+    "sustain": true,
+    "t": 86.987,
+    "heard": false
+  },
+  {
+    "line": 15,
+    "phrase": 0,
+    "syl": "I",
+    "onset": "",
+    "sustain": false,
+    "t": 87.573,
+    "heard": false
+  },
+  {
+    "line": 15,
+    "phrase": 0,
+    "syl": "shall",
+    "onset": "ʃ",
+    "sustain": false,
+    "t": 87.774,
+    "heard": false
+  },
+  {
+    "line": 15,
+    "phrase": 0,
+    "syl": "be",
+    "onset": "b",
+    "sustain": false,
+    "t": 88.69,
+    "heard": true
+  },
+  {
+    "line": 15,
+    "phrase": 0,
+    "syl": "faith",
+    "onset": "f",
+    "sustain": false,
+    "t": 89.52,
+    "heard": true
+  },
+  {
+    "line": 15,
+    "phrase": 0,
+    "syl": "ful",
+    "onset": "f",
+    "sustain": false,
+    "t": 89.95,
+    "heard": true
+  },
+  {
+    "line": 15,
+    "phrase": 0,
+    "syl": "till",
+    "onset": "t",
+    "sustain": false,
+    "t": 90.28,
+    "heard": true
+  },
+  {
+    "line": 15,
+    "phrase": 0,
+    "syl": "the",
+    "onset": "θ",
+    "sustain": false,
+    "t": 90.806,
+    "heard": false
+  },
+  {
+    "line": 15,
+    "phrase": 0,
+    "syl": "end",
+    "onset": "",
+    "sustain": false,
+    "t": 91.127,
+    "heard": false
+  },
+  {
+    "line": 16,
+    "phrase": 0,
+    "syl": "Let",
+    "onset": "l",
+    "sustain": false,
+    "t": 104.054,
+    "heard": false
+  },
+  {
+    "line": 16,
+    "phrase": 0,
+    "syl": "Hea",
+    "onset": "h",
+    "sustain": false,
+    "t": 104.575,
+    "heard": false
+  },
+  {
+    "line": 16,
+    "phrase": 0,
+    "syl": "ven",
+    "onset": "v",
+    "sustain": true,
+    "t": 105.117,
+    "heard": false
+  },
+  {
+    "line": 16,
+    "phrase": 0,
+    "syl": "fall",
+    "onset": "f",
+    "sustain": false,
+    "t": 105.75,
+    "heard": true
+  },
+  {
+    "line": 16,
+    "phrase": 0,
+    "syl": "let",
+    "onset": "l",
+    "sustain": false,
+    "t": 107.423,
+    "heard": false
+  },
+  {
+    "line": 16,
+    "phrase": 0,
+    "syl": "an",
+    "onset": "",
+    "sustain": true,
+    "t": 107.944,
+    "heard": false
+  },
+  {
+    "line": 16,
+    "phrase": 0,
+    "syl": "gels",
+    "onset": "dʒ",
+    "sustain": false,
+    "t": 108.446,
+    "heard": false
+  },
+  {
+    "line": 16,
+    "phrase": 0,
+    "syl": "cry",
+    "onset": "k",
+    "sustain": false,
+    "t": 109.03,
+    "heard": true
+  },
+  {
+    "line": 17,
+    "phrase": 0,
+    "syl": "For",
+    "onset": "f",
+    "sustain": false,
+    "t": 110.673,
+    "heard": false
+  },
+  {
+    "line": 17,
+    "phrase": 0,
+    "syl": "You",
+    "onset": "j",
+    "sustain": false,
+    "t": 111.155,
+    "heard": false
+  },
+  {
+    "line": 17,
+    "phrase": 0,
+    "syl": "a",
+    "onset": "",
+    "sustain": false,
+    "t": 111.897,
+    "heard": false
+  },
+  {
+    "line": 17,
+    "phrase": 0,
+    "syl": "lone",
+    "onset": "l",
+    "sustain": false,
+    "t": 112.378,
+    "heard": false
+  },
+  {
+    "line": 17,
+    "phrase": 0,
+    "syl": "my",
+    "onset": "m",
+    "sustain": false,
+    "t": 113.69,
+    "heard": true
+  },
+  {
+    "line": 17,
+    "phrase": 0,
+    "syl": "sword",
+    "onset": "s",
+    "sustain": false,
+    "t": 114.48,
+    "heard": true
+  },
+  {
+    "line": 17,
+    "phrase": 0,
+    "syl": "shall",
+    "onset": "ʃ",
+    "sustain": false,
+    "t": 115.265,
+    "heard": false
+  },
+  {
+    "line": 17,
+    "phrase": 0,
+    "syl": "rise",
+    "onset": "r",
+    "sustain": false,
+    "t": 115.727,
+    "heard": false
+  },
+  {
+    "line": 18,
+    "phrase": 0,
+    "syl": "Though",
+    "onset": "θ",
+    "sustain": false,
+    "t": 117.41,
+    "heard": true
+  },
+  {
+    "line": 18,
+    "phrase": 0,
+    "syl": "all",
+    "onset": "",
+    "sustain": false,
+    "t": 117.955,
+    "heard": false
+  },
+  {
+    "line": 18,
+    "phrase": 0,
+    "syl": "the",
+    "onset": "θ",
+    "sustain": false,
+    "t": 118.456,
+    "heard": false
+  },
+  {
+    "line": 18,
+    "phrase": 0,
+    "syl": "world",
+    "onset": "w",
+    "sustain": false,
+    "t": 119.038,
+    "heard": false
+  },
+  {
+    "line": 18,
+    "phrase": 0,
+    "syl": "may",
+    "onset": "m",
+    "sustain": false,
+    "t": 120.302,
+    "heard": false
+  },
+  {
+    "line": 18,
+    "phrase": 0,
+    "syl": "call",
+    "onset": "k",
+    "sustain": false,
+    "t": 121.13,
+    "heard": true
+  },
+  {
+    "line": 18,
+    "phrase": 0,
+    "syl": "You",
+    "onset": "j",
+    "sustain": false,
+    "t": 121.786,
+    "heard": false
+  },
+  {
+    "line": 18,
+    "phrase": 0,
+    "syl": "damned",
+    "onset": "d",
+    "sustain": false,
+    "t": 122.38,
+    "heard": true
+  },
+  {
+    "line": 19,
+    "phrase": 0,
+    "syl": "For",
+    "onset": "f",
+    "sustain": false,
+    "t": 123.65,
+    "heard": true
+  },
+  {
+    "line": 19,
+    "phrase": 0,
+    "syl": "e",
+    "onset": "",
+    "sustain": false,
+    "t": 124.575,
+    "heard": false
+  },
+  {
+    "line": 19,
+    "phrase": 0,
+    "syl": "ver",
+    "onset": "v",
+    "sustain": false,
+    "t": 125.337,
+    "heard": false
+  },
+  {
+    "line": 19,
+    "phrase": 0,
+    "syl": "Yours",
+    "onset": "j",
+    "sustain": false,
+    "t": 126.099,
+    "heard": false
+  },
+  {
+    "line": 19,
+    "phrase": 0,
+    "syl": "I",
+    "onset": "",
+    "sustain": false,
+    "t": 127.503,
+    "heard": false
+  },
+  {
+    "line": 19,
+    "phrase": 0,
+    "syl": "take",
+    "onset": "t",
+    "sustain": false,
+    "t": 127.77,
+    "heard": true
+  },
+  {
+    "line": 19,
+    "phrase": 0,
+    "syl": "my",
+    "onset": "m",
+    "sustain": false,
+    "t": 128.61,
+    "heard": true
+  },
+  {
+    "line": 19,
+    "phrase": 0,
+    "syl": "stand",
+    "onset": "s",
+    "sustain": false,
+    "t": 129.388,
+    "heard": false
+  },
+  {
+    "line": 20,
+    "phrase": 0,
+    "syl": "Sanc",
+    "onset": "s",
+    "sustain": false,
+    "t": 130.42,
+    "heard": true
+  },
+  {
+    "line": 20,
+    "phrase": 0,
+    "syl": "tus",
+    "onset": "t",
+    "sustain": false,
+    "t": 130.81,
+    "heard": true
+  },
+  {
+    "line": 20,
+    "phrase": 0,
+    "syl": "Sanc",
+    "onset": "s",
+    "sustain": false,
+    "t": 132.08,
+    "heard": true
+  },
+  {
+    "line": 20,
+    "phrase": 0,
+    "syl": "tus",
+    "onset": "t",
+    "sustain": false,
+    "t": 132.49,
+    "heard": true
+  },
+  {
+    "line": 21,
+    "phrase": 0,
+    "syl": "Ho",
+    "onset": "h",
+    "sustain": false,
+    "t": 133.2,
+    "heard": false
+  },
+  {
+    "line": 21,
+    "phrase": 0,
+    "syl": "ly",
+    "onset": "l",
+    "sustain": false,
+    "t": 133.59,
+    "heard": false
+  },
+  {
+    "line": 21,
+    "phrase": 0,
+    "syl": "Ho",
+    "onset": "h",
+    "sustain": false,
+    "t": 133.97,
+    "heard": false
+  },
+  {
+    "line": 21,
+    "phrase": 0,
+    "syl": "ly",
+    "onset": "l",
+    "sustain": false,
+    "t": 134.26,
+    "heard": false
+  },
+  {
+    "line": 22,
+    "phrase": 0,
+    "syl": "Do",
+    "onset": "d",
+    "sustain": false,
+    "t": 134.632,
+    "heard": false
+  },
+  {
+    "line": 22,
+    "phrase": 0,
+    "syl": "mi",
+    "onset": "m",
+    "sustain": false,
+    "t": 134.873,
+    "heard": false
+  },
+  {
+    "line": 22,
+    "phrase": 0,
+    "syl": "nus",
+    "onset": "n",
+    "sustain": false,
+    "t": 135.074,
+    "heard": false
+  },
+  {
+    "line": 22,
+    "phrase": 0,
+    "syl": "De",
+    "onset": "d",
+    "sustain": false,
+    "t": 135.476,
+    "heard": false
+  },
+  {
+    "line": 22,
+    "phrase": 0,
+    "syl": "us",
+    "onset": "",
+    "sustain": false,
+    "t": 136.038,
+    "heard": false
+  },
+  {
+    "line": 22,
+    "phrase": 0,
+    "syl": "te",
+    "onset": "t",
+    "sustain": false,
+    "t": 136.36,
+    "heard": false
+  },
+  {
+    "line": 22,
+    "phrase": 0,
+    "syl": "ne",
+    "onset": "n",
+    "sustain": false,
+    "t": 136.63,
+    "heard": true
+  },
+  {
+    "line": 22,
+    "phrase": 0,
+    "syl": "bra",
+    "onset": "b",
+    "sustain": false,
+    "t": 137.184,
+    "heard": false
+  },
+  {
+    "line": 22,
+    "phrase": 0,
+    "syl": "rum",
+    "onset": "r",
+    "sustain": true,
+    "t": 137.666,
+    "heard": false
+  },
+  {
+    "line": 23,
+    "phrase": 0,
+    "syl": "My",
+    "onset": "m",
+    "sustain": false,
+    "t": 138.493,
+    "heard": false
+  },
+  {
+    "line": 23,
+    "phrase": 0,
+    "syl": "God",
+    "onset": "g",
+    "sustain": false,
+    "t": 138.955,
+    "heard": false
+  },
+  {
+    "line": 23,
+    "phrase": 0,
+    "syl": "my",
+    "onset": "m",
+    "sustain": false,
+    "t": 140.218,
+    "heard": false
+  },
+  {
+    "line": 23,
+    "phrase": 0,
+    "syl": "Lord",
+    "onset": "l",
+    "sustain": false,
+    "t": 140.66,
+    "heard": false
+  },
+  {
+    "line": 23,
+    "phrase": 0,
+    "syl": "of",
+    "onset": "",
+    "sustain": false,
+    "t": 142.024,
+    "heard": false
+  },
+  {
+    "line": 23,
+    "phrase": 0,
+    "syl": "end",
+    "onset": "",
+    "sustain": false,
+    "t": 142.35,
+    "heard": true
+  },
+  {
+    "line": 23,
+    "phrase": 0,
+    "syl": "less",
+    "onset": "l",
+    "sustain": false,
+    "t": 142.766,
+    "heard": false
+  },
+  {
+    "line": 23,
+    "phrase": 0,
+    "syl": "night",
+    "onset": "n",
+    "sustain": false,
+    "t": 143.11,
+    "heard": true
+  },
+  {
+    "line": 24,
+    "phrase": 0,
+    "syl": "I",
+    "onset": "",
+    "sustain": false,
+    "t": 144.775,
+    "heard": false
+  },
+  {
+    "line": 24,
+    "phrase": 0,
+    "syl": "know",
+    "onset": "n",
+    "sustain": false,
+    "t": 144.875,
+    "heard": false
+  },
+  {
+    "line": 24,
+    "phrase": 0,
+    "syl": "Your",
+    "onset": "j",
+    "sustain": false,
+    "t": 145.23,
+    "heard": true
+  },
+  {
+    "line": 24,
+    "phrase": 0,
+    "syl": "truth",
+    "onset": "t",
+    "sustain": false,
+    "t": 145.659,
+    "heard": false
+  },
+  {
+    "line": 24,
+    "phrase": 0,
+    "syl": "I",
+    "onset": "",
+    "sustain": false,
+    "t": 146.503,
+    "heard": false
+  },
+  {
+    "line": 24,
+    "phrase": 0,
+    "syl": "know",
+    "onset": "n",
+    "sustain": false,
+    "t": 146.603,
+    "heard": false
+  },
+  {
+    "line": 24,
+    "phrase": 0,
+    "syl": "Your",
+    "onset": "j",
+    "sustain": false,
+    "t": 147.025,
+    "heard": false
+  },
+  {
+    "line": 24,
+    "phrase": 0,
+    "syl": "sin",
+    "onset": "s",
+    "sustain": true,
+    "t": 147.407,
+    "heard": false
+  },
+  {
+    "line": 25,
+    "phrase": 0,
+    "syl": "Yet",
+    "onset": "j",
+    "sustain": false,
+    "t": 147.872,
+    "heard": false
+  },
+  {
+    "line": 25,
+    "phrase": 0,
+    "syl": "still",
+    "onset": "s",
+    "sustain": false,
+    "t": 148.31,
+    "heard": true
+  },
+  {
+    "line": 25,
+    "phrase": 0,
+    "syl": "I",
+    "onset": "",
+    "sustain": false,
+    "t": 148.977,
+    "heard": false
+  },
+  {
+    "line": 25,
+    "phrase": 0,
+    "syl": "let",
+    "onset": "l",
+    "sustain": false,
+    "t": 149.138,
+    "heard": false
+  },
+  {
+    "line": 25,
+    "phrase": 0,
+    "syl": "Your",
+    "onset": "j",
+    "sustain": false,
+    "t": 149.56,
+    "heard": false
+  },
+  {
+    "line": 25,
+    "phrase": 0,
+    "syl": "dark",
+    "onset": "d",
+    "sustain": false,
+    "t": 149.962,
+    "heard": false
+  },
+  {
+    "line": 25,
+    "phrase": 0,
+    "syl": "ness",
+    "onset": "n",
+    "sustain": false,
+    "t": 150.444,
+    "heard": false
+  },
+  {
+    "line": 25,
+    "phrase": 0,
+    "syl": "in",
+    "onset": "",
+    "sustain": true,
+    "t": 150.99,
+    "heard": true
+  },
+  {
+    "line": 26,
+    "phrase": 0,
+    "syl": "Cre",
+    "onset": "k",
+    "sustain": false,
+    "t": 154.153,
+    "heard": false
+  },
+  {
+    "line": 26,
+    "phrase": 0,
+    "syl": "do",
+    "onset": "d",
+    "sustain": false,
+    "t": 154.66,
+    "heard": true
+  },
+  {
+    "line": 26,
+    "phrase": 0,
+    "syl": "in",
+    "onset": "",
+    "sustain": true,
+    "t": 154.937,
+    "heard": false
+  },
+  {
+    "line": 26,
+    "phrase": 0,
+    "syl": "te",
+    "onset": "t",
+    "sustain": false,
+    "t": 155.057,
+    "heard": false
+  },
+  {
+    "line": 26,
+    "phrase": 0,
+    "syl": "Do",
+    "onset": "d",
+    "sustain": false,
+    "t": 155.89,
+    "heard": true
+  },
+  {
+    "line": 26,
+    "phrase": 0,
+    "syl": "mi",
+    "onset": "m",
+    "sustain": false,
+    "t": 156.142,
+    "heard": false
+  },
+  {
+    "line": 26,
+    "phrase": 0,
+    "syl": "ne",
+    "onset": "n",
+    "sustain": false,
+    "t": 156.33,
+    "heard": true
+  },
+  {
+    "line": 26,
+    "phrase": 0,
+    "syl": "me",
+    "onset": "m",
+    "sustain": false,
+    "t": 156.73,
+    "heard": true
+  },
+  {
+    "line": 26,
+    "phrase": 0,
+    "syl": "us",
+    "onset": "",
+    "sustain": false,
+    "t": 157.167,
+    "heard": false
+  },
+  {
+    "line": 27,
+    "phrase": 0,
+    "syl": "My",
+    "onset": "m",
+    "sustain": false,
+    "t": 157.995,
+    "heard": false
+  },
+  {
+    "line": 27,
+    "phrase": 0,
+    "syl": "Lord",
+    "onset": "l",
+    "sustain": false,
+    "t": 158.417,
+    "heard": false
+  },
+  {
+    "line": 27,
+    "phrase": 0,
+    "syl": "I",
+    "onset": "",
+    "sustain": false,
+    "t": 159.04,
+    "heard": false
+  },
+  {
+    "line": 27,
+    "phrase": 0,
+    "syl": "still",
+    "onset": "s",
+    "sustain": false,
+    "t": 159.3,
+    "heard": true
+  },
+  {
+    "line": 27,
+    "phrase": 0,
+    "syl": "be",
+    "onset": "b",
+    "sustain": false,
+    "t": 159.483,
+    "heard": false
+  },
+  {
+    "line": 27,
+    "phrase": 0,
+    "syl": "lieve",
+    "onset": "l",
+    "sustain": false,
+    "t": 159.684,
+    "heard": false
+  },
+  {
+    "line": 27,
+    "phrase": 0,
+    "syl": "in",
+    "onset": "",
+    "sustain": true,
+    "t": 159.93,
+    "heard": true
+  },
+  {
+    "line": 27,
+    "phrase": 0,
+    "syl": "You",
+    "onset": "j",
+    "sustain": false,
+    "t": 160.146,
+    "heard": false
+  },
+  {
+    "line": 28,
+    "phrase": 0,
+    "syl": "E",
+    "onset": "",
+    "sustain": false,
+    "t": 160.97,
+    "heard": true
+  },
+  {
+    "line": 28,
+    "phrase": 0,
+    "syl": "ti",
+    "onset": "t",
+    "sustain": false,
+    "t": 161.58,
+    "heard": true
+  },
+  {
+    "line": 28,
+    "phrase": 0,
+    "syl": "am",
+    "onset": "",
+    "sustain": true,
+    "t": 161.855,
+    "heard": false
+  },
+  {
+    "line": 28,
+    "phrase": 0,
+    "syl": "si",
+    "onset": "s",
+    "sustain": false,
+    "t": 162.24,
+    "heard": true
+  },
+  {
+    "line": 28,
+    "phrase": 0,
+    "syl": "cae",
+    "onset": "tʃ",
+    "sustain": false,
+    "t": 162.6,
+    "heard": true
+  },
+  {
+    "line": 28,
+    "phrase": 0,
+    "syl": "lum",
+    "onset": "l",
+    "sustain": true,
+    "t": 163.082,
+    "heard": false
+  },
+  {
+    "line": 28,
+    "phrase": 0,
+    "syl": "ca",
+    "onset": "k",
+    "sustain": false,
+    "t": 163.51,
+    "heard": true
+  },
+  {
+    "line": 28,
+    "phrase": 0,
+    "syl": "dit",
+    "onset": "d",
+    "sustain": false,
+    "t": 163.906,
+    "heard": false
+  },
+  {
+    "line": 29,
+    "phrase": 0,
+    "syl": "Though",
+    "onset": "θ",
+    "sustain": false,
+    "t": 164.74,
+    "heard": true
+  },
+  {
+    "line": 29,
+    "phrase": 0,
+    "syl": "Hea",
+    "onset": "h",
+    "sustain": false,
+    "t": 165.177,
+    "heard": false
+  },
+  {
+    "line": 29,
+    "phrase": 0,
+    "syl": "ven",
+    "onset": "v",
+    "sustain": true,
+    "t": 165.41,
+    "heard": true
+  },
+  {
+    "line": 29,
+    "phrase": 0,
+    "syl": "it",
+    "onset": "",
+    "sustain": false,
+    "t": 165.7,
+    "heard": false
+  },
+  {
+    "line": 29,
+    "phrase": 0,
+    "syl": "self",
+    "onset": "s",
+    "sustain": false,
+    "t": 166.04,
+    "heard": true
+  },
+  {
+    "line": 29,
+    "phrase": 0,
+    "syl": "may",
+    "onset": "m",
+    "sustain": false,
+    "t": 166.444,
+    "heard": false
+  },
+  {
+    "line": 29,
+    "phrase": 0,
+    "syl": "fall",
+    "onset": "f",
+    "sustain": false,
+    "t": 166.85,
+    "heard": true
+  },
+  {
+    "line": 30,
+    "phrase": 0,
+    "syl": "Fi",
+    "onset": "f",
+    "sustain": false,
+    "t": 167.47,
+    "heard": true
+  },
+  {
+    "line": 30,
+    "phrase": 0,
+    "syl": "de",
+    "onset": "d",
+    "sustain": false,
+    "t": 167.71,
+    "heard": true
+  },
+  {
+    "line": 30,
+    "phrase": 0,
+    "syl": "lis",
+    "onset": "l",
+    "sustain": false,
+    "t": 168.136,
+    "heard": false
+  },
+  {
+    "line": 30,
+    "phrase": 0,
+    "syl": "e",
+    "onset": "",
+    "sustain": false,
+    "t": 168.659,
+    "heard": false
+  },
+  {
+    "line": 30,
+    "phrase": 0,
+    "syl": "ro",
+    "onset": "r",
+    "sustain": false,
+    "t": 168.98,
+    "heard": false
+  },
+  {
+    "line": 30,
+    "phrase": 0,
+    "syl": "us",
+    "onset": "",
+    "sustain": false,
+    "t": 169.463,
+    "heard": false
+  },
+  {
+    "line": 30,
+    "phrase": 0,
+    "syl": "que",
+    "onset": "k",
+    "sustain": false,
+    "t": 169.644,
+    "heard": false
+  },
+  {
+    "line": 30,
+    "phrase": 0,
+    "syl": "ad",
+    "onset": "",
+    "sustain": false,
+    "t": 169.885,
+    "heard": false
+  },
+  {
+    "line": 30,
+    "phrase": 0,
+    "syl": "fi",
+    "onset": "f",
+    "sustain": false,
+    "t": 170.07,
+    "heard": true
+  },
+  {
+    "line": 30,
+    "phrase": 0,
+    "syl": "nem",
+    "onset": "n",
+    "sustain": true,
+    "t": 170.267,
+    "heard": false
+  },
+  {
+    "line": 31,
+    "phrase": 0,
+    "syl": "My",
+    "onset": "m",
+    "sustain": false,
+    "t": 170.672,
+    "heard": false
+  },
+  {
+    "line": 31,
+    "phrase": 0,
+    "syl": "faith",
+    "onset": "f",
+    "sustain": false,
+    "t": 171.11,
+    "heard": true
+  },
+  {
+    "line": 31,
+    "phrase": 0,
+    "syl": "shall",
+    "onset": "ʃ",
+    "sustain": false,
+    "t": 171.55,
+    "heard": true
+  },
+  {
+    "line": 31,
+    "phrase": 0,
+    "syl": "ne",
+    "onset": "n",
+    "sustain": false,
+    "t": 171.958,
+    "heard": false
+  },
+  {
+    "line": 31,
+    "phrase": 0,
+    "syl": "ver",
+    "onset": "v",
+    "sustain": false,
+    "t": 172.19,
+    "heard": true
+  },
+  {
+    "line": 31,
+    "phrase": 0,
+    "syl": "fade",
+    "onset": "f",
+    "sustain": false,
+    "t": 172.78,
+    "heard": true
+  },
+  {
+    "line": 31,
+    "phrase": 0,
+    "syl": "a",
+    "onset": "",
+    "sustain": false,
+    "t": 173.325,
+    "heard": false
+  },
+  {
+    "line": 31,
+    "phrase": 0,
+    "syl": "way",
+    "onset": "w",
+    "sustain": false,
+    "t": 173.486,
+    "heard": false
+  },
+  {
+    "line": 32,
+    "phrase": 0,
+    "syl": "Though",
+    "onset": "θ",
+    "sustain": false,
+    "t": 174.031,
+    "heard": false
+  },
+  {
+    "line": 32,
+    "phrase": 0,
+    "syl": "You",
+    "onset": "j",
+    "sustain": false,
+    "t": 174.554,
+    "heard": false
+  },
+  {
+    "line": 32,
+    "phrase": 0,
+    "syl": "are",
+    "onset": "",
+    "sustain": false,
+    "t": 175.016,
+    "heard": false
+  },
+  {
+    "line": 32,
+    "phrase": 0,
+    "syl": "dark",
+    "onset": "d",
+    "sustain": false,
+    "t": 175.35,
+    "heard": true
+  },
+  {
+    "line": 32,
+    "phrase": 0,
+    "syl": "ness",
+    "onset": "n",
+    "sustain": false,
+    "t": 175.8,
+    "heard": false
+  },
+  {
+    "line": 32,
+    "phrase": 0,
+    "syl": "You",
+    "onset": "j",
+    "sustain": false,
+    "t": 176.222,
+    "heard": false
+  },
+  {
+    "line": 32,
+    "phrase": 0,
+    "syl": "are",
+    "onset": "",
+    "sustain": false,
+    "t": 176.745,
+    "heard": false
+  },
+  {
+    "line": 32,
+    "phrase": 0,
+    "syl": "mine",
+    "onset": "m",
+    "sustain": false,
+    "t": 177.066,
+    "heard": false
+  },
+  {
+    "line": 33,
+    "phrase": 0,
+    "syl": "Ill",
+    "onset": "",
+    "sustain": false,
+    "t": 177.712,
+    "heard": false
+  },
+  {
+    "line": 33,
+    "phrase": 0,
+    "syl": "serve",
+    "onset": "s",
+    "sustain": false,
+    "t": 177.99,
+    "heard": true
+  },
+  {
+    "line": 33,
+    "phrase": 0,
+    "syl": "You",
+    "onset": "j",
+    "sustain": false,
+    "t": 178.495,
+    "heard": false
+  },
+  {
+    "line": 33,
+    "phrase": 0,
+    "syl": "till",
+    "onset": "t",
+    "sustain": false,
+    "t": 178.86,
+    "heard": true
+  },
+  {
+    "line": 33,
+    "phrase": 0,
+    "syl": "the",
+    "onset": "θ",
+    "sustain": false,
+    "t": 179.28,
+    "heard": true
+  },
+  {
+    "line": 33,
+    "phrase": 0,
+    "syl": "end",
+    "onset": "",
+    "sustain": false,
+    "t": 179.841,
+    "heard": false
+  },
+  {
+    "line": 33,
+    "phrase": 0,
+    "syl": "of",
+    "onset": "",
+    "sustain": false,
+    "t": 180.704,
+    "heard": false
+  },
+  {
+    "line": 33,
+    "phrase": 0,
+    "syl": "time",
+    "onset": "t",
+    "sustain": false,
+    "t": 181.3,
+    "heard": true
+  },
+  {
+    "line": 34,
+    "phrase": 0,
+    "syl": "E",
+    "onset": "",
+    "sustain": false,
+    "t": 186.35,
+    "heard": true
+  },
+  {
+    "line": 34,
+    "phrase": 0,
+    "syl": "go",
+    "onset": "g",
+    "sustain": false,
+    "t": 186.82,
+    "heard": true
+  },
+  {
+    "line": 34,
+    "phrase": 0,
+    "syl": "sum",
+    "onset": "s",
+    "sustain": true,
+    "t": 187.31,
+    "heard": true
+  },
+  {
+    "line": 34,
+    "phrase": 0,
+    "syl": "tu",
+    "onset": "t",
+    "sustain": false,
+    "t": 188.05,
+    "heard": true
+  },
+  {
+    "line": 34,
+    "phrase": 0,
+    "syl": "us",
+    "onset": "",
+    "sustain": false,
+    "t": 191.826,
+    "heard": false
+  },
+  {
+    "line": 35,
+    "phrase": 0,
+    "syl": "I",
+    "onset": "",
+    "sustain": false,
+    "t": 193.933,
+    "heard": false
+  },
+  {
+    "line": 35,
+    "phrase": 0,
+    "syl": "am",
+    "onset": "",
+    "sustain": true,
+    "t": 194.094,
+    "heard": false
+  },
+  {
+    "line": 35,
+    "phrase": 0,
+    "syl": "Yours",
+    "onset": "j",
+    "sustain": false,
+    "t": 194.737,
+    "heard": false
+  },
+  {
+    "line": 36,
+    "phrase": 0,
+    "syl": "A",
+    "onset": "",
+    "sustain": false,
+    "t": 200.838,
+    "heard": false
+  },
+  {
+    "line": 36,
+    "phrase": 0,
+    "syl": "men",
+    "onset": "m",
+    "sustain": true,
+    "t": 201.605,
+    "heard": false
+  }
+]

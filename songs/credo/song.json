@@ -1,0 +1,335 @@
+{
+  "title": "Credo in Tenebris",
+  "language": "en",
+  "work": "最後的聖戰",
+  "artist": "茶葉飲料",
+  "lyricist": "未標示",
+  "composer": "未標示",
+  "bpm": 141.74,
+  "version": 1,
+  "cover": "cover.webp",
+  "preview": {
+    "from": 63.84,
+    "to": 77.3
+  },
+  "lyricsVerified": true,
+  "credits": {
+    "author": "茶葉飲料",
+    "work": "最後的聖戰",
+    "workUrl": "https://larch.ink/play/market/teawithoutsugar/zuihoudeshengzhan"
+  },
+  "sections": [
+    {
+      "from": 20.78,
+      "to": 62.22,
+      "kind": "verse"
+    },
+    {
+      "from": 63.84,
+      "to": 91.54,
+      "kind": "chorus"
+    },
+    {
+      "from": 102.92,
+      "to": 130.0,
+      "kind": "verse"
+    },
+    {
+      "from": 130.32,
+      "to": 151.42,
+      "kind": "bridge"
+    },
+    {
+      "from": 153.84,
+      "to": 181.86,
+      "kind": "chorus"
+    },
+    {
+      "from": 185.66,
+      "to": 201.8,
+      "kind": "other"
+    }
+  ],
+  "charts": {
+    "normal": {
+      "author": "未標示",
+      "file": "normal.json",
+      "level": 5
+    },
+    "hard": {
+      "author": "未標示",
+      "file": "hard.json",
+      "level": 10
+    },
+    "easy": {
+      "author": "未標示",
+      "file": "easy.json",
+      "level": 3
+    }
+  },
+  "lines": [
+    {
+      "t0": 20.78,
+      "t1": 27.88,
+      "text": "I saw the truth behind Your eyes,",
+      "say": "I saw the truth be hind Your eyes",
+      "translation": "我看見了祢雙眼背後的真相。"
+    },
+    {
+      "t0": 27.88,
+      "t1": 34.3,
+      "text": "I watched Your light become the night.",
+      "say": "I watched Your light be come the night",
+      "translation": "我親眼看著祢的光明化為黑夜。"
+    },
+    {
+      "t0": 35.23,
+      "t1": 40.82,
+      "text": "The blood You shed, the souls You claimed,",
+      "say": "The blood You shed the souls You claimed",
+      "translation": "祢所流下的鮮血，祢所奪走的靈魂，"
+    },
+    {
+      "t0": 42.12,
+      "t1": 47.32,
+      "text": "Yet still I whisper Your holy name.",
+      "say": "Yet still I whis per Your ho ly name",
+      "translation": "然而，我依然輕聲呼喚祢神聖的名。"
+    },
+    {
+      "t0": 47.94,
+      "t1": 50.66,
+      "text": "No more lies, no more disguise,",
+      "say": "No more lies no more dis guise",
+      "translation": "再無謊言，再無偽裝，"
+    },
+    {
+      "t0": 50.98,
+      "t1": 54.2,
+      "text": "I see the darkness in Your eyes.",
+      "say": "I see the dark ness in Your eyes",
+      "translation": "我看見了祢眼中的黑暗。"
+    },
+    {
+      "t0": 54.32,
+      "t1": 57.44,
+      "text": "Yet even now, I kneel and pray,",
+      "say": "Yet e ven now I kneel and pray",
+      "translation": "即便到了此刻，我依然屈膝祈禱，"
+    },
+    {
+      "t0": 57.44,
+      "t1": 62.22,
+      "text": "I shall not turn my heart away.",
+      "say": "I shall not turn my heart a way",
+      "translation": "我絕不讓自己的心背離祢。"
+    },
+    {
+      "t0": 63.84,
+      "t1": 67.34,
+      "text": "Credo in te, Domine meus,",
+      "say": "Cre do in te Do mi ne me us",
+      "translation": "我信仰祢，我的主。"
+    },
+    {
+      "t0": 67.5,
+      "t1": 70.26,
+      "text": "My Lord, I still believe in You.",
+      "say": "My Lord I still be lieve in You",
+      "translation": "我的主啊，我依然相信祢。"
+    },
+    {
+      "t0": 70.86,
+      "t1": 73.62,
+      "text": "Etiam si daemon es,",
+      "say": "E ti am si dae mon es",
+      "translation": "即使祢乃是惡魔。"
+    },
+    {
+      "t0": 74.16,
+      "t1": 77.3,
+      "text": "Though a demon is what You are.",
+      "say": "Though a de mon is what You are",
+      "translation": "即使祢的真身是惡魔。"
+    },
+    {
+      "t0": 77.94,
+      "t1": 80.92,
+      "text": "Per sanguinem, per ignem,",
+      "say": "Per san gui nem per ig nem",
+      "translation": "經由鮮血，經由烈焰，"
+    },
+    {
+      "t0": 81.34,
+      "t1": 83.94,
+      "text": "Through the blood, through the flame,",
+      "say": "Through the blood through the flame",
+      "translation": "穿越鮮血，穿越烈焰，"
+    },
+    {
+      "t0": 83.94,
+      "t1": 87.22,
+      "text": "Fidelis ero usque ad finem.",
+      "say": "Fi de lis e ro us que ad fi nem",
+      "translation": "我將忠貞不渝，直到終焉。"
+    },
+    {
+      "t0": 87.22,
+      "t1": 91.54,
+      "text": "I shall be faithful till the end.",
+      "say": "I shall be faith ful till the end",
+      "translation": "我將忠誠到底，直到最後一刻。"
+    },
+    {
+      "t0": 102.92,
+      "t1": 109.7,
+      "text": "Let Heaven fall, let angels cry,",
+      "say": "Let Hea ven fall let an gels cry",
+      "translation": "任憑天堂崩塌，任憑天使哭泣，"
+    },
+    {
+      "t0": 109.7,
+      "t1": 116.64,
+      "text": "For You alone, my sword shall rise.",
+      "say": "For You a lone my sword shall rise",
+      "translation": "我的劍只為祢一人而舉起。"
+    },
+    {
+      "t0": 116.64,
+      "t1": 122.82,
+      "text": "Though all the world may call You damned,",
+      "say": "Though all the world may call You damned",
+      "translation": "即使全世界都稱祢為罪該萬死之人，"
+    },
+    {
+      "t0": 122.82,
+      "t1": 130.0,
+      "text": "Forever Yours, I take my stand.",
+      "say": "For e ver Yours I take my stand",
+      "translation": "我依然站在祢身旁，永遠屬於祢。"
+    },
+    {
+      "t0": 130.32,
+      "t1": 132.82,
+      "text": "Sanctus… Sanctus…",
+      "say": "Sanc tus Sanc tus",
+      "translation": "聖哉……聖哉……"
+    },
+    {
+      "t0": 133.1,
+      "t1": 134.55,
+      "text": "Holy… Holy…",
+      "say": "Ho ly Ho ly",
+      "translation": "神聖啊……神聖啊……"
+    },
+    {
+      "t0": 134.66,
+      "t1": 138.08,
+      "text": "Dominus Deus tenebrarum.",
+      "say": "Do mi nus De us te ne bra rum",
+      "translation": "黑暗的主，我的神。"
+    },
+    {
+      "t0": 137.74,
+      "t1": 143.7,
+      "text": "My God, my Lord of endless night.",
+      "say": "My God my Lord of end less night",
+      "translation": "我的神啊，我無盡黑夜的主。"
+    },
+    {
+      "t0": 144.14,
+      "t1": 147.68,
+      "text": "I know Your truth, I know Your sin,",
+      "say": "I know Your truth I know Your sin",
+      "translation": "我知曉祢的真相，我知曉祢的罪，"
+    },
+    {
+      "t0": 147.68,
+      "t1": 151.42,
+      "text": "Yet still I let Your darkness in.",
+      "say": "Yet still I let Your dark ness in",
+      "translation": "然而，我依然讓祢的黑暗進入我的心。"
+    },
+    {
+      "t0": 153.84,
+      "t1": 157.46,
+      "text": "Credo in te, Domine meus,",
+      "say": "Cre do in te Do mi ne me us",
+      "translation": "我信仰祢，我的主。"
+    },
+    {
+      "t0": 157.46,
+      "t1": 160.46,
+      "text": "My Lord, I still believe in You.",
+      "say": "My Lord I still be lieve in You",
+      "translation": "我的主啊，我依然相信祢。"
+    },
+    {
+      "t0": 161.16,
+      "t1": 164.26,
+      "text": "Etiam si caelum cadit,",
+      "say": "E ti am si cae lum ca dit",
+      "translation": "即使蒼穹崩塌。"
+    },
+    {
+      "t0": 164.08,
+      "t1": 167.26,
+      "text": "Though Heaven itself may fall.",
+      "say": "Though Hea ven it self may fall",
+      "translation": "即使天堂本身也將墜落。"
+    },
+    {
+      "t0": 167.3,
+      "t1": 170.54,
+      "text": "Fidelis ero usque ad finem,",
+      "say": "Fi de lis e ro us que ad fi nem",
+      "translation": "我將忠貞不渝，直到終焉。"
+    },
+    {
+      "t0": 170.6,
+      "t1": 173.96,
+      "text": "My faith shall never fade away.",
+      "say": "My faith shall ne ver fade a way",
+      "translation": "我的信仰永不消逝。"
+    },
+    {
+      "t0": 174.12,
+      "t1": 177.42,
+      "text": "Though You are darkness, You are mine,",
+      "say": "Though You are dark ness You are mine",
+      "translation": "即使祢本身就是黑暗，祢依然是我所追隨的存在。"
+    },
+    {
+      "t0": 177.52,
+      "t1": 181.86,
+      "text": "I'll serve You till the end of time.",
+      "say": "Ill serve You till the end of time",
+      "translation": "我將侍奉祢，直到時間的盡頭。"
+    },
+    {
+      "t0": 185.66,
+      "t1": 193.28,
+      "text": "Ego sum tuus.",
+      "say": "E go sum tu us",
+      "translation": "我是祢的。"
+    },
+    {
+      "t0": 193.68,
+      "t1": 197.06,
+      "text": "I am Yours.",
+      "say": "I am Yours",
+      "translation": "我屬於祢。"
+    },
+    {
+      "t0": 200.4,
+      "t1": 201.8,
+      "text": "Amen.",
+      "say": "A men",
+      "translation": "阿們。"
+    }
+  ],
+  "id": "credo",
+  "audio": "song.mp3",
+  "duration": 212.832,
+  "offset": 0.14899
+}
