@@ -1,0 +1,30 @@
+{
+  "source": "game",
+  "author": {
+    "name": "拾舊",
+    "handle": "seaspirit316-426d89",
+    "url": "https://larch.ink/@seaspirit316-426d89"
+  },
+  "work": {
+    "id": "46635738-dbb0-4626-9d2a-de2630ade82a",
+    "title": "整宅",
+    "url": "https://larch.ink/play/market/46635738-dbb0-4626-9d2a-de2630ade82a"
+  },
+  "tags": [
+    "視覺小說"
+  ],
+  "genres": [
+    "mystery",
+    "horror",
+    "drama"
+  ],
+  "updatedAt": "2026-12-20T09:17:15.422Z",
+  "images": {
+    "avatar": "larch/avatar.webp",
+    "cover": "larch/cover.webp"
+  },
+  "imageSources": {
+    "avatar": "https://pub-4b20b43f5acf4dfaa3f6ab842daa51cf.r2.dev/2d3b0242-9a6d-4051-9825-46aa4efd064a/larch/avatars/426d89d2-eae3-5a4d-9b5c-c79b1d75615c/1795280071386_________________________.png",
+    "cover": "https://pub-4b20b43f5acf4dfaa3f6ab842daa51cf.r2.dev/2d3b0242-9a6d-4051-9825-46aa4efd064a/larch/1796473587181_________________________.png"
+  }
+}

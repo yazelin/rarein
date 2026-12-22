@@ -282,6 +282,16 @@
         "translator": {
           "type": "string",
           "minLength": 1
+        },
+        "larchGameId": {
+          "description": "Larch 商店作品編號（/play/market/<編號>）；tools/larch_meta.py 依此抓作者與作品資料存成 larch.json。",
+          "type": "string",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+        },
+        "larchCreator": {
+          "description": "沒有對應 Larch 作品時，只抓這位 Larch 作者（larch.ink/@代稱）的資料。",
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_-]{1,64}$"
         }
       }
     }

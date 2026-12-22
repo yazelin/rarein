@@ -77,7 +77,8 @@
       "author": "林亞澤",
       "work": "黑潮之刃",
       "workUrl": "https://larch.ink/play/market/47b3ce35-19dd-4c62-a71a-386ba4e2f877",
-      "videoUrl": "https://youtu.be/K3iyoi9aNKs"
+      "videoUrl": "https://youtu.be/K3iyoi9aNKs",
+      "larchGameId": "47b3ce35-19dd-4c62-a71a-386ba4e2f877"
     },
     "dir": "songs/heichao"
   },
@@ -94,7 +95,8 @@
       "authorRole": "演唱：格莉奇，AI 合成",
       "work": "格莉奇",
       "videoUrl": "https://youtu.be/bQKrFd35btA",
-      "workUrl": "https://www.youtube.com/@glitch-4kb"
+      "workUrl": "https://www.youtube.com/@glitch-4kb",
+      "larchCreator": "glitch"
     },
     "bpm": 130,
     "version": 1,
@@ -170,7 +172,8 @@
     "credits": {
       "author": "Yapi",
       "work": "Mana 的搬家日",
-      "workUrl": "https://larch.ink/play/market/e0376988-1214-4496-aa16-94610dbb5701"
+      "workUrl": "https://larch.ink/play/market/e0376988-1214-4496-aa16-94610dbb5701",
+      "larchGameId": "e0376988-1214-4496-aa16-94610dbb5701"
     },
     "bpm": 86,
     "version": 1,
@@ -256,7 +259,8 @@
       "author": "憂律",
       "work": "諾維塔人工島",
       "translator": "憂律",
-      "workUrl": "https://larch.ink/play/market/ffb293cb-8e33-4814-b2e2-1facdaacba4d"
+      "workUrl": "https://larch.ink/play/market/ffb293cb-8e33-4814-b2e2-1facdaacba4d",
+      "larchGameId": "ffb293cb-8e33-4814-b2e2-1facdaacba4d"
     },
     "bpm": 154.7,
     "version": 1,
@@ -340,7 +344,8 @@
       "author": "拾舊",
       "work": "整宅",
       "workUrl": "https://larch.ink/play/market/46635738-dbb0-4626-9d2a-de2630ade82a",
-      "videoUrl": "https://www.youtube.com/watch?v=_KzRKM40Gss"
+      "videoUrl": "https://www.youtube.com/watch?v=_KzRKM40Gss",
+      "larchGameId": "46635738-dbb0-4626-9d2a-de2630ade82a"
     },
     "bpm": 130.05,
     "version": 1,
@@ -430,7 +435,8 @@
     "credits": {
       "author": "Lee Yueh",
       "work": "搖滾搬家公司",
-      "workUrl": "https://larch.ink/play/market/1c8cf52b-9ef9-4b15-963f-dd434825b497"
+      "workUrl": "https://larch.ink/play/market/1c8cf52b-9ef9-4b15-963f-dd434825b497",
+      "larchGameId": "1c8cf52b-9ef9-4b15-963f-dd434825b497"
     },
     "sections": [
       {
@@ -490,7 +496,8 @@
     "credits": {
       "author": "茶葉飲料",
       "work": "最後的聖戰",
-      "workUrl": "https://larch.ink/play/market/teawithoutsugar/zuihoudeshengzhan"
+      "workUrl": "https://larch.ink/play/market/teawithoutsugar/zuihoudeshengzhan",
+      "larchGameId": "7c26aa4b-a1e6-4982-b487-070c96d086d9"
     },
     "sections": [
       {
@@ -566,7 +573,8 @@
     "credits": {
       "author": "茶葉飲料",
       "work": "男孩與貓",
-      "workUrl": "https://larch.ink/play/market/teawithoutsugar/nan-hai-yu-mao"
+      "workUrl": "https://larch.ink/play/market/teawithoutsugar/nan-hai-yu-mao",
+      "larchGameId": "c9bc388a-f9f1-4140-9526-f8917c8bd9c8"
     },
     "charts": {
       "normal": {

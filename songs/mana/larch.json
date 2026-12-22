@@ -1,0 +1,27 @@
+{
+  "source": "game",
+  "author": {
+    "name": "Yapi",
+    "handle": "yapi",
+    "url": "https://larch.ink/@yapi"
+  },
+  "work": {
+    "id": "e0376988-1214-4496-aa16-94610dbb5701",
+    "title": "Mana 的搬家日",
+    "url": "https://larch.ink/play/market/e0376988-1214-4496-aa16-94610dbb5701"
+  },
+  "tags": [
+    "官方範例",
+    "橫向捲軸"
+  ],
+  "genres": [],
+  "updatedAt": "2026-12-04T13:33:37.262Z",
+  "images": {
+    "avatar": "larch/avatar.webp",
+    "cover": "larch/cover.webp"
+  },
+  "imageSources": {
+    "avatar": "https://pub-4b20b43f5acf4dfaa3f6ab842daa51cf.r2.dev/2d3b0242-9a6d-4051-9825-46aa4efd064a/larch/avatars/47150352-83bb-59da-a442-23a5cde1ad53/1788092116901_YapiBear.jpg",
+    "cover": "https://larch.ink/side-scroll/mana-moving-cover.webp"
+  }
+}

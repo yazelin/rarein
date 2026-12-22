@@ -1,0 +1,29 @@
+{
+  "source": "game",
+  "author": {
+    "name": "茶葉飲料",
+    "handle": "teawithoutsugar",
+    "url": "https://larch.ink/@teawithoutsugar"
+  },
+  "work": {
+    "id": "c9bc388a-f9f1-4140-9526-f8917c8bd9c8",
+    "title": "男孩與貓",
+    "url": "https://larch.ink/play/market/teawithoutsugar/nan-hai-yu-mao"
+  },
+  "tags": [
+    "第五屆創作者挑戰"
+  ],
+  "genres": [
+    "drama",
+    "healing"
+  ],
+  "updatedAt": "2026-12-19T19:09:48.735Z",
+  "images": {
+    "avatar": "larch/avatar.webp",
+    "cover": "larch/cover.webp"
+  },
+  "imageSources": {
+    "avatar": "https://pub-4b20b43f5acf4dfaa3f6ab842daa51cf.r2.dev/2d3b0242-9a6d-4051-9825-46aa4efd064a/larch/avatars/a09317e6-6998-5781-9326-98e011774679/1796398632274_1000027147.png",
+    "cover": "https://pub-4b20b43f5acf4dfaa3f6ab842daa51cf.r2.dev/2d3b0242-9a6d-4051-9825-46aa4efd064a/larch/1797645599045_1000027790.png"
+  }
+}

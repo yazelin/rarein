@@ -44,7 +44,13 @@ export type Song = {
 }
 
 export type Language = 'ink' | 'zh' | 'fr' | 'en'
-export type Credits = { author: string; authorRole?: string; work?: string; workUrl?: string; videoUrl?: string; translator?: string }
+export type Credits = {
+  author: string; authorRole?: string; work?: string; workUrl?: string; videoUrl?: string; translator?: string
+  /** Larch 商店作品編號；tools/larch_meta.py 依此抓資料存成 songs/<代號>/larch.json。 */
+  larchGameId?: string
+  /** 沒有對應 Larch 作品時，只抓這位 Larch 作者（代稱）的資料。 */
+  larchCreator?: string
+}
 
 /** 難度：簡單（五個鍵）、普通（九個鍵，一字一點）、困難（加鼓點、長按、滑動）。 */
 export type Level = 'easy' | 'normal' | 'hard'
