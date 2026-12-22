@@ -546,14 +546,14 @@ body:has(.mv) :is(.yz-cluster, .yz-bubble) { display: none !important }
 
 /* 選歌清單一列右側：兩個難度各一格，等級數字在上、最佳品第朱印在下 */
 .r-lv { grid-area: lv; display: flex; gap: 8px; align-items: flex-start }
-.r-lv i { display: flex; flex-direction: column; align-items: center; gap: 3px; font-style: normal }
-.r-lv i b { display: block; min-width: 30px; box-sizing: border-box; padding: 4px 7px 3px; text-align: center; font: 900 14px/1.1 var(--serif); border: 1.5px solid currentColor }
-.r-lv i[data-level="hard"] b { background: var(--red); border-color: var(--red); color: var(--on-red) }
+.r-lv > i { display: flex; flex-direction: column; align-items: center; gap: 3px; font-style: normal }
+.r-lv > i > b { display: block; min-width: 30px; box-sizing: border-box; padding: 4px 7px 3px; text-align: center; font: 900 14px/1.1 var(--serif); border: 1.5px solid currentColor }
+.r-lv > i[data-level="hard"] > b { background: var(--red); border-color: var(--red); color: var(--on-red) }
 .r-lv s { display: block; width: 26px; height: 26px; text-decoration: none; line-height: 0 }
 .r-lv s .seal-art { width: 100%; height: 100% }
 .r-lv s .mini-seal { font-size: 10px; line-height: 1.2; padding: 1px 2px; display: block; line-height: 26px; text-align: center }
-.art .r-lv i b { border: 0; min-width: 28px; padding: 5px 7px 3px; background: var(--blot-ink) center / 100% 100% no-repeat }
-.art .r-lv i[data-level="hard"] b { background: var(--blot-red) center / 100% 100% no-repeat; color: var(--on-red) }
+.art .r-lv > i > b { border: 0; min-width: 28px; padding: 5px 7px 3px; background: var(--blot-ink) center / 100% 100% no-repeat }
+.art .r-lv > i[data-level="hard"] > b { background: var(--blot-red) center / 100% 100% no-repeat; color: var(--on-red) }
 
 /* 等級數字底：普通是淡墨一團，困難是朱紅一團 */
 .art .lv-num { justify-content: center; min-width: 72px; padding: 8px 14px 5px 10px; background: var(--blot-ink) center / 100% 100% no-repeat }
@@ -830,3 +830,9 @@ dialog.paused label.volume output { min-width: 3.2em; text-align: right; font-va
 body:has(> #story) .tut-ask { visibility: hidden; animation: none }
 /* 故事播放時右下角的推廣按鈕先收起來（照演奏時的做法） */
 body:has(> #story) :is(.yz-cluster, .yz-bubble) { display: none !important }
+
+/* 清單的成績印：疊在等級數字下緣，不佔高度，有沒有成績歌牌都一樣高。 */
+.r-lv > i { position: relative }
+button.row .r-lv:has(s) { transform: translateY(-5px) }
+button.row .r-lv s { position: absolute; left: 50%; top: calc(100% - 4px); width: 16px; height: 16px; transform: translateX(-50%) rotate(-4deg) }
+.r-lv s .mini-seal { line-height: 16px; padding: 0; font-size: 8px }
