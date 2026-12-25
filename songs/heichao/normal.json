@@ -5,11 +5,12 @@
     {
       "t": 9.0442,
       "lane": 0,
-      "type": "tap",
+      "type": "hold",
       "kind": "lyric",
       "syl": "kin",
       "line": 0,
-      "phrase": 0
+      "phrase": 0,
+      "len": 0.56229
     },
     {
       "t": 9.7988,
@@ -32,11 +33,12 @@
     {
       "t": 24.9615,
       "lane": 1,
-      "type": "tap",
+      "type": "hold",
       "kind": "lyric",
       "syl": "ten",
       "line": 1,
-      "phrase": 0
+      "phrase": 0,
+      "len": 0.60869
     },
     {
       "t": 25.7625,
@@ -466,13 +468,26 @@
       "phrase": 1
     },
     {
+      "t": 56.0646,
+      "lane": 5,
+      "type": "slide",
+      "kind": "inst",
+      "path": [
+        5,
+        6,
+        7
+      ],
+      "len": 0.76923
+    },
+    {
       "t": 67.3843,
       "lane": 0,
-      "type": "tap",
+      "type": "hold",
       "kind": "lyric",
       "syl": "kun",
       "line": 12,
-      "phrase": 0
+      "phrase": 0,
+      "len": 0.42299
     },
     {
       "t": 67.9996,
@@ -595,11 +610,12 @@
     {
       "t": 76.4749,
       "lane": 0,
-      "type": "tap",
+      "type": "hold",
       "kind": "lyric",
       "syl": "kon",
       "line": 15,
-      "phrase": 0
+      "phrase": 0,
+      "len": 0.76923
     },
     {
       "t": 77.5779,
@@ -751,11 +767,12 @@
     {
       "t": 88.5377,
       "lane": 2,
-      "type": "tap",
+      "type": "hold",
       "kind": "lyric",
       "syl": "san",
       "line": 20,
-      "phrase": 0
+      "phrase": 0,
+      "len": 0.76923
     },
     {
       "t": 90.0354,
@@ -869,11 +886,12 @@
     {
       "t": 96.2569,
       "lane": 2,
-      "type": "tap",
+      "type": "hold",
       "kind": "lyric",
       "syl": "san",
       "line": 22,
-      "phrase": 1
+      "phrase": 1,
+      "len": 0.76923
     },
     {
       "t": 121.5449,
@@ -923,11 +941,12 @@
     {
       "t": 125.3065,
       "lane": 0,
-      "type": "tap",
+      "type": "hold",
       "kind": "lyric",
       "syl": "kain",
       "line": 24,
-      "phrase": 0
+      "phrase": 0,
+      "len": 0.63199
     },
     {
       "t": 126.1308,
@@ -1269,11 +1288,12 @@
     {
       "t": 154.3895,
       "lane": 0,
-      "type": "tap",
+      "type": "hold",
       "kind": "lyric",
       "syl": "kun",
       "line": 32,
-      "phrase": 0
+      "phrase": 0,
+      "len": 0.76923
     },
     {
       "t": 155.5273,
@@ -1332,11 +1352,12 @@
     {
       "t": 159.2541,
       "lane": 0,
-      "type": "tap",
+      "type": "hold",
       "kind": "lyric",
       "syl": "kun",
       "line": 33,
-      "phrase": 1
+      "phrase": 1,
+      "len": 0.5459
     },
     {
       "t": 161.4832,
@@ -1385,6 +1406,18 @@
       "phrase": 1
     },
     {
+      "t": 166.0646,
+      "lane": 4,
+      "type": "slide",
+      "kind": "inst",
+      "path": [
+        4,
+        5,
+        6
+      ],
+      "len": 0.76923
+    },
+    {
       "t": 169.4476,
       "lane": 1,
       "type": "tap",
@@ -1396,11 +1429,12 @@
     {
       "t": 172.861,
       "lane": 1,
-      "type": "tap",
+      "type": "hold",
       "kind": "lyric",
       "syl": "tin",
       "line": 35,
-      "phrase": 1
+      "phrase": 1,
+      "len": 0.76923
     },
     {
       "t": 175.6799,

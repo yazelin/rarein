@@ -1,5 +1,6 @@
 import { loadSettings, NOTE_SPEED_MIN } from '../settings'
 import { LEVEL_NAMES, type Chart, type Song } from '../core/chart'
+import type { Timing } from '../core/judge'
 import type { Best } from '../records'
 import { sealHtml } from './seal'
 import { creditHtml } from './credits'
@@ -8,8 +9,18 @@ import { clearKind, percent, rankOf, type Grades } from './stats'
 
 const levelName = LEVEL_NAMES
 
+/** 平均差到這麼多毫秒就建議校準。 */
+const CALIBRATE_AT = 20
+/** 早按、晚按各幾次；整體偏一邊時提醒校準。 */
+export function timingHtml(timing?: Timing) {
+  if (!timing?.count) return ''
+  const { early, late, mean, count } = timing
+  const lean = Math.abs(mean) >= CALIBRATE_AT && count >= 20
+  return `<p class="r-timing">早 <b>${early}</b>　晚 <b>${late}</b>　平均${mean === 0 ? '準拍' : `${mean > 0 ? '晚' : '早'} ${Math.abs(mean)} 毫秒`}${lean ? '<span>整體偏' + (mean > 0 ? '晚' : '早') + '，可以到「練習與設定」校準</span>' : ''}</p>`
+}
+
 /** 結算畫面內容：朱印評級、達成率、全連蓋章、各判定數與最大連段。數字全部來自 Judge.score()。 */
-export function resultView(song: Song, level: Chart['level'], score: { grades: Grades; maxCombo: number; accuracy: number }, total: number, previous: Best | null = null) {
+export function resultView(song: Song, level: Chart['level'], score: { grades: Grades; maxCombo: number; accuracy: number; timing?: Timing }, total: number, previous: Best | null = null) {
   const { grades: g, maxCombo, accuracy } = score
   const rank = rankOf(accuracy)
   const clear = clearKind(g)
@@ -33,6 +44,7 @@ export function resultView(song: Song, level: Chart['level'], score: { grades: G
       ${clear ? `<div class="r-stamp${stamp ? ' art-stamp' : ''}" data-clear="${clear}">${stamp ? `<img src="${stamp}" alt="${clear === 'allPerfect' ? '全完美' : '全連'}">` : clear === 'allPerfect' ? '全完美' : '全連'}</div>` : ''}
     </div>
     <div class="grades">${cell('perfect', '完美', g.perfect, 0)}${cell('great', '良好', g.great, 1)}${cell('good', '可', g.good, 2)}${cell('miss', '失誤', g.miss, 3)}</div>
+    ${timingHtml(score.timing)}
     ${total > 0 && g.miss >= total * 0.2 && loadSettings(localStorage, false).noteSpeed > NOTE_SPEED_MIN ? '<p class="r-speed-hint">覺得太快？可以到「練習與設定」把音符速度調慢。</p>' : ''}
     <div class="score"><span>最大連段<br><b>${maxCombo}</b></span><span>音符總數<br><b>${total}</b></span></div>`
   // 達成率從零數上去，末段放慢，像墨一點一點暈開。

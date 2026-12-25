@@ -6,7 +6,7 @@ import { read, type ListedSong } from '../songs'
 import { createPreview } from '../ui/preview'
 import { hasMvPreview, mountMvPreview } from '../ui/mvPreview'
 import { coverInk } from '../ui/cover'
-import { creditHtml, openExternal } from '../ui/credits'
+import { creditHtml, longTitle, openExternal } from '../ui/credits'
 import { sealHtml, stampHtml } from '../ui/seal'
 import { clock, percent, RANKS } from '../ui/stats'
 import { markTutorialAsked, tutorialAsked, tutorialDone } from '../ui/tutorialState'
@@ -76,7 +76,7 @@ function detail(song: ListedSong, signal: AbortSignal) {
       <div class="honor" aria-label="這首歌的紀錄"></div></div>
     <div class="info">
       <p class="kicker">${esc(song.artist)}</p>
-      <h2>${esc(song.title)}</h2>
+      <h2${longTitle(song.title)}>${esc(song.title)}</h2>
       <p class="credit"><span>${creditHtml(song)}</span></p>
       <dl class="meta">
         <div><dt>節奏</dt><dd>${Math.round(song.bpm)}<small>BPM</small></dd></div>

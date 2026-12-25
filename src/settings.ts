@@ -20,6 +20,8 @@ export type Settings = {
   /** 音符速度 1～10 段：飛到角上的時間 1.4 秒到 0.5 秒，線性。 */
   noteSpeed: number
   noteStyle: NoteStyle
+  /** 快到拍點時音符轉成金色。 */
+  noteNear: boolean
   /** 角上顯示按鍵字母（照目前按鍵配置，觸控時不顯示）。 */
   keyHints: boolean
   /** 背景淡化，0 到 1：背景與畫面律動壓淡，音符與角不變。 */
@@ -103,7 +105,7 @@ export function loadSettings(storage: Storage | null, prefersDark: boolean, redu
     // 儲存空間受限或資料損壞時沿用預設值。
   }
 
-  const { theme, keys, offset, hitVolume, cinematic, motion, missSound, noteSize, noteSpeed, noteStyle, highContrast, keyHints, backgroundFade, judgeText, lyrics } = saved
+  const { theme, keys, offset, hitVolume, cinematic, motion, missSound, noteSize, noteSpeed, noteStyle, highContrast, noteNear, keyHints, backgroundFade, judgeText, lyrics } = saved
   const finite = (v: unknown): v is number => typeof v === 'number' && Number.isFinite(v)
   return {
     theme: theme === 'dark' || theme === 'light' ? theme : (prefersDark ? 'dark' : 'light'),
@@ -120,6 +122,7 @@ export function loadSettings(storage: Storage | null, prefersDark: boolean, redu
     noteSpeed: finite(noteSpeed) ? Math.round(Math.max(NOTE_SPEED_MIN, Math.min(NOTE_SPEED_MAX, noteSpeed))) : DEFAULT_NOTE_SPEED,
     noteStyle: noteStyle === 'outline' || noteStyle === 'red' ? noteStyle
       : noteStyle === undefined && highContrast === true ? 'outline' : 'ink',
+    noteNear: typeof noteNear === 'boolean' ? noteNear : true,
     keyHints: typeof keyHints === 'boolean' ? keyHints : false,
     backgroundFade: finite(backgroundFade) ? Math.max(0, Math.min(1, backgroundFade)) : 0,
     judgeText: JUDGE_TEXTS.includes(judgeText as JudgeText) ? judgeText as JudgeText : 'all',

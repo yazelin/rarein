@@ -119,3 +119,14 @@ it('同次播放固定延遲，暫停續播保留圈數', () => {
   ctx.currentTime += 20.1
   expect(clock.sample().loopIndex).toBe(2)
 })
+
+it('剛恢復時延遲回報 0，一秒內讀到就補上，之後固定', () => {
+  const { clock, ctx } = setup(0)
+  clock.play()
+  ctx.currentTime += 0.3
+  ctx.outputLatency = 0.12
+  expect(clock.time).toBeCloseTo(0.18)
+  ctx.outputLatency = 0.3
+  ctx.currentTime += 5
+  expect(clock.time).toBeCloseTo(5.18)
+})

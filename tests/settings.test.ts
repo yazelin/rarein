@@ -27,6 +27,7 @@ const defaults: Settings = {
   noteSize: 'standard',
   noteSpeed: 6,
   noteStyle: 'ink',
+  noteNear: true,
   keyHints: false,
   backgroundFade: 0,
   judgeText: 'all',

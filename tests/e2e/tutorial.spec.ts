@@ -1,3 +1,4 @@
+import { stageGeometry } from '../../src/render/geometry'
 import { devices, test, expect, type CDPSession, type Page } from 'playwright/test'
 import { start, at, click, noVideo } from './fixtures/short'
 
@@ -150,7 +151,7 @@ test('Larch 內嵌時同樣會問', async ({ page }) => {
 /** 手機：用 CDP 送觸控，才能做長按與滑動。 */
 async function touchPlay(page: Page, cdp: CDPSession, events: Event[]) {
   const box = (await page.locator('canvas[aria-label]').boundingBox())!
-  const radius = Math.min(box.width, box.height) * 0.42
+  const radius = stageGeometry(box.width, box.height).radius
   const point = (lane: number) => {
     const a = (lane * 45 - 90) * Math.PI / 180
     const d = lane === 8 ? 0 : radius * 0.6

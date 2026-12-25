@@ -50,6 +50,7 @@ export function session(app: Application, canvas: HTMLCanvasElement, clock: Song
   function look() {
     stage.noteScale = noteScale(settings.noteSize)
     stage.noteStyle = settings.noteStyle
+    stage.noteNear = settings.noteNear
     return practice?.approach ?? approachSeconds(settings.noteSpeed)
   }
   if (backdrop?.active) stage.setLive(true)
@@ -78,7 +79,7 @@ export function session(app: Application, canvas: HTMLCanvasElement, clock: Song
     if (!result) return
     if (result.heldStart) via = 'press'
     practice?.judged?.(result, via)
-    const { note, grade } = result
+    const { note, grade, delta } = result
     if (sound && (!practice || result.heldStart)) {
       // 音效在按下的當下播，不等畫面；練習頁另在按下時播，不經判定。
       if (via === 'press') {
@@ -92,7 +93,7 @@ export function session(app: Application, canvas: HTMLCanvasElement, clock: Song
         if (note.type === 'hold') sound.holdEnd(note.lane, grade !== 'miss')
       }
     }
-    stage.flash(note.lane, grade)
+    stage.flash(note.lane, grade, delta)
     backdrop?.hit(note.lane, grade)
     stage.writeStroke(note, grade === 'miss')
   }

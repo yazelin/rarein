@@ -995,12 +995,13 @@
     {
       "t": 78.897,
       "lane": 5,
-      "type": "tap",
+      "type": "hold",
       "kind": "lyric",
       "syl": "nem",
       "line": 12,
       "phrase": 0,
-      "onset": "n"
+      "onset": "n",
+      "len": 0.67134
     },
     {
       "t": 79.78,
@@ -1273,6 +1274,18 @@
       "onset": ""
     },
     {
+      "t": 93.0656,
+      "lane": 1,
+      "type": "slide",
+      "kind": "inst",
+      "path": [
+        1,
+        2,
+        3
+      ],
+      "len": 0.84662
+    },
+    {
       "t": 104.054,
       "lane": 7,
       "type": "tap",
@@ -1295,12 +1308,13 @@
     {
       "t": 105.117,
       "lane": 4,
-      "type": "tap",
+      "type": "hold",
       "kind": "lyric",
       "syl": "ven",
       "line": 16,
       "phrase": 0,
-      "onset": "v"
+      "onset": "v",
+      "len": 0.42134
     },
     {
       "t": 105.75,
@@ -1755,12 +1769,13 @@
     {
       "t": 137.666,
       "lane": 3,
-      "type": "tap",
+      "type": "hold",
       "kind": "lyric",
       "syl": "rum",
       "line": 22,
       "phrase": 0,
-      "onset": "r"
+      "onset": "r",
+      "len": 0.414
     },
     {
       "t": 138.493,
@@ -1995,12 +2010,13 @@
     {
       "t": 150.99,
       "lane": 7,
-      "type": "tap",
+      "type": "hold",
       "kind": "lyric",
       "syl": "in",
       "line": 25,
       "phrase": 0,
-      "onset": ""
+      "onset": "",
+      "len": 0.43
     },
     {
       "t": 154.153,
@@ -2663,6 +2679,18 @@
       "onset": "t"
     },
     {
+      "t": 183.4423,
+      "lane": 3,
+      "type": "slide",
+      "kind": "inst",
+      "path": [
+        3,
+        4,
+        5
+      ],
+      "len": 0.84662
+    },
+    {
       "t": 186.35,
       "lane": 7,
       "type": "tap",
@@ -2725,12 +2753,13 @@
     {
       "t": 194.094,
       "lane": 7,
-      "type": "tap",
+      "type": "hold",
       "kind": "lyric",
       "syl": "am",
       "line": 35,
       "phrase": 0,
-      "onset": ""
+      "onset": "",
+      "len": 0.43134
     },
     {
       "t": 194.737,

@@ -14,6 +14,7 @@ test('各級判定、連擊與準確率', () => {
   expect(j.tick(3.135)).toEqual([])
   expect(j.tick(3.136)).toMatchObject([{ grade: 'miss' }])
   expect(j.score()).toEqual({
+    timing: { early: 0, late: 2, count: 3, mean: 80 },
     grades: { perfect: 1, great: 1, good: 1, miss: 1 },
     combo: 0, maxCombo: 3, accuracy: .5775,
   })
@@ -133,4 +134,21 @@ test('on time hold preserves perfect', () => {
   expect(j.press(0, 0)?.grade).toBe('perfect')
   j.tick(1)
   expect(j.score().grades.perfect).toBe(1)
+})
+
+test('判定前後對稱，並統計早晚', () => {
+  const at = (delta: number) => {
+    const judge = new Judge([{ t: 1, lane: 0, type: 'tap', kind: 'inst' }])
+    judge.tick(1 + Math.min(delta, 0))
+    return judge.press(0, 1 + delta)?.grade ?? null
+  }
+  for (const [ms, want] of [[45, 'perfect'], [90, 'great'], [135, 'good'], [136, null]] as const) {
+    expect(at(ms / 1000)).toBe(want)
+    expect(at(-ms / 1000)).toBe(want)
+  }
+  const judge = new Judge([1, 2, 3].map(t => ({ t, lane: 0, type: 'tap' as const, kind: 'inst' as const })))
+  judge.press(0, 0.94)
+  judge.press(0, 2.08)
+  judge.press(0, 3.04)
+  expect(judge.score().timing).toEqual({ early: 1, late: 1, count: 3, mean: 20 })
 })

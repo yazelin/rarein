@@ -1,0 +1,30 @@
+{
+  "source": "game",
+  "author": {
+    "name": "Jade",
+    "handle": "jade",
+    "url": "https://larch.ink/@jade"
+  },
+  "work": {
+    "id": "0945edf2-9961-414f-84e9-7f3ba1e38a90",
+    "title": "很久很久以後",
+    "url": "https://larch.ink/play/market/jade/once-upon-a-tomorrow"
+  },
+  "tags": [
+    "第五屆創作者挑戰"
+  ],
+  "genres": [
+    "fantasy",
+    "healing",
+    "drama"
+  ],
+  "updatedAt": "2026-12-23T12:18:25.296Z",
+  "images": {
+    "avatar": "larch/avatar.webp",
+    "cover": "larch/cover.webp"
+  },
+  "imageSources": {
+    "avatar": "https://pub-4b20b43f5acf4dfaa3f6ab842daa51cf.r2.dev/2d3b0242-9a6d-4051-9825-46aa4efd064a/larch/avatars/42e5e440-6104-5c9c-bbd7-de15f5133111/1791686044071______________chibi_____________.png",
+    "cover": "https://pub-4b20b43f5acf4dfaa3f6ab842daa51cf.r2.dev/2d3b0242-9a6d-4051-9825-46aa4efd064a/larch/chatgpt/1797610228424____v02____BG_01_____.png"
+  }
+}

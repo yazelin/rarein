@@ -2,6 +2,8 @@ import type { Note } from './chart'
 
 export type Grade = 'perfect' | 'great' | 'good' | 'miss'
 export const WINDOWS = { perfect: 0.045, great: 0.09, good: 0.135 }
+/** 早晚統計：mean 是按到的音符平均差幾毫秒，正數是晚。 */
+export type Timing = { early: number; late: number; count: number; mean: number }
 export type JudgeEvent = { note: Note; grade: Grade; delta: number; heldStart?: boolean }
 type Active = { start: JudgeEvent; next: number }
 
@@ -26,6 +28,11 @@ export class Judge {
   private grades = { perfect: 0, great: 0, good: 0, miss: 0 }
   private combo = 0
   private maxCombo = 0
+  /** 早按、晚按（完美以外）的次數，以及按到的音符時間差總和。 */
+  private early = 0
+  private late = 0
+  private deltaSum = 0
+  private deltaCount = 0
   private total: number
 
   constructor(notes: Note[]) {
@@ -41,6 +48,14 @@ export class Judge {
     return event
   }
 
+  private timing(rating: Grade, delta: number) {
+    this.deltaSum += delta
+    this.deltaCount++
+    if (rating === 'perfect') return
+    if (delta < 0) this.early++
+    else this.late++
+  }
+
   press(lane: number, t: number): JudgeEvent | null {
     for (const note of this.pending) {
       if (note.t > t + WINDOWS.good + epsilon) break
@@ -51,6 +66,7 @@ export class Judge {
       this.held.delete(lane)
       this.consumed.add(lane)
       this.pending.delete(note)
+      this.timing(rating, delta)
       const start = { note, grade: rating, delta }
       if (note.type === 'tap') return this.finish(start)
       this.active.add({ start, next: 1 })
@@ -139,6 +155,8 @@ export class Judge {
   score() {
     const { perfect, great, good } = this.grades
     const accuracy = this.total ? (101 * perfect + 80 * great + 50 * good) / (100 * this.total) : 0
-    return { grades: { ...this.grades }, combo: this.combo, maxCombo: this.maxCombo, accuracy }
+    const timing = { early: this.early, late: this.late, count: this.deltaCount,
+      mean: this.deltaCount ? Math.round(this.deltaSum / this.deltaCount * 1000) : 0 }
+    return { timing, grades: { ...this.grades }, combo: this.combo, maxCombo: this.maxCombo, accuracy }
   }
 }

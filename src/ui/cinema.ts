@@ -1,3 +1,4 @@
+import { longTitle } from './credits'
 import { LEVEL_NAMES, type Chart } from '../core/chart'
 import type { Best } from '../records'
 import { stageGeometry } from '../render/geometry'
@@ -71,7 +72,7 @@ export async function playIntro(info: IntroInfo | null, signal: AbortSignal): Pr
     <div class="intro-veil"></div>
     <div class="intro-card">
       ${info ? `<p class="ic-kicker">${esc(info.artist)}　作品</p>
-      <h2>${esc(info.title)}</h2>
+      <h2${longTitle(info.title)}>${esc(info.title)}</h2>
       <p class="ic-level"><span class="ic-lv" data-level="${info.level}"><small>Lv</small><b>${info.lv ?? '–'}</b></span><span class="ic-name">${levelName[info.level]}</span></p>
       <p class="ic-best">${best
         ? `<span>最佳</span>${sealHtml(best.rank, 'ic-seal')}<b>${percent(best.accuracy)}<i>％</i></b>${best.clear ? stampHtml(best.clear, 'ic-stamp') : ''}`

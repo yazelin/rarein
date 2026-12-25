@@ -19,8 +19,8 @@ function check(notes: Note[], level: Chart['level'] = 'hard') {
 }
 
 test.each<[string, Note[], RegExp]>([
-  ['長按', [hold], /長按/],
-  ['滑動', [slide], /滑動/],
+  ['長按期間另有音符', [hold, { ...tap, t: 1.5, lane: 3 }], /期間/],
+  ['四格滑動', [{ ...slide, path: [0, 1, 2, 3] }], /最多 3 格/],
   ['同時按', [tap, { ...tap, t: 1.009, lane: 1 }], /同時按/],
 ])('普通譜禁止%s', (_, notes, message) => {
   expect(check(notes, 'normal').join()).toMatch(message)
@@ -47,6 +47,9 @@ test.each<[string, Note[], RegExp]>([
   expect(check(notes).join()).toMatch(message)
 })
 
+test('普通譜可以有單獨的長按與三格滑動', () => {
+  expect(check([hold, { ...slide, t: 3, lane: 1, path: [1, 2, 3] }], 'normal')).toEqual([])
+})
 test('普通譜相隔十毫秒可依序點按', () => {
   expect(check([lyric, { ...tap, kind: 'ha', lane: 8, t: 1.01 }], 'normal')).toEqual([])
 })

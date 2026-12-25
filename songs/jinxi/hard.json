@@ -371,12 +371,6 @@
       "len": 0.92272
     },
     {
-      "t": 27.9207,
-      "lane": 8,
-      "type": "tap",
-      "kind": "drum"
-    },
-    {
       "t": 28.6128,
       "lane": 8,
       "type": "tap",
@@ -435,12 +429,6 @@
       "lane": 1,
       "type": "tap",
       "kind": "inst"
-    },
-    {
-      "t": 32.5494,
-      "lane": 8,
-      "type": "tap",
-      "kind": "drum"
     },
     {
       "t": 32.7801,
@@ -986,12 +974,6 @@
       "kind": "drum"
     },
     {
-      "t": 54.6994,
-      "lane": 8,
-      "type": "tap",
-      "kind": "drum"
-    },
-    {
       "t": 54.9301,
       "lane": 1,
       "type": "tap",
@@ -1108,15 +1090,7 @@
       "syl": "\u9f13",
       "line": 10,
       "phrase": 0,
-      "onset": "g",
-      "group": "d27"
-    },
-    {
-      "t": 58.39,
-      "lane": 8,
-      "type": "tap",
-      "kind": "drum",
-      "group": "d27"
+      "onset": "g"
     },
     {
       "t": 59.09,
@@ -1195,12 +1169,6 @@
       "onset": "x"
     },
     {
-      "t": 62.0937,
-      "lane": 8,
-      "type": "tap",
-      "kind": "drum"
-    },
-    {
       "t": 62.26,
       "lane": 6,
       "type": "hold",
@@ -1257,12 +1225,6 @@
       "kind": "drum"
     },
     {
-      "t": 64.3613,
-      "lane": 8,
-      "type": "tap",
-      "kind": "drum"
-    },
-    {
       "t": 64.5993,
       "lane": 8,
       "type": "tap",
@@ -1276,12 +1238,6 @@
     },
     {
       "t": 65.0514,
-      "lane": 8,
-      "type": "tap",
-      "kind": "drum"
-    },
-    {
-      "t": 65.2711,
       "lane": 8,
       "type": "tap",
       "kind": "drum"
@@ -1305,22 +1261,10 @@
       "kind": "inst"
     },
     {
-      "t": 66.1678,
-      "lane": 8,
-      "type": "tap",
-      "kind": "drum"
-    },
-    {
       "t": 66.3985,
       "lane": 1,
       "type": "tap",
       "kind": "inst"
-    },
-    {
-      "t": 66.6481,
-      "lane": 8,
-      "type": "tap",
-      "kind": "drum"
     },
     {
       "t": 66.813,
@@ -1413,12 +1357,6 @@
       "len": 0.92272
     },
     {
-      "t": 69.3554,
-      "lane": 8,
-      "type": "tap",
-      "kind": "drum"
-    },
-    {
       "t": 70.1353,
       "lane": 7,
       "type": "tap",
@@ -1462,15 +1400,7 @@
       "syl": "\u66f2",
       "line": 13,
       "phrase": 0,
-      "onset": "q",
-      "group": "d43"
-    },
-    {
-      "t": 71.34,
-      "lane": 8,
-      "type": "tap",
-      "kind": "drum",
-      "group": "d43"
+      "onset": "q"
     },
     {
       "t": 71.57,
@@ -1490,15 +1420,7 @@
       "syl": "\u9b42",
       "line": 13,
       "phrase": 0,
-      "onset": "h",
-      "group": "d44"
-    },
-    {
-      "t": 71.741,
-      "lane": 8,
-      "type": "tap",
-      "kind": "drum",
-      "group": "d44"
+      "onset": "h"
     },
     {
       "t": 71.841,
@@ -1521,12 +1443,6 @@
         5
       ],
       "len": 0.92272
-    },
-    {
-      "t": 72.1063,
-      "lane": 8,
-      "type": "tap",
-      "kind": "drum"
     },
     {
       "t": 72.3804,
@@ -1590,15 +1506,7 @@
       "syl": "\u5b50",
       "line": 14,
       "phrase": 0,
-      "onset": "z",
-      "group": "d47"
-    },
-    {
-      "t": 75.01,
-      "lane": 8,
-      "type": "tap",
-      "kind": "drum",
-      "group": "d47"
+      "onset": "z"
     },
     {
       "t": 75.27,
@@ -1642,12 +1550,6 @@
         2
       ],
       "len": 0.92272
-    },
-    {
-      "t": 76.7984,
-      "lane": 8,
-      "type": "tap",
-      "kind": "drum"
     },
     {
       "t": 77.514,
@@ -1701,15 +1603,7 @@
       "syl": "\u4eba",
       "line": 15,
       "phrase": 0,
-      "onset": "r",
-      "group": "d51"
-    },
-    {
-      "t": 78.7,
-      "lane": 8,
-      "type": "tap",
-      "kind": "drum",
-      "group": "d51"
+      "onset": "r"
     },
     {
       "t": 78.94,
@@ -1861,12 +1755,6 @@
       "kind": "inst"
     },
     {
-      "t": 89.7466,
-      "lane": 8,
-      "type": "tap",
-      "kind": "drum"
-    },
-    {
       "t": 89.9773,
       "lane": 1,
       "type": "tap",
@@ -1895,12 +1783,6 @@
       "lane": 7,
       "type": "tap",
       "kind": "inst"
-    },
-    {
-      "t": 91.592,
-      "lane": 8,
-      "type": "tap",
-      "kind": "drum"
     },
     {
       "t": 91.8227,
@@ -1940,12 +1822,6 @@
     },
     {
       "t": 93.6628,
-      "lane": 8,
-      "type": "tap",
-      "kind": "drum"
-    },
-    {
-      "t": 93.899,
       "lane": 8,
       "type": "tap",
       "kind": "drum"
@@ -2059,12 +1935,6 @@
       "kind": "drum"
     },
     {
-      "t": 100.7594,
-      "lane": 8,
-      "type": "tap",
-      "kind": "drum"
-    },
-    {
       "t": 100.9901,
       "lane": 1,
       "type": "tap",
@@ -2096,15 +1966,7 @@
       "syl": "\u6b65",
       "line": 20,
       "phrase": 0,
-      "onset": "b",
-      "group": "d66"
-    },
-    {
-      "t": 102.657,
-      "lane": 8,
-      "type": "tap",
-      "kind": "drum",
-      "group": "d66"
+      "onset": "b"
     },
     {
       "t": 103.14,
@@ -2184,15 +2046,7 @@
         3,
         4
       ],
-      "len": 0.92272,
-      "group": "d68"
-    },
-    {
-      "t": 104.5067,
-      "lane": 8,
-      "type": "tap",
-      "kind": "drum",
-      "group": "d68"
+      "len": 0.92272
     },
     {
       "t": 105.6501,
@@ -2205,12 +2059,6 @@
       "lane": 1,
       "type": "tap",
       "kind": "inst"
-    },
-    {
-      "t": 106.3521,
-      "lane": 8,
-      "type": "tap",
-      "kind": "drum"
     },
     {
       "t": 106.6,
@@ -2300,15 +2148,7 @@
         5,
         6
       ],
-      "len": 0.92272,
-      "group": "d72"
-    },
-    {
-      "t": 108.1976,
-      "lane": 8,
-      "type": "tap",
-      "kind": "drum",
-      "group": "d72"
+      "len": 0.92272
     },
     {
       "t": 109.3319,
@@ -2321,12 +2161,6 @@
       "lane": 7,
       "type": "tap",
       "kind": "inst"
-    },
-    {
-      "t": 110.0244,
-      "lane": 8,
-      "type": "tap",
-      "kind": "drum"
     },
     {
       "t": 110.26,
@@ -2405,15 +2239,7 @@
       "line": 23,
       "phrase": 0,
       "onset": "t",
-      "len": 0.9227220299884659,
-      "group": "d76"
-    },
-    {
-      "t": 111.87,
-      "lane": 8,
-      "type": "tap",
-      "kind": "drum",
-      "group": "d76"
+      "len": 0.9227220299884659
     },
     {
       "t": 112.1191,
@@ -2438,12 +2264,6 @@
       "lane": 2,
       "type": "tap",
       "kind": "inst"
-    },
-    {
-      "t": 113.7413,
-      "lane": 8,
-      "type": "tap",
-      "kind": "drum"
     },
     {
       "t": 113.937,
@@ -2572,15 +2392,7 @@
       "syl": "\u9e9f",
       "line": 25,
       "phrase": 0,
-      "onset": "l",
-      "group": "d84"
-    },
-    {
-      "t": 116.956,
-      "lane": 8,
-      "type": "tap",
-      "kind": "drum",
-      "group": "d84"
+      "onset": "l"
     },
     {
       "t": 117.197,
@@ -2649,12 +2461,6 @@
       "group": "d86"
     },
     {
-      "t": 119.289,
-      "lane": 8,
-      "type": "tap",
-      "kind": "drum"
-    },
-    {
       "t": 119.5159,
       "lane": 7,
       "type": "tap",
@@ -2684,15 +2490,7 @@
       "syl": "\u6232",
       "line": 26,
       "phrase": 0,
-      "onset": "x",
-      "group": "d89"
-    },
-    {
-      "t": 120.68,
-      "lane": 8,
-      "type": "tap",
-      "kind": "drum",
-      "group": "d89"
+      "onset": "x"
     },
     {
       "t": 120.838,
@@ -2712,15 +2510,7 @@
       "syl": "\u66f2",
       "line": 26,
       "phrase": 0,
-      "onset": "q",
-      "group": "d90"
-    },
-    {
-      "t": 121.14,
-      "lane": 8,
-      "type": "tap",
-      "kind": "drum",
-      "group": "d90"
+      "onset": "q"
     },
     {
       "t": 121.39,
@@ -2880,12 +2670,6 @@
       "kind": "inst"
     },
     {
-      "t": 126.7473,
-      "lane": 8,
-      "type": "tap",
-      "kind": "drum"
-    },
-    {
       "t": 127.389,
       "lane": 8,
       "type": "tap",
@@ -2937,15 +2721,7 @@
       "syl": "\u4eba",
       "line": 28,
       "phrase": 0,
-      "onset": "r",
-      "group": "d98"
-    },
-    {
-      "t": 128.5,
-      "lane": 8,
-      "type": "tap",
-      "kind": "drum",
-      "group": "d98"
+      "onset": "r"
     },
     {
       "t": 128.74,
@@ -3009,12 +2785,6 @@
       "kind": "drum"
     },
     {
-      "t": 131.7194,
-      "lane": 8,
-      "type": "tap",
-      "kind": "drum"
-    },
-    {
       "t": 132.1883,
       "lane": 1,
       "type": "slide",
@@ -3025,12 +2795,6 @@
         3
       ],
       "len": 0.92272
-    },
-    {
-      "t": 132.6421,
-      "lane": 8,
-      "type": "tap",
-      "kind": "drum"
     },
     {
       "t": 132.8658,
@@ -3069,12 +2833,6 @@
       "kind": "drum"
     },
     {
-      "t": 137.2441,
-      "lane": 8,
-      "type": "tap",
-      "kind": "drum"
-    },
-    {
       "t": 137.9367,
       "lane": 7,
       "type": "tap",
@@ -3087,19 +2845,7 @@
       "kind": "drum"
     },
     {
-      "t": 139.0858,
-      "lane": 8,
-      "type": "tap",
-      "kind": "drum"
-    },
-    {
       "t": 139.3164,
-      "lane": 8,
-      "type": "tap",
-      "kind": "drum"
-    },
-    {
-      "t": 139.5471,
       "lane": 8,
       "type": "tap",
       "kind": "drum"
@@ -3203,15 +2949,7 @@
       "syl": "\u6d41",
       "line": 29,
       "phrase": 0,
-      "onset": "l",
-      "group": "d114"
-    },
-    {
-      "t": 149.226,
-      "lane": 8,
-      "type": "tap",
-      "kind": "drum",
-      "group": "d114"
+      "onset": "l"
     },
     {
       "t": 149.4894,
@@ -3274,12 +3012,6 @@
       "kind": "inst"
     },
     {
-      "t": 153.4109,
-      "lane": 8,
-      "type": "tap",
-      "kind": "drum"
-    },
-    {
       "t": 153.8723,
       "lane": 1,
       "type": "tap",
@@ -3287,18 +3019,6 @@
     },
     {
       "t": 154.103,
-      "lane": 8,
-      "type": "tap",
-      "kind": "drum"
-    },
-    {
-      "t": 154.3337,
-      "lane": 8,
-      "type": "tap",
-      "kind": "drum"
-    },
-    {
-      "t": 154.795,
       "lane": 8,
       "type": "tap",
       "kind": "drum"
@@ -3427,15 +3147,7 @@
       "syl": "\u982d",
       "line": 30,
       "phrase": 0,
-      "onset": "t",
-      "group": "d124"
-    },
-    {
-      "t": 164.49,
-      "lane": 8,
-      "type": "tap",
-      "kind": "drum",
-      "group": "d124"
+      "onset": "t"
     },
     {
       "t": 164.7143,
@@ -3476,12 +3188,6 @@
       "kind": "inst"
     },
     {
-      "t": 167.2518,
-      "lane": 8,
-      "type": "tap",
-      "kind": "drum"
-    },
-    {
       "t": 167.4824,
       "lane": 7,
       "type": "tap",
@@ -3520,15 +3226,7 @@
       "line": 31,
       "phrase": 0,
       "onset": "sh",
-      "len": 0.494659746251427,
-      "group": "d129"
-    },
-    {
-      "t": 168.55,
-      "lane": 8,
-      "type": "tap",
-      "kind": "drum",
-      "group": "d129"
+      "len": 0.494659746251427
     },
     {
       "t": 169.16,
@@ -3587,12 +3285,6 @@
       "lane": 7,
       "type": "tap",
       "kind": "inst"
-    },
-    {
-      "t": 171.8654,
-      "lane": 8,
-      "type": "tap",
-      "kind": "drum"
     },
     {
       "t": 172.06,
@@ -3654,12 +3346,6 @@
       "line": 32,
       "phrase": 0,
       "onset": "y"
-    },
-    {
-      "t": 174.6335,
-      "lane": 8,
-      "type": "tap",
-      "kind": "drum"
     },
     {
       "t": 174.8642,
@@ -3741,21 +3427,7 @@
         2,
         3
       ],
-      "len": 0.92272,
-      "group": "d132"
-    },
-    {
-      "t": 179.7085,
-      "lane": 8,
-      "type": "tap",
-      "kind": "drum",
-      "group": "d132"
-    },
-    {
-      "t": 180.6312,
-      "lane": 8,
-      "type": "tap",
-      "kind": "drum"
+      "len": 0.92272
     },
     {
       "t": 181.0926,
@@ -3805,12 +3477,6 @@
     },
     {
       "t": 183.1687,
-      "lane": 8,
-      "type": "tap",
-      "kind": "drum"
-    },
-    {
-      "t": 183.3994,
       "lane": 8,
       "type": "tap",
       "kind": "drum"

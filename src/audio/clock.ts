@@ -1,3 +1,6 @@
+/** 開始播放後這段時間內（秒）還讀得到第一筆輸出延遲就採用。 */
+const LATENCY_SETTLE = 1
+
 export class SongClock {
   onEnded?: () => void
   private source?: AudioBufferSourceNode
@@ -55,6 +58,9 @@ export class SongClock {
 
   private updatePosition(): number {
     if (!this.source) return this.offset
+    // 音訊剛恢復時輸出延遲常回報 0，過一下才有值；不補上的話，照聲音按會整首偏晚。
+    // 只補開頭這一次，之後固定不動，免得數值跳動讓音符跟著抖。
+    if (!this.latency && this.ctx.currentTime - this.startedAt < LATENCY_SETTLE) this.latency = this.ctx.outputLatency || 0
     const elapsed = this.ctx.currentTime - this.startedAt - this.latency
     const position = this.offset + Math.max(0, elapsed)
     if (this.loop || position < this.buffer.duration) return position

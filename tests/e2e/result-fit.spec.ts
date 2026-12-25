@@ -17,6 +17,13 @@ for (const [w, h] of [[1040, 480], [900, 412], [1280, 720], [412, 915]]) test(`�
   const dialog = page.locator('dialog.result')
   await expect(dialog).toBeVisible()
   await page.waitForTimeout(2500)
+  await expect(dialog.locator('.r-timing')).toContainText('早 0')
+  // 最長的情況：整體偏晚，多一句校準提醒。
+  await page.evaluate(async () => {
+    const { timingHtml } = await import('/src/ui/result.ts' as string)
+    document.querySelector('.r-timing')!.outerHTML = timingHtml({ early: 12, late: 148, count: 320, mean: 38 })
+  })
+  await expect(dialog.locator('.r-timing')).toContainText('整體偏晚')
   const fit = await page.evaluate(() => {
     const d = document.querySelector('dialog.result')!
     const last = [...d.querySelectorAll('button')].pop()!.getBoundingClientRect()

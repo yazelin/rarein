@@ -387,6 +387,7 @@ export async function practice(root: HTMLElement, canvas: HTMLCanvasElement, ctx
     rangeField('音符速度', NOTE_SPEED_MIN, NOTE_SPEED_MAX, 1, () => settings.noteSpeed, shown(v => { settings.noteSpeed = v }),
       v => `${v}　${approachSeconds(v).toFixed(1)} 秒`),
     choice('音符樣式', NOTE_STYLES, NOTE_STYLE_NAMES, () => settings.noteStyle, shown(v => { settings.noteStyle = v })),
+    toggleBox('快到拍點時音符變金色', () => settings.noteNear, shown(on => { settings.noteNear = on })),
     toggleBox('角上顯示按鍵字母（觸控時不顯示）', () => settings.keyHints, shown(on => { settings.keyHints = on; applyHints() })),
     rangeField('背景淡化', 0, 100, 10, () => Math.round(settings.backgroundFade * 100), shown(v => { settings.backgroundFade = v / 100 }), v => v + '％'),
     choice('判定字', JUDGE_TEXTS, JUDGE_TEXT_NAMES, () => settings.judgeText, shown(v => { settings.judgeText = v })),

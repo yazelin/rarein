@@ -1,3 +1,4 @@
+import { longTitle } from './credits'
 import { LEVEL_NAMES, type Chart, type Song } from '../core/chart'
 import type { Energy } from '../render/backdrop'
 import { liveAchievement, percent, type Grades } from './stats'
@@ -25,7 +26,7 @@ export function createHud(song: Song, level: Chart['level'], energy?: Energy) {
     <div class="hud-bar"><i class="hud-fill"></i></div>
     <div class="hud-card">
       <span class="hud-level" data-level="${level}"><b>${levelName[level]}</b>${lv ? `<em>Lv ${lv}</em>` : ''}</span>
-      <strong>${song.title}</strong><span class="hud-artist">${song.artist}</span>
+      <strong${longTitle(song.title)}>${song.title}</strong><span class="hud-artist">${song.artist}</span>
       <span class="hud-section"></span>
     </div>
     <div class="hud-score"><small>達成率</small><b data-role="score">100.00</b><i>％</i></div>

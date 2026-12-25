@@ -1775,12 +1775,13 @@
     {
       "t": 81.45,
       "lane": 4,
-      "type": "tap",
+      "type": "hold",
       "kind": "lyric",
       "syl": "\u623f",
       "line": 13,
       "phrase": 0,
-      "onset": "f"
+      "onset": "f",
+      "len": 0.58116
     },
     {
       "t": 82.38,

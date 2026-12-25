@@ -19,7 +19,7 @@ test('黑潮之刃兩份譜都保留完整歌詞與方位', () => {
     expect(lyrics.map(n => n.lane)).toEqual(words.map(laneOf))
     expect(lyrics.map(n => !!n.island)).toEqual(words.map((_, i) => words[i - 1] === 'ha'))
   }
-  expect(normal.notes).toHaveLength(words.length)
+  expect(normal.notes.filter(n => n.kind !== 'inst')).toHaveLength(words.length)
   expect(normal.notes.length).toBeGreaterThanOrEqual(155)
   expect(hard.notes.length).toBeGreaterThan(normal.notes.length * 1.5)
 })
@@ -151,7 +151,7 @@ for bad in [dict(base, language='de'), dict(base, lyricsVerified='yes')]:
 
 describe('Task S 起新收的歌', () => {
   const index = JSON.parse(readFileSync('songs/index.json', 'utf8')) as Array<Song & { charts: Record<string, { level: number }> }>
-  const ids = ['glitch4kb', 'mana', 'novita', 'jinxi', 'rocknmove', 'credo', 'foxcat']
+  const ids = ['glitch4kb', 'mana', 'novita', 'jinxi', 'rocknmove', 'credo', 'foxcat', 'onceupon']
   test('收進曲庫、標了語言與作者，歌詞都已校對（mana 換成 Yapi 給的正式歌詞）', () => {
     expect(index.map(s => s.id)).toEqual(['heichao', ...ids])
     for (const id of ids) {
@@ -231,4 +231,32 @@ print(len(hits), max(grid) < .002)
 `]).toString().trim().split(' ')
   expect(Number(out[0])).toBeGreaterThan(10)
   expect(out[1]).toBe('True')
+}, 30000)
+
+test('每首普通譜都有少量長按或滑動，困難譜的中央 S 只在整拍；重跑調整不會再變', () => {
+  const index = JSON.parse(readFileSync('songs/index.json', 'utf8')) as Array<{ id: string }>
+  for (const { id } of index) {
+    const get = <T>(name: string) => JSON.parse(readFileSync(`songs/${id}/${name}.json`, 'utf8')) as T
+    const song = get<Song>('song')
+    const moves = get<Chart>('normal').notes.filter(n => n.type !== 'tap')
+    expect(moves.length, id).toBeGreaterThan(0)
+    expect(moves.length, id).toBeLessThanOrEqual(song.duration / 6)
+    for (const n of get<Chart>('hard').notes) {
+      if (n.kind !== 'drum') continue
+      const phase = (n.t - song.offset) * song.bpm / 60
+      expect(Math.abs(phase - Math.round(phase)), `${id} ${n.t}`).toBeLessThan(0.25)
+    }
+  }
+  const out = execFileSync('python3', ['-c', `
+import json, sys
+sys.path.insert(0, 'tools')
+import chart_gen
+for s in json.load(open('songs/index.json')):
+    d = 'songs/' + s['id'] + '/'
+    song, normal, hard = (json.load(open(d + n + '.json')) for n in ('song', 'normal', 'hard'))
+    assert chart_gen.thin_center(song, hard['notes']) == hard['notes'], s['id']
+    assert len(chart_gen.add_moves(song, normal['notes'], hard['notes'])) == len(normal['notes']), s['id']
+print('ok')
+`]).toString().trim()
+  expect(out).toBe('ok')
 }, 30000)

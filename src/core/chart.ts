@@ -52,7 +52,7 @@ export type Credits = {
   larchCreator?: string
 }
 
-/** 難度：簡單（五個鍵）、普通（九個鍵，一字一點）、困難（加鼓點、長按、滑動）。 */
+/** 難度：簡單（五個鍵）、普通（九個鍵，一字一點，偶爾一個長按或短滑動）、困難（加鼓點、長按、滑動）。 */
 export type Level = 'easy' | 'normal' | 'hard'
 export const LEVELS: Level[] = ['easy', 'normal', 'hard']
 export const LEVEL_NAMES: Record<Level, string> = { easy: '簡單', normal: '普通', hard: '困難' }
@@ -65,6 +65,9 @@ export const EASY_LANES = [0, 2, 4, 6, 8]
 export const easyLane = (lane: number) => lane === 8 ? 8 : 2 * Math.floor(lane / 2)
 /** 簡單譜任兩顆音符的最短間隔（秒）。 */
 export const EASY_MIN_GAP = 0.25
+
+/** 普通譜的滑動最多幾格：先習慣短的，長滑留給困難。 */
+export const NORMAL_SLIDE_MAX = 3
 
 /** 這首歌的歌詞音符有沒有墨文字形可畫（只有墨文歌有）。 */
 export function inkGlyphs(source: { language?: Language }) {
@@ -152,9 +155,9 @@ export function validateChart({ level, notes, language: chartLanguage }: Chart, 
       return
     }
     if (level === 'normal') {
-      if (type === 'hold') report(i, '普通譜不可長按')
-      if (type === 'slide') report(i, '普通譜不可滑動')
+      if (type === 'slide' && (path?.length ?? 0) > NORMAL_SLIDE_MAX) report(i, `普通譜滑動最多 ${NORMAL_SLIDE_MAX} 格`)
       if (together) report(i, '普通譜不可同時按')
+      else if (prev && prev.type !== 'tap' && t <= prev.t + (prev.len ?? 0)) report(i, '普通譜長按或滑動期間不可有其他音符')
       return
     }
     if (type === 'hold' && len > 0) {

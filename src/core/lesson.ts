@@ -86,7 +86,7 @@ export const LESSONS: Lesson[] = [
       keyboard: () => '朱紅圈是起點，淡墨點線是路線。起點按下後，依序按過路線上的每個鍵。',
       touch: () => '朱紅圈是起點，淡墨點線是路線。手指按在起點，沿路線滑過每片扇形，不要抬起。',
     },
-    look: '困難譜才有。先是沿邊三格，最後繞整圈。', need: 2, min: 'great',
+    look: '普通譜只有三格的短滑動，困難譜會繞整圈。', need: 2, min: 'great',
     notes: [slide(2, [0, 1, 2], 1.5), slide(5, [4, 5, 6], 1.5), slide(8, [0, 1, 2, 3, 4, 5, 6, 7], 3)] },
   { id: 'negate', hint: '否定與孤島', title: '否定記號 ha',
     body: {

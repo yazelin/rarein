@@ -3,7 +3,7 @@ import type { Note } from '../core/chart'
 import type { Grade } from '../core/judge'
 import { phraseGlyphs } from '../core/lexicon'
 import type { Glyph } from '../../vendor/octaink/core/types'
-import { lanePoint, progressOf, stageGeometry } from './geometry'
+import { centerRing, lanePoint, nearness, progressOf, stageGeometry } from './geometry'
 import { drawableGlyph, GLYPH_UNITS, pinRing, resetStrokeBudget, unpinRing, ringTexture, STROKE_PX_PER_UNIT, strokeTexture, VERTEX_UNITS } from './glyphTextures'
 import { paperTexture, vignetteTexture } from './ink/paper'
 import { buildInkSet, type InkSet } from './ink/set'
@@ -88,7 +88,9 @@ export class Stage {
   private ringTimer?: ReturnType<typeof setTimeout>
   private geometry = { cx: 0, cy: 0, radius: 0, centerRadius: 0 }
   private destroyed = false
-  private flashes = new Map<number, { grade: Grade; start: number }>()
+  private flashes = new Map<number, { grade: Grade; start: number; side: '早' | '晚' | '' }>()
+  /** 判定字旁的「早」「晚」。 */
+  private sides = new Map<number, Text>()
   private strokes = new Map<number, { glyph: Glyph; missed: boolean; start: number; end?: number }>()
   private line?: { glyphs: Glyph[]; start: number }
   /** 背景活墨層接管紙面與大環時為 true：本 Stage 不畫紙與環，畫布透明。 */
@@ -239,6 +241,7 @@ export class Stage {
       child.destroy({ children: true })
     }
     this.texts.clear()
+    this.sides.clear()
     for (const t of this.set.all) t.destroy(true)
   }
 
@@ -247,6 +250,8 @@ export class Stage {
   /** 音符大小倍數（標準 1、大 1.25、特大 1.5）：墨點與角上的判定圈一起放大。 */
   noteScale = 1
   noteStyle: import('../settings').NoteStyle = 'ink'
+  /** 快到拍點時音符轉成金色。 */
+  noteNear = true
   /** 判定字：全部、只顯示失誤、關。 */
   judgeText: 'all' | 'miss' | 'off' = 'all'
   /** 畫淡的角（簡單譜沒用到的四個斜角）。 */
@@ -289,8 +294,32 @@ export class Stage {
     return true
   }
 
-  flash(lane: number, grade: Grade) {
-    this.flashes.set(lane, { grade, start: this.time })
+  /** delta 是按下的時間差（秒，正數是晚）；良好與可會在判定字旁標早或晚。 */
+  flash(lane: number, grade: Grade, delta = 0) {
+    const side = grade !== 'great' && grade !== 'good' || !delta ? '' : delta < 0 ? '早' : '晚'
+    this.flashes.set(lane, { grade, start: this.time, side })
+  }
+
+  private sideLabel(lane: number, side: string, p: Point, alpha: number) {
+    let text = this.sides.get(lane)
+    if (!side || alpha <= 0.01) { if (text) text.visible = false; return }
+    if (!text) {
+      text = new Text({ text: side, style: { fontFamily: font, fontWeight: '900', fontSize: 16 } })
+      text.anchor.set(0.5)
+      this.labelLayer.addChild(text)
+      this.sides.set(lane, text)
+    }
+    const theme = THEMES[this.theme]
+    const size = Math.max(14, Math.round(this.geometry.radius * 0.075))
+    if (text.text !== side) text.text = side
+    if (text.style.fontSize !== size) text.style.fontSize = size
+    if (text.style.fill !== theme.ink) {
+      text.style.fill = theme.ink
+      text.style.stroke = { color: theme.paper, width: 4 }
+    }
+    text.position.set(p.x, p.y)
+    text.alpha = alpha
+    text.visible = true
   }
 
   writeStroke(note: Note, missed: boolean) {
@@ -370,12 +399,13 @@ export class Stage {
       if (red) this.put(red, at, 0, { scale, alpha: wet * fade })
     }
     // 擊中：三層回饋。底層墨暈、中層墨濺粒子、上層漣漪圈，最後是判定字（先彈出再淡去）。
-    for (const [lane, { start, grade }] of this.flashes) {
+    for (const [lane, { start, grade, side }] of this.flashes) {
       const t = (this.time - start) / 0.6
       if (t < 0 || t >= 1) {
         this.flashes.delete(lane)
         const entry = this.texts.get(lane)
         if (entry) { entry.text.visible = false; if (entry.sprite) entry.sprite.visible = false }
+        this.sideLabel(lane, '', { x: 0, y: 0 }, 0)
         continue
       }
       const p = lane === 8 ? { x: cx, y: cy } : this.point(lane)
@@ -407,10 +437,11 @@ export class Stage {
         }
       }
       const base = lane === 8 ? { x: cx, y: cy + centerRadius * 2.4 } : mix(p, { x: cx, y: cy }, 0.27)
-      if (this.judgeText === 'off' || (this.judgeText === 'miss' && grade !== 'miss')) continue
+      if (this.judgeText === 'off' || (this.judgeText === 'miss' && grade !== 'miss')) { this.sideLabel(lane, '', base, 0); continue }
       // 判定字：0.1 秒內彈到最大再回穩，後半段淡出並微微上浮。
       const pop = t < 0.17 ? 1 + 0.25 * Math.sin(t / 0.17 * Math.PI * 0.5) : 1.25 - 0.25 * clamp((t - 0.17) / 0.2)
       this.label(lane, grade, labels[grade], colors[grade], { x: base.x, y: base.y - radius * 0.05 * t }, clamp(2.4 * (1 - t)) * clamp(t * 20), pop)
+      this.sideLabel(lane, side, { x: base.x, y: base.y + radius * (0.13 - 0.05 * t) }, clamp(2.4 * (1 - t)))
     }
     if (this.sweep) {
       // 連段里程碑：一圈墨點沿著墨環轉出去再甩開，0.9 秒散盡。
@@ -569,8 +600,8 @@ export class Stage {
         this.put(pick(this.set.dot, seedOf(note)), tail, radius * 0.17, { alpha: 1 })
       }
       if (type === 'hold' && lane === 8) {
-        const outer = radius - (radius - centerRadius) * progressOf(age - len, approach)
-        const ring = radius - (radius - centerRadius) * progressOf(age, approach)
+        const outer = centerRing(this.geometry, progressOf(age - len, approach))
+        const ring = centerRing(this.geometry, progressOf(age, approach))
         for (let i = 0; i < 2; i++) {
           const r = ring + (outer - ring) * i
           this.put(pick(this.set.ring, i), { x: cx, y: cy }, r * 2 / 0.86, { alpha: i === 1 ? 0.95 : 0.3, rot: i * 2 })
@@ -609,6 +640,7 @@ export class Stage {
       const p = this.point(lane, progress)
       const seed = seedOf(note)
       const each = grouped.has(note)
+      const near = this.noteNear ? nearness(age) : 0
       // 預告：最後 0.3 秒，判定點上的圈向內收攏。
       if (age < 0 && age > -0.3 && !next.has(lane)) {
         next.add(lane)
@@ -618,9 +650,10 @@ export class Stage {
         // 畫面上只留一圈清楚的中央音符圈（最接近判定的那顆），其餘極淡，免得同心圈分不出哪個該按。
         const lead = !hubDone
         hubDone = true
-        const ring = radius - (radius - centerRadius) * progress
+        const ring = centerRing(this.geometry, progress)
         const dim = lead ? 1 : 0.18
         this.put(pick(red && !each ? this.set.ringRed : this.set.ring, seed), { x: cx, y: cy }, ring * 2 / 0.86, { alpha: (0.5 + 0.5 * progress) * dim, rot: seed })
+        if (near && lead) this.put(pick(this.set.ringNear, seed), { x: cx, y: cy }, ring * 2 / 0.86, { alpha: near, rot: seed })
         if (outline && lead) this.put(pick(this.set.ringRed, seed), { x: cx, y: cy }, ring * 0.93 * 2 / 0.86, { rot: seed, alpha: 0.5 + 0.45 * progress })
         if (each && lead) this.put(red ? pick(this.set.ring, seed) : this.set.target, { x: cx, y: cy }, ring * 2 / 0.86 * 1.04, { alpha: 0.35 + 0.5 * progress, rot: seed + 1 })
         continue
@@ -641,6 +674,7 @@ export class Stage {
           : (island ? this.set.lyricIsland : this.set.lyric)
         const blob = pick(blobs, seed)
         this.put(blob, p, size, { rot, alpha: 0.3 + 0.7 * progress })
+        if (near) this.put(pick(island ? this.set.lyricIslandNear : this.set.lyricNear, seed), p, size, { rot, alpha: near })
         const texture = glyph && strokeTexture(glyph, lane, this.theme, red && !each ? 'ink' : 'red')
         if (texture) {
           const unit = radius / VERTEX_UNITS / STROKE_PX_PER_UNIT * strokeFit
@@ -653,6 +687,7 @@ export class Stage {
           : red ? this.set.dotRed : this.set.dot
         const dot = pick(dots, seed)
         this.put(dot, p, size, { rot, alpha: 0.4 + 0.6 * progress })
+        if (near) this.put(pick(island ? this.set.dotIslandNear : this.set.dotNear, seed), p, size, { rot, alpha: near })
       }
     }
     void accent

@@ -1143,6 +1143,18 @@
       "onset": ""
     },
     {
+      "t": 66.4479,
+      "lane": 1,
+      "type": "slide",
+      "kind": "inst",
+      "path": [
+        1,
+        2,
+        3
+      ],
+      "len": 1.2
+    },
+    {
       "t": 73.07,
       "lane": 4,
       "type": "tap",
@@ -1695,12 +1707,13 @@
     {
       "t": 96.49,
       "lane": 2,
-      "type": "tap",
+      "type": "hold",
       "kind": "lyric",
       "syl": "sang",
       "line": 22,
       "phrase": 0,
-      "onset": "s"
+      "onset": "s",
+      "len": 0.47
     },
     {
       "t": 97.26,
@@ -2351,6 +2364,18 @@
       "line": 31,
       "phrase": 0,
       "onset": ""
+    },
+    {
+      "t": 124.3479,
+      "lane": 1,
+      "type": "slide",
+      "kind": "inst",
+      "path": [
+        1,
+        2,
+        3
+      ],
+      "len": 1.2
     },
     {
       "t": 137.23,

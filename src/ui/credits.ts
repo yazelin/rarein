@@ -2,6 +2,9 @@ import type { Song } from '../core/chart'
 
 const esc = (s: string) => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]!))
 
+/** 中英並列這種很長的歌名：字縮小、詞不拆開，免得把難度卡擠到畫面外。 */
+export const longTitle = (title: string) => title.length > 24 ? ' class="long"' : ''
+
 /** 外部連結（作品頁、影片）：開新分頁；在 Larch 的沙盒裡，Larch 會轉成先問玩家要不要開。 */
 export function openExternal(url: string) {
   window.open(url, '_blank', 'noopener')

@@ -101,6 +101,61 @@ def hard_chart(song, normal, drums, inst):
     return sorted(notes, key=lambda n: n['t'])
 
 
+def whole_beat(song, t):
+    """這個時間離整拍不到四分之一拍（半拍上的不算）。"""
+    phase = (t - song['offset']) * song['bpm'] / 60
+    return abs(phase - round(phase)) < .25
+
+
+def thin_center(song, notes):
+    """困難譜的中央 S 只留整拍（玩家試玩回饋：角往外、S 往內，半拍的 S 夾在中間來不及轉換）。"""
+    kept = [n.copy() for n in notes if n['kind'] != 'drum' or whole_beat(song, n['t'])]
+    size = {}
+    for n in kept:
+        if 'group' in n:
+            size[n['group']] = size.get(n['group'], 0) + 1
+    for n in kept:
+        if size.get(n.get('group')) == 1:
+            del n['group']
+    return kept
+
+
+# 普通譜裡兩個長按或滑動至少相隔幾拍，以及滑動前後至少留幾拍空檔。
+MOVE_EVERY = 8
+SLIDE_ROOM = 1
+
+
+def add_moves(song, normal, hard):
+    """普通譜從同一首的困難譜借少量長按與三格滑動，讓玩家先習慣困難的玩法（玩家試玩回饋）。
+
+    只借不跟別的音符重疊的：長按在下一顆之前半拍放開，滑動放在歌詞空檔、前後各留一拍。
+    兩個之間至少相隔 MOVE_EVERY 拍；沒有同時按，也不加中央 S。重跑結果相同。
+    """
+    beat = 60 / song['bpm']
+    notes = [{k: v for k, v in n.items() if k != 'len'} | {'type': 'tap'} for n in normal if n['type'] != 'slide']
+    at = {(n['t'], n['lane']): i for i, n in enumerate(notes)}
+    slides = []
+    options = [n for n in hard if n['type'] == 'hold' and (n['t'], n['lane']) in at
+               or n['type'] == 'slide' and len(n['path']) == 3]
+    last = None
+    for n in sorted(options, key=lambda n: n['t']):
+        if last is not None and n['t'] - last < MOVE_EVERY * beat - .01:
+            continue
+        before = max((x['t'] for x in notes if x['t'] < n['t']), default=None)
+        after = min((x['t'] for x in notes if x['t'] > n['t']), default=song['duration'])
+        if n['type'] == 'hold':
+            length = round(min(n['len'], after - n['t'] - beat / 2), 5)
+            if length < max(.35, .75 * beat):
+                continue
+            notes[at[n['t'], n['lane']]].update(type='hold', len=length)
+        else:
+            if before is not None and n['t'] - before < SLIDE_ROOM * beat - .01 or after - n['t'] - n['len'] < SLIDE_ROOM * beat - .01:
+                continue
+            slides.append({k: v for k, v in n.items() if k != 'group'})
+        last = n['t'] + n.get('len', 0)
+    return sorted(notes + slides, key=lambda n: n['t'])
+
+
 def suggest(notes, seconds):
     """建議等級：依音符密度、同時按、長按與滑動估算。"""
     chords = len(notes) - len({n['t'] for n in notes})
@@ -190,19 +245,38 @@ def generate(folder, backing, levels=('easy', 'normal', 'hard')):
         raise ValueError(f'請確認歌曲拍速及第一拍時間（{offset} 秒），再重新對齊')
     language = song.get('language', 'ink')
     normal = lyrics(json.loads((folder/'syllables.json').read_text()), language)
+    hard = thin_center(song, hard_chart(song, normal, drums, inst))
     charts = {}
     if 'easy' in levels:
         charts['easy'] = easy_chart(song, normal, drums)
     if 'normal' in levels:
-        charts['normal'] = normal
+        charts['normal'] = add_moves(song, normal, hard)
     if 'hard' in levels:
-        charts['hard'] = hard_chart(song, normal, drums, inst)
+        charts['hard'] = hard
     for level, notes in charts.items():
         notes = [{k: v for k, v in n.items() if not k.startswith('_')} for n in notes]
         data = dict(song=song['id'], level=level, notes=notes)
         if language != 'ink':
             data['language'] = language
         (folder/f'{level}.json').write_text(json.dumps(data, indent=2)+'\n')
+    validate(folder)
+
+
+def retune(folder):
+    """不需要分軌：從現有的譜直接套用「困難 S 只留整拍、普通借少量長按滑動」，並更新這兩個難度的等級。"""
+    song = json.loads((folder/'song.json').read_text())
+    read = lambda level: json.loads((folder/f'{level}.json').read_text())
+    normal, hard = read('normal'), read('hard')
+    hard['notes'] = thin_center(song, hard['notes'])
+    normal['notes'] = add_moves(song, normal['notes'], hard['notes'])
+    for data in (normal, hard):
+        (folder/f"{data['level']}.json").write_text(json.dumps(data, indent=2)+'\n')
+        song['charts'][data['level']]['level'] = suggest(data['notes'], song['duration'])
+    (folder/'song.json').write_text(json.dumps(song, ensure_ascii=False, indent=2)+'\n')
+    validate(folder)
+
+
+def validate(folder):
     root = Path(__file__).resolve().parents[1]
     subprocess.run([root/'node_modules/.bin/tsx', root/'tools/validate.ts', folder], check=True)
 
@@ -214,5 +288,10 @@ if __name__ == '__main__':
                         default=Path('.stems/htdemucs/finale_A_suno_rec1/no_vocals.wav'))
     parser.add_argument('--only', choices=['easy', 'normal', 'hard'], action='append',
                         help='只重寫指定難度（可重複）；手調過的譜面用它避免被覆寫')
+    parser.add_argument('--retune', action='store_true',
+                        help='不重新分析伴奏，只把普通與困難譜照現行難度規則調整一次')
     args = parser.parse_args()
+    if args.retune:
+        retune(args.folder)
+        raise SystemExit
     generate(args.folder, args.backing, tuple(args.only or ('easy', 'normal', 'hard')))
